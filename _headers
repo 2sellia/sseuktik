@@ -15,11 +15,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'
 
 # ---------------------------------------------------------------------
-# [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.1 모듈 분리 반영,
-#  index.html 498,456 B / sha256 ace3cb64… 기준)]
+# [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.2: PWA·필터·Critical CSS 반영,
+#  index.html 559,820 B / app.css 309,294 B / sha256 22490294… 기준)]
 #  - script-src 'unsafe-inline' 이 필요한 이유
 #      1) index.html 에 인라인 <script> 1개(메인 앱 IIFE, 약 470KB)가 들어 있고,
 #         이 스크립트가 innerHTML 템플릿으로 style="..." 속성을 다수 생성한다.
@@ -42,6 +42,8 @@
 #      · blob:   → 결과 이미지 저장·공유 등 향후 Blob URL 대비(현재 createObjectURL 0건)
 #  - 'self' 만으로 부족했던 지점: Turnstile script/iframe, 외부 절대경로 스킨·BGM, Supabase,
 #    data:/blob: 미디어·이미지. 위 목록 밖 출처는 default-src 'self' 로 차단된다.
+#  - r74.2: worker-src 'self' 로 서비스 워커(sw.js) 등록 허용(같은 출처만 · 외부 출처 0). content-filter.js 는 같은 출처 스크립트.
+#    Critical CSS 는 index.html 인라인 <style> — style-src 'unsafe-inline' 으로 이미 허용, app.css 는 JS 동적 링크·preload(같은 출처).
 #  - r74.1 분리 파일(app.css · art-data.js · shop-data.js · sfx-pack.js)은 같은 출처 상대 경로만 쓰므로
 #    script-src 'self' · style-src 'self' 로 이미 허용된다(새 출처 0). seed-cards.json 은 connect-src 의 'self' 와
 #    workers.dev 로 fetch 한다.
@@ -51,9 +53,9 @@
 #   차이: script-src 에서 'unsafe-inline' 대신 현재 인라인 스크립트의 sha256 해시를 쓰고,
 #         나머지 디렉티브는 강제 정책과 동일하게 둔다.
 #   · 지금 스냅샷의 해시 (index.html sha256 ace3cb64… 기준 — 파일을 수정하면 반드시 재계산):
-#       인라인 <script>  sha256-PN7SAFWBR7WRUjbtodMT+vJIZI0g91oUlMoOGUzCKi4=
-#       인라인 <style>   sha256-6ouBKJFLNGrFolfDSdJFqA/vyaS4CxcGxAwwi3Ph/Tc=
-#       admin.html <script> sha256-8og0tTX7hlw6u4SIYG4MBvc+HcaIVQijtK3nm5VqvC8=
+#       인라인 <script>(메인 앱)  sha256-1wqVXrXC3sgivg+cJJKuO2RSAQlB1m6DoFk3qDFbD+8=
+#       인라인 <style>(criticalCss) sha256-z8vIsgitb9SDDX32xyHLKs5Zwh0WWwZsKRtxnNSvKbE=
+#       admin.html <script> sha256-8og0tTX7hlw6u4SIYG4MBvc+HcaIVQijtK3nm5VqvC8=  (admin.html 무변경)
 #       admin.html <style>  sha256-nd4MEHdAJwY+sEa4Zdnd236kXq49+CZvvSuniVM63cQ=
 #   · 재계산 예 (해시는 태그 사이 텍스트 그대로, 앞뒤 개행 포함 · <style> 은 태그 사이 텍스트):
 #       python3 -c "import re,hashlib,base64;s=open('sseuk-app/index.html','rb').read().decode();m=re.search(r'<script>\n(.*)\n</script>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(('\n'+m.group(1)+'\n').encode()).digest()).decode());m2=re.search(r'<style>(.*?)</style>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(m2.group(1).encode()).digest()).decode())"
@@ -62,7 +64,7 @@
 #   · Report-Only 는 위반을 막지 않고 콘솔에만 기록한다. 실제 강제 전환은 인라인 스크립트를
 #     외부 파일로 분리(MODULARIZATION_PLAN.md)한 뒤에 검토한다.
 #
-# Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-PN7SAFWBR7WRUjbtodMT+vJIZI0g91oUlMoOGUzCKi4=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'
+# Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-1wqVXrXC3sgivg+cJJKuO2RSAQlB1m6DoFk3qDFbD+8=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'
 # ---------------------------------------------------------------------
 
 # 루트(/) 는 index.html 로 서빙되므로 둘 다 짧은 재검증(no-cache)을 건다.
@@ -87,10 +89,33 @@
 # ---------------------------------------------------------------------
 # r74.1 모듈 분리 파일(MODULARIZATION_PLAN.md 1~3단계) — index.html 과 함께 매 배포마다 바뀌므로
 # no-cache 로 재검증(ETag/304)한다. 모두 같은 출처 상대 경로로만 로드한다.
-#  · app.css     : 인라인 <style> 362,160B 분리 (파일명 styles.css 금지 — 미니앱 80파일 번들 사전순에서 skins/ 뒤라 탈락)
+#  · app.css     : 인라인 <style> 362,160B 분리 → r74.2 경량 압축 309,294B (파일명 styles.css 금지 — 미니앱 80파일 번들 사전순에서 skins/ 뒤라 탈락)
 #  · art-data.js : ICONS · AVATAR_DEFS · AV_IMG · SEAL_TINT · MYTH_STAMP_IDS · FRAME_RING(2) · SKIN_FX · TITLE_DEFS · SHOP_NEW · SHOP_SHELF_DEFS
 #  · shop-data.js: SHOP_SKINS · SHOP_AVATARS · SHOP_FRAMES · SHOP_STAMPS (꾸미기 240종)
 #  · sfx-pack.js : Mixkit 차임 2종 base64 MP3 (Mixkit Sound Effects Free License)
+# ---------------------------------------------------------------------
+# r74.2 PWA · 콘텐츠 필터 — 서비스 워커는 업데이트 전파를 빨리 하려고 no-cache,
+# 매니페스트는 전용 Content-Type, 아이콘 3종은 1일 캐시.
+# (index.html 의 <link rel="manifest">·apple-touch-icon·icon 192 는 같은 출처 상대 경로)
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+/icon-180.png
+  Cache-Control: public, max-age=86400
+
+/icon-192.png
+  Cache-Control: public, max-age=86400
+
+/icon-512.png
+  Cache-Control: public, max-age=86400
+
+/content-filter.js
+  Cache-Control: no-cache
+
 /app.css
   Cache-Control: no-cache
 
