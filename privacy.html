@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>개인정보처리방침 · 슥틱 SSEUKTIK</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f182c; --line: rgba(230, 194, 122, 0.24); --line-soft: rgba(148, 163, 184, 0.18);
+    --text: #f5f3ed; --sub: #d7ddea; --muted: #9aa7bd; --gold: #e6c27a; --yes: #2ee59d;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.62;
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
+    background:
+      radial-gradient(620px 420px at 92% -4%, rgba(46, 229, 157, 0.09), transparent 62%),
+      radial-gradient(560px 400px at -6% 104%, rgba(230, 194, 122, 0.11), transparent 60%),
+      linear-gradient(165deg, #0b1222 0%, #070b14 65%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 18px calc(40px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 16px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+  nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+  h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
+  .meta { margin: 0 2px 16px; font-size: 12px; color: var(--muted); }
+  .card {
+    background: linear-gradient(160deg, rgba(23, 37, 68, 0.86), rgba(13, 21, 39, 0.94));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  section p { margin: 0; font-size: 13.5px; color: var(--sub); }
+  section p + p { margin-top: 6px; }
+  section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .highlight {
+    border: 1px dashed rgba(230, 194, 122, 0.42); background: rgba(230, 194, 122, 0.07);
+    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe6a8; line-height: 1.55;
+  }
+  footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .ph { color: #ffe6a8; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span></div>
+    <nav>
+      <a href="./">앱 열기</a>
+      <a href="terms.html">이용약관·운영정책</a>
+      <a class="on" href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <h1>개인정보처리방침</h1>
+  <p class="meta">시행일 2026-12-30 · 버전 1.1 · 슥틱(SSEUKTIK)</p>
+
+  <div class="card">
+    <div class="highlight">
+      슥틱(SSEUKTIK)은 <b>회원가입·로그인·이메일·전화번호·광고ID가 없어요.</b>
+      서버에 연결되면 Supabase <b>익명 인증</b>으로 발급된 임의의 세션 식별자 하나로 질문·투표·댓글·신고·차단 기록과
+      선택한 나이대가 서버에 저장되고, 나머지 기록(코인·꾸미기·칭호 등)은 이 기기 브라우저 저장소에만 남아요.
+      서버에 연결되지 않으면 어떤 데이터도 기기 밖으로 나가지 않아요.
+    </div>
+
+    <section>
+      <h2>1. 수집하는 개인정보 항목</h2>
+      <p>이름·이메일·전화번호·주소·위치·연락처·광고ID는 <b>수집하지 않아요.</b> 계정과 비밀번호도 없어요.</p>
+      <p>서버 모드에서만 다음 항목이 저장돼요.</p>
+      <ul>
+        <li>익명 세션 식별자(임의의 UUID)와 익명 프로필(무작위 작성자 키·닉네임)</li>
+        <li>이용자가 올린 질문(본문·부제·양쪽 라벨·카테고리·방·칭호·아바타 아이콘·작성 시각)</li>
+        <li>투표 기록(어떤 질문에 YES/NO를 골랐는지)</li>
+        <li>댓글(한 줄 생각)</li>
+        <li>신고 기록(대상·사유)과 차단 기록(차단한 작성자 키)</li>
+        <li>이용자가 직접 고른 나이대(10대·20대·30대·40대+, 또는 선택 안 함 — <b>선택 사항</b>)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 서버에 저장되는 정보</h2>
+      <p>서버는 Supabase(인증·데이터베이스 호스팅)를 이용해요. 앱은 <b>공개(publishable) 키</b>만 사용하고, 서버는 행 수준 보안(RLS)과 함수 단위 검증으로 접근을 제한해요.</p>
+      <ul>
+        <li>질문·댓글·투표·신고·차단·익명 프로필·나이대는 서버 데이터베이스에 저장돼요.</li>
+        <li>나이대는 24시간 마감 뒤 <b>나이대별 갈림표</b> 집계에만 쓰여요.</li>
+        <li>요청이 지나치게 잦지 않도록 IP 원문 대신 <b>일일 솔트 해시 카운터</b>를 잠시(1~2분) 보관해요. IP 원문은 저장하지 않아요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 기기 안에 저장되는 정보(localStorage)</h2>
+      <ul>
+        <li>투표 기록(어떤 질문에 YES/NO를 골랐는지)</li>
+        <li>내가 올린 질문·댓글·첨부 사진, 사진 캡션</li>
+        <li>나이대 설정(10대·20대·30대·40대+ 중 선택한 값)</li>
+        <li>슥틱코인·꾸미기 아이템(스킨·캐릭터·테두리·도장), 칭호</li>
+        <li>숨김·차단 목록, 운영정책 동의 여부, 소리·진동 설정</li>
+        <li>서버 모드의 익명 세션 토큰과 오프라인 때 쌓아 둔 투표·차단 요청</li>
+      </ul>
+      <p>앱의 <b>내 기록 백업 · 복원</b> 기능은 이 기기의 기록 일부를 <code>SSEUK1:</code> 코드로 묶어 주는 기능이에요. 이 코드는 이용자가 직접 복사·보관할 때만 기기 밖으로 나가고, 앱이 자동으로 전송하지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>4. 이용 목적</h2>
+      <p>화면 표시, 투표 집계와 나이대별 갈림표 계산, 24시간 마감 결과 제공, 댓글·신고·차단 운영, 도배·스팸 방지(요청 한도), 내 기록 복원에만 써요. 다른 목적이나 제3자에게 쓰지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>5. 보유 기간과 파기 방법</h2>
+      <p>서버에 저장된 질문과 댓글은 작성 후 <b>30일</b>이 지나면 관련 투표·댓글·신고·집계와 함께 삭제돼요. 신고 기록은 처리 후 <b>90일</b> 보관 뒤 삭제하고, 요청 한도 카운터는 1~2분 뒤 사라져요.</p>
+      <p>기기 안 기록은 아래 방법으로 언제든 바로 지울 수 있어요.</p>
+      <ul>
+        <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제)</li>
+        <li>브라우저·앱의 사이트 데이터 삭제 또는 앱 삭제</li>
+        <li>서버에 올린 질문·댓글의 삭제를 원하면 문의 이메일로 요청해 주세요(익명 세션이라 기기 안 세션 정보로 확인해요).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. 제3자 제공 · 처리위탁</h2>
+      <p>이용자의 데이터를 광고·분석을 위해 판매하거나 제3자에게 제공하지 않아요.</p>
+      <p>서버 운영을 위해 <b>Supabase Inc.</b>의 인증·데이터베이스 호스팅을 처리위탁으로 이용해요.</p>
+    </section>
+
+    <section>
+      <h2>7. 국외 이전</h2>
+      <p>서버 모드에서 위 항목이 Supabase 클라우드(미국)에 저장·이전돼요. 이전 목적은 서비스 제공, 보유 기간은 위 5항과 같아요.</p>
+    </section>
+
+    <section>
+      <h2>8. 광고 · 분석 도구</h2>
+      <p>없음. <b>완전 무광고</b> 앱이며 광고·추적·분석 SDK를 사용하지 않아요.</p>
+    </section>
+
+    <section>
+      <h2>9. 아동 · 청소년 (만 14세 미만)</h2>
+      <p>슥틱은 <b>만 14세 미만은 이용할 수 없어요.</b> 법정대리인의 동의를 받는 구조가 아니므로 만 14세 미만 아동의 개인정보를 처리하지 않아요. 만 14세 이상인 이용자만 사용해 주세요.</p>
+    </section>
+
+    <section>
+      <h2>10. 이용자의 권리</h2>
+      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화하거나 백업 코드로 내보내고 복원할 수 있어요. 서버에 저장된 정보의 열람·정정·삭제는 문의 이메일로 요청할 수 있고, 질문·댓글은 30일 뒤 자동으로 삭제돼요.</p>
+    </section>
+
+    <section>
+      <h2>11. 안전성 확보 조치</h2>
+      <p>모든 통신은 HTTPS로 암호화돼요. 서버는 익명 세션별 접근 제한(RLS)과 함수 단위 검증·요청 한도를 적용하고, 앱에는 비밀 키가 아닌 공개 키만 들어가요. 다만 기기를 다른 사람과 함께 쓰면 브라우저 저장소의 기록과 익명 세션을 그 사람이 볼 수 있으니 주의해 주세요.</p>
+    </section>
+
+    <section>
+      <h2>12. 개인정보처리방침의 변경</h2>
+      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
+    </section>
+
+    <section>
+      <h2>13. 문의처</h2>
+      <p>운영자 이메일: <span class="ph">help@example.com</span> <span class="note">(출시 전 실제 운영자 이메일로 확정·게시 예정)</span></p>
+    </section>
+  </div>
+
+  <footer>
+    <span>슥틱 · SSEUKTIK · 시행일 2026-12-30</span>
+    <span><a href="terms.html">이용약관·운영정책</a> · <a href="./">앱으로 돌아가기</a></span>
+  </footer>
+</div>
+</body>
+</html>
