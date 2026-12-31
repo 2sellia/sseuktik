@@ -4559,6 +4559,121 @@
   .sp-line .sp-reward .ico { width: 11px; height: 11px; }
   .sp-line .sp-reward b { font-weight: 900; }
   .sp-line[data-ended="1"] { opacity: 0.78; }
+
+  /* ===== r74: 💘 커플·친구 궁합 리포트 (?match=) + 결과 카드 PNG ===== */
+  .match-card { background: linear-gradient(135deg, rgba(245,207,122,0.10) 0%, rgba(19,22,34,0.96) 52%), #131622; border: 1px solid rgba(245,207,122,0.30); border-radius: 16px; padding: 13px 14px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); display: flex; flex-direction: column; gap: 8px; }
+  .match-head { display: flex; align-items: center; gap: 9px; }
+  .match-ico { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #f5cf7a; background: rgba(245,207,122,0.10); border: 1px solid rgba(245,207,122,0.34); }
+  .match-ico .ico { width: 17px; height: 17px; }
+  .match-title { font-size: 14px; font-weight: 900; letter-spacing: -0.02em; color: #f8fafc; }
+  .match-desc { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: #9aa5b8; word-break: keep-all; }
+  .match-create-btn { min-height: 44px; border-radius: 12px; font-size: 12.5px; }
+  .match-invite { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin: 0; padding: 10px 12px; border-radius: 16px; text-align: left; background: linear-gradient(135deg, rgba(245,207,122,0.12) 0%, rgba(19,22,34,0.96) 60%), #131622; border: 1px solid rgba(245,207,122,0.30); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.30); }
+  .match-invite .mi-ico { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; color: #f5cf7a; background: rgba(245,207,122,0.10); border: 1px solid rgba(245,207,122,0.34); }
+  .match-invite .mi-ico .ico { width: 18px; height: 18px; }
+  .match-invite .mi-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .match-invite .mi-tx b { font-size: 13px; font-weight: 900; color: #f8fafc; letter-spacing: -0.02em; }
+  .match-invite .mi-tx span { font-size: 10.5px; font-weight: 700; color: #9aa5b8; }
+  .match-invite .mi-arw { color: #f5cf7a; display: inline-flex; flex: 0 0 auto; }
+  .match-invite .mi-arw .ico { width: 16px; height: 16px; }
+
+  /* 궁합 모드 (?match=) 전용 화면 */
+  #view-match { background: radial-gradient(90% 40% at 50% 0%, rgba(245,207,122,0.10), rgba(245,207,122,0) 62%), transparent; }
+  .mt-top { display: flex; align-items: center; gap: 8px; padding: 8px 14px 6px; flex-shrink: 0; }
+  .mt-title { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mt-title .ico { width: 17px; height: 17px; color: #f5cf7a; flex: 0 0 auto; }
+  .mt-prog { flex: 0 0 auto; font-size: 12px; font-weight: 900; color: #f5cf7a; letter-spacing: 0.02em; padding: 5px 10px; border-radius: 999px; background: rgba(245,207,122,0.10); border: 1px solid rgba(245,207,122,0.30); }
+  .mt-close { flex: 0 0 auto; }
+  .mt-bar { height: 3px; margin: 0 14px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; flex-shrink: 0; }
+  .mt-bar i { display: block; height: 100%; width: 20%; border-radius: 99px; background: linear-gradient(90deg, #f5cf7a, #22d3ee); transition: width 0.25s ease; }
+  .mt-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+  .mt-stage { flex: 1; min-height: 240px; display: flex; align-items: center; justify-content: center; }
+  .mt-card { position: relative; width: 100%; max-width: 440px; min-height: 290px; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(180deg, #1b2033, #10131e); border: 1px solid rgba(245,207,122,0.46); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.52), 0 0 26px rgba(245,207,122,0.12); touch-action: pan-y; will-change: transform; overflow: hidden; }
+  .mt-card.drag { cursor: grabbing; }
+  .mt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mt-card-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: #f5cf7a; }
+  .mt-card-tag .ico { width: 13px; height: 13px; }
+  .mt-card-n { font-size: 11px; font-weight: 900; color: rgba(245,207,122,0.8); letter-spacing: 0.08em; }
+  .mt-q { margin: 4px 0 0; font-size: 21px; font-weight: 900; line-height: 1.38; color: #f8fafc; word-break: keep-all; overflow-wrap: anywhere; }
+  .mt-sub { margin: 0; font-size: 13px; font-weight: 600; color: #cbd5e1; line-height: 1.5; word-break: keep-all; }
+  .mt-cat { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; font-size: 10.5px; font-weight: 800; color: #cbd5e1; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); }
+  .mt-cat .ico { width: 12px; height: 12px; }
+  .mt-hint { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; font-size: 11px; font-weight: 700; color: #94a3b8; }
+  .mt-hint .ico { width: 13px; height: 13px; }
+  .mt-stamps { position: absolute; inset: 0; pointer-events: none; }
+  .mt-stamp { position: absolute; top: 16px; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; padding: 6px 14px; border-radius: 12px; border: 2px solid; opacity: 0; transition: opacity 0.08s linear; }
+  .mt-stamp.no { left: 14px; color: #fda4af; border-color: rgba(251,113,133,0.8); background: rgba(63,13,18,0.72); transform: rotate(-8deg); }
+  .mt-stamp.yes { right: 14px; color: #6ee7b7; border-color: rgba(52,211,153,0.8); background: rgba(5,46,43,0.72); transform: rotate(8deg); }
+  .mt-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0; }
+  .mt-btn { min-height: 54px; border-radius: 18px; font-size: 15px; font-weight: 900; border: 1.5px solid; padding: 0 8px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15; }
+  .mt-btn-k { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.72; }
+  .mt-btn.no { background: rgba(251,113,133,0.12); border-color: rgba(251,113,133,0.62); color: #fda4af; box-shadow: 0 0 16px rgba(251,113,133,0.18); }
+  .mt-btn.yes { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.62); color: #6ee7b7; box-shadow: 0 0 16px rgba(52,211,153,0.18); }
+
+  /* 궁합 결과 */
+  .mt-result { display: flex; flex-direction: column; gap: 9px; }
+  .mt-res-hero { text-align: center; padding: 12px 12px 10px; border-radius: 22px; background: radial-gradient(90% 70% at 50% 0%, rgba(245,207,122,0.16), rgba(245,207,122,0) 70%), linear-gradient(180deg, #1b2033, #10131e); border: 1px solid rgba(245,207,122,0.42); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.5); }
+  .mt-res-kicker { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #f5cf7a; }
+  .mt-res-kicker .ico { width: 14px; height: 14px; }
+  .mt-res-pct { margin-top: 1px; font-family: "Barlow Condensed", "Barlow", "Pretendard", sans-serif; font-size: 86px; line-height: 1; font-weight: 900; letter-spacing: -0.02em; background: linear-gradient(180deg, #fff3d1 0%, #f5cf7a 52%, #c8923a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .mt-res-pct span { font-size: 42px; margin-left: 2px; }
+  .mt-res-grade { margin-top: 1px; font-size: 21px; font-weight: 900; letter-spacing: -0.02em; color: #f8fafc; word-break: keep-all; }
+  .mt-res-line { margin: 4px 0 0; font-size: 12px; font-weight: 600; line-height: 1.45; color: #cbd5e1; word-break: keep-all; }
+  .mt-res-sub { margin-top: 6px; font-size: 12px; font-weight: 800; color: #f5cf7a; }
+  .mt-rows { display: flex; flex-direction: column; gap: 5px; }
+  .mt-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 7px; row-gap: 2px; padding: 6px 10px; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .mt-row.same { border-color: rgba(52,211,153,0.28); }
+  .mt-row.diff { border-color: rgba(251,113,133,0.26); }
+  .mt-row-n { grid-row: 1 / 3; font-size: 11px; font-weight: 900; color: rgba(245,207,122,0.85); text-align: center; }
+  .mt-row-q { grid-column: 2; grid-row: 1; min-width: 0; font-size: 12.5px; font-weight: 800; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mt-row-res { grid-column: 3; grid-row: 1; font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+  .mt-row.same .mt-row-res { color: #6ee7b7; }
+  .mt-row.diff .mt-row-res { color: #fda4af; }
+  .mt-row-sides { grid-column: 2 / 4; grid-row: 2; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .mt-row-sides b { font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
+  .mt-row-sides b.yes { color: #6ee7b7; background: rgba(52,211,153,0.12); }
+  .mt-row-sides b.no { color: #fda4af; background: rgba(251,113,133,0.12); }
+  .mt-res-acts { display: flex; flex-direction: column; gap: 7px; }
+  .mt-act { min-height: 48px; border-radius: 16px; font-size: 14px; width: 100%; }
+  .mt-res-note { margin: 0; text-align: center; font-size: 11px; font-weight: 600; color: #94a3b8; line-height: 1.45; word-break: keep-all; }
+
+  /* 궁합 링크 만들기 시트 */
+  .mc-sheet .sh-t { display: inline-flex; align-items: center; gap: 6px; }
+  .mc-body { display: flex; flex-direction: column; gap: 10px; }
+  .mc-lead { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: #9aa5b8; word-break: keep-all; }
+  .mc-lead b { color: #f5cf7a; font-weight: 900; }
+  .mc-lead .ico { width: 14px; height: 14px; vertical-align: -2px; color: #f5cf7a; }
+  .mc-list { display: flex; flex-direction: column; gap: 6px; }
+  .mc-row { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .mc-row.pick.done { border-color: rgba(245,207,122,0.4); }
+  .mc-n { flex: 0 0 18px; font-size: 11px; font-weight: 900; color: rgba(245,207,122,0.85); text-align: center; }
+  .mc-qwrap { flex: 1; min-width: 0; }
+  .mc-q { font-size: 12.5px; font-weight: 800; color: #e2e8f0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+  .mc-meta { margin-top: 3px; font-size: 10.5px; font-weight: 700; color: #94a3b8; }
+  .mc-meta b.yes { color: #6ee7b7; }
+  .mc-meta b.no { color: #fda4af; }
+  .mc-chk { flex: 0 0 auto; font-size: 10.5px; font-weight: 900; padding: 3px 7px; border-radius: 8px; }
+  .mc-chk.yes { color: #6ee7b7; background: rgba(52,211,153,0.12); }
+  .mc-chk.no { color: #fda4af; background: rgba(251,113,133,0.12); }
+  .mc-pick-btns { flex: 0 0 auto; display: inline-flex; gap: 4px; }
+  .mc-pb { min-width: 46px; min-height: 38px; padding: 0 8px; border-radius: 10px; font-size: 11px; font-weight: 900; border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; background: rgba(255,255,255,0.04); }
+  .mc-pb.no.on { color: #fda4af; border-color: rgba(251,113,133,0.7); background: rgba(251,113,133,0.16); }
+  .mc-pb.yes.on { color: #6ee7b7; border-color: rgba(52,211,153,0.7); background: rgba(52,211,153,0.16); }
+  .mc-link-box { display: flex; flex-direction: column; gap: 8px; padding: 10px 11px; border-radius: 14px; background: #0f1526; border: 1px solid rgba(245,207,122,0.36); }
+  .mc-link-note { margin: 0; display: inline-flex; align-items: flex-start; gap: 5px; font-size: 11.5px; font-weight: 800; color: #fde9bd; line-height: 1.4; }
+  .mc-link-note .ico { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 1px; color: #f5cf7a; }
+  .mc-link-inp { font-size: 11px; user-select: text; -webkit-user-select: text; }
+  .mc-link-acts { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .mc-link-acts [hidden] { display: none !important; }
+  .mc-link-acts .btn-main, .mc-link-acts .btn-sub { min-height: 44px; border-radius: 12px; font-size: 12.5px; padding: 0 12px; }
+  .mc-link-acts .btn-main:only-child { grid-column: 1 / -1; }
+  .mc-create-btn { min-height: 48px; border-radius: 14px; font-size: 14px; width: 100%; }
+  .mc-create-btn[aria-disabled="true"] { opacity: 0.55; }
+  .mc-priv { margin: 0; text-align: center; font-size: 10.5px; font-weight: 600; color: #7c879b; line-height: 1.45; word-break: keep-all; }
+  .mc-close-btn { width: 100%; min-height: 44px; border-radius: 12px; }
+  .mt-png-sheet .mt-png-img { display: block; width: 100%; max-width: 340px; margin: 0 auto; border-radius: 14px; border: 1px solid rgba(245,207,122,0.34); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+  .mt-png-sheet .mt-png-dl { width: 100%; min-height: 48px; border-radius: 14px; font-size: 14px; text-decoration: none; }
+  .mt-png-sheet .btn-sub { width: 100%; min-height: 44px; border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -4677,6 +4792,17 @@
 
   <!-- r49 E2: 친구 1:1 비교(링크로만 여는 1장 화면) -->
   <section class="view" id="view-friend"><div class="fr-wrap" id="friendBody"></div></section>
+
+  <!-- r74: 💘 커플·친구 궁합 리포트 전용 5장 모드 (?match=) -->
+  <section class="view" id="view-match">
+    <div class="mt-top">
+      <div class="mt-title"><span class="ic" data-ico="heart"></span><span>친구와 가치관 궁합 테스트</span></div>
+      <span class="mt-prog" id="mtProg">1 / 5</span>
+      <button class="icon-btn mt-close" id="mtClose" type="button" aria-label="궁합 테스트 닫기"><span class="ic" data-ico="x"></span></button>
+    </div>
+    <div class="mt-bar" aria-hidden="true"><i id="mtBarFill" style="width:20%"></i></div>
+    <div class="mt-body" id="matchBody"></div>
+  </section>
 
   <nav class="nav">
     <button class="nb on" data-tab="lobby" type="button"><span class="ni"><span class="ic" data-ico="home"></span></span><span>방 선택</span></button>
@@ -4818,6 +4944,28 @@
   </div>
 </div>
 
+<!-- r74: 💘 궁합 테스트 링크 만들기 시트 -->
+<div class="backdrop" id="matchCreateModal">
+  <div class="sheet mc-sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="heart"></span>궁합 테스트 링크 만들기</h2><button class="icon-btn" id="mcClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <div class="mc-body" id="mcBody"></div>
+  </div>
+</div>
+
+<!-- r74: 궁합 결과 카드 PNG 미리보기 시트 -->
+<div class="backdrop" id="matchPngModal">
+  <div class="sheet mc-sheet mt-png-sheet">
+    <div class="grab"></div>
+    <div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span>궁합 결과 카드</h2><button class="icon-btn" id="mtPngClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+    <p class="mc-lead">1080×1350 세로형 결과 카드예요 · 저장이 안 되면 이미지를 길게 눌러 저장해 주세요</p>
+    <img class="mt-png-img" id="mtPngImg" alt="궁합 결과 카드 미리보기" />
+    <a class="btn-main mt-png-dl" id="mtPngDownload" download="sseuktik-match.png" href="#">이미지 저장 (PNG)</a>
+    <button class="btn-sub" id="mtPngCloseBtn" type="button">닫기</button>
+    <canvas id="matchCardCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+  </div>
+</div>
+
 <!-- r55: 내 기록 복원 시트 (SSEUK1: 코드 붙여넣기) -->
 <div class="backdrop" id="backupRestoreModal">
   <div class="sheet backup-sheet">
@@ -4890,7 +5038,7 @@
       <button class="dt" data-doc="manage" type="button">내 기기 관리</button>
     </div>
     <div class="doc-body" id="docBody"></div>
-    <p class="doc-ai-note" id="docAiNote">본 앱의 일부 카드 스킨·캐릭터·테두리·도장 이미지 및 배경 음악은 생성형 AI 도구를 활용해 제작되었습니다.</p>
+    <p class="doc-ai-note" id="docAiNote">일부 기본 질문·꾸미기 아트워크·배경음악은 생성형 AI를 활용해 제작했어요.</p>
   </div>
 </div>
 
@@ -7223,6 +7371,7 @@
   }
 
   function showTab(tab) {
+    if (tab !== "match") matchLeaveUrl(); // r74: 궁합 모드 밖으로 이동하면 ?match= 정리
     if (tab !== "hot") closeQvUndo(); // r35: 피드 밖으로 이동하면 실행취소 스낵바 닫기
     document.querySelectorAll(".nb[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (tab === "swipe" && b.dataset.tab === "lobby")));
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === `view-${tab}`));
@@ -7379,6 +7528,7 @@
           </button>`;
         }).join("")}
       </div>
+      <button class="match-invite" id="lobbyMatchBtn" data-match-create="1" type="button" aria-label="친구와 가치관 궁합 테스트 · 궁합 테스트 링크 만들기"><span class="mi-ico" aria-hidden="true">${ico("heart")}</span><span class="mi-tx"><b>친구와 가치관 궁합 테스트</b><span>내 선택 5개로 링크 만들기 · 일치율 카드 공유</span></span><span class="mi-arw" aria-hidden="true">${ico("arrow-right")}</span></button>
       <div class="lobby-foot">
         <div class="lobby-foot-row">
           <button class="lf-link" data-doc-open="terms" type="button">이용약관</button><span class="lf-dot">·</span>
@@ -7392,6 +7542,7 @@
     document.querySelectorAll("[data-catroom]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.catroom));
     document.querySelectorAll("[data-soonjump]").forEach(b => b.onclick = () => { soonLastCat = b.dataset.soonjump; enterRoom("전체", b.dataset.soonjump); }); // r46: 완주 임박 1줄 추천 숏컷 → 해당 주제 방 바로 입장 · r50: 연 임박 주제 기억 → 다음 로비에서 다음 임박 주제 순환
     document.querySelectorAll("[data-doc-open]").forEach(b => b.onclick = () => openPolicy(b.dataset.docOpen));
+    document.querySelectorAll("[data-match-create]").forEach(b => b.onclick = openMatchCreate); // r74: 로비 궁합 테스트 링크 만들기
   }
 
   function renderDrawer() {
@@ -9347,6 +9498,11 @@
     const shownTitles = titleRows.filter(x => titleFilter === "all" ? true : (titleFilter === "unlocked" ? x.ok : !x.ok));
     const TFILTERS = [{ id: "all", label: "전체", n: titleTotal }, { id: "unlocked", label: "해금됨", n: unN }, { id: "locked", label: "미해금", n: lockN }];
     el.innerHTML = meSubTabsHTML() + `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b>나 (익명)</b><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>
+      <div class="match-card" id="matchCard" aria-label="친구와 가치관 궁합 테스트">
+        <div class="match-head"><span class="match-ico" aria-hidden="true">${ico("heart")}</span><div class="match-title">친구와 가치관 궁합 테스트</div></div>
+        <p class="match-desc">내가 최근에 고른 선택 5개로 링크를 만들면, 친구가 같은 5개를 찍고 일치율 카드로 돌려줘요</p>
+        <button class="btn-main match-create-btn" id="matchCreateBtn" type="button">${ico("heart")}궁합 테스트 링크 만들기</button>
+      </div>
       <div class="av-card" id="avCard" data-vol="${volPct}" data-muted="${soundMuted ? "1" : "0"}">
         <div class="av-head">
           <span class="av-ico" aria-hidden="true">${ico("sliders")}</span>
@@ -9422,6 +9578,7 @@
       </div>`;
     const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;
     const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;
+    const matchCreateBtn = document.getElementById("matchCreateBtn"); if (matchCreateBtn) matchCreateBtn.onclick = openMatchCreate; // r74: 💘 궁합 테스트 링크 만들기
     const bgmCardToggle = document.getElementById("bgmCardToggle"); if (bgmCardToggle) bgmCardToggle.onclick = () => bgmSetOn(meta.bgmOn !== true);
     const bgmOpenBtn = document.getElementById("bgmOpenBtn"); if (bgmOpenBtn) bgmOpenBtn.onclick = openBgmSheet;
     el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
@@ -11300,6 +11457,442 @@
     document.getElementById("frSkip2").onclick = () => leaveFriend();
   }
 
+  // ===== r74: 💘 커플·친구 궁합 리포트 (?match=) + 결과 카드 PNG =====
+  //  · 링크에는 질문 ID + 내 선택(y/n) 5개만 URL-safe Base64 로 담는다(닉네임·이메일·토큰 0).
+  //  · 시드 질문은 ID 만, 서버·로컬 질문은 상대방 기기에도 보이도록 질문 문구만 함께 담는다.
+  //  · 상대방 입장에서는 서버 DB·기존 덱·집계에 아무것도 쓰지 않는 전용 5장 모드.
+  const SEED_BY_ID = {};
+  SEED_CARDS.forEach(c => { if (!SEED_BY_ID[c.id]) SEED_BY_ID[c.id] = c; });
+  function matchFindCard(id) {
+    if (!id) return null;
+    if (SEED_BY_ID[id]) return SEED_BY_ID[id];
+    const u = userPosts.find(c => c.id === id); if (u) return u;
+    if (Server.feed && Server.feed.length) { const s = Server.feed.find(c => c.id === id); if (s) return s; }
+    return null;
+  }
+  const MATCH_GRADES = [
+    { min: 100, title: "완벽한 소울메이트", line: "5개 질문 전부 똑같이! 말 안 해도 통하는 사이예요" },
+    { min: 80, title: "텔레파시 통하는 사이", line: "거의 다 비슷해요! 웬만한 취향은 통하는 사이예요" },
+    { min: 60, title: "적당히 잘 맞는 단짝", line: "큰 방향은 같아요! 가끔 갈리는 지점이 대화거리가 돼요" },
+    { min: 40, title: "매력적인 정반대 케미", line: "서로 달라서 더 재밌는 사이예요! 서로 이유를 물어보세요" },
+    { min: 0, title: "달라도 너무 다른 평행우주", line: "정반대의 취향! 친구에게 내 선택 이유를 하나만 물어봐요" }
+  ];
+  function matchGradeOf(pct) { for (let i = 0; i < MATCH_GRADES.length; i++) if (pct >= MATCH_GRADES[i].min) return MATCH_GRADES[i]; return MATCH_GRADES[MATCH_GRADES.length - 1]; }
+  function b64uEncode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64uDecode(code) {
+    let b64 = String(code).replace(/-/g, "+").replace(/_/g, "/"); while (b64.length % 4) b64 += "=";
+    const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function buildMatchLink(items) {
+    try {
+      if (!Array.isArray(items) || items.length !== 5) return "";
+      const k = items.map(it => {
+        const id = String(it.id || "").slice(0, 60);
+        const c = it.card || matchFindCard(id) || {};
+        const row = [id, it.side === "yes" ? "y" : "n"];
+        if (!SEED_BY_ID[id]) { // 시드가 아닌 질문(서버·내 질문)은 상대방 기기에도 보이도록 질문 문구만 동봉
+          row.push(String(c.q || "").slice(0, 90));
+          row.push(String(c.noLbl || c.no_label || "NO").slice(0, 8));
+          row.push(String(c.yesLbl || c.yes_label || "YES").slice(0, 8));
+          row.push(CATS.indexOf(c.cat) >= 0 ? c.cat : "일상");
+        }
+        return row;
+      });
+      const code = b64uEncode(JSON.stringify({ v: 1, k }));
+      if (!code || code.length > 3600) return "";
+      return `${FRIEND_BASE}?match=${code}`;
+    } catch (_) { return ""; }
+  }
+  function parseMatchLink(raw) {
+    try {
+      const s = String(raw || "");
+      if (!s || s.length > 3600 || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
+      const d = JSON.parse(b64uDecode(s));
+      if (!d || d.v !== 1 || !Array.isArray(d.k) || d.k.length !== 5) return null;
+      const items = [];
+      for (let i = 0; i < d.k.length; i++) {
+        const row = d.k[i];
+        if (!Array.isArray(row) || row.length < 2) return null;
+        const id = String(row[0] || "").trim().slice(0, 60);
+        const ch = String(row[1] || "").toLowerCase();
+        const mySide = (ch === "y" || ch === "yes") ? "yes" : ((ch === "n" || ch === "no") ? "no" : null);
+        if (!id || !mySide) return null;
+        const found = matchFindCard(id);
+        let card;
+        if (found) {
+          card = { id, q: String(found.q || "").trim().slice(0, 90), sub: String(found.sub || "").slice(0, 110), noLbl: String(found.noLbl || found.no_label || "NO").slice(0, 8) || "NO", yesLbl: String(found.yesLbl || found.yes_label || "YES").slice(0, 8) || "YES", cat: CATS.indexOf(found.cat) >= 0 ? found.cat : "일상", _seed: !!SEED_BY_ID[id] };
+        } else {
+          const q = typeof row[2] === "string" ? row[2].trim().slice(0, 90) : "";
+          if (q.length < 2) return null;
+          const noLbl = (typeof row[3] === "string" && row[3].trim() ? row[3].trim() : "NO").slice(0, 8);
+          const yesLbl = (typeof row[4] === "string" && row[4].trim() ? row[4].trim() : "YES").slice(0, 8);
+          const cat = CATS.indexOf(row[5]) >= 0 ? row[5] : "일상";
+          card = { id, q, sub: "", noLbl, yesLbl, cat, _seed: false };
+        }
+        if (card.q.length < 2) return null;
+        items.push({ id, mySide, card, theirSide: null });
+      }
+      return { items };
+    } catch (_) { return null; }
+  }
+
+  // ---- 내 궁합 링크 만들기 (최근 투표 5개 · 부족하면 시드 질문에서 바로 선택) ----
+  const MatchCreate = { fixed: [], pool: [], picks: {}, link: "" };
+  function matchRecentVoted() {
+    const out = [], seen = {};
+    const push = (id, side) => {
+      if (out.length >= 5 || !id || seen[id]) return;
+      if (side !== "yes" && side !== "no") return;
+      const c = matchFindCard(id); if (!c) return;
+      if (String(c.q || "").trim().length < 2) return;
+      seen[id] = 1; out.push({ id, side, card: c });
+    };
+    (Array.isArray(meta.recentViewed) ? meta.recentViewed : []).forEach(x => { if (x && x.id) push(x.id, votes[x.id] || x.side); });
+    Object.keys(votes).slice().reverse().forEach(id => push(id, votes[id]));
+    return out;
+  }
+  function openMatchCreate() {
+    MatchCreate.fixed = matchRecentVoted();
+    MatchCreate.picks = {}; MatchCreate.link = "";
+    const need = Math.max(0, 5 - MatchCreate.fixed.length);
+    MatchCreate.pool = need ? SEED_CARDS.filter(c => !votes[c.id] && !MatchCreate.fixed.some(f => f.id === c.id)).slice(0, need) : [];
+    if (need === 0) MatchCreate.link = buildMatchLink(MatchCreate.fixed);
+    renderMatchCreate();
+    const m = document.getElementById("matchCreateModal"); if (m) m.classList.add("on");
+  }
+  function closeMatchCreate() { const m = document.getElementById("matchCreateModal"); if (m) m.classList.remove("on"); }
+  function matchCreateItems() {
+    const picked = MatchCreate.pool.filter(c => MatchCreate.picks[c.id]).map(c => ({ id: c.id, side: MatchCreate.picks[c.id], card: c }));
+    return MatchCreate.fixed.concat(picked).slice(0, 5);
+  }
+  function renderMatchCreate() {
+    const host = document.getElementById("mcBody"); if (!host) return;
+    const fixed = MatchCreate.fixed, pool = MatchCreate.pool;
+    const pickedN = pool.filter(c => MatchCreate.picks[c.id]).length;
+    const total = fixed.length + pickedN;
+    const full = total >= 5;
+    const rowsFixed = fixed.map((it, i) => `
+      <div class="mc-row fixed" data-mc-fixed="${i}" data-id="${esc(it.id)}" data-side="${esc(it.side)}">
+        <span class="mc-n">${i + 1}</span>
+        <div class="mc-qwrap"><div class="mc-q">${esc(it.card.q)}</div><div class="mc-meta">${SEED_BY_ID[it.id] ? "슥틱 공식" : "내가 투표한 질문"} · 내 선택 <b class="${esc(it.side)}">${it.side === "yes" ? "YES" : "NO"}</b></div></div>
+        <span class="mc-chk ${esc(it.side)}">${it.side === "yes" ? "YES" : "NO"}</span>
+      </div>`).join("");
+    const rowsPool = pool.map((c, i) => {
+      const pk = MatchCreate.picks[c.id] || "";
+      return `
+      <div class="mc-row pick${pk ? " done" : ""}" data-mc-pick-row="${i}" data-id="${esc(c.id)}" data-picked="${esc(pk)}">
+        <span class="mc-n">${fixed.length + i + 1}</span>
+        <div class="mc-qwrap"><div class="mc-q">${esc(c.q)}</div><div class="mc-meta">오늘의 질문 · ${esc(catLabel(c.cat))}</div></div>
+        <div class="mc-pick-btns">
+          <button class="mc-pb no${pk === "no" ? " on" : ""}" type="button" data-mc-pick="${esc(c.id)}" data-side="no" aria-pressed="${pk === "no"}">← NO</button>
+          <button class="mc-pb yes${pk === "yes" ? " on" : ""}" type="button" data-mc-pick="${esc(c.id)}" data-side="yes" aria-pressed="${pk === "yes"}">YES →</button>
+        </div>
+      </div>`;
+    }).join("");
+    const link = MatchCreate.link;
+    const linkHTML = link ? `
+      <div class="mc-link-box" id="mcLinkBox">
+        <p class="mc-link-note">${ico("send")}친구에게 보내서 같은 5개 찍으면 일치율 카드가 떠요!</p>
+        <input class="fl-input mc-link-inp" id="mcLink" type="text" readonly aria-label="궁합 테스트 링크" value="${esc(link)}" />
+        <div class="fl-len" id="mcLen">링크 길이 ${link.length}자 · 질문 5개 · 개인정보 0</div>
+        <div class="mc-link-acts">
+          <button class="btn-main" id="mcCopyBtn" type="button">${ico("copy")}링크 복사하기</button>
+          <button class="btn-sub" id="mcShareBtn" type="button"${(typeof navigator !== "undefined" && navigator.share) ? "" : " hidden"}>${ico("send")}공유하기</button>
+        </div>
+      </div>` : "";
+    host.innerHTML = `
+      <p class="mc-lead">${ico("heart")}${fixed.length >= 5 ? "내가 최근에 투표한 질문 5개로 링크를 만들었어요" : `내가 최근에 투표한 질문 <b>${fixed.length}개</b>에 오늘의 질문 <b>${pickedN}/${pool.length}개</b>를 골라 5개를 채워요`} · 질문과 내 YES/NO 선택만 담겨요</p>
+      <div class="mc-list">${rowsFixed}${rowsPool}</div>
+      ${linkHTML}
+      ${link ? "" : `<button class="btn-main mc-create-btn" id="mcCreateBtn" type="button" aria-disabled="${full ? "false" : "true"}">${ico("heart")}궁합 테스트 링크 만들기 (${total}/5)</button>`}
+      <p class="mc-priv">링크에는 질문 ID와 내 YES/NO 선택만 담겨요 · 닉네임·이메일·토큰은 담기지 않아요</p>
+      <button class="btn-sub mc-close-btn" id="mcCloseBtn" type="button">닫기</button>`;
+    host.querySelectorAll("[data-mc-pick]").forEach(b => b.onclick = () => {
+      const id = b.dataset.mcPick, side = b.dataset.side === "yes" ? "yes" : "no";
+      if (MatchCreate.picks[id] === side) delete MatchCreate.picks[id]; else MatchCreate.picks[id] = side;
+      MatchCreate.link = "";
+      renderMatchCreate();
+    });
+    const cbtn = document.getElementById("mcCreateBtn");
+    if (cbtn) cbtn.onclick = () => {
+      const items = matchCreateItems();
+      if (items.length < 5) { toast(`질문 5개를 먼저 골라 주세요 (${items.length}/5)`); return; }
+      const linkOut = buildMatchLink(items);
+      if (!linkOut) { toast("궁합 링크를 만들지 못했어요 · 질문을 조금 줄여 다시 시도해 주세요"); return; }
+      MatchCreate.link = linkOut;
+      renderMatchCreate();
+      toast("궁합 테스트 링크를 만들었어요!");
+    };
+    const cp = document.getElementById("mcCopyBtn"); if (cp) cp.onclick = () => copyMatchLink(MatchCreate.link);
+    const sh = document.getElementById("mcShareBtn"); if (sh) sh.onclick = () => shareMatchLink(MatchCreate.link);
+    const cl = document.getElementById("mcCloseBtn"); if (cl) cl.onclick = closeMatchCreate;
+  }
+  function copyMatchLink(txt) {
+    if (!txt) { toast("먼저 궁합 테스트 링크를 만들어 주세요"); return; }
+    const fallback = () => {
+      const inp = document.getElementById("mcLink");
+      let ok = false;
+      try { if (inp) { inp.focus(); inp.select(); inp.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } } catch (_) { ok = false; }
+      toast(ok ? "링크를 복사했어요 · 친구에게 보내 보세요" : "링크를 길게 눌러 복사해 주세요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast("링크를 복사했어요 · 친구에게 보내 보세요")).catch(fallback);
+      return;
+    }
+    fallback();
+  }
+  function shareMatchLink(txt) {
+    if (!txt) return;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      navigator.share({ title: "친구와 가치관 궁합 테스트 · 슥틱", text: "나랑 같은 5개 질문 찍어 보자! 일치율 카드 떠요", url: txt }).catch(() => {});
+      return;
+    }
+    copyMatchLink(txt);
+  }
+
+  // ---- 상대방 입장: ?match= 전용 5장 모드 (서버·기존 덱 무변경) ----
+  const Match = { active: false, items: [], idx: 0, finished: false, same: 0, pct: 0, grade: null };
+  function matchClearUrl() { try { window.history.replaceState(null, "", location.href.split("?")[0]); } catch (_) {} }
+  function matchLeaveUrl() { if (!Match.active) return; Match.active = false; matchClearUrl(); }
+  function matchClose() { Match.active = false; matchClearUrl(); showTab("lobby"); }
+  function matchBoot() {
+    let raw = null;
+    try { raw = new URLSearchParams(location.search).get("match"); } catch (_) {}
+    if (raw == null) return false;
+    const d = parseMatchLink(raw);
+    if (!d) { setTimeout(() => { try { toast("궁합 링크가 올바르지 않아요 · 새 링크를 만들어 보내 주세요"); } catch (_) {} }, 520); return false; }
+    Match.active = true; Match.items = d.items; Match.idx = 0; Match.finished = false; Match.same = 0; Match.pct = 0; Match.grade = null;
+    showTab("match"); renderMatch();
+    return true;
+  }
+  function renderMatch() {
+    const host = document.getElementById("matchBody"); if (!host) return;
+    const total = Match.items.length || 5;
+    const prog = document.getElementById("mtProg"), bar = document.getElementById("mtBarFill");
+    if (Match.finished) { if (prog) prog.textContent = total + " / " + total; if (bar) bar.style.width = "100%"; renderMatchResult(host); return; }
+    const it = Match.items[Match.idx]; if (!it) return;
+    if (prog) prog.textContent = (Match.idx + 1) + " / " + total;
+    if (bar) bar.style.width = Math.round((Match.idx / total) * 100) + "%";
+    const c = it.card;
+    const nm = SEED_BY_ID[it.id] ? "슥틱 공식" : "친구가 고른 질문";
+    const noLbl = c.noLbl || "NO", yesLbl = c.yesLbl || "YES";
+    const btnNo = noLbl.trim().toUpperCase() === "NO" ? `← ${esc(noLbl)}` : `← ${esc(noLbl)}<i class="mt-btn-k">NO</i>`;
+    const btnYes = yesLbl.trim().toUpperCase() === "YES" ? `${esc(yesLbl)} →` : `${esc(yesLbl)} →<i class="mt-btn-k">YES</i>`;
+    host.innerHTML = `
+      <div class="mt-stage">
+        <div class="mt-card" id="mtCard" data-id="${esc(it.id)}" data-idx="${Match.idx}" data-total="${total}" data-seed="${SEED_BY_ID[it.id] ? "1" : "0"}">
+          <div class="mt-card-top"><span class="mt-card-tag">${ico("heart")}${esc(nm)}</span><span class="mt-card-n">Q${Match.idx + 1}</span></div>
+          <div class="mt-stamps" aria-hidden="true"><span class="mt-stamp no">NO</span><span class="mt-stamp yes">YES</span></div>
+          <p class="mt-q">${esc(c.q)}</p>
+          ${c.sub ? `<p class="mt-sub">${esc(c.sub)}</p>` : ""}
+          <span class="mt-cat">${catIcon(c.cat)}${esc(catLabel(c.cat))}</span>
+          <div class="mt-hint">${ico("pointer")}카드를 좌우로 넘기거나 아래 버튼을 눌러 골라 주세요</div>
+        </div>
+      </div>
+      <div class="mt-btns">
+        <button class="mt-btn no" id="mtNo" type="button" data-side="no">${btnNo}</button>
+        <button class="mt-btn yes" id="mtYes" type="button" data-side="yes">${btnYes}</button>
+      </div>`;
+    document.getElementById("mtNo").onclick = () => matchChoose("no");
+    document.getElementById("mtYes").onclick = () => matchChoose("yes");
+    attachMatchSwipe(document.getElementById("mtCard"));
+  }
+  function matchChoose(side) {
+    if (!Match.active || Match.finished) return;
+    const it = Match.items[Match.idx]; if (!it || it.theirSide) return;
+    it.theirSide = side === "yes" ? "yes" : "no";
+    try { haptic(18); } catch (_) {}
+    try { playPop(it.theirSide, 1); } catch (_) {}
+    if (Match.idx < Match.items.length - 1) { Match.idx += 1; renderMatch(); return; }
+    matchFinish();
+  }
+  function matchFinish() {
+    Match.finished = true;
+    const same = Match.items.filter(it => it.mySide === it.theirSide).length;
+    Match.same = same;
+    Match.pct = Math.round((same / Match.items.length) * 100);
+    Match.grade = matchGradeOf(Match.pct);
+    renderMatch();
+  }
+  function matchExcerpt(q, n) { const s = String(q || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function renderMatchResult(host) {
+    const pct = Match.pct, g = Match.grade, total = Match.items.length, same = Match.same;
+    const rows = Match.items.map((it, i) => {
+      const c = it.card, ok = it.mySide === it.theirSide;
+      const myTxt = it.mySide === "yes" ? "YES" : "NO", thTxt = it.theirSide === "yes" ? "YES" : "NO";
+      return `<div class="mt-row ${ok ? "same" : "diff"}" data-match-row="${i}" data-same="${ok ? "1" : "0"}">
+        <span class="mt-row-n">${i + 1}</span>
+        <span class="mt-row-q">${esc(matchExcerpt(c.q, 46))}</span>
+        <span class="mt-row-res">${ok ? "일치" : "불일치"}</span>
+        <span class="mt-row-sides"><b class="${it.mySide}">나 ${myTxt}</b><b class="${it.theirSide}">친구 ${thTxt}</b></span>
+      </div>`;
+    }).join("");
+    host.innerHTML = `
+      <div class="mt-result" id="mtResult" data-pct="${pct}" data-same="${same}" data-total="${total}">
+        <div class="mt-res-hero">
+          <div class="mt-res-kicker">${ico("heart")}우리 궁합 결과</div>
+          <div class="mt-res-pct" id="mtPct">${pct}<span>%</span></div>
+          <div class="mt-res-grade" id="mtGrade">${esc(g.title)}</div>
+          <p class="mt-res-line">${esc(g.line)}</p>
+          <div class="mt-res-sub">5개 질문 중 <b>${same}개</b> 일치</div>
+        </div>
+        <div class="mt-rows" id="mtRows">${rows}</div>
+        <div class="mt-res-acts">
+          <button class="btn-main mt-act" id="mtSavePng" type="button">${ico("image")}결과 카드 이미지 저장 (PNG)</button>
+          <button class="btn-sub mt-act" id="mtRemake" type="button">${ico("replay")}나도 새 궁합 링크 만들기</button>
+        </div>
+        <p class="mt-res-note">친구에게 결과 카드를 보내고, 너도 링크를 만들어 친구 궁합을 물어보세요</p>
+      </div>`;
+    const sp = document.getElementById("mtSavePng"); if (sp) sp.onclick = () => { try { openMatchCardModal(); } catch (_) { toast("결과 카드를 만들지 못했어요"); } };
+    const rm = document.getElementById("mtRemake"); if (rm) rm.onclick = () => { matchClose(); setTimeout(() => { try { openMatchCreate(); } catch (_) {} }, 60); };
+  }
+  function attachMatchSwipe(el) {
+    if (!el) return;
+    let sx = null, sy = 0, tid = null, mx = null;
+    const noS = el.querySelector(".mt-stamp.no"), yesS = el.querySelector(".mt-stamp.yes");
+    const apply = dx => {
+      el.style.transition = "none";
+      el.style.transform = `translate3d(${dx * 0.92}px, ${Math.abs(dx) * 0.02}px, 0) rotate(${dx * 0.055}deg)`;
+      if (noS) noS.style.opacity = dx < -12 ? String(Math.min(1, Math.abs(dx) / 80)) : "0";
+      if (yesS) yesS.style.opacity = dx > 12 ? String(Math.min(1, dx / 80)) : "0";
+    };
+    const reset = () => {
+      el.style.transition = "transform 0.22s cubic-bezier(.2,.9,.3,1)";
+      el.style.transform = "";
+      if (noS) noS.style.opacity = "0"; if (yesS) yesS.style.opacity = "0";
+    };
+    const end = dx => {
+      const wasTouch = sx != null; sx = null; mx = null; el.classList.remove("drag");
+      if (dx >= 60) matchChoose("yes"); else if (dx <= -60) matchChoose("no"); else reset();
+    };
+    el.addEventListener("touchstart", e => { if (sx != null) return; const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; tid = t.identifier; el.classList.add("drag"); }, { passive: true });
+    el.addEventListener("touchmove", e => {
+      if (sx == null) return; let t = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === tid) t = e.changedTouches[i];
+      if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 24) return;
+      apply(dx);
+    }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (sx == null) return; let t = null; for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === tid) t = e.changedTouches[i];
+      if (!t) t = e.changedTouches[0];
+      end(t.clientX - sx);
+    }, { passive: true });
+    el.addEventListener("touchcancel", () => { if (sx != null) { sx = null; el.classList.remove("drag"); reset(); } }, { passive: true });
+    const onMove = e => { if (mx == null) return; apply(e.clientX - mx); };
+    const onUp = e => { if (mx == null) return; window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); end(e.clientX - mx); };
+    el.addEventListener("mousedown", e => {
+      if (e.button !== 0) return; mx = e.clientX; el.classList.add("drag");
+      window.addEventListener("mousemove", onMove); window.addEventListener("mouseup", onUp);
+    });
+  }
+
+  // ---- 결과 카드 PNG (Canvas 1080×1350 · #07070c + #f5cf7a + 워터마크) ----
+  function matchFitText(ctx, text, maxW) {
+    let s = String(text || "");
+    if (ctx.measureText(s).width <= maxW) return s;
+    while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+    return s + "…";
+  }
+  function drawMatchCardCanvas(m) {
+    const cv = document.getElementById("matchCardCanvas"); if (!cv) return false;
+    const W = 1080, H = 1350; cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d"); if (!ctx) return false;
+    const gold = "#f5cf7a";
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0c0e1f"); bg.addColorStop(0.5, "#080a16"); bg.addColorStop(1, "#07070c");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = (cx, cy, r, c0) => { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c0); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); };
+    glow(540, 130, 640, "rgba(245,207,122,0.22)");
+    glow(1010, 1290, 520, "rgba(236,72,153,0.10)");
+    glow(40, 1020, 520, "rgba(34,211,238,0.08)");
+    // 이중 골드 프레임
+    ctx.strokeStyle = "rgba(245,207,122,0.46)"; ctx.lineWidth = 2.5; rrPath(ctx, 36, 36, W - 72, H - 72, 42); ctx.stroke();
+    ctx.strokeStyle = "rgba(245,207,122,0.14)"; ctx.lineWidth = 1; rrPath(ctx, 52, 52, W - 104, H - 104, 30); ctx.stroke();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(245,207,122,0.95)"; ctx.font = `800 34px ${CV_FONT}`;
+    ctx.fillText("커플 · 친구 가치관 궁합 테스트", 540, 126);
+    ctx.fillStyle = "rgba(148,163,184,0.88)"; ctx.font = `700 23px ${CV_FONT_E}`;
+    ctx.fillText("SSEUKTIK  ·  5 QUESTIONS", 540, 170);
+    // 큰 % 숫자 (샴페인 골드 그라디언트)
+    const pctTxt = String(m.pct);
+    ctx.textAlign = "left";
+    ctx.font = `900 320px ${CV_FONT_E}`;
+    const pw = ctx.measureText(pctTxt).width;
+    ctx.font = `900 150px ${CV_FONT_E}`;
+    const sw = ctx.measureText("%").width;
+    const gap = 8, totalW = pw + gap + sw, x0 = Math.round((W - totalW) / 2);
+    const grad = ctx.createLinearGradient(0, 250, 0, 580);
+    grad.addColorStop(0, "#fff3d1"); grad.addColorStop(0.46, gold); grad.addColorStop(1, "#c28c34");
+    ctx.fillStyle = grad;
+    ctx.font = `900 320px ${CV_FONT_E}`;
+    ctx.fillText(pctTxt, x0, 548);
+    ctx.font = `900 150px ${CV_FONT_E}`;
+    ctx.fillText("%", x0 + pw + gap, 548);
+    // 등급
+    ctx.textAlign = "center"; ctx.fillStyle = "#f8fafc"; ctx.font = `900 66px ${CV_FONT}`;
+    ctx.fillText(matchFitText(ctx, m.grade.title, W - 170), 540, 652);
+    ctx.fillStyle = gold; ctx.font = `800 32px ${CV_FONT}`;
+    ctx.fillText(`5개 질문 중 ${m.same}개 일치`, 540, 708);
+    // 5문항 요약
+    const RX = 88, RW = W - 176, RH = 80, STEP = 90, TOP = 758;
+    m.items.forEach((it, i) => {
+      const y = TOP + i * STEP, ok = it.mySide === it.theirSide;
+      ctx.fillStyle = "rgba(255,255,255,0.045)"; rrPath(ctx, RX, y, RW, RH, 20); ctx.fill();
+      ctx.strokeStyle = ok ? "rgba(52,211,153,0.40)" : "rgba(251,113,133,0.34)"; ctx.lineWidth = 1.6; rrPath(ctx, RX, y, RW, RH, 20); ctx.stroke();
+      ctx.fillStyle = "rgba(245,207,122,0.9)"; ctx.font = `800 28px ${CV_FONT_E}`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1).padStart(2, "0"), RX + 22, y + 41);
+      const pillW = 104, pillH = 40, pillX = RX + RW - pillW - 18, pillY = y + 20;
+      ctx.fillStyle = ok ? "rgba(52,211,153,0.16)" : "rgba(251,113,133,0.16)"; rrPath(ctx, pillX, pillY, pillW, pillH, 20); ctx.fill();
+      ctx.fillStyle = ok ? "#a7f3d0" : "#fecdd3"; ctx.font = `900 24px ${CV_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(ok ? "일치" : "불일치", pillX + pillW / 2, pillY + pillH / 2 + 1);
+      const qx = RX + 64, qMax = pillX - 16 - qx;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "#e2e8f0"; ctx.font = `800 27px ${CV_FONT}`;
+      ctx.fillText(matchFitText(ctx, it.card.q, qMax), qx, y + 28);
+      let sxp = qx;
+      const seg = (t, col, f) => { ctx.font = f; ctx.fillStyle = col; ctx.fillText(t, sxp, y + 57); sxp += ctx.measureText(t).width; };
+      seg("나 ", "#94a3b8", `700 22px ${CV_FONT}`);
+      seg(it.mySide === "yes" ? "YES" : "NO", it.mySide === "yes" ? "#6ee7b7" : "#fda4af", `900 22px ${CV_FONT}`);
+      seg("  ·  친구 ", "#94a3b8", `700 22px ${CV_FONT}`);
+      seg(it.theirSide === "yes" ? "YES" : "NO", it.theirSide === "yes" ? "#6ee7b7" : "#fda4af", `900 22px ${CV_FONT}`);
+    });
+    // 하단 워터마크
+    const line = ctx.createLinearGradient(360, 0, 720, 0);
+    line.addColorStop(0, "rgba(245,207,122,0)"); line.addColorStop(0.5, "rgba(245,207,122,0.55)"); line.addColorStop(1, "rgba(245,207,122,0)");
+    ctx.fillStyle = line; ctx.fillRect(360, 1228, 360, 2);
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = gold; ctx.font = `900 36px ${CV_FONT}`;
+    ctx.fillText("슥틱 · SSEUKTIK", 540, 1282);
+    return true;
+  }
+  function openMatchCardModal() {
+    if (!Match.finished || !Match.grade) return;
+    const ok = drawMatchCardCanvas({ pct: Match.pct, same: Match.same, grade: Match.grade, items: Match.items });
+    const cv = document.getElementById("matchCardCanvas");
+    let url = ""; try { url = cv.toDataURL("image/png"); } catch (_) { url = ""; }
+    if (!ok || !url) { toast("결과 카드를 만들지 못했어요"); return; }
+    const fname = `sseuktik-match-${Match.pct}.png`;
+    const img = document.getElementById("mtPngImg"); if (img) img.src = url;
+    const dl = document.getElementById("mtPngDownload"); if (dl) { dl.href = url; dl.setAttribute("download", fname); }
+    const modal = document.getElementById("matchPngModal"); if (modal) modal.classList.add("on");
+    try { const a = document.createElement("a"); a.download = fname; a.href = url; a.style.display = "none"; document.body.appendChild(a); a.click(); setTimeout(() => { try { a.remove(); } catch (_) {} }, 1200); } catch (_) {}
+    toast("결과 카드 PNG를 만들었어요 · 저장이 안 되면 이미지를 길게 눌러 저장하세요");
+  }
+  (function matchBind() {
+    const mc = document.getElementById("matchCreateModal");
+    if (mc) mc.addEventListener("click", e => { if (e.target === mc) closeMatchCreate(); });
+    const mcX = document.getElementById("mcClose"); if (mcX) mcX.onclick = closeMatchCreate;
+    const pm = document.getElementById("matchPngModal");
+    if (pm) pm.addEventListener("click", e => { if (e.target === pm) pm.classList.remove("on"); });
+    const px = document.getElementById("mtPngClose"); if (px) px.onclick = () => { if (pm) pm.classList.remove("on"); };
+    const pc = document.getElementById("mtPngCloseBtn"); if (pc) pc.onclick = () => { if (pm) pm.classList.remove("on"); };
+    const mtc = document.getElementById("mtClose"); if (mtc) mtc.onclick = matchClose;
+  })();
+
   // ---- r55 [스티어 #25419]: 내 기록 백업 / 복원 코드 (SSEUK1: · 기존 sseuk3_* 9종만 · 새 localStorage 키 0) ----
   const BK_KEYS = [LS_V, LS_P, LS_C, LS_M, LS_H, LS_S, LS_CONSENT, LS_HIDE, LS_BLOCK];
   const BK_PREFIX = "SSEUK1:";
@@ -11683,6 +12276,7 @@
     hqAssetBoot(); // r57: 시그니처 HQ 상대경로 에셋 프로브 → 실패 시 절대 URL 자동 전환(그래도 차단되면 CSS 다크 폴백)
     window.addEventListener("scroll", skinVidsSoon, { passive: true, capture: true }); // r59: 스크롤 시 신화 영상 재생 범위 갱신
     if (Server.configured()) serverInit();
+    if (matchBoot()) return; // r74: 💘 ?match= 궁합 모드 자동 진입
     if (friendBoot()) return;
     checkClosedNotices();
   }
