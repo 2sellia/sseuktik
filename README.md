@@ -4,13 +4,14 @@
 
 - **라이브:** https://2sellia.github.io/sseuktik/
 - **구성**
-  - `index.html` — 앱 본체(단일 페이지, r69)
+  - `index.html` — 앱 본체(단일 페이지, r70)
   - `skins/` — 카드 스킨·캐릭터·테두리·도장 에셋 143개(webp/mp4)
   - `bgm/` — 배경 음악 9곡(mp3, 이 프로젝트를 위해 새로 만든 AI 생성 인스트루멘탈)
   - `privacy.html`, `terms.html` — 개인정보처리방침·이용약관
   - `t-9k3f7m2x-coin.html` — 테스트용 코인 충전 페이지(noindex)
-- **서버:** Supabase(익명 로그인) — 실패 시 체험 모드로 자동 폴백
+- **서버:** Supabase(익명 로그인) — 실패 시 로컬 저장 모드(이 기기에만 임시 저장)로 자동 폴백
 - **광고:** 없음(No-Ad)
+- **AI 제작 고지:** 일부 카드 스킨·캐릭터·테두리·도장 이미지와 배경 음악은 생성형 AI 도구로 제작
 
 ## 배포
 - GitHub Pages: `gh-pages` 브랜치 루트(`/`)에서 게시 → https://2sellia.github.io/sseuktik/
