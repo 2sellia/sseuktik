@@ -4,6 +4,30 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
+<meta name="description" content="가볍게 슥, 딱 결정! 연애·소비·직장·인간관계 한 줄 고민을 좌우 스와이프로 투표하는 무광고 앱" />
+<meta name="theme-color" content="#07070c" />
+<meta name="application-name" content="슥틱 · SSEUKTIK" />
+<!-- r72: 링크 공유 미리보기(OG/Twitter) — 1200×630 다크+샴페인 골드 커버(og-cover.png) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="슥틱 · SSEUKTIK" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="슥틱 · SSEUKTIK — 1초 YES/NO 스와이프 투표" />
+<meta property="og:description" content="가볍게 슥, 딱 결정! 연애·소비·직장·인간관계 한 줄 고민을 좌우 스와이프로 투표하는 무광고 앱" />
+<meta property="og:url" content="https://2sellia.github.io/sseuktik/" />
+<meta property="og:image" content="https://2sellia.github.io/sseuktik/og-cover.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="슥틱 · SSEUKTIK — 1초 YES/NO 스와이프 투표" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="슥틱 · SSEUKTIK — 1초 YES/NO 스와이프 투표" />
+<meta name="twitter:description" content="가볍게 슥, 딱 결정! 연애·소비·직장·인간관계 한 줄 고민을 좌우 스와이프로 투표하는 무광고 앱" />
+<meta name="twitter:image" content="https://2sellia.github.io/sseuktik/og-cover.png" />
+<!-- r72: 첫 요청 전에 Supabase · GitHub Pages(preconnect) 핸드셰이크 준비 -->
+<link rel="preconnect" href="https://ydenpvwnvmnzqmwloepx.supabase.co" crossorigin />
+<link rel="preconnect" href="https://2sellia.github.io" />
+<link rel="dns-prefetch" href="https://ydenpvwnvmnzqmwloepx.supabase.co" />
+<link rel="dns-prefetch" href="https://2sellia.github.io" />
 <style>
   :root {
     --bg: #f7f8fa;
@@ -4520,6 +4544,21 @@
     .skin-sheen { animation: none !important; background-position: 130% 0 !important; }
     .card[class*="skin-mythic_m2_"], .card[class*="skin-mythic_me_"], .fcard[class*="skin-mythic_m2_"], .fcard[class*="skin-mythic_me_"], .pvcard[class*="skin-mythic_m2_"], .pvcard[class*="skin-mythic_me_"], .result-pop[class*="skin-mythic_m2_"], .result-pop[class*="skin-mythic_me_"], .post-me[class*="skin-mythic_m2_"], .post-me[class*="skin-mythic_me_"], .fr-card[class*="skin-mythic_m2_"], .fr-card[class*="skin-mythic_me_"] { animation: none !important; }
   }
+
+  /* ===== r72: 상점 카드스킨 지연 로딩 · [협찬] 배지 ===== */
+  /* r72: lz-off 타일은 CSS 배경(--hq-img)을 쓰지 않고, 화면에 들어올 때 IntersectionObserver 가 img src 를 연결한다 */
+  .sprev-hq.lz-off { background-image: none !important; }
+  .sprev-hq .sprev-lzimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; z-index: 0; pointer-events: none; }
+  .sprev-hq.lz-off:not([class*="skin-mythic_"])::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse 64% 42% at 50% 47%, rgba(6,5,10,var(--hq-s)) 0%, rgba(6,5,10,var(--hq-s2)) 45%, rgba(6,5,10,0) 78%), linear-gradient(180deg, rgba(6,4,8,0.10) 0%, rgba(6,4,8,0.24) 46%, rgba(6,4,8,0.46) 100%); }
+  /* r72: [협찬] 작은 골드 배지 + 보상 코인 — 협찬 질문 카드에만 렌더(일반 질문은 마크업 0) */
+  .sp-line { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-width: calc(100% - 4px); margin: 0; padding: 3px 9px 3px 4px; border-radius: 999px; background: rgba(16,12,4,0.86); border: 1px solid rgba(245,207,122,0.46); color: #f5cf7a; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; box-sizing: border-box; }
+  .sp-line-deck { margin: -2px 18px 2px; }
+  .sp-line .sp-badge { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: linear-gradient(180deg, #f7d992 0%, #d9a94a 100%); color: #1a1405; font-size: 9.5px; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; flex: 0 0 auto; }
+  .sp-line .sp-name { color: #fde9bd; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .sp-line .sp-reward { display: inline-flex; align-items: center; gap: 2px; color: #ffe9b8; white-space: nowrap; flex: 0 0 auto; }
+  .sp-line .sp-reward .ico { width: 11px; height: 11px; }
+  .sp-line .sp-reward b { font-weight: 900; }
+  .sp-line[data-ended="1"] { opacity: 0.78; }
 </style>
 </head>
 <body>
@@ -6951,16 +6990,18 @@
       IMG_FRAMES.forEach(f => getAssetImg(f.file || (f.id + ".webp")));
     } catch (_) {}
   }
-  function skinVidHTML(skinId, auto, scrim) {
+  function skinVidHTML(skinId, auto, scrim, lazy) {
     const s = SHOP_SKINS.find(x => x.id === skinId);
     if (!s || !s.mythic) return "";
     if (!s.vid) return scrim === false ? "" : `<i class="skin-sheen" aria-hidden="true"></i>`; // r62: 정지 WebP 신화 카드스킨 — 광택 스윕·오라 펄스 CSS 레이어 (상점 타일은 .sitem-myth::after 스윕)
+    // r72: 상점 타일 지연 로딩 — preload="none" · src·poster 없이 마크업 → IntersectionObserver 가 화면 진입 시 연결·재생, 이탈 시 해제
+    if (lazy) return `<video class="skin-vid skin-vid-lz" muted loop playsinline preload="none" data-vsrc="${skinsUrl(s.vid)}" aria-hidden="true"></video>` + (scrim === false ? "" : `<i class="skin-scrim" aria-hidden="true"></i>`);
     return `<video class="skin-vid" muted loop playsinline preload="metadata" poster="${skinsUrl(s.poster)}" aria-hidden="true"${auto ? " autoplay" : ""}><source src="${skinsUrl(s.vid)}" type="video/mp4"></video>` + (scrim === false ? "" : `<i class="skin-scrim" aria-hidden="true"></i>`);
   }
   // r59: 신화 영상 루프 — 화면 안·현재 덱 카드·활성 탭일 때만 재생 (과부하 방지 · reduced-motion 이면 정지)
   function syncSkinVideos() {
     const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    document.querySelectorAll("video.skin-vid").forEach(v => {
+    document.querySelectorAll("video.skin-vid:not(.skin-vid-lz)").forEach(v => { // r72: 지연 로딩 타일 영상은 shopLazyBoot(IntersectionObserver)가 담당
       const r = v.getBoundingClientRect();
       const vis = r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
       const dk = v.closest(".card");
@@ -6976,6 +7017,54 @@
   function skinVidsSoon() {
     if (_skvRaf) return;
     _skvRaf = requestAnimationFrame(() => { _skvRaf = 0; try { syncSkinVideos(); } catch (_) {} setTimeout(() => { try { syncSkinVideos(); } catch (_) {} }, 260); });
+  }
+
+  // ===== r72 (TOP 1): 상점 카드스킨 타일 지연 로딩 =====
+  //  · 화면(상점 스크롤 영역 #shopList)에 들어온 타일만 WebP(img src)·MP4(video src+poster)를 연결한다.
+  //  · 마크업 시점엔 요청 0 → 화면 밖 11개 MP4(2.3MB) · 42장 WebP(3.0MB) 일괄 다운로드가 사라진다.
+  //  · 화면 밖으로 나간 영상은 pause + src 해제(버퍼 회수), 다시 들어오면 캐시에서 재연결·재생.
+  let shopLzIO = null;
+  function shopLzReduce() { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (_) { return false; } }
+  function shopLzDisconnect() { if (shopLzIO) { try { shopLzIO.disconnect(); } catch (_) {} shopLzIO = null; } }
+  function shopLzVideo(tile, on) {
+    const v = tile.querySelector("video.skin-vid-lz");
+    if (!v) return;
+    if (on && !shopLzReduce()) {
+      if (!v.getAttribute("src") && v.dataset.vsrc) {
+        v.setAttribute("src", v.dataset.vsrc); // 포스터 생략 — 바로 아래 img.sprev-lzimg 썸네일이 첫 프레임 전까지 보인다(중복 요청 0)
+        try { v.load(); } catch (_) {}
+      }
+      if (v.paused) { try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+    } else {
+      try { v.pause(); } catch (_) {}
+      if (!on && v.getAttribute("src")) { // 화면 밖 이탈 — 버퍼 해제(다시 들어오면 재연결)
+        v.removeAttribute("src");
+        try { v.load(); } catch (_) {}
+      }
+    }
+  }
+  function shopLzApply(tile, vis) {
+    if (vis) {
+      if (tile.dataset.lzOn !== "1") {
+        tile.dataset.lzOn = "1";
+        const im = tile.querySelector("img.sprev-lzimg[data-src]");
+        if (im) { im.setAttribute("src", im.dataset.src); im.removeAttribute("data-src"); } // loading="lazy" decoding="async" 그대로 유지
+      }
+      shopLzVideo(tile, true);
+    } else if (tile.dataset.lzOn === "1") {
+      shopLzVideo(tile, false);
+    }
+  }
+  function shopLazyBoot() {
+    shopLzDisconnect();
+    const root = document.getElementById("shopList");
+    if (!root) return;
+    const tiles = root.querySelectorAll("[data-lz-tile]");
+    if (!tiles.length) return;
+    if (typeof IntersectionObserver === "undefined") { tiles.forEach(t => { try { shopLzApply(t, true); } catch (_) {} }); return; } // 구형 폴백: 전부 로드
+    shopLzIO = new IntersectionObserver(entries => { entries.forEach(en => { try { shopLzApply(en.target, en.isIntersecting); } catch (_) {} }); },
+      { root, rootMargin: "60px 0px 160px 0px", threshold: 0.01 });
+    tiles.forEach(t => shopLzIO.observe(t));
   }
 
   function normSharedSkin(raw) {
@@ -7316,6 +7405,26 @@
     el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; roomBestBonus = roomBonusBest[roomKey()] || 0; passedOrder = []; holdMode = false; renderDrawer(); renderDeck(); });
   }
 
+  // ===== r72: [협찬] 작은 골드 배지 + 보상 코인 — 협찬 질문일 때만 렌더(일반 질문은 빈 문자열 = 무변화) =====
+  function sponsorInfo(c) {
+    if (!c) return null;
+    const raw = (c.is_sponsored !== undefined) ? c.is_sponsored : c.is_sponsor;
+    const on = raw === true || raw === 1 || raw === "1" || raw === "true" || raw === "t";
+    if (!on) return null;
+    const name = String(c.sponsor_name || c.sponsorName || "").trim().slice(0, 40);
+    const rw = Math.max(0, Math.min(500, Math.floor(Number(c.sponsor_reward != null ? c.sponsor_reward : c.sponsorReward) || 0)));
+    const endsRaw = c.sponsor_ends_at || c.sponsorEndsAt || null;
+    let ended = false;
+    if (endsRaw) { const t = typeof endsRaw === "number" ? endsRaw : Date.parse(endsRaw); if (isFinite(t)) ended = Date.now() > t; }
+    return { name, reward: rw, ended };
+  }
+  function sponsorLineHTML(c, place) {
+    const sp = sponsorInfo(c);
+    if (!sp) return "";
+    const nm = sp.name ? `<span class="sp-name">${esc(sp.name)}</span>` : "";
+    const rw = (!sp.ended && sp.reward > 0) ? `<span class="sp-reward">${ico("coin")}<b>+${sp.reward}</b> 코인</span>` : "";
+    return `<div class="sp-line${place === "deck" ? " sp-line-deck" : ""}" data-sponsor="1"${sp.ended ? ' data-ended="1"' : ""}><span class="sp-badge">[협찬]</span>${nm}${rw}</div>`;
+  }
   function cardHTML(c, cls = "") {
     const cnt = getCounts(c), total = cnt.yes + cnt.no;
     const isMine = userPosts.some(p => p.id === c.id);
@@ -7345,6 +7454,7 @@
           </div>
           <button class="rep-btn" data-rep="${esc(c.id)}" type="button" title="신고·숨기기" aria-label="신고·숨기기">${ico("flag")}</button>
         </div>
+        ${sponsorLineHTML(c, "deck")}
         ${skBadge ? `<div class="sk-line sk-line-deck">${skBadge}</div>` : ""}
         <div class="card-body">
           ${c.img ? `<img class="card-img" src="${c.img}" alt="첨부 사진" />` : ""}
@@ -8788,6 +8898,7 @@
     return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(feedSkin)}">
       ${skinVidHTML(feedSkin, true)}
       <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catJumpBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
+      ${sponsorLineHTML(c, "feed")}
       ${skBadge ? `<div class="sk-line">${skBadge}</div>` : ""}
       <p class="fq">${esc(c.q)}</p>
       ${statLine}
@@ -9118,8 +9229,8 @@
     const artCls = tr => tr === "mythic" ? "sitem-hq sitem-myth " : (tr === "sig" ? "sitem-hq " : "");
     const skinTile = s => {
       const tr = tierOf("skins", s.id), eq = shop.eqSkin === s.id;
-      if (s.mythic) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);">${skinVidHTML(s.id, true, false)}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
-      if (s.hq) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+      if (s.mythic) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)} data-lz-tile="1">${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq lz-off skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"><img class="sprev-lzimg" data-src="${skinsUrl(s.poster)}" loading="lazy" decoding="async" alt="" draggable="false">${skinVidHTML(s.id, false, false, true)}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+      if (s.hq) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)} data-lz-tile="1">${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq lz-off skin-${s.id}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"><img class="sprev-lzimg" data-src="${skinsUrl(s.id + ".webp")}" loading="lazy" decoding="async" alt="" draggable="false"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
       return `<div class="sitem ${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
     };
     const avTile = a => {
@@ -9182,6 +9293,7 @@
       <div class="mvp-note">보유 <b>${meta.coins} 코인</b> · 꾸미기 <b>236종</b> — 카드스킨 <b>70종</b>(<b>신화 30종</b> · <b>시그니처 HQ 12종</b> + 28종) · 캐릭터 <b>48종</b> · 테두리 <b>48종</b> · 도장 <b>70종</b>. 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>`;
     el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));
     skinVidsSoon(); // r59: 신화 영상은 화면 안 타일·미리보기만 재생
+    shopLazyBoot(); // r72: 상점 타일 지연 로딩 — 화면에 들어온 타일만 WebP·MP4 요청
     el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); // r58: 카테고리 탭 — 한 주제만 표시
     el.querySelectorAll("[data-shop-filter]").forEach(b => b.onclick = () => {
       if (shopStatus === b.dataset.shopFilter) return;
@@ -10510,6 +10622,11 @@
       comment_count: srvNum(it && it.comment_count, 0), mine: !!(it && it.mine),
       my_vote: (it && (it.my_vote === "yes" || it.my_vote === "no")) ? it.my_vote : null,
       skin: normSharedSkin(it && it.skin), // r57: 질문자 스킨(화이트리스트 통과 값만)
+      // r72: 브랜드 협찬 질문 필드 — security_ledger_v2.sql questions.is_sponsored · sponsor_name · sponsor_reward · sponsor_ends_at
+      is_sponsored: !!(it && (it.is_sponsored === true || it.is_sponsored === 1 || it.is_sponsored === "true" || it.is_sponsored === "t" || it.is_sponsor === true || it.is_sponsor === 1)),
+      sponsor_name: String((it && (it.sponsor_name || it.sponsorName || "")) || "").trim().slice(0, 40),
+      sponsor_reward: Math.max(0, Math.min(500, Math.floor(srvNum(it && (it.sponsor_reward != null ? it.sponsor_reward : it.sponsorReward), 0)))),
+      sponsor_ends_at: (it && (it.sponsor_ends_at || it.sponsorEndsAt)) || null,
       comments: [], boosted: false, resolved: null, img: null, ago: "방금"
     };
   }
@@ -11521,6 +11638,8 @@
       Object.keys(_ASSET_IMGS).forEach(file => { const im = _ASSET_IMGS[file]; if (im && !im._absTry) { im._absTry = 1; im.src = HQ_ASSET_BASE_ABS + file; } });
       document.querySelectorAll("video.skin-vid source").forEach(sc => { if (!sc.dataset.abs) { sc.dataset.abs = "1"; sc.src = HQ_ASSET_BASE_ABS + sc.src.split("/").pop(); const v = sc.parentNode; if (v && v.load) v.load(); } });
       document.querySelectorAll("video.skin-vid[poster]").forEach(v => { if (!v.dataset.absP) { v.dataset.absP = "1"; v.poster = HQ_ASSET_BASE_ABS + v.poster.split("/").pop(); } });
+      document.querySelectorAll("video.skin-vid-lz[data-vsrc]").forEach(v => { if (!v.dataset.absLz) { v.dataset.absLz = "1"; v.dataset.vsrc = HQ_ASSET_BASE_ABS + String(v.dataset.vsrc).split("/").pop(); } }); // r72: 지연 로딩 영상
+      document.querySelectorAll("img.sprev-lzimg").forEach(im => { if (!im.dataset.absLz) { im.dataset.absLz = "1"; if (im.dataset.src) im.dataset.src = HQ_ASSET_BASE_ABS + im.dataset.src.split("/").pop(); if (im.getAttribute("src")) im.src = HQ_ASSET_BASE_ABS + im.getAttribute("src").split("/").pop(); } }); // r72: 지연 로딩 썸네일
     } catch (_) {}
   }
   function hqAssetBoot() {
@@ -11528,7 +11647,7 @@
       const probe = new Image(); let ok = false;
       probe.onload = () => { ok = true; };
       probe.onerror = () => { if (!ok) hqUseAbsAssets(); };
-      probe.src = "skins/mv_01.webp"; // r68: 80파일 번들 상한 밖 신규 에셋 프로브 → 미니앱(부분 번들)에서 즉시 절대 URL 폴백
+      probe.src = "skins/mythic_av_03.webp"; // r72(TOP 2): 80파일 번들(사전순 앞 80개=skins/m2_st_03.webp 까지) 밖 가장 작은 에셋(12,782B) 프로브 → 미니앱(부분 번들)에서 즉시 절대 URL 폴백 · 로비 117.7KB→12.8KB
       setTimeout(() => { if (!ok && probe.complete && !probe.naturalWidth) hqUseAbsAssets(); }, 2600);
     } catch (_) {}
   }

@@ -4,7 +4,9 @@
 
 - **라이브:** https://2sellia.github.io/sseuktik/
 - **구성**
-  - `index.html` — 앱 본체(단일 페이지, r70)
+  - `index.html` — 앱 본체(단일 페이지, r72)
+  - `admin.html` — 운영자 콘솔(noindex · 실서버 `admins` 권한 + RLS 보호)
+  - `og-cover.png` — 링크 공유 미리보기 커버(1200×630)
   - `skins/` — 카드 스킨·캐릭터·테두리·도장 에셋 143개(webp/mp4)
   - `bgm/` — 배경 음악 9곡(mp3, 이 프로젝트를 위해 새로 만든 AI 생성 인스트루멘탈)
   - `privacy.html`, `terms.html` — 개인정보처리방침·이용약관

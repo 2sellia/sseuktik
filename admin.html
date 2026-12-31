@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex,nofollow" />
+<title>운영자 콘솔 · 슥틱 SSEUKTIK</title>
+<!--
+  슥틱 · SSEUKTIK 운영자 어드민 (단일 파일 · 외부 CDN/스크립트 0)
+  ─ 사용하는 것: Supabase 공개(publishable) 키 + 운영자 이메일/비밀번호 로그인 세션만.
+  ─ service_role · sb_secret 같은 비밀 키는 이 파일에 절대 넣지 않는다.
+  ─ 호출 RPC 는 sseuk-server/supabase/security_ledger_v2.sql 과 100% 동일:
+      api_admin_list_reports(p_status text default 'open', p_limit integer default 100)
+        → p_status 허용값: 'open' | 'actioned' | 'dismissed' | 'all'
+      api_admin_moderate_question(p_question_id uuid, p_action text)  → p_action: 'hide' | 'restore'
+      api_admin_ban_user(p_user_id uuid, p_reason text)
+  ─ 운영자 등록은 SQL Editor 에서만: insert into public.admins(user_id, note) values ('<auth.users.id>', '운영자');
+-->
+<style>
+  :root {
+    --bg: #07070c;
+    --bg-soft: #0b0c15;
+    --panel: #10111c;
+    --panel-2: #151725;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --gold: #e6c27a;
+    --gold-2: #ffe6a8;
+    --gold-line: rgba(230, 194, 122, 0.28);
+    --gold-bg: rgba(230, 194, 122, 0.08);
+    --text: #f5f3ed;
+    --sub: #c6cbd9;
+    --muted: #8b93a7;
+    --yes: #2ee59d;
+    --no: #fb7185;
+    --amber: #fbbf24;
+    --blue: #60a5fa;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(230, 194, 122, 0.10), transparent 60%),
+      radial-gradient(760px 480px at -8% 108%, rgba(96, 165, 250, 0.08), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.55;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── header ── */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 62px; padding: 10px max(18px, env(safe-area-inset-left)) 10px max(18px, env(safe-area-inset-right));
+    padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right));
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 7, 12, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .top-in { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .brand-k { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--gold); }
+  .chip-admin {
+    align-self: center; font-size: 10px; font-weight: 900; letter-spacing: 0.14em;
+    color: var(--gold-2); border: 1px solid var(--gold-line); background: var(--gold-bg);
+    padding: 3px 8px; border-radius: 999px; line-height: 1.2;
+  }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--sub); background: rgba(255, 255, 255, 0.03); white-space: nowrap; }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--yes); box-shadow: 0 0 8px rgba(46, 229, 157, 0.7); }
+  .pill.ok { border-color: rgba(46, 229, 157, 0.3); color: #a9f6da; background: rgba(46, 229, 157, 0.07); }
+  .who { font-size: 12px; color: var(--muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ── layout ── */
+  main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 18px 60px; }
+  .view { display: none; }
+  .view.on { display: block; animation: rise 0.22s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ── buttons ── */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid var(--line-2); background: #131522; color: var(--text);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap;
+    transition: transform 0.12s ease, border-color 0.15s, background 0.15s, opacity 0.15s;
+  }
+  .btn:hover { border-color: rgba(255, 255, 255, 0.28); background: #181b2b; }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible, .input:focus-visible, .select:focus-visible, .seg-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.42; cursor: not-allowed; }
+  .btn[disabled]:active { transform: none; }
+  .btn-gold { background: linear-gradient(180deg, #f3d99e, #e6c27a); border-color: rgba(255, 230, 168, 0.65); color: #1a1408; }
+  .btn-gold:hover { background: linear-gradient(180deg, #ffe6a8, #eacb89); border-color: rgba(255, 230, 168, 0.9); }
+  .btn-yes { border-color: rgba(46, 229, 157, 0.36); color: #a4f6da; background: rgba(46, 229, 157, 0.08); }
+  .btn-yes:hover { background: rgba(46, 229, 157, 0.15); border-color: rgba(46, 229, 157, 0.55); }
+  .btn-amber { border-color: rgba(230, 194, 122, 0.4); color: var(--gold-2); background: var(--gold-bg); }
+  .btn-amber:hover { background: rgba(230, 194, 122, 0.15); border-color: rgba(230, 194, 122, 0.6); }
+  .btn-danger { border-color: rgba(251, 113, 133, 0.4); color: #ffc2cb; background: rgba(251, 113, 133, 0.08); }
+  .btn-danger:hover { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.62); }
+  .btn-ghost { background: transparent; }
+  .btn-sm { min-height: 34px; padding: 0 11px; border-radius: 10px; font-size: 12px; }
+
+  /* ── inputs ── */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
+  .input, .select {
+    width: 100%; height: 48px; border-radius: 13px; border: 1px solid var(--line-2);
+    background: #0a0b13; color: var(--text); font-size: 15px; padding: 0 14px; outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input::placeholder { color: #5f6679; }
+  .input:focus, .select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(230, 194, 122, 0.14); }
+  .select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px; font-size: 13px; font-weight: 700; color: var(--sub);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238b93a7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; }
+
+  /* ── login ── */
+  .center-wrap { min-height: calc(100vh - 170px); display: flex; align-items: center; justify-content: center; padding: 10px 0 30px; }
+  .auth-card {
+    width: min(440px, 100%); padding: 30px 26px 24px; border-radius: 24px;
+    border: 1px solid var(--gold-line);
+    background: linear-gradient(165deg, rgba(24, 26, 42, 0.94), rgba(10, 11, 19, 0.97));
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .mark {
+    width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+    border: 1px solid var(--gold-line); background: linear-gradient(160deg, #20233a, #0d0e18);
+    color: var(--gold-2); font-size: 22px; font-weight: 900; letter-spacing: -0.03em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+  .auth-card h1 { margin: 16px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
+  .auth-sub { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+  .auth-form { display: flex; flex-direction: column; gap: 14px; }
+  .auth-form .btn { width: 100%; min-height: 50px; font-size: 15px; border-radius: 14px; margin-top: 2px; }
+  .err-box {
+    display: none; margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    border: 1px solid rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.1); color: #ffd0d6;
+  }
+  .err-box.on { display: block; }
+  .guide { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .guide summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--sub); list-style: none; display: flex; align-items: center; gap: 6px; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid var(--gold); border-bottom: 1.6px solid var(--gold); transform: rotate(-45deg); transition: transform 0.15s; }
+  .guide[open] summary::before { transform: rotate(45deg); }
+  .guide ol { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--sub); }
+  .guide code, .inline-code { font-family: var(--mono); font-size: 11.5px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); padding: 1px 5px; border-radius: 6px; color: var(--gold-2); overflow-wrap: anywhere; }
+  .fine { margin: 14px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── denied ── */
+  .denied-card { width: min(560px, 100%); margin: 0 auto; }
+  .denied-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.08em; color: #ffd0d6; border: 1px solid rgba(251, 113, 133, 0.42); background: rgba(251, 113, 133, 0.1); padding: 5px 10px; border-radius: 999px; }
+  .denied-card h1 { margin: 14px 0 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.025em; }
+  .denied-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--sub); }
+  .kv { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+  .kv b { font-size: 11.5px; color: var(--muted); font-weight: 800; }
+  .kv code { font-family: var(--mono); font-size: 12px; color: var(--gold-2); overflow-wrap: anywhere; }
+
+  /* ── dashboard ── */
+  .dash-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .dash-title h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+  .dash-title p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .dash-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat { min-width: 78px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(170deg, rgba(22, 24, 38, 0.86), rgba(12, 13, 22, 0.92)); }
+  .stat .k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); }
+  .stat .v { display: block; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; }
+  .stat.open .v { color: var(--gold-2); }
+  .stat.actioned .v { color: #9ef5d4; }
+  .stat.dismissed .v { color: var(--sub); }
+
+  .banner { display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.09); color: #ffd0d6; font-size: 13px; font-weight: 700; }
+  .banner.on { display: flex; }
+  .banner.info { border-color: var(--gold-line); background: var(--gold-bg); color: var(--gold-2); }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: rgba(15, 17, 28, 0.9); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg-btn {
+    appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+    min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .seg-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+  .seg-btn .n { font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--sub); }
+  .seg-btn.on { color: #1a1408; background: linear-gradient(180deg, #f3d99e, #e6c27a); border-color: rgba(255, 230, 168, 0.6); }
+  .seg-btn.on .n { background: rgba(26, 20, 8, 0.16); color: #1a1408; }
+  .tool-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 300px; justify-content: flex-end; }
+  .search { height: 40px; font-size: 13px; max-width: 280px; flex: 1 1 180px; }
+  .tool-right .select { height: 40px; width: auto; }
+  .stamp { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .rep {
+    border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px 13px;
+    background: linear-gradient(170deg, rgba(20, 22, 36, 0.86), rgba(11, 12, 21, 0.94));
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+    transition: border-color 0.15s;
+  }
+  .rep:hover { border-color: rgba(255, 255, 255, 0.16); }
+  .rep.is-open { border-left: 2px solid rgba(230, 194, 122, 0.62); }
+  .rep.is-actioned { border-left: 2px solid rgba(46, 229, 157, 0.5); }
+  .rep.is-dismissed { border-left: 2px solid rgba(139, 147, 167, 0.4); }
+  .rep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line-2); color: var(--sub); background: rgba(255, 255, 255, 0.03); line-height: 1.35; white-space: nowrap; }
+  .tag-type { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+  .tag-type.comment { color: #cbd8ff; border-color: rgba(96, 165, 250, 0.34); background: rgba(96, 165, 250, 0.08); }
+  .tag-open { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-bg); }
+  .tag-actioned { color: #9ef5d4; border-color: rgba(46, 229, 157, 0.32); background: rgba(46, 229, 157, 0.08); }
+  .tag-dismissed { color: var(--muted); }
+  .tag-hidden { color: #ffc2cb; border-color: rgba(251, 113, 133, 0.36); background: rgba(251, 113, 133, 0.08); }
+  .tag-ban { color: #ffd7a8; border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.1); }
+  .rep-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .rep-body {
+    margin: 0 0 11px; padding: 10px 12px; border-radius: 0 12px 12px 0;
+    border-left: 2px solid var(--gold-line); background: rgba(255, 255, 255, 0.035);
+    font-size: 14.5px; line-height: 1.6; color: #f1efe8;
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all;
+  }
+  .rep-body.empty { color: var(--muted); font-style: normal; font-size: 13px; }
+  .rep-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 12.5px; color: var(--sub); }
+  .rep-meta .m { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+  .rep-meta .m b { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; flex: none; }
+  .rep-meta .key { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .rep-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 11px; border-top: 1px solid var(--line); }
+  .rep-actions .spacer { flex: 1 1 auto; }
+  .rep-id { font-family: var(--mono); font-size: 10.5px; color: #5f6679; }
+  .hint { font-size: 11.5px; color: var(--muted); }
+  .hint code { font-family: var(--mono); font-size: 11px; }
+
+  .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 46px 18px; border: 1px dashed var(--line-2); border-radius: 18px; text-align: center; }
+  .empty .ic { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--gold-line); background: var(--gold-bg); display: grid; place-items: center; color: var(--gold); }
+  .empty b { font-size: 15px; font-weight: 900; }
+  .empty span { font-size: 12.5px; color: var(--muted); max-width: 420px; }
+
+  .skel { height: 138px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(100deg, rgba(255, 255, 255, 0.025) 20%, rgba(255, 255, 255, 0.07) 40%, rgba(255, 255, 255, 0.025) 60%); background-size: 220% 100%; animation: shimmer 1.3s linear infinite; }
+  @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+
+  /* ── sponsor panel ── */
+  .panel { margin-top: 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(170deg, rgba(18, 20, 33, 0.8), rgba(10, 11, 19, 0.92)); overflow: hidden; }
+  .panel > summary { list-style: none; cursor: pointer; padding: 15px 16px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 900; color: var(--text); }
+  .panel > summary::-webkit-details-marker { display: none; }
+  .panel > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid var(--gold); border-bottom: 1.6px solid var(--gold); transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+  .panel[open] > summary::before { transform: rotate(45deg); }
+  .panel > summary .sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: auto; }
+  .panel-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .panel-body p { margin: 0; font-size: 12.5px; color: var(--sub); }
+  .panel-body h4 { margin: 6px 0 0; font-size: 12px; font-weight: 900; color: var(--gold); letter-spacing: 0.01em; }
+  .sql-block { position: relative; }
+  .sql-block pre { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #080910; overflow-x: auto; }
+  .sql-block code { font-family: var(--mono); font-size: 11.5px; line-height: 1.65; color: #dfe4f2; white-space: pre; }
+  .sql-block .btn { position: absolute; top: 8px; right: 8px; min-height: 28px; padding: 0 9px; font-size: 11px; border-radius: 8px; }
+
+  /* ── modal ── */
+  .backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(3, 3, 7, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .backdrop.on { display: flex; }
+  .modal { width: min(430px, 100%); padding: 22px 20px 18px; border-radius: 22px; border: 1px solid var(--line-2); background: linear-gradient(170deg, #171a2a, #0b0c15); box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6); animation: rise 0.18s ease both; }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+  .modal p { margin: 0 0 10px; font-size: 13px; color: var(--sub); line-height: 1.55; }
+  .modal .who-line { font-size: 12px; color: var(--muted); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .modal .field { margin-bottom: 8px; }
+  .modal .input { height: 44px; font-size: 14px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+  /* ── toast ── */
+  .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 80; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--gold-line); background: rgba(16, 18, 30, 0.96); color: var(--text); font-size: 13px; font-weight: 800; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); transition: opacity 0.18s, transform 0.18s; max-width: min(92vw, 520px); text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  footer.foot { max-width: 1120px; margin: 0 auto; padding: 0 18px 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  footer.foot a { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    main { padding: 18px 14px 48px; }
+    .top { padding-left: 14px; padding-right: 14px; }
+    .brand-k { font-size: 20px; }
+    .who { display: none; }
+    .auth-card { padding: 24px 18px 20px; }
+    .dash-head { align-items: flex-start; }
+    .dash-stats { width: 100%; }
+    .stat { flex: 1 1 0; min-width: 0; }
+    .tool-right { justify-content: stretch; }
+    .search { max-width: none; }
+    .rep { padding: 13px 13px 12px; }
+    .rep-actions .btn { flex: 1 1 auto; }
+    .rep-actions .spacer { display: none; }
+    .rep-id { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="brand-k">슥틱</span>
+      <span class="brand-e">SSEUKTIK</span>
+      <span class="chip-admin">ADMIN</span>
+    </div>
+    <div class="top-right" id="topSlot"></div>
+  </div>
+</header>
+
+<main>
+  <!-- 1) 로그인 -->
+  <section class="view" id="viewLogin" aria-labelledby="loginTitle">
+    <div class="center-wrap">
+      <div class="auth-card">
+        <div class="mark" aria-hidden="true">슥</div>
+        <h1 id="loginTitle">운영자 콘솔</h1>
+        <p class="auth-sub">신고 검토 · 콘텐츠 숨김/복원 · 작성자 차단</p>
+
+        <form class="auth-form" id="loginForm" novalidate autocomplete="on">
+          <div class="field">
+            <label for="loginEmail">운영자 이메일</label>
+            <input class="input" id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="operator@example.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPass">비밀번호</label>
+            <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <p class="err-box" id="loginErr" role="alert"></p>
+          <button class="btn btn-gold" id="loginBtn" type="submit">로그인</button>
+        </form>
+
+        <details class="guide">
+          <summary>처음 여는 운영자 · 3단계 설정</summary>
+          <ol>
+            <li>Supabase Dashboard → <b>Authentication → Users → Add user</b> 에서 운영자 이메일·비밀번호로 계정을 하나 만든다(Auto Confirm).</li>
+            <li>이 화면에서 그 계정으로 로그인한다. <code>ADMIN_REQUIRED</code> 가 뜨면 표시되는 내 <code>user_id</code> 를 복사한다.</li>
+            <li>Supabase <b>SQL Editor</b> 에서 <code>insert into public.admins (user_id, note) values ('&lt;user_id&gt;', '운영자');</code> 실행 → <b>다시 확인</b>.</li>
+          </ol>
+        </details>
+
+        <p class="fine">이 화면은 공개(publishable) 키와 로그인 세션만 사용해요. 비밀 키(service_role · sb_secret)는 어디에도 넣지 않아요. 운영자 명단(<code class="inline-code">public.admins</code>)에 없는 계정은 아무것도 볼 수 없어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) 비관리자 차단 -->
+  <section class="view" id="viewDenied" aria-labelledby="deniedTitle">
+    <div class="center-wrap">
+      <div class="auth-card denied-card">
+        <span class="denied-badge">ADMIN_REQUIRED</span>
+        <h1 id="deniedTitle">운영자 권한이 없어요</h1>
+        <p>로그인은 됐지만 이 계정은 운영자 명단(<code class="inline-code">public.admins</code>)에 없어서 신고 목록과 조치 기능을 쓸 수 없어요.</p>
+        <div class="kv">
+          <b>내 user_id</b>
+          <code id="deniedUid">—</code>
+          <button class="btn btn-sm" id="btnCopyUid" type="button">복사</button>
+        </div>
+        <p>Supabase SQL Editor 에 아래를 실행한 뒤 <b>다시 확인</b>을 눌러 주세요. (본인 행만 조회되고 추가·삭제는 SQL Editor 에서만 돼요.)</p>
+        <div class="sql-block">
+          <pre><code id="deniedSql"></code></pre>
+          <button class="btn btn-sm" type="button" data-copy="deniedSql">복사</button>
+        </div>
+        <div class="modal-actions" style="justify-content:flex-start;margin-top:16px;">
+          <button class="btn btn-gold" id="btnRecheck" type="button">다시 확인</button>
+          <button class="btn btn-ghost" id="btnDeniedLogout" type="button">다른 계정으로 로그인</button>
+        </div>
+        <p class="fine" id="deniedWho"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) 대시보드 -->
+  <section class="view" id="viewApp" aria-labelledby="dashTitle">
+    <div class="dash-head">
+      <div class="dash-title">
+        <h1 id="dashTitle">신고 처리</h1>
+        <p>신고 접수 → 원문 확인 → 숨김/복원 또는 작성자 차단. 조치 결과는 서버에 바로 반영돼요.</p>
+      </div>
+      <div class="dash-stats" aria-label="상태별 신고 건수">
+        <div class="stat open"><span class="k">열림</span><span class="v" id="stOpen">0</span></div>
+        <div class="stat actioned"><span class="k">조치됨</span><span class="v" id="stActioned">0</span></div>
+        <div class="stat dismissed"><span class="k">기각</span><span class="v" id="stDismissed">0</span></div>
+      </div>
+    </div>
+
+    <div class="banner" id="banner" role="alert">
+      <span id="bannerMsg"></span>
+      <button class="btn btn-sm btn-danger" id="bannerRetry" type="button">다시 시도</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="statusSeg" role="tablist" aria-label="신고 상태 필터">
+        <button class="seg-btn on" type="button" role="tab" aria-selected="true" data-status="open">열림 <span class="n" data-count="open">0</span></button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-status="actioned">조치됨 <span class="n" data-count="actioned">0</span></button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-status="dismissed">기각 <span class="n" data-count="dismissed">0</span></button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-status="all">전체 <span class="n" data-count="all">0</span></button>
+      </div>
+      <div class="tool-right">
+        <input class="input search" id="searchInput" type="search" placeholder="본문 · 작성자 · 사유 검색" aria-label="신고 검색" />
+        <select class="select" id="limitSel" aria-label="불러올 개수">
+          <option value="50">50건</option>
+          <option value="100" selected>100건</option>
+          <option value="200">200건</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="btnRefresh" type="button">새로고침</button>
+        <span class="stamp" id="stamp">불러오는 중…</span>
+      </div>
+    </div>
+
+    <div class="list" id="reportList" aria-live="polite"></div>
+
+    <details class="panel" id="sponsorPanel">
+      <summary>협찬 캠페인 · 브랜드 리포트 <span class="sub">SQL Editor 관리</span></summary>
+      <div class="panel-body">
+        <p>협찬 컬럼(<code class="inline-code">is_sponsored</code> · <code class="inline-code">sponsor_name</code> · <code class="inline-code">sponsor_reward</code> · <code class="inline-code">sponsor_ends_at</code>)과 리포트 뷰(<code class="inline-code">sponsor_report</code> · <code class="inline-code">sponsor_reason_breakdown</code>)는 공개 키 권한이 회수돼 있어 이 화면에서 직접 읽거나 쓰지 않아요. Supabase SQL Editor 에서 아래 블록을 실행해 주세요. (<code class="inline-code">sseuk-server/supabase/admin_queries.sql</code> [15] · [16])</p>
+
+        <h4>① 협찬 캠페인 시작 · 종료</h4>
+        <div class="sql-block">
+          <pre><code id="spSql1"></code></pre>
+          <button class="btn btn-sm" type="button" data-copy="spSql1">복사</button>
+        </div>
+
+        <h4>② 진행 중인 협찬 목록</h4>
+        <div class="sql-block">
+          <pre><code id="spSql2"></code></pre>
+          <button class="btn btn-sm" type="button" data-copy="spSql2">복사</button>
+        </div>
+
+        <h4>③ 브랜드 리포트 (집계 · 선택 이유)</h4>
+        <div class="sql-block">
+          <pre><code id="spSql3"></code></pre>
+          <button class="btn btn-sm" type="button" data-copy="spSql3">복사</button>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>슥틱 · SSEUKTIK 운영자 콘솔 · 문의 2sellia@naver.com</span>
+  <span><a href="https://2sellia.github.io/sseuktik/" target="_blank" rel="noopener">앱 열기</a> · <a href="https://2sellia.github.io/sseuktik/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="https://2sellia.github.io/sseuktik/terms.html" target="_blank" rel="noopener">이용약관</a></span>
+</footer>
+
+<!-- 작성자 차단 확인 모달 -->
+<div class="backdrop" id="modalBan" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
+    <h2 id="banTitle">작성자 차단</h2>
+    <p>이 작성자를 <b>영구 정지</b>해요. 정지된 작성자의 질문·댓글은 피드와 댓글에서 자동으로 안 보이게 돼요.</p>
+    <div class="who-line" id="banWho"></div>
+    <div class="field">
+      <label for="banReason">사유 (선택 · 최대 200자)</label>
+      <input class="input" id="banReason" type="text" maxlength="200" placeholder="비우면 '운영정책 위반'" />
+    </div>
+    <p class="err-box" id="banErr" role="alert"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="banCancel" type="button">취소</button>
+      <button class="btn btn-danger" id="banConfirm" type="button">차단하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="max-width:560px;margin:24px auto;padding:16px;border:1px solid rgba(251,113,133,.4);border-radius:14px;background:rgba(251,113,133,.1);color:#ffd0d6;font-size:13px;">
+    이 운영자 콘솔은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 허용한 뒤 다시 열어 주세요.
+  </div>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  // ── 설정: 공개(publishable) 키만. service_role · sb_secret 비밀 키는 절대 넣지 않는다. ──
+  var CFG = {
+    url: "https://ydenpvwnvmnzqmwloepx.supabase.co",
+    key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT"
+  };
+  var LS_SESS = "sseuk_admin_sess_v1";
+  var STATUS_LABEL = { open: "열림", actioned: "조치됨", dismissed: "기각" };
+  var STATUSES = ["open", "actioned", "dismissed", "all"];
+
+  // ── helpers ──
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ApiError(message, code, status, raw) {
+    this.name = "ApiError";
+    this.message = String(message || "");
+    this.code = String(code || "");
+    this.status = Number(status || 0);
+    this.raw = raw;
+  }
+  ApiError.prototype = Object.create(Error.prototype);
+  ApiError.prototype.constructor = ApiError;
+
+  function normalizeErr(data, status) {
+    if (data && typeof data === "object") {
+      var msg = data.message || data.error_description || data.msg || data.error || "";
+      var code = data.error_code || data.code || data.error || "";
+      return new ApiError(msg || ("HTTP_" + status), code, status, data);
+    }
+    return new ApiError((typeof data === "string" && data ? data.slice(0, 200) : ("HTTP_" + status)), "", status, data);
+  }
+
+  // ── state ──
+  var sess = null;
+  var filter = "open";
+  var limit = 100;
+  var reports = [];
+  var counts = { open: 0, actioned: 0, dismissed: 0 };
+  var loading = false;
+  var loadedAt = 0;
+  var search = "";
+  var currentView = "login";
+  var banTarget = null;
+  var banBusy = false;
+  var refreshBusy = false;
+
+  // ── DOM ──
+  var views = { login: $("#viewLogin"), denied: $("#viewDenied"), app: $("#viewApp") };
+  var topSlot = $("#topSlot");
+  var bannerEl = $("#banner");
+  var bannerMsg = $("#bannerMsg");
+  var listEl = $("#reportList");
+  var stampEl = $("#stamp");
+  var toastEl = $("#toast");
+  var toastTimer = null;
+  var modalBan = $("#modalBan");
+  var banReason = $("#banReason");
+  var banErr = $("#banErr");
+  var banConfirm = $("#banConfirm");
+
+  // ── session ──
+  function loadSession() {
+    try { var raw = localStorage.getItem(LS_SESS); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveSession() {
+    try { localStorage.setItem(LS_SESS, JSON.stringify(sess)); } catch (e) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(LS_SESS); } catch (e) {}
+    sess = null;
+  }
+  function packAuth(d, fallbackEmail) {
+    var u = (d && d.user) || {};
+    return {
+      access_token: String((d && d.access_token) || ""),
+      refresh_token: String((d && d.refresh_token) || ""),
+      expires_at: (d && d.expires_at) ? Number(d.expires_at) * 1000 : Date.now() + (Number(d && d.expires_in) || 3600) * 1000,
+      email: String(u.email || fallbackEmail || ""),
+      user_id: String(u.id || "")
+    };
+  }
+  function uidFromToken(tok) {
+    try {
+      var part = String(tok || "").split(".")[1] || "";
+      part = part.replace(/-/g, "+").replace(/_/g, "/");
+      while (part.length % 4) part += "=";
+      var payload = JSON.parse(atob(part));
+      return String(payload.sub || "");
+    } catch (e) { return ""; }
+  }
+
+  // ── network ──
+  function authFetch(path, opts) {
+    opts = opts || {};
+    var headers = { apikey: CFG.key, Authorization: "Bearer " + (opts.token || CFG.key), "Content-Type": "application/json", Accept: "application/json" };
+    if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+    return fetch(CFG.url + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        if (text) { try { data = JSON.parse(text); } catch (e) { data = text; } }
+        return { res: res, data: data };
+      });
+    }, function () {
+      throw new ApiError("NETWORK", "NETWORK", 0, null);
+    });
+  }
+
+  function login(email, password) {
+    return authFetch("/auth/v1/token?grant_type=password", { method: "POST", body: { email: email, password: password } })
+      .then(function (out) {
+        var res = out.res, data = out.data;
+        if (!res.ok || !data || !data.access_token) {
+          var e = normalizeErr(data, res.status);
+          var key = (e.code + " " + e.message).toLowerCase();
+          if (key.indexOf("email_not_confirmed") >= 0) {
+            throw localErr("이메일 인증이 아직 안 됐어요. Supabase에서 Auto Confirm으로 계정을 만들었는지 확인해 주세요.");
+          }
+          if (key.indexOf("invalid_credentials") >= 0 || key.indexOf("invalid_grant") >= 0 || res.status === 400) {
+            throw localErr("이메일 또는 비밀번호가 올바르지 않아요.");
+          }
+          throw localErr("로그인에 실패했어요 (" + (e.message || ("HTTP_" + res.status)) + ")");
+        }
+        sess = packAuth(data, email.trim().toLowerCase());
+        if (!sess.user_id) sess.user_id = uidFromToken(sess.access_token);
+        saveSession();
+        return sess;
+      });
+  }
+
+  function refreshSession() {
+    if (!sess || !sess.refresh_token) return Promise.reject(new ApiError("AUTH_REQUIRED", "AUTH_REQUIRED", 401));
+    var email = sess.email;
+    return authFetch("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: sess.refresh_token } })
+      .then(function (out) {
+        if (!out.res.ok || !out.data || !out.data.access_token) {
+          throw new ApiError("AUTH_REQUIRED", "AUTH_REQUIRED", 401, out.data);
+        }
+        sess = packAuth(out.data, email);
+        if (!sess.user_id) sess.user_id = uidFromToken(sess.access_token);
+        saveSession();
+        return sess;
+      });
+  }
+
+  function rpc(name, args, retried) {
+    if (!sess || !sess.access_token) return Promise.reject(new ApiError("AUTH_REQUIRED", "AUTH_REQUIRED", 401));
+    var pre = Promise.resolve();
+    if (!retried && sess.expires_at && Date.now() > sess.expires_at - 60000) {
+      pre = refreshSession().catch(function () {});
+    }
+    return pre.then(function () {
+      return authFetch("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", token: sess.access_token, body: args || {} });
+    }).then(function (out) {
+      var res = out.res, data = out.data;
+      if (res.status === 401 && !retried) {
+        return refreshSession().then(function () { return rpc(name, args, true); }, function () {
+          throw new ApiError("AUTH_REQUIRED", "AUTH_REQUIRED", 401, data);
+        });
+      }
+      if (!res.ok) {
+        var e = normalizeErr(data, res.status);
+        if (res.status === 404 || e.code === "PGRST202") {
+          throw new ApiError("SQL_NOT_APPLIED", "SQL_NOT_APPLIED", res.status, data);
+        }
+        throw e;
+      }
+      return data;
+    });
+  }
+
+  // ── error classifiers ──
+  function isAdminRequired(e) {
+    return !!e && (String(e.message).indexOf("ADMIN_REQUIRED") >= 0 || String(e.code) === "ADMIN_REQUIRED");
+  }
+  function isAuthError(e) {
+    if (!e) return false;
+    var s = String(e.message) + " " + String(e.code);
+    return String(e.code) === "AUTH_REQUIRED" || String(e.message) === "AUTH_REQUIRED" || /jwt|auth/i.test(s) && String(e.status) === "401";
+  }
+  function localErr(msg) {
+    var e = new ApiError(msg, "LOCAL", 0, null);
+    e.local = true;
+    return e;
+  }
+  function friendlyError(e) {
+    if (!e) return "알 수 없는 오류가 났어요.";
+    if (e.local) return String(e.message || "알 수 없는 오류가 났어요.");
+    var m = String(e.message || "");
+    if (e.code === "NETWORK" || m === "NETWORK") return "서버에 연결하지 못했어요. 네트워크를 확인해 주세요.";
+    if (isAdminRequired(e)) return "운영자 권한이 없어요 (ADMIN_REQUIRED).";
+    if (m.indexOf("QUESTION_NOT_FOUND") >= 0) return "질문을 찾을 수 없어요. 이미 삭제됐을 수 있어요.";
+    if (m.indexOf("USER_NOT_FOUND") >= 0) return "이용자를 찾을 수 없어요.";
+    if (m.indexOf("CANNOT_BAN_SELF") >= 0) return "본인 계정은 차단할 수 없어요.";
+    if (m.indexOf("INVALID_INPUT:reason") >= 0) return "사유는 200자 이하로 입력해 주세요.";
+    if (m.indexOf("INVALID_INPUT:action") >= 0) return "허용되지 않은 조치예요.";
+    if (m.indexOf("INVALID_INPUT:status") >= 0) return "허용되지 않은 상태 값이에요.";
+    if (m === "SQL_NOT_APPLIED") return "보안 SQL(security_ledger_v2.sql)이 아직 적용되지 않았어요. Supabase SQL Editor에서 먼저 실행해 주세요.";
+    if (m.indexOf("AUTH_REQUIRED") >= 0) return "로그인이 필요해요. 다시 로그인해 주세요.";
+    return "실패했어요 · " + (m || "HTTP 오류");
+  }
+
+  // ── toast ──
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2800);
+  }
+
+  // ── formatting ──
+  function fmtKst(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    try {
+      var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
+      var g = function (t) { var hit = parts.filter(function (p) { return p.type === t; })[0]; return hit ? hit.value : ""; };
+      var h = g("hour"); if (h === "24") h = "00";
+      return g("year") + "." + g("month") + "." + g("day") + " " + h + ":" + g("minute");
+    } catch (e) {
+      return d.toISOString().slice(0, 16).replace("T", " ");
+    }
+  }
+  function fmtClock(d) {
+    if (!d) return "—";
+    try {
+      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(d);
+    } catch (e) { return "—"; }
+  }
+  function ago(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    var s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 60) return "방금 전";
+    if (s < 3600) return Math.floor(s / 60) + "분 전";
+    if (s < 86400) return Math.floor(s / 3600) + "시간 전";
+    return Math.floor(s / 86400) + "일 전";
+  }
+
+  // ── views & top bar ──
+  function showView(name) {
+    currentView = name;
+    Object.keys(views).forEach(function (k) { views[k].classList.toggle("on", k === name); });
+    renderTop();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTop() {
+    if (!sess) { topSlot.innerHTML = ""; return; }
+    if (currentView === "app") {
+      topSlot.innerHTML =
+        '<span class="pill ok"><i class="dot"></i>서버 연결됨</span>' +
+        '<span class="who" title="' + esc(sess.email) + '">' + esc(sess.email || sess.user_id) + "</span>" +
+        '<button class="btn btn-sm" id="topLogout" type="button">로그아웃</button>';
+    } else {
+      topSlot.innerHTML =
+        '<span class="who" title="' + esc(sess.email) + '">' + esc(sess.email || "") + "</span>" +
+        '<button class="btn btn-sm" id="topLogout" type="button">로그아웃</button>';
+    }
+  }
+
+  topSlot.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#topLogout")) logout("");
+  });
+
+  function showLogin(msg) {
+    showView("login");
+    var box = $("#loginErr");
+    if (msg) { box.textContent = msg; box.classList.add("on"); }
+    else { box.textContent = ""; box.classList.remove("on"); }
+    var email = $("#loginEmail");
+    var pass = $("#loginPass");
+    pass.value = "";
+    setTimeout(function () { if (email.value) pass.focus(); else email.focus(); }, 40);
+  }
+
+  function showDenied() {
+    var uid = (sess && (sess.user_id || uidFromToken(sess.access_token))) || "(알 수 없음)";
+    $("#deniedUid").textContent = uid;
+    $("#deniedSql").textContent = "insert into public.admins (user_id, note)\nvalues ('" + uid + "', '운영자')\non conflict (user_id) do nothing;";
+    $("#deniedWho").textContent = sess && sess.email ? "로그인한 계정: " + sess.email : "";
+    showView("denied");
+    if (!sess.user_id) { sess.user_id = uid; saveSession(); }
+  }
+
+  function logout(msg) {
+    var tok = sess && sess.access_token;
+    clearSession();
+    if (tok) {
+      try { fetch(CFG.url + "/auth/v1/logout", { method: "POST", headers: { apikey: CFG.key, Authorization: "Bearer " + tok } }); } catch (e) {}
+    }
+    reports = []; counts = { open: 0, actioned: 0, dismissed: 0 }; loadedAt = 0;
+    closeBanModal();
+    showLogin(msg || "");
+  }
+
+  // ── banner ──
+  function showBanner(msg, isInfo) {
+    bannerMsg.textContent = msg;
+    bannerEl.classList.toggle("info", !!isInfo);
+    bannerEl.classList.add("on");
+  }
+  function hideBanner() { bannerEl.classList.remove("on"); }
+
+  // ── stats / toolbar ──
+  function renderStats() {
+    var total = (counts.open || 0) + (counts.actioned || 0) + (counts.dismissed || 0);
+    $("#stOpen").textContent = String(counts.open || 0);
+    $("#stActioned").textContent = String(counts.actioned || 0);
+    $("#stDismissed").textContent = String(counts.dismissed || 0);
+    var map = { open: counts.open || 0, actioned: counts.actioned || 0, dismissed: counts.dismissed || 0, all: total };
+    $$(".seg-btn").forEach(function (b) {
+      var on = b.getAttribute("data-status") === filter;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      var n = $("[data-count]", b);
+      if (n) n.textContent = String(map[b.getAttribute("data-status")] || 0);
+    });
+  }
+
+  function renderStamp() {
+    if (loading) { stampEl.textContent = "불러오는 중…"; return; }
+    stampEl.textContent = loadedAt ? ("마지막 갱신 " + fmtClock(new Date(loadedAt))) : "—";
+  }
+
+  // ── list rendering ──
+  function skeletonHTML() {
+    return '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  }
+
+  function emptyHTML(q) {
+    if (q) {
+      return '<div class="empty"><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></div><b>검색 결과가 없어요</b><span>“' + esc(q) + '”와 일치하는 신고가 없어요. 검색어를 지우거나 다른 상태를 골라 보세요.</span></div>';
+    }
+    var label = STATUS_LABEL[filter] || "전체";
+    return '<div class="empty"><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><b>' + esc(label) + ' 신고가 없어요</b><span>다른 상태 필터를 골라 보거나 새로고침해 보세요.</span></div>';
+  }
+
+  function cardHTML(r) {
+    var status = String(r.status || "open");
+    var ttype = r.target_type === "comment" ? "comment" : "question";
+    var tags = [];
+    tags.push('<span class="tag tag-type ' + ttype + '">' + (ttype === "comment" ? "댓글" : "질문") + "</span>");
+    tags.push('<span class="tag tag-' + esc(status) + '">' + esc(STATUS_LABEL[status] || status) + "</span>");
+    if (r.target_hidden) tags.push('<span class="tag tag-hidden">숨김됨</span>');
+    if (r.author_banned) tags.push('<span class="tag tag-ban">작성자 차단됨</span>');
+
+    var body = (r.target_body == null || String(r.target_body).trim() === "")
+      ? '<blockquote class="rep-body empty">원문을 불러올 수 없어요 · 삭제됐거나 찾을 수 없는 대상이에요.</blockquote>'
+      : '<blockquote class="rep-body">' + esc(r.target_body) + "</blockquote>";
+
+    var meta = [];
+    meta.push('<span class="m"><b>사유</b>' + esc(r.reason || "—") + "</span>");
+    if (r.note) meta.push('<span class="m"><b>신고 메모</b>' + esc(r.note) + "</span>");
+    meta.push('<span class="m"><b>대상 신고 누적</b>' + (r.target_report_count == null ? "—" : esc(r.target_report_count) + "건") + "</span>");
+    meta.push('<span class="m"><b>대상 상태</b>' + (r.target_hidden ? "숨김" : "공개") + "</span>");
+    var author = r.author_nick ? esc(r.author_nick) : "(닉네임 없음)";
+    if (r.author_key) author += ' <span class="key">' + esc(r.author_key) + "</span>";
+    meta.push('<span class="m"><b>작성자</b>' + author + "</span>");
+    if (r.target_created_at) meta.push('<span class="m"><b>글 작성</b>' + esc(fmtKst(r.target_created_at)) + "</span>");
+
+    var actions = [];
+    if (ttype === "question" && r.question_id) {
+      if (r.target_hidden) {
+        actions.push('<button class="btn btn-sm btn-yes" type="button" data-act="restore">복원</button>');
+      } else {
+        actions.push('<button class="btn btn-sm btn-amber" type="button" data-act="hide">숨김 처리</button>');
+      }
+    } else {
+      actions.push('<span class="hint">댓글 조치는 SQL Editor에서 (<code>admin_queries.sql</code> [2])</span>');
+    }
+    if (r.author_user_id) {
+      if (r.author_banned) {
+        actions.push('<button class="btn btn-sm" type="button" disabled>차단됨</button>');
+      } else {
+        actions.push('<button class="btn btn-sm btn-danger" type="button" data-act="ban">작성자 차단</button>');
+      }
+    } else {
+      actions.push('<button class="btn btn-sm" type="button" disabled>작성자 없음</button>');
+    }
+
+    var t = r.created_at;
+    return '<article class="rep is-' + esc(status) + '" data-report-id="' + esc(r.report_id) + '" data-status="' + esc(status) + '">' +
+      '<div class="rep-top"><div class="tags">' + tags.join("") + "</div>" +
+      '<time class="rep-time" datetime="' + esc(t || "") + '">' + esc(fmtKst(t)) + (t ? " · " + esc(ago(t)) : "") + "</time></div>" +
+      body +
+      '<div class="rep-meta">' + meta.join("") + "</div>" +
+      '<div class="rep-actions">' + actions.join("") + '<span class="spacer"></span><span class="rep-id">report #' + esc(r.report_id) + "</span></div>" +
+      "</article>";
+  }
+
+  function renderList() {
+    if (loading && !reports.length) { listEl.innerHTML = skeletonHTML(); return; }
+    var q = search.trim().toLowerCase();
+    var list = q ? reports.filter(function (r) {
+      return [r.target_body, r.author_nick, r.author_key, r.reason, r.note, r.question_id, r.comment_id, r.report_id]
+        .some(function (v) { return String(v == null ? "" : v).toLowerCase().indexOf(q) >= 0; });
+    }) : reports;
+    if (!list.length) { listEl.innerHTML = emptyHTML(q); return; }
+    listEl.innerHTML = list.map(cardHTML).join("");
+  }
+
+  function applyData(data) {
+    reports = Array.isArray(data.items) ? data.items : [];
+    counts = data.counts && typeof data.counts === "object" ? data.counts : { open: 0, actioned: 0, dismissed: 0 };
+    loadedAt = Date.now();
+  }
+
+  function fetchReports() {
+    return rpc("api_admin_list_reports", { p_status: filter, p_limit: limit }).then(function (data) {
+      if (!data || data.ok !== true) throw new ApiError("예상하지 못한 응답이에요.", "", 0, data);
+      return data;
+    });
+  }
+
+  function loadReports(opts) {
+    opts = opts || {};
+    if (loading) return Promise.resolve();
+    loading = true; refreshBusy = true;
+    if (!opts.quiet) hideBanner();
+    renderStamp(); renderList(); setRefreshBusy(true);
+    return fetchReports().then(function (data) {
+      loading = false; refreshBusy = false;
+      applyData(data);
+      renderStats(); renderStamp(); renderList(); setRefreshBusy(false);
+    }, function (e) {
+      loading = false; refreshBusy = false;
+      setRefreshBusy(false);
+      if (isAdminRequired(e)) { showDenied(); return; }
+      if (isAuthError(e)) { logout("로그인이 만료됐어요. 다시 로그인해 주세요."); return; }
+      renderStamp(); renderList();
+      showBanner(friendlyError(e));
+    });
+  }
+
+  function setRefreshBusy(on) {
+    var b = $("#btnRefresh");
+    if (!b) return;
+    b.disabled = !!on;
+    b.textContent = on ? "새로고침 중…" : "새로고침";
+  }
+
+  // ── actions ──
+  function moderate(r, action) {
+    return rpc("api_admin_moderate_question", { p_question_id: r.question_id, p_action: action }).then(function (data) {
+      if (!data || data.ok !== true) throw new ApiError("예상하지 못한 응답이에요.", "", 0, data);
+      var n = Number(data.reports_updated || 0);
+      toast(action === "hide" ? ("숨김 처리했어요" + (n ? " · 신고 " + n + "건 조치됨" : "")) : ("복원했어요" + (n ? " · 신고 " + n + "건 기각" : "")));
+      return loadReports({ quiet: true });
+    });
+  }
+
+  function handleActionError(e) {
+    if (isAdminRequired(e)) { showDenied(); return; }
+    if (isAuthError(e)) { logout("로그인이 만료됐어요. 다시 로그인해 주세요."); return; }
+    toast(friendlyError(e));
+  }
+
+  // ── ban modal ──
+  function openBanModal(r) {
+    banTarget = r;
+    banBusy = false;
+    var who = (r.author_nick ? r.author_nick : "(닉네임 없음)") +
+      (r.author_key ? " · " + r.author_key : "") +
+      (r.author_user_id ? " · user " + String(r.author_user_id).slice(0, 8) + "…" : "");
+    $("#banWho").textContent = who;
+    banReason.value = "";
+    banErr.textContent = ""; banErr.classList.remove("on");
+    banConfirm.disabled = false; banConfirm.textContent = "차단하기";
+    modalBan.classList.add("on"); modalBan.setAttribute("aria-hidden", "false");
+    setTimeout(function () { banReason.focus(); }, 40);
+  }
+  function closeBanModal() {
+    modalBan.classList.remove("on"); modalBan.setAttribute("aria-hidden", "true");
+    banTarget = null; banBusy = false;
+  }
+
+  banConfirm.addEventListener("click", function () {
+    if (banBusy || !banTarget) return;
+    var r = banTarget;
+    var reason = String(banReason.value || "").trim().slice(0, 200);
+    banBusy = true;
+    banConfirm.disabled = true; banConfirm.textContent = "차단하는 중…";
+    banErr.textContent = ""; banErr.classList.remove("on");
+    rpc("api_admin_ban_user", { p_user_id: r.author_user_id, p_reason: reason }).then(function (data) {
+      if (!data || data.ok !== true) throw new ApiError("예상하지 못한 응답이에요.", "", 0, data);
+      banBusy = false;
+      closeBanModal();
+      toast("작성자를 차단했어요 · 이 작성자의 글은 피드에서 안 보여요");
+      return loadReports({ quiet: true });
+    }, function (e) {
+      banBusy = false;
+      banConfirm.disabled = false; banConfirm.textContent = "차단하기";
+      if (isAdminRequired(e)) { closeBanModal(); showDenied(); return; }
+      if (isAuthError(e)) { closeBanModal(); logout("로그인이 만료됐어요. 다시 로그인해 주세요."); return; }
+      banErr.textContent = friendlyError(e); banErr.classList.add("on");
+    });
+  });
+  $("#banCancel").addEventListener("click", function () { if (!banBusy) closeBanModal(); });
+  modalBan.addEventListener("click", function (ev) { if (ev.target === modalBan && !banBusy) closeBanModal(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && modalBan.classList.contains("on") && !banBusy) closeBanModal();
+  });
+
+  // ── report list delegation ──
+  listEl.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if (!btn || btn.disabled) return;
+    var card = btn.closest(".rep");
+    if (!card) return;
+    var id = card.getAttribute("data-report-id");
+    var r = reports.filter(function (x) { return String(x.report_id) === String(id); })[0];
+    if (!r) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "ban") { openBanModal(r); return; }
+    if (act === "hide" || act === "restore") {
+      btn.disabled = true;
+      var old = btn.textContent;
+      btn.textContent = act === "hide" ? "숨김 처리 중…" : "복원 중…";
+      moderate(r, act).then(function () {
+        // 목록이 다시 그려지므로 버튼은 이미 새것으로 교체됨
+      }, function (e) {
+        btn.disabled = false; btn.textContent = old;
+        handleActionError(e);
+      });
+    }
+  });
+
+  // ── toolbar events ──
+  $("#statusSeg").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest(".seg-btn") : null;
+    if (!b) return;
+    var s = b.getAttribute("data-status");
+    if (STATUSES.indexOf(s) < 0 || s === filter) return;
+    filter = s;
+    renderStats();
+    loadReports();
+  });
+  $("#searchInput").addEventListener("input", function (ev) {
+    search = ev.target.value || "";
+    renderList();
+  });
+  $("#limitSel").addEventListener("change", function (ev) {
+    var n = parseInt(ev.target.value, 10);
+    if (n === 50 || n === 100 || n === 200) { limit = n; loadReports(); }
+  });
+  $("#btnRefresh").addEventListener("click", function () { loadReports(); });
+  $("#bannerRetry").addEventListener("click", function () { loadReports(); });
+
+  // ── login form ──
+  $("#loginForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = String($("#loginEmail").value || "").trim();
+    var pass = String($("#loginPass").value || "");
+    var err = $("#loginErr");
+    err.textContent = ""; err.classList.remove("on");
+    if (!email || email.indexOf("@") < 1) { err.textContent = "운영자 이메일을 입력해 주세요."; err.classList.add("on"); $("#loginEmail").focus(); return; }
+    if (!pass) { err.textContent = "비밀번호를 입력해 주세요."; err.classList.add("on"); $("#loginPass").focus(); return; }
+    var btn = $("#loginBtn");
+    btn.disabled = true; btn.textContent = "로그인 중…";
+    login(email, pass).then(function () {
+      btn.disabled = false; btn.textContent = "로그인";
+      return enterApp();
+    }, function (e) {
+      btn.disabled = false; btn.textContent = "로그인";
+      err.textContent = friendlyError(e); err.classList.add("on");
+    });
+  });
+
+  // ── denied / copy ──
+  $("#btnRecheck").addEventListener("click", function () {
+    var b = $("#btnRecheck");
+    b.disabled = true; b.textContent = "확인 중…";
+    loadReports().then(function () { b.disabled = false; b.textContent = "다시 확인"; }, function () { b.disabled = false; b.textContent = "다시 확인"; });
+  });
+  $("#btnDeniedLogout").addEventListener("click", function () { logout(""); });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("button[data-copy]") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-copy");
+    var src = id === "deniedUid" ? $("#deniedUid") : document.getElementById(id);
+    if (!src) return;
+    var text = id === "deniedUid" ? src.textContent : src.textContent;
+    copyText(text).then(function (ok) { toast(ok ? "복사했어요" : "복사하지 못했어요 · 길게 눌러 직접 복사해 주세요"); });
+  });
+  $("#btnCopyUid").addEventListener("click", function () {
+    var uid = $("#deniedUid").textContent || "";
+    copyText(uid).then(function (ok) { toast(ok ? "user_id 를 복사했어요" : "복사하지 못했어요"); });
+  });
+
+  // ── sponsor SQL (admin_queries.sql [15] · [16]) ──
+  function initSponsorSql() {
+    $("#spSql1").textContent = [
+      "-- 협찬 캠페인 시작 (브랜드명 · 보상 코인 · 종료 시각)",
+      "update public.questions",
+      "   set is_sponsored = true,",
+      "       sponsor_name = '브랜드명',",
+      "       sponsor_reward = 15,",
+      "       sponsor_ends_at = now() + interval '7 days'",
+      " where id = '<question-uuid>';",
+      "",
+      "-- 캠페인 종료(보상만 닫고 글은 그대로) · 협찬 표시 내리기",
+      "update public.questions set sponsor_ends_at = now() where id = '<question-uuid>';",
+      "update public.questions set is_sponsored = false, sponsor_name = null, sponsor_reward = 0, sponsor_ends_at = null where id = '<question-uuid>';"
+    ].join("\n");
+    $("#spSql2").textContent = [
+      "select id, sponsor_name, sponsor_reward, sponsor_ends_at, hidden, created_at",
+      "  from public.questions",
+      " where is_sponsored = true",
+      " order by created_at desc;"
+    ].join("\n");
+    $("#spSql3").textContent = [
+      "select * from public.sponsor_report order by created_at desc;",
+      "",
+      "select b.question_id, q.sponsor_name, b.reason_code, b.answers",
+      "  from public.sponsor_reason_breakdown b",
+      "  join public.questions q on q.id = b.question_id",
+      " order by b.question_id, b.answers desc;"
+    ].join("\n");
+  }
+
+  // ── enter app (session verify → reports) ──
+  function enterApp() {
+    hideBanner();
+    showView("app");
+    setRefreshBusy(true);
+    loading = true; renderStamp(); renderList(); renderStats();
+    return fetchReports().then(function (data) {
+      loading = false;
+      applyData(data);
+      renderStats(); renderStamp(); renderList(); setRefreshBusy(false);
+    }, function (e) {
+      loading = false;
+      setRefreshBusy(false);
+      if (isAdminRequired(e)) { showDenied(); return; }
+      if (isAuthError(e)) { logout("로그인이 만료됐어요. 다시 로그인해 주세요."); return; }
+      renderStamp(); renderList();
+      showBanner(friendlyError(e));
+      if (String(e.message) === "SQL_NOT_APPLIED") bannerEl.classList.remove("info");
+    });
+  }
+
+  // ── boot ──
+  initSponsorSql();
+  renderStats();
+  sess = loadSession();
+  if (sess && sess.access_token) {
+    if (!sess.user_id) sess.user_id = uidFromToken(sess.access_token);
+    enterApp();
+  } else {
+    showLogin("");
+  }
+})();
+</script>
+</body>
+</html>
