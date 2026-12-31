@@ -3642,7 +3642,7 @@
 
   
   
-  button.cat-jump { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; flex: 0 0 auto; }
+  button.cat-jump { font-family: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; appearance: none; -webkit-appearance: none; flex: 0 0 auto; padding-top: 4px; padding-bottom: 4px; min-height: 28px; }
   button.cat-jump:active { transform: scale(0.93); filter: brightness(1.28); }
   button.cat-jump .cj-arw { display: inline-flex; align-items: center; margin-left: -1px; opacity: 0.85; }
   button.cat-jump .cj-arw .ico { width: 8px; height: 8px; stroke-width: 2.8; }
@@ -3845,6 +3845,16 @@
     .mq-box b { font-size: 13.5px; }
     .mq-box span { font-size: 8.5px; }
     .fr-q { font-size: 17px; }
+  }
+  /* r73.1: 초소형폰(≤340px — iPhone SE 1세대 320 · Z Flip 커버 260) 헤더 잘림 0 · 341px 이상 외형 불변 */
+  @media (max-width: 340px) {
+    .hdr { padding: 11px 6px 6px; gap: 3px; }
+    .brand { min-width: 0; gap: 3px; }
+    .brand-e { display: none; }
+    .srv-badge { padding: 0 3px; }
+    .hdr-right { gap: 2px; flex-shrink: 0; }
+    .hdr-right .icon-btn, .hdr-right .hdr-me { min-width: 28px; }
+    .hdr-right .pill { padding: 0 5px; gap: 2px; }
   }
   
   .feed-notice { display: flex; flex-direction: column; gap: 6px; }
@@ -4568,9 +4578,10 @@
   .avatar.frame-mythic_ach_taegeuk_ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 167.1%; height: 167.1%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; animation: mythSpin 24s linear infinite, mythGlowRgb 3.6s ease-in-out infinite; }
   .avatar.frame-fr_hq_07 { --fr-img: url("skins/hq_jade_lotus.webp"); position: relative; border-color: transparent; box-shadow: none; }
   .avatar.frame-fr_hq_07::after { content: ""; position: absolute; left: 50%; top: 50%; width: 167.1%; height: 167.1%; transform: translate(-50%,-50%); background: var(--fr-img) center / contain no-repeat; pointer-events: none; z-index: 2; }
-  .sitem > .ach-badge { position: absolute; top: 38px; left: 10px; z-index: 6; display: inline-flex; align-items: center; gap: 3px; height: 19px; padding: 0 6px 0 4px; border-radius: 999px; background: rgba(26,10,12,0.90); border: 1px solid rgba(245,207,122,0.62); color: #fde9bd; font-size: 8.5px; font-weight: 900; letter-spacing: 0.01em; pointer-events: none; }
+  .sitem:has(> .ach-badge) > .hq-tag { top: 11px; }
+  .sitem > .ach-badge { position: absolute; top: 32px; left: 10px; z-index: 6; display: inline-flex; align-items: center; gap: 3px; height: 19px; padding: 0 6px 0 4px; border-radius: 999px; background: rgba(26,10,12,0.90); border: 1px solid rgba(245,207,122,0.62); color: #fde9bd; font-size: 8.5px; font-weight: 900; letter-spacing: 0.01em; pointer-events: none; }
   .sitem > .ach-badge .ico { width: 10px; height: 10px; }
-  .sitem > .ach-free { position: absolute; top: 38px; right: 10px; z-index: 6; display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 999px; background: linear-gradient(180deg, #7a1f23 0%, #4a0f14 100%); border: 1px solid rgba(245,207,122,0.68); color: #f7d992; font-size: 8.5px; font-weight: 900; letter-spacing: 0.02em; pointer-events: none; }
+  .sitem > .ach-free { position: absolute; top: 32px; right: 10px; z-index: 6; display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 999px; background: linear-gradient(180deg, #7a1f23 0%, #4a0f14 100%); border: 1px solid rgba(245,207,122,0.68); color: #f7d992; font-size: 8.5px; font-weight: 900; letter-spacing: 0.02em; pointer-events: none; }
   .sitem > .ach-prog { width: 100%; display: flex; flex-direction: column; gap: 3px; margin-top: 1px; }
   .sitem > .ach-prog span { font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; color: #f6d38d; font-variant-numeric: tabular-nums; line-height: 1.2; }
   .sitem > .ach-prog b { display: block; height: 3px; width: 100%; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; }
@@ -7251,7 +7262,10 @@
       if (tile.dataset.lzOn !== "1") {
         tile.dataset.lzOn = "1";
         const im = tile.querySelector("img.sprev-lzimg[data-src]");
-        if (im) { im.setAttribute("src", im.dataset.src); im.removeAttribute("data-src"); } // loading="lazy" decoding="async" 그대로 유지
+        if (im) { // r73.1: 빈 값·undefined 경로 가드 — 잘못된 data-src 로 404(검정 공백) 내지 않고 CSS 폴백 유지
+          const lzSrc = (im.dataset.src || "").trim();
+          if (lzSrc && !/(^|\/)undefined$/.test(lzSrc)) { im.setAttribute("src", lzSrc); im.removeAttribute("data-src"); }
+        } // loading="lazy" decoding="async" 그대로 유지
       }
       shopLzVideo(tile, true);
     } else if (tile.dataset.lzOn === "1") {
@@ -9599,7 +9613,7 @@
     const achProg = (t, id) => { if (!isAchievementOnly(t, id)) return ""; const d = achDefOf(t, id), pr = achProgressOf(d.key); return `<div class="ach-prog" data-ach-prog="${t}:${id}" data-cur="${pr.cur}" data-goal="${d.goal}"><span>${fmtNum(pr.cur)} / ${fmtNum(d.goal)}${d.unit}</span><b><i style="width:${pr.pct}%"></i></b></div>`; };
     const skinTile = s => {
       const tr = tierOf("skins", s.id), eq = shop.eqSkin === s.id;
-      if (s.mythic) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)} data-lz-tile="1">${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq lz-off skin-${skinClassId(s.id)}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"><img class="sprev-lzimg" data-src="${skinsUrl(s.poster)}" loading="lazy" decoding="async" alt="" draggable="false">${skinVidHTML(s.id, false, false, true)}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
+      if (s.mythic) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)} data-lz-tile="1">${newTag("skins", s.id)}${tierTag(tr)}<div class="sprev sprev-hq lz-off skin-${skinClassId(s.id)}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"><img class="sprev-lzimg" data-src="${skinsUrl(s.poster || s.img || (s.id + ".webp"))}" loading="lazy" decoding="async" alt="" draggable="false">${skinVidHTML(s.id, false, false, true)}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
       if (s.hq) return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)} data-lz-tile="1">${newTag("skins", s.id)}${tierTag(tr)}${achBadge("skins", s.id)}<div class="sprev sprev-hq lz-off skin-${skinClassId(s.id)}" role="img" aria-label="${esc(s.name)} 스킨 미리보기" style="border-color:rgba(${s.accent},0.62);box-shadow:0 8px 18px rgba(0,0,0,0.5),0 0 16px rgba(${s.accent},0.22);"><img class="sprev-lzimg" data-src="${skinsUrl(s.id + ".webp")}" loading="lazy" decoding="async" alt="" draggable="false"></div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}${achProg("skins", s.id)}</div>`;
       return `<div class="sitem ${eq ? "eq" : ""}" data-sku="skins:${s.id}" data-tier="${tr}"${newAttr("skins", s.id)}>${newTag("skins", s.id)}<div class="sprev${s.id === "pulse" ? " sprev-pulse" : ""}" style="background:${s.bg};border-color:${s.bd};${s.sw ? `box-shadow:${s.sw};` : ""}font-size:13px;">${s.lbl}</div><div class="sname">${esc(s.name)}</div>${buyBtn("skins", s.id, s.price, shop.skins.includes(s.id), eq)}</div>`;
     };

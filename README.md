@@ -5,7 +5,8 @@
 - **라이브(대표):** https://sseuktik.2sellia.workers.dev/
 - **미러:** https://2sellia.github.io/sseuktik/
 - **구성**
-  - `index.html` — 앱 본체(단일 페이지, r74 + r73 경제 밸런스 — 💘 커플·친구 궁합 리포트 `?match=` · 결과 카드 PNG · 꾸미기 240종 상점 · 업적 전용 신화 3종(비매품) · Cloudflare Turnstile 익명 로그인 보호)
+  - `index.html` — 앱 본체(단일 페이지, r74 + r73 경제 밸런스 + r73.1 핫픽스 — 💘 커플·친구 궁합 리포트 `?match=` · 결과 카드 PNG · 꾸미기 240종 상점 · 업적 전용 신화 3종(비매품) · Cloudflare Turnstile 익명 로그인 보호)
+  - `_headers` — Cloudflare Workers Static Assets 보안·캐시 헤더(`X-Frame-Options: DENY` · CSP · `/skins/*`·`/bgm/*` 7일 캐시 · 루트 `no-cache`). GitHub Pages·미니앱은 읽지 않음
   - `admin.html` — 운영자 콘솔(noindex · 실서버 `admins` 권한 + RLS 보호)
   - `og-cover.png` — 링크 공유 미리보기 커버(1200×630)
   - `skins/` — 카드 스킨·캐릭터·테두리·도장 에셋 147개(webp/mp4 · r73 업적 전용 3종 + 비취 연꽃 시그니처 포함)
@@ -15,6 +16,7 @@
 - **서버:** Supabase(익명 로그인) — 실패 시 로컬 저장 모드(이 기기에만 임시 저장)로 자동 폴백
 - **봇 차단:** Cloudflare Turnstile(공개 Site Key · Invisible) — 익명 로그인 `/auth/v1/signup` 직전 토큰을 `gotrue_meta_security.captcha_token` 으로 전송, 로드 실패·오프라인에서는 토큰 없이 정상 부팅
 - **경제 밸런스(r73):** 기본 0~10 · 에픽 25~90 · 시그니처 200~300 · 신화 600~1,000 코인 / 업적 전용 신화 3종(비매품): 「나전칠기 수묵 청룡 · 먹빛 자개」(30일 연속 출석) · 「태극 수묵 음양 기류 링」(누적 투표 1,000회) · 「황금 어보 · 매화 낙관 실」(내 질문 100표 달성) / 시그니처 「비취 연꽃 & 청화 구름 링」 250코인
+- **r73.1 핫픽스(2027-01-01):** 상점 신화 카드스킨 19종(`mythic_me_01~09` · `mythic_m2_01~10`) `skins/undefined` 404 복구(`poster || img || id.webp` + 지연 로딩 가드) · ≤340px 초소형폰(320/260) 헤더 잘림 0 · 피드 카테고리 칩 터치 높이 28px · 업적 배지 6px 위 조정 · `_headers` 저장소 루트 반영
 - **광고:** 없음(No-Ad)
 - **AI 제작 고지:** 일부 기본 질문·꾸미기 아트워크·배경음악은 생성형 AI를 활용해 제작했어요.
 
