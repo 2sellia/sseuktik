@@ -18,12 +18,13 @@
   Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'
 
 # ---------------------------------------------------------------------
-# [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 05:25 KST, r73.1 핫픽스 반영,
-#  index.html 1,153,345 B / sha256 7a7aa19f… 기준)]
+# [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.1 모듈 분리 반영,
+#  index.html 498,456 B / sha256 ace3cb64… 기준)]
 #  - script-src 'unsafe-inline' 이 필요한 이유
-#      1) index.html 에 인라인 <style> 1개(33–4719행, 361,589 B)와
-#         인라인 <script> 1개(5119–12600행, 760,903 B)가 통째로 들어 있고,
+#      1) index.html 에 인라인 <script> 1개(메인 앱 IIFE, 약 470KB)가 들어 있고,
 #         이 스크립트가 innerHTML 템플릿으로 style="..." 속성을 다수 생성한다.
+#         r74.1 부터 <style> 362KB 는 app.css, 데이터·효과음은 art-data.js·shop-data.js·sfx-pack.js
+#         (모두 'self' 동일 출처 클래식 스크립트)로 분리했고, 인라인 <style> 은 배경 최소 1줄뿐이다.
 #      2) 인라인 onclick= 등 이벤트 핸들러 속성은 0건(.onclick 프로퍼티 대입만 사용),
 #         eval / new Function / new Worker / WebSocket 사용 0건.
 #      3) 정적 파일에는 nonce 를 넣을 수 없고, 인라인 스크립트 해시는 rXX 수정마다
@@ -33,31 +34,35 @@
 #      · https://ydenpvwnvmnzqmwloepx.supabase.co  → Auth(익명 로그인/갱신) · RPC
 #      · https://challenges.cloudflare.com         → Turnstile api.js(script) + 위젯 iframe(frame)
 #      · https://sseuktik.2sellia.workers.dev      → 미니앱/GitHub Pages 에서 절대 URL 로
-#                                                     불러오는 skins/*.webp·*.mp4, bgm/*.mp3
+#                                                     불러오는 skins/*.webp·*.mp4, bgm/*.mp3,
+#                                                     seed-cards.json(fetch · CORS * · r74.1)
 #      · https://2sellia.github.io                 → 이전/병행 GitHub Pages 배포 자산
-#      · data:   → SFX_NO_URI / SFX_YES_URI(data:audio/mpeg), 사진 미리보기·결과 PNG(data:image/*),
+#      · data:   → SFX_NO_URI / SFX_YES_URI(data:audio/mpeg · r74.1 sfx-pack.js), 사진 미리보기·결과 PNG(data:image/*),
 #                 admin.html 배경 data:image/svg+xml
 #      · blob:   → 결과 이미지 저장·공유 등 향후 Blob URL 대비(현재 createObjectURL 0건)
 #  - 'self' 만으로 부족했던 지점: Turnstile script/iframe, 외부 절대경로 스킨·BGM, Supabase,
 #    data:/blob: 미디어·이미지. 위 목록 밖 출처는 default-src 'self' 로 차단된다.
+#  - r74.1 분리 파일(app.css · art-data.js · shop-data.js · sfx-pack.js)은 같은 출처 상대 경로만 쓰므로
+#    script-src 'self' · style-src 'self' 로 이미 허용된다(새 출처 0). seed-cards.json 은 connect-src 의 'self' 와
+#    workers.dev 로 fetch 한다.
 #
 # [Content-Security-Policy-Report-Only 비교 — 강제하지 않는 위반 관찰용]
 #   아래 한 줄의 주석(#)을 풀면 강제 정책과 별개로 Report-Only 헤더가 추가된다.
 #   차이: script-src 에서 'unsafe-inline' 대신 현재 인라인 스크립트의 sha256 해시를 쓰고,
 #         나머지 디렉티브는 강제 정책과 동일하게 둔다.
-#   · 지금 스냅샷의 해시 (index.html sha256 7a7aa19f… 기준 — 파일을 수정하면 반드시 재계산):
-#       인라인 <script>  sha256-jpjoFRPitbxENzcCzzKtnqljI01I35nNdY5gCSI96IE=
-#       인라인 <style>   sha256-9ogYELeez3Gc6CLQc7ityZJWH+xEyYvspT/K52pIZwQ=
+#   · 지금 스냅샷의 해시 (index.html sha256 ace3cb64… 기준 — 파일을 수정하면 반드시 재계산):
+#       인라인 <script>  sha256-PN7SAFWBR7WRUjbtodMT+vJIZI0g91oUlMoOGUzCKi4=
+#       인라인 <style>   sha256-6ouBKJFLNGrFolfDSdJFqA/vyaS4CxcGxAwwi3Ph/Tc=
 #       admin.html <script> sha256-8og0tTX7hlw6u4SIYG4MBvc+HcaIVQijtK3nm5VqvC8=
 #       admin.html <style>  sha256-nd4MEHdAJwY+sEa4Zdnd236kXq49+CZvvSuniVM63cQ=
-#   · 재계산 예 (해시는 태그 사이 텍스트 그대로, 앞뒤 개행 포함):
-#       python3 -c "import re,hashlib,base64;s=open('sseuk-app/index.html','rb').read().decode();m=re.search(r'<script>\n(.*)\n</script>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(('\n'+m.group(1)+'\n').encode()).digest()).decode())"
+#   · 재계산 예 (해시는 태그 사이 텍스트 그대로, 앞뒤 개행 포함 · <style> 은 태그 사이 텍스트):
+#       python3 -c "import re,hashlib,base64;s=open('sseuk-app/index.html','rb').read().decode();m=re.search(r'<script>\n(.*)\n</script>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(('\n'+m.group(1)+'\n').encode()).digest()).decode());m2=re.search(r'<style>(.*?)</style>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(m2.group(1).encode()).digest()).decode())"
 #   · style-src 는 속성 style="..." 이 많아 해시만으로 막으면 레이아웃이 깨지므로
 #     Report-Only 에서도 'unsafe-inline' 을 유지한다(속성용 style-src-attr 해시는 동적 값이라 불가).
 #   · Report-Only 는 위반을 막지 않고 콘솔에만 기록한다. 실제 강제 전환은 인라인 스크립트를
 #     외부 파일로 분리(MODULARIZATION_PLAN.md)한 뒤에 검토한다.
 #
-# Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-jpjoFRPitbxENzcCzzKtnqljI01I35nNdY5gCSI96IE=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'
+# Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-PN7SAFWBR7WRUjbtodMT+vJIZI0g91oUlMoOGUzCKi4=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'
 # ---------------------------------------------------------------------
 
 # 루트(/) 는 index.html 로 서빙되므로 둘 다 짧은 재검증(no-cache)을 건다.
@@ -80,16 +85,27 @@
   Cache-Control: public, max-age=604800, immutable
 
 # ---------------------------------------------------------------------
-# [모듈 분리 후 참고 — 아직 파일 없음. MODULARIZATION_PLAN.md 1단계 배포 시 주석 해제]
-#  · seed-cards.json 을 미니앱/GitHub Pages 에서 fetch 로 읽으려면 CORS 헤더가 필요하다.
-#    (공개 질문 데이터라 비밀 없음. 같은 출처 workers.dev 에서는 불필요)
-# /seed-cards.json
-#   Access-Control-Allow-Origin: *
-#   Cache-Control: public, max-age=3600
-#
-#  · 분리된 JS/CSS/JSON 도 index.html 과 같이 잦게 바뀌면 no-cache 로 두거나,
-#    파일명에 버전 쿼리(?v=r74)를 붙이고 Cache-Control: no-cache 를 유지한다.
-#  · CSS 파일은 반드시 사전순으로 skins/ 보다 앞서는 이름(예: app.css · main.css)을 쓴다.
-#    미니앱 80파일 번들이 경로 사전순 앞 80개만 담는 경우 styles.css 는 147개 skins 뒤라
-#    번들에서 빠진다. (자세한 계산은 MODULARIZATION_PLAN.md §4)
-# ---------------------------------------------------------------------
+# r74.1 모듈 분리 파일(MODULARIZATION_PLAN.md 1~3단계) — index.html 과 함께 매 배포마다 바뀌므로
+# no-cache 로 재검증(ETag/304)한다. 모두 같은 출처 상대 경로로만 로드한다.
+#  · app.css     : 인라인 <style> 362,160B 분리 (파일명 styles.css 금지 — 미니앱 80파일 번들 사전순에서 skins/ 뒤라 탈락)
+#  · art-data.js : ICONS · AVATAR_DEFS · AV_IMG · SEAL_TINT · MYTH_STAMP_IDS · FRAME_RING(2) · SKIN_FX · TITLE_DEFS · SHOP_NEW · SHOP_SHELF_DEFS
+#  · shop-data.js: SHOP_SKINS · SHOP_AVATARS · SHOP_FRAMES · SHOP_STAMPS (꾸미기 240종)
+#  · sfx-pack.js : Mixkit 차임 2종 base64 MP3 (Mixkit Sound Effects Free License)
+/app.css
+  Cache-Control: no-cache
+
+/art-data.js
+  Cache-Control: no-cache
+
+/shop-data.js
+  Cache-Control: no-cache
+
+/sfx-pack.js
+  Cache-Control: no-cache
+
+# seed-cards.json — 시드 질문 240장(공개 질문 데이터 · 비밀 없음).
+# index.html 은 ① 상대 경로 fetch → ② 실패 시 https://sseuktik.2sellia.workers.dev/seed-cards.json 로 합류한다.
+# ② 는 교차 출처(미니앱 번들·GitHub Pages)일 수 있어 CORS * 가 필요하다. (json 은 미니앱 번들 파일 형식에 없음)
+/seed-cards.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
