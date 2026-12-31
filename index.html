@@ -11031,7 +11031,7 @@
       const tick = () => {
         if (done) return;
         if (window.turnstile && typeof window.turnstile.render === "function") { fin(true); return; }
-        if (Date.now() - t0 >= 1400) { fin(false); return; }
+        if (Date.now() - t0 >= 1300) { fin(false); return; }
         setTimeout(tick, 70);
       };
       try {
@@ -11055,7 +11055,7 @@
         const cleanup = () => { try { if (wid != null && window.turnstile && window.turnstile.remove) window.turnstile.remove(wid); } catch (_) {} try { host.remove(); } catch (_) {} };
         let tm = 0;
         const fin = tok => { if (done) return; done = true; clearTimeout(tm); cleanup(); resolve(typeof tok === "string" ? tok : ""); };
-        tm = setTimeout(() => fin(""), 1400);
+        tm = setTimeout(() => fin(""), 2200);
         try {
           document.body.appendChild(host);
           wid = window.turnstile.render(host, {
