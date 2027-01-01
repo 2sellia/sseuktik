@@ -125,6 +125,9 @@
 #hdrAvatar,#hdrAvatar::before,#hdrAvatar .mav-orb,#hdrAvatar .mav-spk i,#hdrAvatar .av-img{animation:none!important}
 #view-swipe .card.sw-dragging.sw-flying{transition:transform .72s cubic-bezier(.22,.61,.36,1),opacity .62s ease!important}
 </style>
+<style id="r767Css">/* r76.7: 결과팝업 신화 스킨 좌우 쏠림·상하 겹침 긴급 수정 — app.css .result-pop[class*="skin-mythic_"]{position:relative;overflow:hidden}가 absolute inset을 덮어 flex 자식으로 밀리던 문제. 결과팝업은 항상 카드 안 absolute 풀높이 + 넘칠 때만 내부 스크롤 */
+.result-pop[class*="skin-mythic_"]{position:absolute!important;overflow-x:hidden!important;overflow-y:auto!important}
+</style>
 <script>/* r74.2: app.css 비차단(렌더 차단 해제) — Critical CSS 먼저 페인트 후 전체 스타일 합류 */
 (function () { try { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "app.css"; l.id = "appCssLink"; document.head.appendChild(l); } catch (_) {} })();
 </script>
