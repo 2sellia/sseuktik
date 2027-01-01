@@ -54,6 +54,10 @@
 - 크기 예산(r74.6): `index.html` 593,010B(≤595KB) · `app.css` 331,676B(≤334KB) · 합계 924,686B(≤928KB) · Critical 57,368B(<60KB, 모든 규칙 `app.css` 부분집합).
 - 보안 불변: 새 localStorage 키 0(`sseuk3_*` 9종 그대로 · `meta.ux`·`meta.nick` 모두 `sseuk3_meta` 내부) · 서버 RPC r74.5와 동일(DB/SQL 쓰기 0) · 온리 스와이프 유지(NO/YES 컨트롤 그대로 · ✕/○ 버튼 0).
 
+## 라이브 · 미니앱 검증 (2027-01-01)
+- 라이브 스모크 `live_smoke_r746.py` **8/8 PASS** — `https://sseuktik.2sellia.workers.dev/` 해시가 로컬과 100% 일치(index `3167263b604e1101` · 593,010B · app.css 331,676B · sw.js · ux-packs.js · quality-helpers.js · bundle-safety.js · privacy.html·terms.html v1.2 · manifest, 전부 200) · CSP 유지(worker-src 'self' · default-src 'self' · frame-ancestors 'none') · 390 첫 화면 모듈 3종 로드(UXP·QH·EXT)+시즌 배너 newyear · 피드 오늘의 논쟁 dd030+타이머+기분 #칩 5종+240장 · 상점 번들 3종 견적 2,820/2,650/2,800 · 올리기 예시 칩 3개·19/90·주제 추천·찰진 라벨 · 약관 v1.2 · 320px 넘침 0 · 4xx/JS/CSP 에러 0 (읽기 전용 — 투표·글쓰기 0).
+- 미니앱 `fe216378-87d7-46ed-bde6-5ad6aae47b96` 갱신 완료(80파일 상한) — 페이지 = 로컬 r74.6 index 와 동일 해시(`3167263b…`, pull 로 확인). **`ux-packs.js`·`quality-helpers.js`·`bundle-safety.js` 3종 모두 번들 포함**(79파일 · 스킨 68종 포함 · 이전 회차 대비 테스트 파일 제외). 미니앱은 네트워크가 막혀 있어 모듈 3종이 반드시 번들에 있어야 하므로, 80파일 상한 안에 들어가도록 `sseuk-app` 폴더의 테스트·미사용 파일과 스킨 일부(70종)를 잠시 빼고 업로드 후 원상 복구했습니다(로컬 파일 해시 그대로).
+
 ## 남은 확인
 - 서버 모드에서 번들 결제는 아직 잠금(개별 구매 유도) — 서버 번들 RPC(`api_spend_coins` 확장)는 별도 SQL 회차 필요.
 - 실기기에서 Wrapped 시트 스크롤·뒤로 가기 스택(모달 2장 겹침) 확인 권장.
