@@ -1,5 +1,5 @@
 /*!
- * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.2.0
+ * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.3.0
  * ================================================================
  * index.html 보다 먼저 동기 로드하는 클래식 스크립트(외부 요청 0 · 외부 의존 0).
  * 브라우저에서는 window.SSEUK_I18N, Node 에서는 module.exports 로 노출된다.
@@ -30,7 +30,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var VERSION = "1.2.0";
+  var VERSION = "1.3.0";
   var DEFAULT_LANG = "ko";
   var LANGS = ["ko", "en", "ja"];
   var LANG_NAMES = { ko: "한국어", en: "English", ja: "日本語" };
@@ -380,6 +380,10 @@
     /* ── 16) 피드 ─────────────────────────────────────────── */
     "feed.searchPlaceholder": { ko: "질문 · 작성자 · 제목 검색", en: "Search questions, authors, titles", ja: "質問・投稿者・タイトルを検索" },
     "feed.unvotedOnly": { ko: "미투표만 보기", en: "Unvoted only", ja: "未投票のみ" },
+    /* r77.3: 피드 대청소 — 검색+필터 1줄 · [필터] 접힘 패널 */
+    "feed.filter": { ko: "필터", en: "Filter", ja: "フィルター" },
+    "feed.filterAria": { ko: "피드 필터 열기/닫기", en: "Open or close feed filters", ja: "フィードのフィルターを開く/閉じる" },
+    "feed.filterActiveAria": { ko: "적용 중인 필터", en: "Active filters", ja: "適用中のフィルター" },
     /* ── 17) r77.1 토스트 다국어 신규 121키 (toast-i18n-dict.json new) ── */
     "toast.exampleFilled": { ko: "예시 질문을 채웠어요 · 살짝 고쳐도 좋아요", en: "Sample question filled in · feel free to tweak it", ja: "サンプル質問を入れたよ・少し直してもOK" },
     "toast.topicMatched": { ko: "주제를 {cat}로 맞췄어요", en: "Topic set to {cat}", ja: "トピックを{cat}に合わせたよ" },
@@ -599,6 +603,27 @@
     "deck.celebCommentTitle": { ko: "첫 댓글 등록!", en: "First comment posted!", ja: "初コメント投稿！" },
     "deck.celebCommentSub": { ko: "첫 한 줄 생각을 남겼어요", en: "You left your first one-liner", ja: "初めてのひとこと感想を残しました" },
 
+    /* ── 18) r77.3 칭호·나 정리 — 프로필 최상단 · 컴팩트 요약 스트립 · 1줄 아코디언 헤더 ── */
+    "me.accOpen": { ko: "펼치기", en: "Open", ja: "開く" },
+    "me.accClose": { ko: "접기", en: "Close", ja: "閉じる" },
+    "me.titles": { ko: "칭호 컬렉션", en: "Title collection", ja: "称号コレクション" },
+    "me.titlesPct": { ko: "해금 {n}/{t} · {p}%", en: "Unlocked {n}/{t} · {p}%", ja: "解放 {n}/{t}・{p}%" },
+    "me.stat": { ko: "내 기록 · 성향", en: "My record · traits", ja: "記録・傾向" },
+    "me.statSum": { ko: "투표 {v} · {tier}", en: "{v} votes · {tier}", ja: "投票 {v}・{tier}" },
+    "me.ach": { ko: "업적 · 히든 배지", en: "Achievements · hidden badges", ja: "実績・隠しバッジ" },
+    "me.achSum": { ko: "업적 {a}/{b} · 히든 {h}/{t}", en: "Achievements {a}/{b} · Hidden {h}/{t}", ja: "実績 {a}/{b}・隠し {h}/{t}" },
+    "me.match": { ko: "친구와 가치관 궁합 테스트", en: "Values match test with a friend", ja: "友達との価値観マッチテスト" },
+    "me.set": { ko: "소리 · 진동 · 설정", en: "Sound · haptics · settings", ja: "サウンド・振動・設定" },
+    "me.setSum": { ko: "볼륨 {v}% · 진동 {s}", en: "Volume {v}% · Haptics {s}", ja: "音量 {v}%・振動 {s}" },
+    "me.setOn": { ko: "켜짐", en: "On", ja: "オン" },
+    "me.setOff": { ko: "꺼짐", en: "Off", ja: "オフ" },
+    "me.bak": { ko: "내 기록 백업 · 복원", en: "Back up · restore my record", ja: "記録のバックアップ・復元" },
+    "me.bug": { ko: "버그 제보", en: "Report a bug", ja: "バグ報告" },
+    "me.sumOwned": { ko: "수집 도감 {t}종 중 {o}종", en: "Collection {o} of {t}", ja: "図鑑 {t}種中 {o}種" },
+    "me.sumTopic": { ko: "{cat} 과몰입러 {p}%", en: "{cat} enthusiast {p}%", ja: "{cat}没頭タイプ {p}%" },
+    "me.sumNoVote": { ko: "아직 투표 전", en: "No votes yet", ja: "まだ投票なし" },
+    "me.sumDay": { ko: "D+{d}일", en: "Day {d}", ja: "{d}日目" },
+
   };
 
   /* ──────────────────────────────────────────────────────────
@@ -609,7 +634,7 @@
     "help", "shop", "collection", "settings", "bgm", "terms", "backup",
     "offline", "error", "match", "clear", "comment", "report", "notify",
     "share", "friend", "more", "final", "combo", "closed", "feed",
-    "age", "cat"
+    "age", "cat", "me"
   ];
 
   var KEY_LIST = Object.keys(MESSAGES);
