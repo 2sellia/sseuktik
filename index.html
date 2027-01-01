@@ -2,6 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <!-- r77.1 applied (apply_r771.py): toast i18n 181 + global-packs loader + seukgwin UI -->
+<!-- r77.2 applied (apply_r772_i18n.py): deck/result/clear i18n 95 keys + copyDone report -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
@@ -213,31 +214,31 @@
 
 <section class="view" id="view-swipe">
 <div class="room-bar">
-<button class="back-btn" id="btnBackLobby" type="button"><span class="ic" data-ico="arrow-left"></span>방 목록</button>
+<button class="back-btn" id="btnBackLobby" type="button"><span class="ic" data-ico="arrow-left"></span><span data-i18n="deck.backList">방 목록</span></button>
 <span class="room-title" id="roomTitle">20대 방</span>
 <div style="display:flex;align-items:center;gap:6px;">
 <span class="room-prog" id="roomProg">3장</span>
-<button class="icon-btn help-btn" id="btnHelp" type="button" title="키보드 단축키 (?)" aria-label="키보드 단축키" aria-expanded="false"><span class="ic" data-ico="help"></span></button>
-<button class="icon-btn" id="btnToggleFilter" type="button" title="카테고리 열기/닫기" aria-label="카테고리 열기/닫기"><span class="ic" data-ico="sliders"></span></button>
+<button class="icon-btn help-btn" id="btnHelp" type="button" title="키보드 단축키 (?)" aria-label="키보드 단축키" aria-expanded="false" data-i18n-title="deck.helpTitle" data-i18n-aria="help.title"><span class="ic" data-ico="help"></span></button>
+<button class="icon-btn" id="btnToggleFilter" type="button" title="카테고리 열기/닫기" aria-label="카테고리 열기/닫기" data-i18n-title="deck.filterToggle" data-i18n-aria="deck.filterToggle"><span class="ic" data-ico="sliders"></span></button>
 </div>
 </div>
-<div class="room-progwrap" id="roomProgress" data-done="0" data-total="0" aria-label="방 진행률">
+<div class="room-progwrap" id="roomProgress" data-done="0" data-total="0" aria-label="방 진행률" data-i18n-aria="deck.progressAria">
 <div class="room-progline"><div class="room-progfill" id="roomProgFill" style="width:0%"></div></div>
 <span class="room-progcnt" id="roomProgCnt">0/0</span>
 <button class="passbox-btn" id="passBoxBtn" type="button" title="패스한 카드 보류함" aria-label="패스한 카드 보류함" aria-pressed="false" hidden><span class="ic" data-ico="pass"></span>패스함 (0)</button>
 </div>
 <div class="hold-bar" id="holdBar" role="region" aria-label="보류함" data-hold-count="0" hidden>
-<span class="hb-chip"><span class="ic" data-ico="pass"></span>보류 <b id="holdBarCnt">0</b>장</span>
+<span class="hb-chip" id="holdBarChip"><span class="ic" data-ico="pass"></span>보류 <b id="holdBarCnt">0</b>장</span>
 <span class="hb-pv" id="holdBarPreview"></span>
-<button class="hb-btn hb-go" id="holdJumpBtn" type="button" title="다음 보류 질문을 스택 맨 위로 불러와 바로 투표" aria-label="다음 보류 질문 바로 투표"><span class="ic" data-ico="arrow-right"></span>바로 투표</button>
-<button class="hb-btn hb-restore" id="holdRestoreBtn" type="button" title="보류를 풀고 원래 카드 순서로 복귀" aria-label="보류 해제 · 전체 순서 복귀">전체 복귀</button>
+<button class="hb-btn hb-go" id="holdJumpBtn" type="button" title="다음 보류 질문을 스택 맨 위로 불러와 바로 투표" aria-label="다음 보류 질문 바로 투표" data-i18n-title="deck.holdJumpTitle" data-i18n-aria="deck.holdJumpAria"><span class="ic" data-ico="arrow-right"></span><span data-i18n="deck.holdJump">바로 투표</span></button>
+<button class="hb-btn hb-restore" id="holdRestoreBtn" type="button" title="보류를 풀고 원래 카드 순서로 복귀" aria-label="보류 해제 · 전체 순서 복귀" data-i18n-title="deck.holdRestoreTitle" data-i18n-aria="deck.holdRestoreAria"><span data-i18n="deck.holdRestore">전체 복귀</span></button>
 </div>
 <div class="bal-bar" id="balBar" role="group" aria-label="밸런스 필터" hidden>
 <div class="bal-row" id="balPacks"></div>
 <div class="bal-row bal-spice-row" id="balSpiceRow"></div>
 </div>
 <div class="filter-drawer" id="filterDrawer"></div>
-<div class="help-pop" id="helpPop" role="dialog" aria-label="키보드 단축키">
+<div class="help-pop" id="helpPop" role="dialog" aria-label="키보드 단축키" data-i18n-aria="help.title">
 <h4><span class="ic" data-ico="keyboard"></span><span data-i18n="help.title">키보드 단축키</span></h4>
 <div class="help-row"><span data-i18n="help.no">NO로 넘기기</span><span><kbd>←</kbd></span></div>
 <div class="help-row"><span data-i18n="help.yes">YES로 넘기기</span><span><kbd>→</kbd></span></div>
@@ -254,14 +255,14 @@
 <div class="mychoice yes" id="myChoice"><span>내 선택: YES</span></div>
 <div class="rp-badges">
 <span class="rp-badge win" id="rpBadge">다수파 적중</span>
-<span class="rp-badge coin">+1 슥틱코인</span>
+<span class="rp-badge coin" data-i18n="deck.coinPlus1">+1 슥틱코인</span>
 <span class="rp-badge newbest" id="rpNewBestBadge" style="display:none;"><span class="ic" data-ico="sparkles"></span><span>NEW BEST</span></span>
 <span class="rp-badge combobonus" id="rpComboBadge" style="display:none;">+1 콤보 보너스</span>
 <span class="rp-badge dailywon" id="rpDailyBadge" style="display:none;">오늘의 5문제 완주 +5코인</span>
-<span class="rp-badge allclearwon" id="rpAllClearBadge" style="display:none;">4방 올클리어 +5코인</span>
-<span class="rp-badge catclearwon" id="rpCatClearBadge" style="display:none;">전 주제 마스터 +5코인</span>
+<span class="rp-badge allclearwon" id="rpAllClearBadge" style="display:none;" data-i18n="deck.badgeAllClear">4방 올클리어 +5코인</span>
+<span class="rp-badge catclearwon" id="rpCatClearBadge" style="display:none;" data-i18n="deck.badgeCatClear">전 주제 마스터 +5코인</span>
 <span class="rp-badge vsclose" id="rpVsBadge" style="display:none;"></span>
-<span class="rp-badge dailywon" id="rpMini3Badge" style="display:none;">오늘 3장만! +5코인</span>
+<span class="rp-badge dailywon" id="rpMini3Badge" style="display:none;" data-i18n="deck.badgeMini3">오늘 3장만! +5코인</span>
 </div>
 <p class="rp-q" id="rpQ"></p>
 <div>
@@ -279,24 +280,24 @@
 <div class="split-box" id="rpSplit"></div>
 <div class="rp-oppbest" id="rpOppBest" style="display:none;"></div>
 <div class="rp-actions">
-<button class="btn-sub" id="rpCommentBtn" type="button"><span class="ic" data-ico="message"></span>댓글</button>
-<button class="btn-sub" id="rpShareImgBtn" type="button"><span class="ic" data-ico="image"></span>결과 도장</button>
-<button class="btn-sub rp-friend" id="rpFriendBtn" type="button"><span class="ic" data-ico="send"></span>친구에게 물어보기</button>
-<button class="btn-main rp-full" id="rpNextBtn" type="button">다음 질문 →</button>
+<button class="btn-sub" id="rpCommentBtn" type="button"><span class="ic" data-ico="message"></span><span data-i18n="deck.comment">댓글</span></button>
+<button class="btn-sub" id="rpShareImgBtn" type="button"><span class="ic" data-ico="image"></span><span data-i18n="deck.resultStamp">결과 도장</span></button>
+<button class="btn-sub rp-friend" id="rpFriendBtn" type="button"><span class="ic" data-ico="send"></span><span data-i18n="deck.askFriend">친구에게 물어보기</span></button>
+<button class="btn-main rp-full" id="rpNextBtn" type="button" data-i18n="deck.next">다음 질문 →</button>
 </div>
-<div class="rp-hint" id="rpSwipeHint">← → 스와이프로 다음 질문</div>
+<div class="rp-hint" id="rpSwipeHint" data-i18n="deck.swipeHint">← → 스와이프로 다음 질문</div>
 <span class="rp-seal-fx" id="rpSealFx" aria-hidden="true"><span class="st-halo"></span><span class="st-sweep"></span><span class="st-glint"></span><span class="st-spk"><i></i><i></i><i></i><i></i></span></span>
-<canvas class="rp-seal" id="rpSeal" width="120" height="120" aria-label="장착 도장 미리보기"></canvas>
+<canvas class="rp-seal" id="rpSeal" width="120" height="120" aria-label="장착 도장 미리보기" data-i18n-aria="deck.sealPreviewAria"></canvas>
 </div>
 <div class="combo-badge" id="comboBadge" aria-live="polite"></div>
 </div>
 
 <div class="controls">
-<button class="act act-sm" id="btnUndo" type="button" title="되돌리기 (Z)" aria-label="되돌리기"><span class="ic" data-ico="undo"></span></button>
+<button class="act act-sm" id="btnUndo" type="button" title="되돌리기 (Z)" aria-label="되돌리기" data-i18n-title="deck.undoTitle" data-i18n-aria="deck.undo"><span class="ic" data-ico="undo"></span></button>
 <button class="act act-no" id="btnNo" type="button" title="NO (←)">NO</button>
 <button class="act act-yes" id="btnYes" type="button" title="YES (→)">YES</button>
-<button class="act act-pass" id="btnPass" type="button" title="패스 — 이 카드를 맨 뒤로 (↑)" aria-label="이 카드 패스하고 맨 뒤로"><span class="ic" data-ico="pass"></span>패스</button>
-<button class="act act-sm" id="btnCm" type="button" title="댓글" aria-label="댓글 열기"><span class="ic" data-ico="message"></span></button>
+<button class="act act-pass" id="btnPass" type="button" title="패스 — 이 카드를 맨 뒤로 (↑)" aria-label="이 카드 패스하고 맨 뒤로" data-i18n-title="deck.passTitle" data-i18n-aria="deck.passAria"><span class="ic" data-ico="pass"></span><span data-i18n="deck.pass">패스</span></button>
+<button class="act act-sm" id="btnCm" type="button" title="댓글" aria-label="댓글 열기" data-i18n-title="deck.comment" data-i18n-aria="deck.commentOpen"><span class="ic" data-ico="message"></span></button>
 </div>
 </section>
 
@@ -1008,8 +1009,8 @@ const CAT_ICON = { "소비": "bag", "카톡/연애": "heart", "직장": "briefca
 const catIcon = c => (CAT_ICON[c] ? ico(CAT_ICON[c]) : "");
 function catBadge(cat) {
 const tm = CAT_TOPIC[cat];
-if (!tm) return esc(cat || "");
-return `<span class="cat-badge" data-neon="${tm.neon}">${catIcon(cat)}<span>${esc(catLabel(cat))}</span></span>`;
+if (!tm) return esc(catLabelT(cat || ""));
+return `<span class="cat-badge" data-neon="${tm.neon}">${catIcon(cat)}<span>${esc(catLabelT(cat))}</span></span>`;
 }
 function catJumpBadge(cat) {
 const tm = CAT_TOPIC[cat];
@@ -1667,9 +1668,9 @@ const isLiveOwnPost = c => !!c && (c._server ? c.state === "live" : (isOwnPost(c
 function remainText(c) {
 const left = c._server ? Math.max(0, (c.closesAt || 0) - Server.serverNow()) : Math.max(0, (c.createdAt || 0) + POST_TTL_MS - Date.now());
 const mins = Math.floor(left / 60000);
-if (mins <= 0) return "1분 미만";
+if (mins <= 0) return T("deck.remainUnder1", "1분 미만");
 const h = Math.floor(mins / 60), m = mins % 60;
-return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+return h > 0 ? T("deck.remainHM", `${h}시간 ${m}분`, { h, m }) : T("deck.remainM", `${m}분`, { m });
 }
 const allCards = () => {
 if (_cardsCache) return _cardsCache;
@@ -1774,7 +1775,9 @@ return { idx, tier, next, remain, pct };
 }
 const roomLabel = (room = activeRoom, cat = activeCat) => {
 if (room === "밸런스") return "밸런스 100" + (balPack !== "all" ? " · " + (BAL_PACK_LABEL[balPack] || balPack) : "") + (balSpice ? " · " + BAL_SPICE[balSpice].label : ""); 
-return room === "전체" ? (cat === "전체" ? "전체 핫방" : `${catLabel(cat)} 방`) : `${room} 방`;
+if (room === "전체") return cat === "전체" ? T("deck.roomTitleAll", "전체 핫방") : T("deck.catRoom", `${catLabel(cat)} 방`, { cat: catLabelT(cat) });
+const rk = ROOM_I18N_KEY[room];
+return rk ? T("room." + rk + ".name", `${room} 방`) : `${room} 방`;
 };
 const frameCls = id => (SHOP_FRAMES.find(x => x.id === id) || {}).cls || "";
 const skinClassId = id => { const sk = SHOP_SKINS.find(x => x.id === id); return (sk && sk.clsId) ? sk.clsId : id; }; 
@@ -2122,12 +2125,12 @@ showTab("swipe");
 function showComboBadge(n, pay = 0) {
 const el = document.getElementById("comboBadge");
 let txt, cls, ic;
-if (n >= 20) { txt = `${n}연속 · 전설`; cls = "legend"; ic = "sparkles"; }
-else if (n >= 15) { txt = `${n}연속 · 젬`; cls = "gem"; ic = "gem"; }
-else if (n >= 10) { txt = `${n}연속 · 콤보 황제`; cls = "crown"; ic = "crown"; }
-else if (n >= 5) { txt = `${n}연속 콤보`; cls = "hot"; ic = "zap"; }
-else { txt = `${n}연속`; cls = "fire"; ic = "flame"; }
-if (pay) txt += ` +${pay} 코인`;
+if (n >= 20) { txt = T("toast.headLegend", `${n}연속 · 전설`, { combo: n }); cls = "legend"; ic = "sparkles"; }
+else if (n >= 15) { txt = T("toast.headGem", `${n}연속 · 젬`, { combo: n }); cls = "gem"; ic = "gem"; }
+else if (n >= 10) { txt = T("toast.headEmperor", `${n}연속 · 콤보 황제`, { combo: n }); cls = "crown"; ic = "crown"; }
+else if (n >= 5) { txt = T("toast.headCombo", `${n}연속 콤보`, { combo: n }); cls = "hot"; ic = "zap"; }
+else { txt = T("deck.comboN", `${n}연속`, { n }); cls = "fire"; ic = "flame"; }
+if (pay) txt += " " + T("deck.coinPlus", `+${pay} 코인`, { n: pay });
 el.innerHTML = ico(ic) + `<span>${txt}</span>`;el.className = "combo-badge " + cls;void el.offsetWidth;el.classList.add("show");}
 
 
@@ -2142,7 +2145,7 @@ window.addEventListener("error", e => { try { lastErrText = String((e && (e.mess
 const fmtVotes = n => EXT ? EXT.formatVoteCount(n) : String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); // r74.6: 1.2천/1.2만
 const fmtCoins = n => EXT ? EXT.formatCoins(n) : String(Math.max(0, Math.floor(Number(n) || 0))); // r74.6: 1,000 콤마
 function copyText(txt) { try { const ta = document.createElement("textarea"); ta.value = String(txt == null ? "" : txt); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); return true; } catch (_) { return false; } }
-const COPY_EXTRA_KEY = { "친구에게 붙여넣어 보내 보세요": "toast.copyExtraPaste", "친구에게 보내 보세요": "toast.copyExtraSend", "백업 코드 · 메모장에 저장해 두세요": "toast.copyExtraBackup", "결산 문구": "toast.copyExtraWrap", "임베드 코드": "toast.copyExtraEmbed", "숏폼 대본": "toast.copyExtraShortScript" };
+const COPY_EXTRA_KEY = { "친구에게 붙여넣어 보내 보세요": "toast.copyExtraPaste", "친구에게 보내 보세요": "toast.copyExtraSend", "백업 코드 · 메모장에 저장해 두세요": "toast.copyExtraBackup", "결산 문구": "toast.copyExtraWrap", "임베드 코드": "toast.copyExtraEmbed", "숏폼 대본": "toast.copyExtraShortScript", "제보 내용": "toast.copyExtraReport" };
 function copyDone(extra) { const ex = extra ? (COPY_EXTRA_KEY[extra] ? T(COPY_EXTRA_KEY[extra], extra) : extra) : ""; toast(ex ? T("toast.copiedWith", "복사 완료! · " + ex, { what: ex }) : T("toast.copied", "복사 완료!")); } // r74.6: 복사 완료! 1.5초 상단 필
 
 // ---- r74.6 ②: 올리기 — 1초 예시 칩 · 32/90 카운터(80자+ 경고) · 주제 추천 · 찰진 라벨 · 금지어 1줄 힌트 ----
@@ -2352,7 +2355,7 @@ el.innerHTML = CATS.map(c => {
 const scoped = getScopeCards(activeRoom, c).length;
 const left = getQueue(activeRoom, c).length;
 const cleared = scoped > 0 && left === 0;
-return `<button class="chip ${c === activeCat ? "on" : ""} ${cleared ? "chip-cleared" : ""}" data-dcat="${c}" data-cleared="${cleared ? "1" : "0"}" type="button" aria-label="${esc(catLabel(c))}${cleared ? " 완주" : ` ${left}장 남음`}">${catIcon(c)}<span>${esc(catLabel(c))}</span>${cleared ? ico("check") : ""}</button>`;
+return `<button class="chip ${c === activeCat ? "on" : ""} ${cleared ? "chip-cleared" : ""}" data-dcat="${c}" data-cleared="${cleared ? "1" : "0"}" type="button" aria-label="${esc(catLabelT(c))}${cleared ? " 완주" : ` ${left}장 남음`}">${catIcon(c)}<span>${esc(catLabelT(c))}</span>${cleared ? ico("check") : ""}</button>`;
 }).join("");
 el.querySelectorAll("[data-dcat]").forEach(b => b.onclick = () => { activeCat = b.dataset.dcat; roomBestBonus = roomBonusBest[roomKey()] || 0; passedOrder = []; holdMode = false; renderDrawer(); renderDeck(); });
 }
@@ -2373,7 +2376,7 @@ return { name, reward: rw, ended };
 function sponsorLineHTML(c, place) {
 const sp = sponsorInfo(c);
 if (!sp) return "";
-const nm = sp.name ? `<span class="sp-name">${esc(sp.name)}</span>` : "";const rw = (!sp.ended && sp.reward > 0) ? `<span class="sp-reward">${ico("coin")}<b>+${sp.reward}</b> 코인</span>` : "";return `<div class="sp-line${place === "deck" ? " sp-line-deck" : ""}" data-sponsor="1"${sp.ended ? ' data-ended="1"' : ""}><span class="sp-badge">[협찬]</span>${nm}${rw}</div>`;}
+const nm = sp.name ? `<span class="sp-name">${esc(sp.name)}</span>` : "";const rw = (!sp.ended && sp.reward > 0) ? `<span class="sp-reward">${ico("coin")}${numBold(T("deck.coinPlus", `+${sp.reward} 코인`, { n: sp.reward }), "+" + sp.reward)}</span>` : "";return `<div class="sp-line${place === "deck" ? " sp-line-deck" : ""}" data-sponsor="1"${sp.ended ? ' data-ended="1"' : ""}><span class="sp-badge">${esc(T("deck.sponsoredTag", "[협찬]"))}</span>${nm}${rw}</div>`;}
 function sponsorBrandCls(c) { const sp = sponsorInfo(c); return (sp && !sp.ended) ? " sp-brand" : ""; } 
 
 const QFIT_CLS = ["q-fit1", "q-fit2", "q-fit3", "q-fit4"];
@@ -2432,16 +2435,16 @@ ${skinVidHTML(skin, true)}<div class="stamp yes">${esc(c.yesLbl || "YES")}</div>
 <div class="author">
 <div class="avatar av-${avKey} ${fr}">${avatarSVG(avKey)}</div>
 <div>
-<div class="aname-row"><span class="aname">${esc(c.author || "익명")}</span>${ut ? `<span class="utitle">${esc(ut)}</span>` : ""}</div>
-<div class="atime"><span class="atime-age">${esc(c.age || "전연령")} ·</span> ${catBadge(c.cat)}</div>
-${isOwnPost(c) ? `<div class="pttl ${isClosedPost(c) ? "closed" : ""}">${isClosedPost(c) ? ico("lock") + "마감됨" : ico("clock") + `진행 중 · <span data-ttl-id="${esc(c.id)}">남은 시간 ${remainText(c)}</span>`}</div>` : ""}
+<div class="aname-row"><span class="aname">${esc(c.author || T("deck.anon", "익명"))}</span>${ut ? `<span class="utitle">${esc(ut)}</span>` : ""}</div>
+<div class="atime"><span class="atime-age">${esc(ageLabelT(c.age))} ·</span> ${catBadge(c.cat)}</div>
+${isOwnPost(c) ? `<div class="pttl ${isClosedPost(c) ? "closed" : ""}">${isClosedPost(c) ? ico("lock") + T("deck.ownClosed", "마감됨") : ico("clock") + tspan(T("deck.ownLive", `진행 중 · ${leftTxt(c)}`, { time: leftTxt(c) }), leftTxt(c), `data-ttl-id="${esc(c.id)}"`)}</div>` : ""}
 </div>
 </div>
-<button class="rep-btn" data-rep="${esc(c.id)}" type="button" title="신고·숨기기" aria-label="신고·숨기기">${ico("flag")}</button>
+<button class="rep-btn" data-rep="${esc(c.id)}" type="button" title="${esc(T("deck.reportHide", "신고·숨기기"))}" aria-label="${esc(T("deck.reportHide", "신고·숨기기"))}">${ico("flag")}</button>
 </div>
 ${sponsorLineHTML(c, "deck")}
 ${skBadge ? `<div class="sk-line sk-line-deck">${skBadge}</div>` : ""}<div class="card-body">
-${c.img ? `<img class="card-img" src="${c.img}" alt="첨부 사진" />` : ""}
+${c.img ? `<img class="card-img" src="${c.img}" alt="${esc(T("deck.photoAlt", "첨부 사진"))}" />` : ""}
 ${c.img && c.imgCap ? `<p class="img-cap">${esc(c.imgCap)}</p>` : ""}<p class="q-text${qFitClsOf(c.q)}" data-qfit="${qFitNOf(c.q)}">${esc(c.q)}</p><!-- r74.3: 글자 수 기반 1차 축소(renderDeck 실측으로 추가 조절) -->
 ${c.sub ? `<p class="q-sub">${esc(c.sub)}</p>` : ""}
 <div class="choice-preview">
@@ -2450,8 +2453,8 @@ ${c.sub ? `<p class="q-sub">${esc(c.sub)}</p>` : ""}
 </div>
 </div>
 <div class="card-foot">
-${c._server ? (c.state === "closed" ? `<span>참여 <b>${(Number(c.total) || 0).toLocaleString()}명</b><span class="demo-tag">마감</span></span>` : `<span>참여 <b>진행 중</b> · 마감 후 공개</span>`) : `<span>참여 <b>${total.toLocaleString()}명</b><span class="demo-tag">예시</span></span>`}
-<span>${ico("message")}${c._server ? (Number(c.comment_count) || 0) : getComments(c).length} · 위로 쓱 = 패스</span>
+${c._server ? (c.state === "closed" ? `<span>${joinedHTML(Number(c.total) || 0)}<span class="demo-tag">${T("deck.closedTag", "마감")}</span></span>` : `<span>${lang === "ko" ? `참여 <b>진행 중</b> · 마감 후 공개` : esc(T("deck.joinedLive", "참여 진행 중 · 마감 후 공개"))}</span>`) : `<span>${joinedHTML(total)}<span class="demo-tag">${T("deck.sample", "예시")}</span></span>`}
+<span>${ico("message")}${c._server ? (Number(c.comment_count) || 0) : getComments(c).length} · ${T("deck.swipeUpPass", "위로 쓱 = 패스")}</span>
 </div>
 </article>
 `;}
@@ -2465,7 +2468,7 @@ if (ageIds.includes(activeRoom) && activeCat === "전체") {
 const idx = ageIds.indexOf(activeRoom);
 for (let k = 1; k <= ageIds.length; k++) {
 const id = ageIds[(idx + k) % ageIds.length];
-if (id !== activeRoom && getQueue(id, "전체").length > 0) return { room: id, cat: "전체", label: `${id} 방` };
+if (id !== activeRoom && getQueue(id, "전체").length > 0) return { room: id, cat: "전체", label: roomLabel(id, "전체") };
 }
 }
 
@@ -2481,21 +2484,21 @@ const voted = scope.filter(c => votes[c.id]);
 const hits = voted.filter(c => { const cnt = getCounts(c); const maj = cnt.yes >= cnt.no ? "yes" : "no"; return votes[c.id] === maj; }).length;
 const d = document.createElement("div"); d.className = "empty clear-card"; d.id = "roomCompleteCard"; d.dataset.complete = "1";
 if (!scope.length) {
-d.innerHTML = `<h3 class="clear-title">아직 이 조합엔 질문이 없어요</h3><p class="q-sub clear-sub">다른 카테고리나 다른 방을 골라 보세요.</p><button class="btn-sub" id="clearLobbyBtn" type="button">${ico("arrow-left")}방 목록</button>`;stage.insertBefore(d, rp);d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");return;}
+d.innerHTML = `<h3 class="clear-title">${esc(T("clear.emptyTitle", "아직 이 조합엔 질문이 없어요"))}</h3><p class="q-sub clear-sub">${esc(T("clear.emptySub", "다른 카테고리나 다른 방을 골라 보세요."))}</p><button class="btn-sub" id="clearLobbyBtn" type="button">${ico("arrow-left")}${esc(T("clear.roomList", "방 목록"))}</button>`;stage.insertBefore(d, rp);d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");return;}
 const pct = voted.length ? Math.round((hits / voted.length) * 100) : 0;
 const rec = nextRecommendation();
 const showCombo = bestCombo >= 2;
 d.innerHTML = `
-<h3 class="clear-title">${esc(roomLabel())} 완주</h3>
-<p class="q-sub clear-sub">${voted.length}장을 모두 넘겼어요</p>
+<h3 class="clear-title">${esc(T("clear.title", `${roomLabel()} 완주`, { room: roomLabel() }))}</h3>
+<p class="q-sub clear-sub">${esc(T("clear.sub", `${voted.length}장을 모두 넘겼어요`, { n: voted.length }))}</p>
 <div class="clear-stats ${showCombo ? "three" : ""}">
-<div class="clear-stat"><b>${voted.length}</b><span>총 투표 수</span></div>
-<div class="clear-stat"><b>${pct}%</b><span>다수파 적중률</span></div>
-${showCombo ? `<div class="clear-stat"><b>${bestCombo}</b><span>최고 콤보</span></div>` : ""}
+<div class="clear-stat"><b>${voted.length}</b><span>${esc(T("clear.totalVotes", "총 투표 수"))}</span></div>
+<div class="clear-stat"><b>${pct}%</b><span>${esc(T("clear.majorityHit", "다수파 적중률"))}</span></div>
+${showCombo ? `<div class="clear-stat"><b>${bestCombo}</b><span>${esc(T("clear.bestCombo", "최고 콤보"))}</span></div>` : ""}
 </div>
-${rec ? `<button class="btn-main" id="nextRoomBtn" type="button" data-room="${esc(rec.room)}" data-cat="${esc(rec.cat)}">${ico("arrow-right")}다음 추천 방: ${esc(rec.label)}</button>` : ""}<div class="clear-acts" id="clearActs"><button class="btn-sub" id="clearMatchBtn" type="button">${ico("heart")}친구 궁합</button><button class="btn-sub" id="clearPostBtn" type="button">${ico("pen")}질문 올리기</button><button class="btn-sub" id="clearLobbyBtn" type="button">${ico("arrow-left")}다른 방 가기</button></div>
-<button class="btn-sub" id="replayRoomBtn" type="button">${ico("replay")}이 방만 다시 보기</button>
-<button class="clear-reset" id="resetAllBtn" type="button">전체 투표 초기화하고 처음부터</button>
+${rec ? `<button class="btn-main" id="nextRoomBtn" type="button" data-room="${esc(rec.room)}" data-cat="${esc(rec.cat)}">${ico("arrow-right")}${esc(T("clear.nextRoom", `다음 추천 방: ${rec.label}`, { room: rec.label }))}</button>` : ""}<div class="clear-acts" id="clearActs"><button class="btn-sub" id="clearMatchBtn" type="button">${ico("heart")}${esc(T("clear.askFriend", "친구 궁합"))}</button><button class="btn-sub" id="clearPostBtn" type="button">${ico("pen")}${esc(T("clear.postQuestion", "질문 올리기"))}</button><button class="btn-sub" id="clearLobbyBtn" type="button">${ico("arrow-left")}${esc(T("clear.otherRoom", "다른 방 가기"))}</button></div>
+<button class="btn-sub" id="replayRoomBtn" type="button">${ico("replay")}${esc(T("clear.replay", "이 방만 다시 보기"))}</button>
+<button class="clear-reset" id="resetAllBtn" type="button">${esc(T("clear.resetAll", "전체 투표 초기화하고 처음부터"))}</button>
 `;
 stage.insertBefore(d, rp);
 d.querySelector("#clearLobbyBtn").onclick = () => showTab("lobby");
@@ -2528,8 +2531,8 @@ const pb = document.getElementById("passBoxBtn");
 if (pb) {
 pb.hidden = holdList.length === 0 && !holdMode;
 pb.classList.toggle("on", holdMode);
-pb.innerHTML = ico("pass") + (holdMode ? `보류함 ${holdList.length} · 초기화` : `패스함 (${holdList.length})`);
-pb.title = holdMode ? "보류 초기화 — 패스 목록을 비우고 원래 순서로" : "패스한 카드 보류함";
+pb.innerHTML = ico("pass") + (holdMode ? T("deck.holdClear", `보류함 ${holdList.length} · 초기화`, { n: holdList.length }) : T("deck.passedBox", `패스함 (${holdList.length})`, { n: holdList.length }));
+pb.title = holdMode ? T("deck.holdClearTitle", "보류 초기화 — 패스 목록을 비우고 원래 순서로") : T("deck.passBoxTitle", "패스한 카드 보류함");
 pb.setAttribute("aria-pressed", holdMode ? "true" : "false");
 }
 const hb = document.getElementById("holdBar");
@@ -2540,13 +2543,15 @@ hb.hidden = !hasHold;
 hb.dataset.holdCount = String(holdList.length);
 hb.dataset.holdMode = holdMode ? "1" : "0";
 const hbc = document.getElementById("holdBarCnt"); if (hbc) hbc.textContent = String(holdList.length);
+const hchip = document.getElementById("holdBarChip");
+if (hchip) { const _hn = String(holdList.length); hchip.innerHTML = ico("pass") + esc(T("deck.progHold", `보류 ${_hn}장`, { n: _hn })).replace(esc(_hn), `<b id="holdBarCnt">${esc(_hn)}</b>`); }
 const hpv = document.getElementById("holdBarPreview");
-if (hpv) { hpv.textContent = nextHold ? nextHold.q : ""; hpv.title = nextHold ? `다음 보류 질문 · ${nextHold.q}` : ""; }
+if (hpv) { hpv.textContent = nextHold ? nextHold.q : ""; hpv.title = nextHold ? T("deck.holdNextTitle", `다음 보류 질문 · ${nextHold.q}`, { q: nextHold.q }) : ""; }
 const hjb = document.getElementById("holdJumpBtn"); if (hjb) hjb.disabled = !hasHold;
-hb.setAttribute("aria-label", nextHold ? `보류 ${holdList.length}장 · 다음 질문 ${nextHold.q} · 바로 투표 · 전체 복귀` : "보류함");
+hb.setAttribute("aria-label", nextHold ? T("deck.holdBarAria", `보류 ${holdList.length}장 · 다음 질문 ${nextHold.q} · 바로 투표 · 전체 복귀`, { n: holdList.length, q: nextHold.q }) : T("deck.holdBarAriaEmpty", "보류함"));
 }
 const q = getQueue();
-document.getElementById("roomProg").textContent = q.length ? (holdMode ? `보류 ${q.length}장` : `${q.length}장`) : "완주 ✓";
+document.getElementById("roomProg").textContent = q.length ? (holdMode ? T("deck.progHold", `보류 ${q.length}장`, { n: q.length }) : T("lobby.roomProgress", `${q.length}장`, { n: q.length })) : T("deck.progDone", "완주 ✓");
 
 const progScope = getScopeCards();
 const progDone = progScope.filter(c => votes[c.id]).length;
@@ -2575,7 +2580,7 @@ b.addEventListener("animationend", () => b.classList.remove("deck-enter"), { onc
 fitQuestionsIn(stage.querySelector(".card:not(.behind):not(.behind2)") || stage); // r76.6: 뒤 카드 2장 실측 제거
 stage.querySelectorAll("[data-rep]").forEach(btn => {
 btn.addEventListener("pointerdown", e => e.stopPropagation());
-btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, commentId: "", author: c ? c.author : "익명", author_key: c ? (c.author_key || "") : "" }); };
+btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, commentId: "", author: c ? c.author : T("deck.anon", "익명"), author_key: c ? (c.author_key || "") : "" }); };
 });
 stage.querySelectorAll("[data-skjump]").forEach(btn => { 
 btn.addEventListener("pointerdown", e => e.stopPropagation());
@@ -3037,7 +3042,7 @@ meta.streakPaid = Math.max(meta.streakPaid || 0, milestone);
 meta.coins += comboPay; meta.coinsEarned = (meta.coinsEarned || 0) + comboPay; meta.comboBonus = (meta.comboBonus || 0) + 1;
 }
 sv(LS_V, votes); sv(LS_M, meta); updateHeader();
-if (firstVote) celebrate("vote", "첫 투표 완료!", "배심원 데뷔 · 첫 도장을 찍었어요"); 
+if (firstVote) celebrate("vote", T("deck.celebVoteTitle", "첫 투표 완료!"), T("deck.celebVoteSub", "배심원 데뷔 · 첫 도장을 찍었어요")); 
 savedPulse(); 
 undoRing(); maybeWrapped100(); // r74.6: 되돌리기 2초 골드 링 · 100장 Wrapped
 
@@ -3203,7 +3208,7 @@ if (cx != null && (allClearPay || catClearPay)) goldBurst(cx, cy, true);
 else if (cx != null && (bonus || bonus10) && !comboBonus) goldBurst(cx, cy, false);
 sv(LS_V, votes); sv(LS_M, meta); updateHeader();
 const hbNew = hbOnVote(card, side); 
-if (firstVote) celebrate("vote", "첫 투표 완료!", "배심원 데뷔 · 첫 도장을 찍었어요"); 
+if (firstVote) celebrate("vote", T("deck.celebVoteTitle", "첫 투표 완료!"), T("deck.celebVoteSub", "배심원 데뷔 · 첫 도장을 찍었어요")); 
 savedPulse(); 
 maybeWrapped100(); // r74.6: 100장 Wrapped
 
@@ -3310,19 +3315,19 @@ const closeVs = !liveView && yesPct >= 47 && yesPct <= 53;
 const badge = document.getElementById("rpBadge");
 if (liveView) {
 badge.className = "rp-badge live";
-badge.innerHTML = ico("clock") + "진행 중 · 마감 후 최종 결과 공개";
+badge.innerHTML = ico("clock") + T("deck.finalAfterClose", "진행 중 · 마감 후 최종 결과 공개");
 } else {
 badge.className = "rp-badge " + (minority ? "minority" : (myPct >= 50 ? "win" : "rare"));
-badge.textContent = minority ? `소수파 ${myPct}%` : card.resolved ? (card.resolved === side ? "실제 결과 적중" : "아쉬운 빗나감") : (myPct >= 50 ? `다수파 적중 ${myPct}%` : `소신파 ${myPct}%`);
+badge.textContent = minority ? T("deck.minority", `소수파 ${myPct}%`, { pct: myPct }) : card.resolved ? (card.resolved === side ? T("deck.resolvedHit", "실제 결과 적중") : T("deck.resolvedMiss", "아쉬운 빗나감")) : (myPct >= 50 ? T("deck.majorityHitPct", `다수파 적중 ${myPct}%`, { pct: myPct }) : T("deck.conviction", `소신파 ${myPct}%`, { pct: myPct }));
 }
 const vsb = document.getElementById("rpVsBadge"); 
-if (vsb) { vsb.style.display = closeVs ? "inline-flex" : "none"; vsb.innerHTML = closeVs ? ico("zap") + "50:50 초박빙 VS" : ""; }
+if (vsb) { vsb.style.display = closeVs ? "inline-flex" : "none"; vsb.innerHTML = closeVs ? ico("zap") + T("deck.closeVs", "50:50 초박빙 VS") : ""; }
 document.getElementById("rpQ").textContent = card.q;
 const rpDl = document.getElementById("rpDemoLine"); 
 if (rpDl) {
 const dlMsg = card._server
-? (isClosedPost(card) ? "서버 집계 기준 · 24시간 마감된 질문의 최종 결과예요" : "서버 실시간 집계예요 · 24시간 마감 후 최종 결과가 공개돼요")
-: (Server.mode === "server" ? "예시 질문 샘플 · 참여 수·%는 실제 투표가 아닌 샘플이에요" : "로컬 임시 저장 모드 · 참여 수·%는 예시 값이에요");
+? (isClosedPost(card) ? T("deck.demoServerClosed", "서버 집계 기준 · 24시간 마감된 질문의 최종 결과예요") : T("deck.liveNote", "서버 실시간 집계예요 · 24시간 마감 후 최종 결과가 공개돼요"))
+: (Server.mode === "server" ? T("deck.demoSampleServer", "예시 질문 샘플 · 참여 수·%는 실제 투표가 아닌 샘플이에요") : T("deck.demoLocal", "로컬 임시 저장 모드 · 참여 수·%는 예시 값이에요"));
 rpDl.innerHTML = ico("bar-chart") + " " + dlMsg;
 }
 const nb = document.getElementById("rpNoBar"), yb = document.getElementById("rpYesBar");
@@ -3340,9 +3345,10 @@ const nlb = document.getElementById("rpNoLbl"), ylb = document.getElementById("r
 nlb.className = "no" + (side === "no" ? " mine" : "");
 ylb.className = "yes" + (side === "yes" ? " mine" : "");
 
-const noTxt = liveView ? `${card.noLbl || "NO"} ${noPct}%` : `${card.noLbl || "NO"} ${cnt.no.toLocaleString()}표`;
-const yesTxt = liveView ? `${card.yesLbl || "YES"} ${yesPct}%` : `${card.yesLbl || "YES"} ${cnt.yes.toLocaleString()}표`;
-nlb.innerHTML = (side === "no" ? `<span class="mypick-tag">내 픽</span>` : "") + esc(noTxt);ylb.innerHTML = (side === "yes" ? `<span class="mypick-tag">내 픽</span>` : "") + esc(yesTxt);nb.classList.toggle("mine", side === "no"); yb.classList.toggle("mine", side === "yes");const mc = document.getElementById("myChoice");if (mc) {const cLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");mc.className = "mychoice " + side;mc.innerHTML = ico(side === "yes" ? "check" : "x") + `<span>내 선택: ${esc(cLbl)}</span>`;void mc.offsetWidth;if (!reducedMotion()) mc.classList.add("slam");}
+const nLab = card.noLbl || "NO", yLab = card.yesLbl || "YES";
+const noTxt = liveView ? `${nLab} ${noPct}%` : T("deck.votesFmt", `${nLab} ${cnt.no.toLocaleString()}표`, { label: nLab, n: cnt.no.toLocaleString() });
+const yesTxt = liveView ? `${yLab} ${yesPct}%` : T("deck.votesFmt", `${yLab} ${cnt.yes.toLocaleString()}표`, { label: yLab, n: cnt.yes.toLocaleString() });
+nlb.innerHTML = (side === "no" ? `<span class="mypick-tag">${esc(T("deck.myPick", "내 픽"))}</span>` : "") + esc(noTxt);ylb.innerHTML = (side === "yes" ? `<span class="mypick-tag">${esc(T("deck.myPick", "내 픽"))}</span>` : "") + esc(yesTxt);nb.classList.toggle("mine", side === "no"); yb.classList.toggle("mine", side === "yes");const mc = document.getElementById("myChoice");if (mc) {const cLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");mc.className = "mychoice " + side;mc.innerHTML = ico(side === "yes" ? "check" : "x") + `<span>${esc(T("deck.myChoice", `내 선택: ${cLbl}`, { label: cLbl }))}</span>`;void mc.offsetWidth;if (!reducedMotion()) mc.classList.add("slam");}
 const sp = ageSplitOf(card, yesPct);
 const peerEl = document.getElementById("rpPeer"); 
 if (peerEl) {
@@ -3351,20 +3357,20 @@ if (liveView) { peerEl.style.display = "none"; peerEl.innerHTML = ""; }
 else if (myAge && sp[myAge] != null) {
 const pv = side === "yes" ? Math.round(Number(sp[myAge]) || 0) : 100 - Math.round(Number(sp[myAge]) || 0);
 const df = pv - myPct, lbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
-peerEl.innerHTML = `우리 또래는? <b>${esc(lbl)} ${pv}%</b> · ${df === 0 ? "전체와 같아요" : `전체보다 ${df > 0 ? "+" : ""}${df}%`}`;peerEl.style.display = "";} else { peerEl.textContent = "내 세대를 설정하면 또래 비교를 보여드려요"; peerEl.style.display = ""; }}
+peerEl.innerHTML = `${esc(T("deck.peerQ", "우리 또래는?"))} <b>${esc(lbl)} ${pv}%</b> · ${df === 0 ? esc(T("deck.peerSame", "전체와 같아요")) : esc(T("deck.peerDiff", `전체보다 ${df > 0 ? "+" : ""}${df}%`, { diff: (df > 0 ? "+" : "") + df }))}`;peerEl.style.display = "";} else { peerEl.textContent = T("deck.peerUnset", "내 세대를 설정하면 또래 비교를 보여드려요"); peerEl.style.display = ""; }}
 const oppEl = document.getElementById("rpOppBest"); 
 if (oppEl) {
 const opp = side === "yes" ? "no" : "yes";
 const oppCms = liveView ? [] : getComments(card).filter(m => !m._ph && m.side === opp).sort((a, b) => ((Number(b.likes) || 0) - (Number(a.likes) || 0)) || (String(b.t || "").length - String(a.t || "").length));
 if (oppCms.length) {
-oppEl.innerHTML = `<span class="ob-lbl">반대편 베스트 · ${esc(opp === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO"))}</span><span class="ob-q">“${esc(oppCms[0].t)}”</span>`;
+oppEl.innerHTML = `<span class="ob-lbl">${esc(T("deck.oppBest", `반대편 베스트 · ${opp === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO")}`, { label: opp === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO") }))}</span><span class="ob-q">“${esc(oppCms[0].t)}”</span>`;
 oppEl.style.display = "";
 } else { oppEl.style.display = "none"; oppEl.innerHTML = ""; }
 }
 document.getElementById("rpSplit").innerHTML = liveView
-? `<div class="split-title"><span>${ico("users")}나이대별 갈림표</span><span>마감 후 공개</span></div><div class="live-lock">${ico("lock")}24시간이 지나면 최종 결과와 나이대별 갈림표가 공개돼요 · <span data-ttl-id="${esc(card.id)}">남은 시간 ${remainText(card)}</span></div>`
-: `<div class="split-title"><span>${ico("users")}나이대별 갈림표 (YES %)</span><span>내 나이: ${meta.myAge}</span></div>` +
-Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--cobalt-deep);font-weight:900;" : ""}">${k}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--cobalt-deep)" : "var(--yes-ink)"};">${v}%</span></div>`).join("");const shareBtnEl = document.getElementById("rpShareImgBtn");if (shareBtnEl) shareBtnEl.style.display = liveView ? "none" : "";const cb = document.getElementById("rpComboBadge");if (cb) {cb.style.display = comboPay ? "inline-block" : "none";cb.className = "rp-badge combobonus" + (comboTier === "legend" ? " legend" : (comboTier === "gem" ? " gem" : ""));cb.textContent = comboTier === "legend" ? `전설 콤보 +${comboPay} 코인` : (comboTier === "gem" ? `젬 콤보 +${comboPay} 코인` : `콤보 보너스 +${comboPay} 코인`);void cb.offsetWidth;if (comboPay) cb.classList.add("pop");}
+? `<div class="split-title"><span>${ico("users")}${esc(T("deck.splitTitleShort", "나이대별 갈림표"))}</span><span>${esc(T("deck.revealLater", "마감 후 공개"))}</span></div><div class="live-lock">${ico("lock")}${esc(T("deck.liveLock", "24시간이 지나면 최종 결과와 나이대별 갈림표가 공개돼요"))} · <span data-ttl-id="${esc(card.id)}">${esc(leftTxt(card))}</span></div>`
+: `<div class="split-title"><span>${ico("users")}${esc(T("deck.splitTitle", "나이대별 갈림표 (YES %)"))}</span><span>${esc(T("deck.myAge", `내 나이: ${meta.myAge}`, { age: ageLabelT(meta.myAge) }))}</span></div>` +
+Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--cobalt-deep);font-weight:900;" : ""}">${esc(ageLabelT(k))}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--cobalt-deep)" : "var(--yes-ink)"};">${v}%</span></div>`).join("");const shareBtnEl = document.getElementById("rpShareImgBtn");if (shareBtnEl) shareBtnEl.style.display = liveView ? "none" : "";const cb = document.getElementById("rpComboBadge");if (cb) {cb.style.display = comboPay ? "inline-block" : "none";cb.className = "rp-badge combobonus" + (comboTier === "legend" ? " legend" : (comboTier === "gem" ? " gem" : ""));cb.textContent = comboTier === "legend" ? T("deck.comboLegendPay", `전설 콤보 +${comboPay} 코인`, { n: comboPay }) : (comboTier === "gem" ? T("deck.comboGemPay", `젬 콤보 +${comboPay} 코인`, { n: comboPay }) : T("deck.comboBonusPay", `콤보 보너스 +${comboPay} 코인`, { n: comboPay }));void cb.offsetWidth;if (comboPay) cb.classList.add("pop");}
 const nbb = document.getElementById("rpNewBestBadge"); 
 if (nbb) {
 nbb.style.display = newBest ? "inline-flex" : "none";
@@ -3376,7 +3382,7 @@ if (db) {
 const showDaily = bonus || bonus10; 
 db.style.display = showDaily ? "inline-block" : "none";
 db.className = "rp-badge dailywon" + (bonus10 ? " daily10" : "");
-db.textContent = bonus10 ? "오늘 미션 올클리어 +3코인" : "오늘의 5문제 완주 +5코인";
+db.textContent = bonus10 ? T("deck.badgeMission", "오늘 미션 올클리어 +3코인") : T("deck.badgeDaily5", "오늘의 5문제 완주 +5코인");
 db.classList.remove("pop");
 if (showDaily) { void db.offsetWidth; db.classList.add("pop"); }
 }
@@ -3392,9 +3398,9 @@ cbz.style.display = catClearPay ? "inline-block" : "none";
 cbz.classList.remove("pop");
 if (catClearPay) { void cbz.offsetWidth; cbz.classList.add("pop"); }
 }
-document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? "완주 결과 보기" : "다음 질문 →";
+document.getElementById("rpNextBtn").textContent = getQueue().length === 0 ? T("deck.viewResults", "완주 결과 보기") : T("deck.next", "다음 질문 →");
 const hint = document.getElementById("rpSwipeHint");
-if (hint) hint.textContent = getQueue().length === 0 ? "← → 스와이프로 완주 결과 보기" : "← → 스와이프로 다음 질문";
+if (hint) hint.textContent = getQueue().length === 0 ? T("deck.swipeHintDone", "← → 스와이프로 완주 결과 보기") : T("deck.swipeHint", "← → 스와이프로 다음 질문");
 resultShownAt = Date.now(); 
 const rpBox = document.getElementById("resultPop");
 
@@ -3403,7 +3409,7 @@ rpBox.className = rpBox.className.split(/\s+/).filter(cl => cl && cl.indexOf("sk
 if (rpSkin !== "default") rpBox.classList.add(`skin-${skinClassId(rpSkin)}`);
 rpBox.classList.toggle("rp-minority", minority); 
 rpBox.classList.toggle("rp-close-vs", closeVs); 
-const spInfo = sponsorInfo(card), spOn = !!(spInfo && !spInfo.ended); rpBox.classList.toggle("sp-brand", spOn); const rpSpSeal = document.getElementById("rpSpSeal"); if (rpSpSeal) { rpSpSeal.hidden = !spOn; rpSpSeal.textContent = spOn ? ((spInfo.name || "").slice(0, 2) || "[협찬]") : ""; } 
+const spInfo = sponsorInfo(card), spOn = !!(spInfo && !spInfo.ended); rpBox.classList.toggle("sp-brand", spOn); const rpSpSeal = document.getElementById("rpSpSeal"); if (rpSpSeal) { rpSpSeal.hidden = !spOn; rpSpSeal.textContent = spOn ? ((spInfo.name || "").slice(0, 2) || T("deck.sponsoredTag", "[협찬]")) : ""; } 
 const m3b = document.getElementById("rpMini3Badge"); if (m3b) { m3b.style.display = m3JustPaid ? "inline-block" : "none"; m3JustPaid = false; }
 rpBox.dataset.skin = rpSkin;
 drawResultSeal();
@@ -5441,7 +5447,7 @@ userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.
 _cardsCache = null;
 sv(LS_P, userPosts); document.getElementById("pText").value = ""; document.getElementById("pSub").value = ""; document.getElementById("pBoost").checked = false; resetPostImage(); postHint(""); postMetaUpdate(); // r74.6: 제출 후 힌트·카운터 초기화
 postModal.classList.remove("on"); updateHeader(); enterRoom(age, "전체"); toast(T("toast.posted", "질문을 올렸어요"));
-if (firstPost) { sv(LS_M, meta); celebrate("post", "첫 질문 올리기 성공!", "질문 메이커 · 친구들의 답을 기다려요"); } 
+if (firstPost) { sv(LS_M, meta); celebrate("post", T("deck.celebPostTitle", "첫 질문 올리기 성공!"), T("deck.celebPostSub", "질문 메이커 · 친구들의 답을 기다려요")); } 
 }
 document.getElementById("btnSubmitPost").onclick = trySubmitPost;
 
@@ -5471,7 +5477,7 @@ if (!requireConsent(trySendComment)) return;
 if (c._server && Server.mode === "server") { serverSendComment(c, txt); return; } 
 if (!userCms[cmTargetId]) userCms[cmTargetId] = [];
 userCms[cmTargetId].unshift({ id: "c_" + Date.now().toString(36), a: nickname, title: meta.myTitle, side: votes[cmTargetId] || null, t: txt });
-const firstCm = !meta.cbComment; if (firstCm) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", "첫 댓글 등록!", "첫 한 줄 생각을 남겼어요"); } 
+const firstCm = !meta.cbComment; if (firstCm) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", T("deck.celebCommentTitle", "첫 댓글 등록!"), T("deck.celebCommentSub", "첫 한 줄 생각을 남겼어요")); } 
 sv(LS_C, userCms); inp.value = ""; renderCmList(c); toast(T("toast.commentPosted", "댓글을 등록했어요"));
 }
 document.getElementById("btnSendCm").onclick = trySendComment;
@@ -6359,7 +6365,7 @@ document.getElementById("pText").value = ""; document.getElementById("pSub").val
 document.getElementById("pBoost").checked = false; resetPostImage();
 postModal.classList.remove("on");
 updateHeader(); refreshViews();
-if (!meta.cbPost) { meta.cbPost = true; sv(LS_M, meta); celebrate("post", "첫 질문 올리기 성공!", "질문 메이커 · 친구들의 답을 기다려요"); } 
+if (!meta.cbPost) { meta.cbPost = true; sv(LS_M, meta); celebrate("post", T("deck.celebPostTitle", "첫 질문 올리기 성공!"), T("deck.celebPostSub", "질문 메이커 · 친구들의 답을 기다려요")); } 
 if (card) enterRoom(card.age === "전체" ? "전체" : card.age, "전체");
 toast(T("toast.postDone", "질문 올리기 완료!"));
 } catch (e) { Server.toastError(e); }
@@ -6375,7 +6381,7 @@ c.comment_count = (c.comment_count || 0) + 1; _cardsCache = null;
 }
 document.getElementById("cmInput").value = "";
 renderCmList(c);
-if (!meta.cbComment) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", "첫 댓글 등록!", "첫 한 줄 생각을 남겼어요"); } 
+if (!meta.cbComment) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", T("deck.celebCommentTitle", "첫 댓글 등록!"), T("deck.celebCommentSub", "첫 한 줄 생각을 남겼어요")); } 
 toast(T("toast.commentPosted", "댓글을 등록했어요"));
 } catch (e) { Server.toastError(e); }
 }
@@ -7483,7 +7489,7 @@ setInterval(() => {
 document.querySelectorAll("[data-ttl-id]").forEach(el => {
 const p = userPosts.find(x => x.id === el.dataset.ttlId);
 if (!p) return;
-el.textContent = isClosedPost(p) ? "마감됨" : "남은 시간 " + remainText(p);
+el.textContent = isClosedPost(p) ? T("deck.ownClosed", "마감됨") : T("deck.timeLeft", "남은 시간 " + remainText(p), { t: remainText(p) });
 });
 const sig = userPosts.filter(isClosedPost).map(p => p.id).join(",");
 if (sig !== lastClosedSig) {
@@ -7534,6 +7540,10 @@ document.querySelectorAll("[data-i18n-aria]").forEach(el => {
 if (el.dataset.koAria === undefined) el.dataset.koAria = el.getAttribute("aria-label") || "";
 el.setAttribute("aria-label", lang === "ko" ? el.dataset.koAria : T(el.dataset.i18nAria, el.dataset.koAria));
 });
+document.querySelectorAll("[data-i18n-title]").forEach(el => {
+if (el.dataset.koTitle === undefined) el.dataset.koTitle = el.getAttribute("title") || "";
+el.setAttribute("title", lang === "ko" ? el.dataset.koTitle : T(el.dataset.i18nTitle, el.dataset.koTitle));
+});
 }
 const LANG_TOAST = { ko: "언어 설정을 바꿨어요", en: "Language updated", ja: "言語を変更しました" };
 function setLang(v) {
@@ -7550,6 +7560,14 @@ const roomNameT = r => T("room." + (ROOM_I18N_KEY[r.id] || "all") + ".name", r.n
 const roomDescT = r => T("room." + (ROOM_I18N_KEY[r.id] || "all") + ".desc", r.desc);
 const topicNameT = c => T("topic." + (CAT_I18N_KEY[c] || "spend") + ".name", catLabel(c));
 const topicDescT = (c, d) => T("topic." + (CAT_I18N_KEY[c] || "spend") + ".desc", d);
+const AGE_I18N_KEY = { "10대": "10", "20대": "20", "30대": "30", "40대+": "40" };
+const CAT_SHORT_KEY = { "전체": "all", "소비": "spend", "카톡/연애": "love", "직장": "work", "인간관계": "people", "일상": "daily", "밸런스": "balance" };
+const ageLabelT = a => { if (!a) return T("age.all", "전연령"); if (AGE_I18N_KEY[a]) return T("age." + AGE_I18N_KEY[a], a); if (a === "밸런스") return T("cat.balance", "밸런스"); return a; };
+const catLabelT = c => { const k = CAT_SHORT_KEY[c]; return k ? T("cat." + k, catLabel(c)) : catLabel(c); };
+const numBold = (tpl, num) => { const s = esc(String(num)); return esc(tpl).replace(s, `<b>${s}</b>`); };
+const joinedHTML = n => { const s = Number(n || 0).toLocaleString(); return lang === "ko" ? `참여 <b>${s}명</b>` : esc(T("deck.joined", `참여 ${s}명`, { n: s })); };
+const leftTxt = c => T("deck.timeLeft", `남은 시간 ${remainText(c)}`, { t: remainText(c) });
+const tspan = (text, needle, attrs) => { const t = esc(text), n = esc(needle); return t.replace(n, `<span ${attrs}>${n}</span>`); };
 
 
 const BALANCE_URLS = ["BALANCE_GAME_100.json", "https://sseuktik.2sellia.workers.dev/BALANCE_GAME_100.json"];

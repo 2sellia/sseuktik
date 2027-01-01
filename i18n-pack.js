@@ -1,5 +1,5 @@
 /*!
- * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.1.0
+ * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.2.0
  * ================================================================
  * index.html 보다 먼저 동기 로드하는 클래식 스크립트(외부 요청 0 · 외부 의존 0).
  * 브라우저에서는 window.SSEUK_I18N, Node 에서는 module.exports 로 노출된다.
@@ -30,7 +30,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.2.0";
   var DEFAULT_LANG = "ko";
   var LANGS = ["ko", "en", "ja"];
   var LANG_NAMES = { ko: "한국어", en: "English", ja: "日本語" };
@@ -502,6 +502,103 @@
     "toast.headGem": { ko: "{combo}연속 · 젬", en: "{combo}-streak · Gem", ja: "{combo}連続・ジェム" },
     "toast.headEmperor": { ko: "{combo}연속 · 콤보 황제", en: "{combo}-streak · Combo Emperor", ja: "{combo}連続・コンボ皇帝" },
     "toast.headCombo": { ko: "{combo}연속 콤보", en: "{combo}-streak combo", ja: "{combo}連続コンボ" },
+    /* ── 30) r77.2 덱·결과·완주 보조 라벨 + 나이대·주제 런타임 라벨 (apply_r772_i18n.py) ── */
+    "age.all": { ko: "전연령", en: "All ages", ja: "全年齢" },
+    "age.10": { ko: "10대", en: "Teens", ja: "10代" },
+    "age.20": { ko: "20대", en: "20s", ja: "20代" },
+    "age.30": { ko: "30대", en: "30s", ja: "30代" },
+    "age.40": { ko: "40대+", en: "40s+", ja: "40代+" },
+    "cat.all": { ko: "전체", en: "All", ja: "すべて" },
+    "cat.spend": { ko: "소비", en: "Spending", ja: "消費" },
+    "cat.love": { ko: "연애", en: "Dating", ja: "恋愛" },
+    "cat.work": { ko: "직장", en: "Work", ja: "仕事" },
+    "cat.people": { ko: "인간관계", en: "Relationships", ja: "人間関係" },
+    "cat.daily": { ko: "일상", en: "Daily", ja: "日常" },
+    "cat.balance": { ko: "밸런스", en: "Balance", ja: "バランス" },
+    "toast.copyExtraReport": { ko: "제보 내용", en: "report details", ja: "報告内容" },
+    "deck.backList": { ko: "방 목록", en: "Rooms", ja: "一覧" },
+    "deck.roomTitleAll": { ko: "전체 핫방", en: "Trending", ja: "トレンド" },
+    "deck.catRoom": { ko: "{cat} 방", en: "{cat} room", ja: "{cat}の部屋" },
+    "deck.progHold": { ko: "보류 {n}장", en: "{n} on hold", ja: "保留{n}枚" },
+    "deck.progDone": { ko: "완주 ✓", en: "All done ✓", ja: "コンプリート ✓" },
+    "deck.holdClear": { ko: "보류함 {n} · 초기화", en: "On hold {n} · reset", ja: "保留{n}・リセット" },
+    "deck.passedBox": { ko: "패스함 ({n})", en: "Passed ({n})", ja: "パス済み（{n}）" },
+    "deck.holdClearTitle": { ko: "보류 초기화 — 패스 목록을 비우고 원래 순서로", en: "Clear holds — empty the pass list and restore the original order", ja: "保留をリセット — パスした札を空にして元の順に戻す" },
+    "deck.passBoxTitle": { ko: "패스한 카드 보류함", en: "Cards you passed (on hold)", ja: "パスしたカードの保留箱" },
+    "deck.holdNextTitle": { ko: "다음 보류 질문 · {q}", en: "Next held question · {q}", ja: "次の保留質問・{q}" },
+    "deck.holdBarAria": { ko: "보류 {n}장 · 다음 질문 {q} · 바로 투표 · 전체 복귀", en: "{n} on hold · next: {q} · vote now · restore all", ja: "保留{n}枚・次の質問 {q}・今すぐ投票・全復元" },
+    "deck.holdBarAriaEmpty": { ko: "보류함", en: "Held cards", ja: "保留箱" },
+    "deck.holdJump": { ko: "바로 투표", en: "Vote now", ja: "今すぐ投票" },
+    "deck.holdJumpTitle": { ko: "다음 보류 질문을 스택 맨 위로 불러와 바로 투표", en: "Bring the next held question to the top and vote right away", ja: "次の保留質問を一番上に呼び出してすぐ投票" },
+    "deck.holdJumpAria": { ko: "다음 보류 질문 바로 투표", en: "Vote on the next held question", ja: "次の保留質問にすぐ投票" },
+    "deck.holdRestore": { ko: "전체 복귀", en: "Restore all", ja: "全復元" },
+    "deck.holdRestoreTitle": { ko: "보류를 풀고 원래 카드 순서로 복귀", en: "Release holds and return to the original card order", ja: "保留を解いて元のカード順に戻す" },
+    "deck.holdRestoreAria": { ko: "보류 해제 · 전체 순서 복귀", en: "Release holds · restore full order", ja: "保留解除・全順序に復元" },
+    "deck.anon": { ko: "익명", en: "Anonymous", ja: "匿名" },
+    "deck.reportHide": { ko: "신고·숨기기", en: "Report · Hide", ja: "通報・非表示" },
+    "deck.photoAlt": { ko: "첨부 사진", en: "Attached photo", ja: "添付写真" },
+    "deck.joined": { ko: "참여 {n}명", en: "{n} voted", ja: "{n}人が参加" },
+    "deck.sample": { ko: "예시", en: "Sample", ja: "例" },
+    "deck.closedTag": { ko: "마감", en: "Closed", ja: "締切" },
+    "deck.joinedLive": { ko: "참여 진행 중 · 마감 후 공개", en: "Voting in progress · revealed after 24h", ja: "投票受付中・締切後に公開" },
+    "deck.swipeUpPass": { ko: "위로 쓱 = 패스", en: "Swipe up to skip", ja: "上スワイプでパス" },
+    "deck.ownClosed": { ko: "마감됨", en: "Closed", ja: "受付終了" },
+    "deck.ownLive": { ko: "진행 중 · {time}", en: "Live · {time}", ja: "受付中・{time}" },
+    "deck.timeLeft": { ko: "남은 시간 {t}", en: "{t} left", ja: "残り{t}" },
+    "deck.remainUnder1": { ko: "1분 미만", en: "Under 1 min", ja: "1分未満" },
+    "deck.remainHM": { ko: "{h}시간 {m}분", en: "{h}h {m}m", ja: "{h}時間{m}分" },
+    "deck.remainM": { ko: "{m}분", en: "{m} min", ja: "{m}分" },
+    "deck.comboN": { ko: "{n}연속", en: "{n}-streak", ja: "{n}連続" },
+    "deck.coinPlus": { ko: "+{n} 코인", en: "+{n} coins", ja: "+{n}コイン" },
+    "deck.finalAfterClose": { ko: "진행 중 · 마감 후 최종 결과 공개", en: "In progress · final result after 24h", ja: "受付中・締切後に最終結果を公開" },
+    "deck.minority": { ko: "소수파 {pct}%", en: "Minority {pct}%", ja: "少数派 {pct}%" },
+    "deck.resolvedHit": { ko: "실제 결과 적중", en: "Called it right", ja: "結果的中" },
+    "deck.resolvedMiss": { ko: "아쉬운 빗나감", en: "Missed this one", ja: "あと一歩で外れ" },
+    "deck.majorityHitPct": { ko: "다수파 적중 {pct}%", en: "Nailed the majority {pct}%", ja: "多数派と同じ！ {pct}%" },
+    "deck.conviction": { ko: "소신파 {pct}%", en: "Stuck to your pick {pct}%", ja: "信念派 {pct}%" },
+    "deck.closeVs": { ko: "50:50 초박빙 VS", en: "50:50 nail-biter", ja: "50:50の大接戦" },
+    "deck.demoServerClosed": { ko: "서버 집계 기준 · 24시간 마감된 질문의 최종 결과예요", en: "Server tally · final result of a question closed after 24h", ja: "サーバー集計・24時間で締め切った質問の最終結果です" },
+    "deck.demoSampleServer": { ko: "예시 질문 샘플 · 참여 수·%는 실제 투표가 아닌 샘플이에요", en: "Sample question · votes and % are demo values, not real votes", ja: "サンプル質問・参加数と％は実際の投票ではないサンプルです" },
+    "deck.demoLocal": { ko: "로컬 임시 저장 모드 · 참여 수·%는 예시 값이에요", en: "Local-only mode · votes and % are sample values", ja: "ローカル保存モード・参加数と％はサンプル値です" },
+    "deck.votesFmt": { ko: "{label} {n}표", en: "{label} {n} votes", ja: "{label} {n}票" },
+    "deck.myPick": { ko: "내 픽", en: "My pick", ja: "自分の答え" },
+    "deck.myChoice": { ko: "내 선택: {label}", en: "My pick: {label}", ja: "私の答え：{label}" },
+    "deck.peerQ": { ko: "우리 또래는?", en: "People your age?", ja: "同年代は？" },
+    "deck.peerSame": { ko: "전체와 같아요", en: "Same as overall", ja: "全体と同じ" },
+    "deck.peerDiff": { ko: "전체보다 {diff}%", en: "{diff}% vs overall", ja: "全体より{diff}%" },
+    "deck.peerUnset": { ko: "내 세대를 설정하면 또래 비교를 보여드려요", en: "Set your age group to see how your peers voted", ja: "年代を設定すると同年代との比較が見られます" },
+    "deck.oppBest": { ko: "반대편 베스트 · {label}", en: "Best of the other side · {label}", ja: "反対側のベスト・{label}" },
+    "deck.splitTitle": { ko: "나이대별 갈림표 (YES %)", en: "Split by age (YES %)", ja: "年代別の割合（YES %）" },
+    "deck.splitTitleShort": { ko: "나이대별 갈림표", en: "Split by age", ja: "年代別の割合" },
+    "deck.revealLater": { ko: "마감 후 공개", en: "Revealed after 24h", ja: "締切後に公開" },
+    "deck.myAge": { ko: "내 나이: {age}", en: "My age: {age}", ja: "私の年代：{age}" },
+    "deck.liveLock": { ko: "24시간이 지나면 최종 결과와 나이대별 갈림표가 공개돼요", en: "Final results and the age breakdown open after 24 hours", ja: "24時間後に最終結果と年代別の割合が公開されます" },
+    "deck.comboLegendPay": { ko: "전설 콤보 +{n} 코인", en: "Legend combo +{n} coins", ja: "伝説コンボ +{n}コイン" },
+    "deck.comboGemPay": { ko: "젬 콤보 +{n} 코인", en: "Gem combo +{n} coins", ja: "ジェムコンボ +{n}コイン" },
+    "deck.comboBonusPay": { ko: "콤보 보너스 +{n} 코인", en: "Combo bonus +{n} coins", ja: "コンボボーナス +{n}コイン" },
+    "deck.badgeMission": { ko: "오늘 미션 올클리어 +3코인", en: "All daily missions cleared +3 coins", ja: "今日のミッション全クリア +3コイン" },
+    "deck.badgeDaily5": { ko: "오늘의 5문제 완주 +5코인", en: "Today's 5 questions done +5 coins", ja: "今日の5問クリア +5コイン" },
+    "deck.badgeAllClear": { ko: "4방 올클리어 +5코인", en: "All 4 rooms cleared +5 coins", ja: "4部屋コンプ +5コイン" },
+    "deck.badgeCatClear": { ko: "전 주제 마스터 +5코인", en: "All topics mastered +5 coins", ja: "全トピック制覇 +5コイン" },
+    "deck.badgeMini3": { ko: "오늘 3장만! +5코인", en: "Just 3 today! +5 coins", ja: "今日は3枚だけ！+5コイン" },
+    "deck.viewResults": { ko: "완주 결과 보기", en: "See room results", ja: "クリア結果を見る" },
+    "deck.swipeHintDone": { ko: "← → 스와이프로 완주 결과 보기", en: "Swipe ← → to see room results", ja: "← → スワイプでクリア結果を見る" },
+    "deck.sponsoredTag": { ko: "[협찬]", en: "[Ad]", ja: "[PR]" },
+    "deck.helpTitle": { ko: "키보드 단축키 (?)", en: "Keyboard shortcuts (?)", ja: "キーボードショートカット (?)" },
+    "deck.filterToggle": { ko: "카테고리 열기/닫기", en: "Open/close categories", ja: "カテゴリを開く/閉じる" },
+    "deck.progressAria": { ko: "방 진행률", en: "Room progress", ja: "部屋の進捗" },
+    "deck.sealPreviewAria": { ko: "장착 도장 미리보기", en: "Preview of your equipped stamp", ja: "装着スタンプのプレビュー" },
+    "deck.undoTitle": { ko: "되돌리기 (Z)", en: "Undo (Z)", ja: "元に戻す (Z)" },
+    "deck.passTitle": { ko: "패스 — 이 카드를 맨 뒤로 (↑)", en: "Pass — move this card to the back (↑)", ja: "パス — このカードを最後尾へ (↑)" },
+    "deck.passAria": { ko: "이 카드 패스하고 맨 뒤로", en: "Pass this card to the back", ja: "このカードをパスして最後尾へ" },
+    "deck.commentOpen": { ko: "댓글 열기", en: "Open comments", ja: "コメントを開く" },
+    "deck.celebVoteTitle": { ko: "첫 투표 완료!", en: "First vote in!", ja: "初投票クリア！" },
+    "deck.celebVoteSub": { ko: "배심원 데뷔 · 첫 도장을 찍었어요", en: "Jury debut · you stamped your first pick", ja: "陪審員デビュー・初スタンプを押しました" },
+    "deck.celebPostTitle": { ko: "첫 질문 올리기 성공!", en: "First question posted!", ja: "初めての質問を投稿！" },
+    "deck.celebPostSub": { ko: "질문 메이커 · 친구들의 답을 기다려요", en: "Question maker · waiting for friends to answer", ja: "質問メーカー・友達の答えを待ってみよう" },
+    "deck.celebCommentTitle": { ko: "첫 댓글 등록!", en: "First comment posted!", ja: "初コメント投稿！" },
+    "deck.celebCommentSub": { ko: "첫 한 줄 생각을 남겼어요", en: "You left your first one-liner", ja: "初めてのひとこと感想を残しました" },
+
   };
 
   /* ──────────────────────────────────────────────────────────
@@ -511,7 +608,8 @@
     "nav", "room", "topic", "deck", "lobby", "post", "toast", "onboarding",
     "help", "shop", "collection", "settings", "bgm", "terms", "backup",
     "offline", "error", "match", "clear", "comment", "report", "notify",
-    "share", "friend", "more", "final", "combo", "closed", "feed"
+    "share", "friend", "more", "final", "combo", "closed", "feed",
+    "age", "cat"
   ];
 
   var KEY_LIST = Object.keys(MESSAGES);
