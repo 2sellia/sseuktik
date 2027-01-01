@@ -1,5 +1,5 @@
 /*!
- * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.3.0
+ * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.4.0
  * ================================================================
  * index.html 보다 먼저 동기 로드하는 클래식 스크립트(외부 요청 0 · 외부 의존 0).
  * 브라우저에서는 window.SSEUK_I18N, Node 에서는 module.exports 로 노출된다.
@@ -30,7 +30,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var VERSION = "1.3.0";
+  var VERSION = "1.4.0";
   var DEFAULT_LANG = "ko";
   var LANGS = ["ko", "en", "ja"];
   var LANG_NAMES = { ko: "한국어", en: "English", ja: "日本語" };
@@ -262,6 +262,10 @@
     "settings.copyCode": { ko: "백업 코드 복사", en: "Copy backup code", ja: "バックアップをコピー" },
     "settings.restoreCode": { ko: "코드로 복원", en: "Restore from code", ja: "コードで復元" },
     "settings.policy": { ko: "약관 · 정책", en: "Terms and policies", ja: "規約・ポリシー" },
+    "settings.theme": { ko: "화면 테마", en: "Screen theme", ja: "画面テーマ" },
+    "settings.themeDark": { ko: "다크", en: "Dark", ja: "ダーク" },
+    "settings.themeLight": { ko: "라이트", en: "Light", ja: "ライト" },
+    "settings.themeNote": { ko: "밝은 화이트 화면 · 탭하면 바로 바뀌고 이 기기에 저장돼요", en: "Bright white screen · switches instantly and stays on this device", ja: "明るいホワイト画面・タップですぐ切り替わり、この端末に保存されます" },
     "bgm.volume": { ko: "BGM 볼륨", en: "BGM volume", ja: "BGM音量" },
     "bgm.sfxToggle": { ko: "효과음 켜기/끄기", en: "Turn sound effects on or off", ja: "効果音のオン・オフ" },
     "bgm.prev": { ko: "이전 곡", en: "Previous track", ja: "前の曲" },
