@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko" data-wide>
 <head>
+<!-- r77.1 applied (apply_r771.py): toast i18n 181 + global-packs loader + seukgwin UI -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
@@ -178,6 +179,8 @@
 <link rel="stylesheet" href="cute-items.css?v=r7616" /><!-- r76.16: 큐트 11종 하단 동물 잘림·가림 핫픽스 -->
 <link rel="stylesheet" href="global-items.css?v=r770" /><!-- r77.0 글로벌 클린 에디션: 카드 스킨 CSS(클린 안전본만) -->
 <link rel="stylesheet" href="cute-effects.css" /><!-- r76.15: 큐트 캐릭터 이펙트(정적 CSS · backdrop-filter/feTurbulence 0) -->
+<link rel="stylesheet" href="seukgwin-ui.css" />
+<script src="seukgwin-ui.js" defer></script>
 </head>
 <body>
 <div class="glow-bg"></div>
@@ -717,6 +720,8 @@
 <script src="ux-packs.js"></script><!-- r74.6: 1초 예시 칩·지금 기분 #칩·오늘의 논쟁·시즌 배너·궁합 멘트·100장 Wrapped -->
 <script src="quality-helpers.js"></script><!-- r74.6: 질문 정리·찰진 라벨·공유 문구·버그 제보·주간 리포트 -->
 <script src="i18n-pack.js"></script>
+<script src="global-packs-data.js"></script><!-- r77.1: JP 100 + EN 100 원문 팩 데이터 -->
+<script src="global-packs-loader.js"></script><!-- r77.1: 언어별 글로벌 팩 로더(window.SSEUK_GLOBAL_PACKS) -->
 <script src="viral-kit.js"></script><script>
 /* r75: 미니앱 80파일 상한으로 상대 스크립트가 빠졌을 때만 workers.dev 절대 URL 로 동기 보충 */
 (function () {
@@ -1042,6 +1047,7 @@ const SEED_FALLBACK = [
 { id: "s5", cat: "일상", age: "10대", icon: "🍗", author: "시험기간야식", title: "열혈 답변왕", ago: "15분 전", q: "밤 11시 반에 치킨 시켜 먹는 거, 오늘 하루쯤 괜찮다?", sub: "오늘 진짜 힘든 하루였음. 내일 등교/출근 7시.", noLbl: "자라", yesLbl: "시켜", yes: 814, no: 203, resolved: "yes", split: { "10대": 92, "20대": 85, "30대": 72, "40대+": 54 }, comments: [{ a: "익명_일산", title: "촉 신내림", side: "yes", t: "힘든 날 치킨은 치료제입니다." }] },
 ];
 let SEED_CARDS = SEED_FALLBACK.slice();
+let SEED_BASE = null; // r77.1: 마지막으로 받은 한국어 시드 원본(언어 전환 시 재병합)
 
 
 const LS_V = "sseuk3_votes", LS_P = "sseuk3_posts", LS_C = "sseuk3_cms", LS_M = "sseuk3_meta", LS_H = "sseuk3_hidden", LS_S = "sseuk3_shop";
@@ -1186,12 +1192,12 @@ return res;
 function missionStreakSuffix() { 
 const n = meta.missionStreak || 0;
 if (n < 2) return "";
-let suf = ` · 연속 ${n}일 올클리어`;
+let suf = T("toast.suffixStreak", ` · 연속 ${n}일 올클리어`, { n: n });
 const m = lastMissionMilestone;
 if (m && m.streak === n) {
-if (m.bonusCoins > 0) suf += ` · 보너스 +${m.bonusCoins} 코인`;
-if (m.titleUnlocked) suf += " · [끈기왕] 칭호 해금";
-if (m.legendUnlocked) suf += " · [전설의 꾸준함] 칭호 해금";
+if (m.bonusCoins > 0) suf += T("toast.suffixStreakBonus", ` · 보너스 +${m.bonusCoins} 코인`, { coins: m.bonusCoins });
+if (m.titleUnlocked) suf += T("toast.suffixGrit", " · [끈기왕] 칭호 해금");
+if (m.legendUnlocked) suf += T("toast.suffixConsistency", " · [전설의 꾸준함] 칭호 해금");
 }
 return suf;
 }
@@ -2136,7 +2142,8 @@ window.addEventListener("error", e => { try { lastErrText = String((e && (e.mess
 const fmtVotes = n => EXT ? EXT.formatVoteCount(n) : String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); // r74.6: 1.2천/1.2만
 const fmtCoins = n => EXT ? EXT.formatCoins(n) : String(Math.max(0, Math.floor(Number(n) || 0))); // r74.6: 1,000 콤마
 function copyText(txt) { try { const ta = document.createElement("textarea"); ta.value = String(txt == null ? "" : txt); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); return true; } catch (_) { return false; } }
-function copyDone(extra) { toast("복사 완료!" + (extra ? " · " + extra : "")); } // r74.6: 복사 완료! 1.5초 상단 필
+const COPY_EXTRA_KEY = { "친구에게 붙여넣어 보내 보세요": "toast.copyExtraPaste", "친구에게 보내 보세요": "toast.copyExtraSend", "백업 코드 · 메모장에 저장해 두세요": "toast.copyExtraBackup", "결산 문구": "toast.copyExtraWrap", "임베드 코드": "toast.copyExtraEmbed", "숏폼 대본": "toast.copyExtraShortScript" };
+function copyDone(extra) { const ex = extra ? (COPY_EXTRA_KEY[extra] ? T(COPY_EXTRA_KEY[extra], extra) : extra) : ""; toast(ex ? T("toast.copiedWith", "복사 완료! · " + ex, { what: ex }) : T("toast.copied", "복사 완료!")); } // r74.6: 복사 완료! 1.5초 상단 필
 
 // ---- r74.6 ②: 올리기 — 1초 예시 칩 · 32/90 카운터(80자+ 경고) · 주제 추천 · 찰진 라벨 · 금지어 1줄 힌트 ----
 const QH_CAT_TO_APP = { "소비": "소비", "연애": "카톡/연애", "직장": "직장", "음식": "일상", "인간관계": "인간관계", "일상": "일상" };
@@ -2152,7 +2159,7 @@ document.getElementById("pText").value = b.dataset.q;
 const py = document.getElementById("pYes"), pn = document.getElementById("pNo");
 if (py) py.value = b.dataset.yes; if (pn) pn.value = b.dataset.no;
 postMetaUpdate(); renderPostPreview(); postHint("");
-toast("예시 질문을 채웠어요 · 살짝 고쳐도 좋아요");
+toast(T("toast.exampleFilled", "예시 질문을 채웠어요 · 살짝 고쳐도 좋아요"));
 });
 }
 function postMetaUpdate() {
@@ -2169,8 +2176,8 @@ const bits = [];
 if (sg.category && sg.category !== "일상" && curCat !== appCat) bits.push(`<button type="button" class="psug psug-cat" data-sugcat="${esc(appCat)}">${ico("target")}주제 추천 · ${esc(catLabel(appCat))}</button>`);if (sg.generic && sg.suggestions && sg.suggestions.length) { const s0 = sg.suggestions[0]; bits.push(`<button type="button" class="psug psug-lbl" data-sugyes="${esc(s0.yes)}" data-sugno="${esc(s0.no)}">${ico("sparkles")}찰진 라벨 · ${esc(s0.yes)} / ${esc(s0.no)}</button>`); }
 if (!bits.length) { sugEl.hidden = true; sugEl.innerHTML = ""; return; }
 sugEl.hidden = false; sugEl.innerHTML = bits.join("");
-const cb = sugEl.querySelector(".psug-cat"); if (cb) cb.onclick = () => { const sel = document.getElementById("pCat"); if (sel) { sel.value = cb.dataset.sugcat; renderQuickChips(); postMetaUpdate(); } toast(`주제를 ${catLabel(cb.dataset.sugcat)}로 맞췄어요`); };
-const lb = sugEl.querySelector(".psug-lbl"); if (lb) lb.onclick = () => { const py2 = document.getElementById("pYes"), pn2 = document.getElementById("pNo"); if (py2) py2.value = lb.dataset.sugyes; if (pn2) pn2.value = lb.dataset.sugno; renderPostPreview(); postMetaUpdate(); toast("YES/NO 라벨을 찰지게 바꿨어요"); };
+const cb = sugEl.querySelector(".psug-cat"); if (cb) cb.onclick = () => { const sel = document.getElementById("pCat"); if (sel) { sel.value = cb.dataset.sugcat; renderQuickChips(); postMetaUpdate(); } toast(T("toast.topicMatched", `주제를 ${catLabel(cb.dataset.sugcat)}로 맞췄어요`, { cat: catLabel(cb.dataset.sugcat) })); };
+const lb = sugEl.querySelector(".psug-lbl"); if (lb) lb.onclick = () => { const py2 = document.getElementById("pYes"), pn2 = document.getElementById("pNo"); if (py2) py2.value = lb.dataset.sugyes; if (pn2) pn2.value = lb.dataset.sugno; renderPostPreview(); postMetaUpdate(); toast(T("toast.labelsChanged", "YES/NO 라벨을 찰지게 바꿨어요")); };
 }
 
 // ---- r74.6 ③: 투표 직후 되돌리기 2초 골드 링 · 100장 Wrapped ----
@@ -2205,7 +2212,7 @@ if (!el || !document.getElementById("view-hot").classList.contains("on")) return
 const fold = document.createElement("div"); fold.className = "fcard-fold"; fold.id = "fold-" + id; fold.dataset.fold = id;
 let left = 3;
 const paint = () => {
-fold.innerHTML = `<span class="ff-ic" aria-hidden="true">${ico("eye-off")}</span><span class="ff-tx">숨긴 질문이에요 · 되돌리기 ${left}초</span><button class="ff-undo" type="button">되돌리기</button>`;fold.querySelector(".ff-undo").onclick = () => { clearInterval(fold._iv); hiddenIds = hiddenIds.filter(x => x !== id); saveHidden(); refreshViews(); toast("숨기기를 되돌렸어요"); };};
+fold.innerHTML = `<span class="ff-ic" aria-hidden="true">${ico("eye-off")}</span><span class="ff-tx">숨긴 질문이에요 · 되돌리기 ${left}초</span><button class="ff-undo" type="button">되돌리기</button>`;fold.querySelector(".ff-undo").onclick = () => { clearInterval(fold._iv); hiddenIds = hiddenIds.filter(x => x !== id); saveHidden(); refreshViews(); toast(T("toast.hideUndone", "숨기기를 되돌렸어요")); };};
 el.replaceWith(fold); paint();
 fold._iv = setInterval(() => { left -= 1; if (left <= 0) { clearInterval(fold._iv); if (fold.isConnected) refreshViews(); return; } paint(); }, 1000);
 return true;
@@ -2236,20 +2243,20 @@ if (!EXT) return;
 const bd = EXT.getBundle(id); if (!bd) return;
 const owned = new Set([...(shop.skins || []), ...(shop.avatars || []), ...(shop.frames || []), ...(shop.stamps || [])]);
 const q = bd.bundlePrice(owned);
-if (q.complete) { toast("이미 전부 보유한 세트예요"); return; }
-if (Server.isOn()) { toast("서버 연결 중엔 세트 구매가 잠시 막혀 있어요 · 개별 구매를 이용해 주세요"); return; } 
-if ((Number(meta.coins) || 0) < q.price) { toast(`코인이 부족해요 · 필요 ${fmtCoins(q.price)} / 보유 ${fmtCoins(meta.coins)}`); return; }
+if (q.complete) { toast(T("toast.bundleAllOwned", "이미 전부 보유한 세트예요")); return; }
+if (Server.isOn()) { toast(T("toast.bundleServerLocked", "서버 연결 중엔 세트 구매가 잠시 막혀 있어요 · 개별 구매를 이용해 주세요")); return; } 
+if ((Number(meta.coins) || 0) < q.price) { toast(T("toast.coinShortNeedHave", `코인이 부족해요 · 필요 ${fmtCoins(q.price)} / 보유 ${fmtCoins(meta.coins)}`, { need: fmtCoins(q.price), have: fmtCoins(meta.coins) })); return; }
 meta.coins -= q.price;
 q.missingIds.forEach(mid => { const it = bd.items.find(x => x.id === mid); if (!it) return; const k = BUNDLE_KIND[it.kind]; if (!k || !Array.isArray(shop[k]) || shop[k].includes(mid)) return; shop[k].push(mid); shop[WALLET_SHOP_EQ[k]] = mid; });
 sv(LS_M, meta); saveShop(); updateHeader(); refreshShopEverywhere();
-toast(`세트 구매 완료 · ${q.missingIds.length}종 지급 · ${fmtCoins(q.price)}코인 사용`);
+toast(T("toast.bundleBought", `세트 구매 완료 · ${q.missingIds.length}종 지급 · ${fmtCoins(q.price)}코인 사용`, { count: q.missingIds.length, price: fmtCoins(q.price) }));
 }
 
 function renderLobby() {
 if (!meta.allClearClaimed && isAllClear()) {
 meta.allClearClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; sv(LS_M, meta); updateHeader();
 claimServerReward("daily_bonus", "allclear", 5); 
-setTimeout(() => toast("4방 올클리어 +5 코인 · [올라운더] 칭호 해금"), 80);
+setTimeout(() => toast(T("lobby.allClear", "4방 올클리어 +5 코인 · [올라운더] 칭호 해금")), 80);
 }
 const acSt = ageRoomStatus();
 const acDone = acSt.filter(r => r.cleared).length;
@@ -2261,7 +2268,7 @@ const catAll = catSt.length > 0 && catDone === catSt.length;
 if (!meta.allCatClaimed && catAll) {
 meta.allCatClaimed = true; meta.coins += 5; meta.coinsEarned = (meta.coinsEarned || 0) + 5; sv(LS_M, meta); updateHeader();
 claimServerReward("daily_bonus", "catclear", 5); 
-setTimeout(() => toast("전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금"), 80);
+setTimeout(() => toast(T("lobby.catClear", "전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금")), 80);
 }
 const catClaimed = !!meta.allCatClaimed;
 checkDailyReset(); 
@@ -2504,9 +2511,9 @@ passedOrder = []; holdMode = false;
 const keep = history.map((id, i) => ids.has(id) ? -1 : i).filter(i => i >= 0);
 history = keep.map(i => history[i]);
 combo = 0; bestCombo = 0; roomBestBonus = 0; roomBonusBest[roomKey()] = 0; meta.streak = 0; meta.streakPaid = 0; sv(LS_M, meta); 
-sv(LS_V, votes); hideResult(); renderDeck(); toast(`${roomLabel()} 카드 다시 채웠어요`);
+sv(LS_V, votes); hideResult(); renderDeck(); toast(T("toast.roomRefilled", `${roomLabel()} 카드 다시 채웠어요`, { room: roomLabel() }));
 };
-d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; roomBestBonus = 0; passedOrder = []; holdMode = false; for (const k in roomBonusBest) delete roomBonusBest[k]; meta.streak = 0; meta.streakPaid = 0; sv(LS_V, votes); sv(LS_M, meta); renderDeck(); renderLobby(); toast("카드 새로 채웠어요"); };
+d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; combo = 0; bestCombo = 0; roomBestBonus = 0; passedOrder = []; holdMode = false; for (const k in roomBonusBest) delete roomBonusBest[k]; meta.streak = 0; meta.streakPaid = 0; sv(LS_V, votes); sv(LS_M, meta); renderDeck(); renderLobby(); toast(T("toast.cardRefilled", "카드 새로 채웠어요")); };
 }
 
 let deckEnterPending = false; 
@@ -2589,15 +2596,15 @@ skinVidsSoon();
 
 function passCard(card) {
 if (!card || votes[card.id]) return;
-if (isClosedPost(card)) { toast("마감된 질문이에요 · 투표할 수 없어요"); return; }
+if (isClosedPost(card)) { toast(T("error.closedCard", "마감된 질문이에요 · 투표할 수 없어요")); return; }
 const q = getQueue();
-if (q.length <= 1) { toast("마지막 카드라 맨 뒤로 보낼 수 없어요"); return; }
+if (q.length <= 1) { toast(T("toast.lastCardBack", "마지막 카드라 맨 뒤로 보낼 수 없어요")); return; }
 const el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
 passedOrder = passedOrder.filter(id => id !== card.id);
 passedOrder.push(card.id);
 currentCardId = null;
 haptic(10); playTick();
-toast("패스 · 카드를 맨 뒤로 보냈어요");
+toast(T("toast.passedBack", "패스 · 카드를 맨 뒤로 보냈어요"));
 if (el && !reducedMotion()) {
 el.style.transition = "transform 0.2s ease, opacity 0.2s ease";
 el.style.transform = "translate3d(0, -46px, 0) scale(0.95) rotate(-2deg)";
@@ -2843,7 +2850,7 @@ if (n % 10 === 0) return "emperor";
 return "fire";
 }
 function streakHead(n) {
-return n >= 20 ? `${n}연속 · 전설` : n >= 15 ? `${n}연속 · 젬` : n >= 10 ? `${n}연속 · 콤보 황제` : `${n}연속 콤보`;
+return n >= 20 ? T("toast.headLegend", `${n}연속 · 전설`, { combo: n }) : n >= 15 ? T("toast.headGem", `${n}연속 · 젬`, { combo: n }) : n >= 10 ? T("toast.headEmperor", `${n}연속 · 콤보 황제`, { combo: n }) : T("toast.headCombo", `${n}연속 콤보`, { combo: n });
 }
 function streakChipTier(n) { 
 return n >= 20 ? "legend" : n >= 15 ? "gem" : n >= 10 ? "emperor" : n >= 5 ? "hot" : "fire";
@@ -2960,7 +2967,7 @@ feedProgPulseTimer = setTimeout(() => { const cur = document.getElementById("fee
 }
 function commitVote(card, side, el) {
 if (!card || votes[card.id]) return;
-if (isClosedPost(card)) { toast("마감된 질문이에요 · 투표할 수 없어요"); return; } 
+if (isClosedPost(card)) { toast(T("error.closedCard", "마감된 질문이에요 · 투표할 수 없어요")); return; } 
 checkDailyReset(); 
 if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
 const prevBest = meta.bestCombo || 0;
@@ -3040,19 +3047,19 @@ if (allClearPay) claimServerReward("daily_bonus", "allclear", 5);
 if (catClearPay) claimServerReward("daily_bonus", "catclear", 5);
 if (comboBonus) claimServerReward("daily_bonus", "streak:" + milestone + ":" + dailyDateKey() + ":" + (meta.comboBonus || 0), comboPay);
 const gotAnswerKing = Object.keys(votes).length === 5;
-if (gotAnswerKing) toast("[열혈 답변왕] 칭호 해금");
+if (gotAnswerKing) toast(T("toast.answerKing", "[열혈 답변왕] 칭호 해금"));
 if (comboBonus) {
-const head = isLegendStep ? `${combo}연속 · 전설` : (isGemStep ? `${combo}연속 · 젬` : (isEmperorStep ? `${combo}연속 · 콤보 황제` : `${combo}연속 콤보`));
-if (emperorUnlock) toast(`${head} +${comboPay} 코인 · [콤보 황제] 칭호 해금`);
-else if (titleUnlock && gotAnswerKing) toast(`[열혈 답변왕] · [콤보 장인] 칭호 해금 · +${comboPay} 코인`);
-else if (titleUnlock) toast(`${head} +${comboPay} 코인 · [콤보 장인] 칭호 해금`);
-else toast(`${head} 보너스 +${comboPay} 코인`);
+const head = isLegendStep ? T("toast.headLegend", `${combo}연속 · 전설`, { combo: combo }) : (isGemStep ? T("toast.headGem", `${combo}연속 · 젬`, { combo: combo }) : (isEmperorStep ? T("toast.headEmperor", `${combo}연속 · 콤보 황제`, { combo: combo }) : T("toast.headCombo", `${combo}연속 콤보`, { combo: combo })));
+if (emperorUnlock) toast(T("toast.comboEmperor", `${head} +${comboPay} 코인 · [콤보 황제] 칭호 해금`, { head: head, amount: comboPay }));
+else if (titleUnlock && gotAnswerKing) toast(T("toast.answerKingComboMaster", `[열혈 답변왕] · [콤보 장인] 칭호 해금 · +${comboPay} 코인`, { amount: comboPay }));
+else if (titleUnlock) toast(T("toast.comboMaster", `${head} +${comboPay} 코인 · [콤보 장인] 칭호 해금`, { head: head, amount: comboPay }));
+else toast(T("toast.comboBonusHead", `${head} 보너스 +${comboPay} 코인`, { head: head, amount: comboPay }));
 }
-if (allClearPay) toast(`4방 올클리어 +5 코인 · [올라운더] 칭호 해금`);
-if (catClearPay) toast(`전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`);
-if (m3Pay) toast("오늘 3장만! +5 코인"); 
+if (allClearPay) toast(T("lobby.allClear", `4방 올클리어 +5 코인 · [올라운더] 칭호 해금`));
+if (catClearPay) toast(T("lobby.catClear", `전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`));
+if (m3Pay) toast(T("lobby.mini3", "오늘 3장만! +5 코인")); 
 const hbNew = hbOnVote(card, side); 
-if (hbNew.length) setTimeout(() => toast(`히든 배지 해금 · [${hbNew.join(" · ")}]`), 80); 
+if (hbNew.length) setTimeout(() => toast(T("toast.hiddenBadge", `히든 배지 해금 · [${hbNew.join(" · ")}]`, { badges: hbNew.join(" · ") })), 80); 
 _voteReward(card,side,m3Pay);
 setTimeout(() => showResult(card, side, bonus, comboPay, allClearPay, comboTier, catClearPay, bonus10, missionUnlock, newBestHit), 540);
 }
@@ -3144,7 +3151,7 @@ if (hotUnvotedOnly) renderHot();
 refreshFeedStreak(false); 
 haptic(12);
 if (qvUndoStack.length) renderQvUndoBar(); else closeQvUndo(); 
-toast("투표를 되돌렸어요");
+toast(T("toast.voteUndone", "투표를 되돌렸어요"));
 }
 function quickVote(cardId, side) {
 const card = getCard(cardId);
@@ -3208,21 +3215,21 @@ if (comboBonus) claimServerReward("daily_bonus", "streak:" + stPay.milestone + "
 _voteReward(card,side,m3Pay);
 const gotAnswerKing = Object.keys(votes).length === 5;
 const pickLbl = side === "yes" ? (card.yesLbl || "YES") : (card.noLbl || "NO");
-let tmsg = allClearPay ? "4방 올클리어 +5 코인 · [올라운더] 칭호 해금"
-: catClearPay ? "전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금"
-: bonus10 ? (gotAnswerKing ? "오늘 미션 올클리어! +3 코인 · [열혈 답변왕] 칭호 해금" : "오늘 미션 올클리어! · 보너스 +3 코인")
-: (bonus && gotAnswerKing) ? "오늘의 5문제 +5 코인 · [열혈 답변왕] 칭호 해금"
-: bonus ? "오늘의 5문제 보너스 +5 코인"
-: gotAnswerKing ? "[열혈 답변왕] 칭호 해금"
-: `${pickLbl} · 내 픽 +1 코인`;
+let tmsg = allClearPay ? T("lobby.allClear", "4방 올클리어 +5 코인 · [올라운더] 칭호 해금")
+: catClearPay ? T("lobby.catClear", "전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금")
+: bonus10 ? (gotAnswerKing ? T("toast.missionAllAnswerKing", "오늘 미션 올클리어! +3 코인 · [열혈 답변왕] 칭호 해금") : T("toast.dailyMission", "오늘 미션 올클리어! · 보너스 +3 코인"))
+: (bonus && gotAnswerKing) ? T("toast.daily5AnswerKing", "오늘의 5문제 +5 코인 · [열혈 답변왕] 칭호 해금")
+: bonus ? T("toast.daily5BonusOnly", "오늘의 5문제 보너스 +5 코인")
+: gotAnswerKing ? T("toast.answerKing", "[열혈 답변왕] 칭호 해금")
+: T("toast.pickPlus1", `${pickLbl} · 내 픽 +1 코인`, { pick: pickLbl });
 if (comboBonus) { 
 const head = streakHead(combo);
-const unlock = emperorUnlock ? " · [콤보 황제] 칭호 해금" : (titleUnlock ? " · [콤보 장인] 칭호 해금" : "");
-tmsg = (allClearPay || catClearPay || bonus || bonus10 || gotAnswerKing) ? `${head} +${comboPay} 코인${unlock} · ${tmsg}` : `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`;
+const unlock = emperorUnlock ? T("toast.unlockComboEmperor", " · [콤보 황제] 칭호 해금") : (titleUnlock ? T("toast.unlockComboMaster", " · [콤보 장인] 칭호 해금") : "");
+tmsg = (allClearPay || catClearPay || bonus || bonus10 || gotAnswerKing) ? T("toast.tmsgComboBase", `${head} +${comboPay} 코인${unlock} · ${tmsg}`, { head: head, amount: comboPay, unlock: unlock, base: tmsg }) : T("toast.tmsgComboPick", `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`, { head: head, amount: comboPay, unlock: unlock, pick: pickLbl });
 }
-if (missionUnlock) tmsg += " · [미션 클리어러] 칭호 해금"; 
-if (m3Pay) tmsg += " · 오늘 3장만! +5 코인"; 
-if (hbNew.length) tmsg += ` · 히든 배지 해금 [${hbNew.join(" · ")}]`; 
+if (missionUnlock) tmsg += T("toast.suffixMissionClearer", " · [미션 클리어러] 칭호 해금"); 
+if (m3Pay) tmsg += T("toast.suffixThreeOnly", " · 오늘 3장만! +5 코인"); 
+if (hbNew.length) tmsg += T("toast.suffixHiddenBadge", ` · 히든 배지 해금 [${hbNew.join(" · ")}]`, { badges: hbNew.join(" · ") }); 
 if (bonus10) tmsg += missionStreakSuffix(); 
 toast(tmsg);
 
@@ -3409,9 +3416,9 @@ spawnMythStampFinisher();
 placeToastAboveSnackbar(document.getElementById("qvUndoBar")); 
 requestAnimationFrame(rpSyncNoscroll); // r76.6: 동기 Layout(83ms) → 다음 프레임으로
 if (newBest) spawnResultNewBestSpark(); 
-if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인" + (missionUnlock ? " · [미션 클리어러] 칭호 해금" : "")); 
+if (bonus10 && !allClearPay && !catClearPay) toast(T("toast.dailyMission", "오늘 미션 올클리어! · 보너스 +3 코인") + (missionUnlock ? T("toast.suffixMissionClearer", " · [미션 클리어러] 칭호 해금") : "")); 
 if (bonus10 && !allClearPay && !catClearPay) appendMissionStreakToToast(); 
-else if (bonus && !allClearPay && !catClearPay) toast("오늘의 5문제 완주 · 보너스 +5 코인");
+else if (bonus && !allClearPay && !catClearPay) toast(T("toast.daily5Done", "오늘의 5문제 완주 · 보너스 +5 코인"));
 }
 const hideResult = () => {
 clearTimeout(rpSnapTimer);
@@ -3690,12 +3697,12 @@ sv(LS_M, meta); updateHeader();
 applyMasterGain();
 if (meta.sound === false) { stopSfxFallback(); if (SSEUK_SFXP) SSEUK_SFXP.stop(); } 
 else ensureAudio(); 
-toast(meta.sound ? "효과음 켜짐" : "효과음 꺼짐");
+toast(meta.sound ? T("toast.sfxOn", "효과음 켜짐") : T("toast.sfxOff", "효과음 꺼짐"));
 if (document.getElementById("view-me").classList.contains("on")) syncVolUI(); 
 };
 document.getElementById("btnNo").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "no"); };
 document.getElementById("btnYes").onclick = () => { if (document.getElementById("resultPop").classList.contains("on")) { hideResult(); renderDeck(); return; } const c = getCard(currentCardId); if (c) commitVote(c, "yes"); };
-function undoLastVote() { if (!history.length) { toast("되돌릴 카드가 없어요"); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.streak = combo; meta.coins = Math.max(0, meta.coins - 1); meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast("되돌렸어요"); }
+function undoLastVote() { if (!history.length) { toast(T("toast.nothingToUndo", "되돌릴 카드가 없어요")); return; } delete votes[history.pop()]; combo = Math.max(0, combo - 1); meta.streak = combo; meta.coins = Math.max(0, meta.coins - 1); meta.coinsEarned = Math.max(0, (meta.coinsEarned || 0) - 1); sv(LS_V, votes); sv(LS_M, meta); updateHeader(); hideResult(); renderDeck(); toast(T("toast.undoQuickVote", "되돌렸어요")); }
 document.getElementById("btnUndo").onclick = undoLastVote;
 document.getElementById("qvUndoBtn").onclick = () => undoQuickVote(); 
 document.getElementById("btnPass").onclick = () => {
@@ -3707,26 +3714,26 @@ function clearHoldOrder() {
 const ids = new Set(getScopeCards().map(c => c.id));
 passedOrder = passedOrder.filter(id => !ids.has(id));
 holdMode = false; hideResult(); renderDeck();
-toast("보류 초기화 완료 · 원래 순서로 돌아왔어요");
+toast(T("toast.holdCleared", "보류 초기화 완료 · 원래 순서로 돌아왔어요"));
 }
 document.getElementById("passBoxBtn").onclick = e => {
 if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); 
 const holdList = holdCardsNow();
 if (holdMode) { clearHoldOrder(); return; }
-if (!holdList.length) { toast("패스한 카드가 없어요"); return; }
+if (!holdList.length) { toast(T("toast.noPassed", "패스한 카드가 없어요")); return; }
 holdMode = true; hideResult(); renderDeck();
-toast(`패스한 ${holdList.length}장을 앞으로 꺼냈어요`);
+toast(T("toast.passedBroughtFront", `패스한 ${holdList.length}장을 앞으로 꺼냈어요`, { n: holdList.length }));
 };
 const holdRestoreBtn = document.getElementById("holdRestoreBtn");
 if (holdRestoreBtn) holdRestoreBtn.onclick = e => { if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); clearHoldOrder(); };
 function jumpToHoldCard() {
 const holdList = holdCardsNow();
-if (!holdList.length) { toast("보류한 질문이 없어요"); return; }
+if (!holdList.length) { toast(T("toast.noHeldQuestions", "보류한 질문이 없어요")); return; }
 const target = holdList[0];
 passedOrder = [target.id, ...passedOrder.filter(id => id !== target.id)];
 holdMode = true; hideResult(); renderDeck();
 haptic(8); playTick();
-toast(`보류 질문을 맨 위로 불러왔어요 · ${target.q.length > 18 ? target.q.slice(0, 18) + "…" : target.q}`);
+toast(T("toast.heldToTop", `보류 질문을 맨 위로 불러왔어요 · ${target.q.length > 18 ? target.q.slice(0, 18) + "…" : target.q}`, { question: target.q.length > 18 ? target.q.slice(0, 18) + "…" : target.q }));
 }
 const holdJumpBtn = document.getElementById("holdJumpBtn");
 if (holdJumpBtn) holdJumpBtn.onclick = e => { if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); jumpToHoldCard(); };
@@ -3739,7 +3746,7 @@ return c.split || { "10대": Math.min(95, yP + 8), "20대": yP, "30대": Math.ma
 }
 function openShareFor(id) {
 const c = getCard(id); if (!c) return;
-if (isLiveOwnPost(c) || (c._server && !isClosedPost(c))) { toast("진행 중엔 도장을 만들 수 없어요 · 마감 후 공개"); return; }
+if (isLiveOwnPost(c) || (c._server && !isClosedPost(c))) { toast(T("error.noStampLive", "진행 중엔 도장을 만들 수 없어요 · 마감 후 공개")); return; }
 const cnt = getCounts(c), total = Math.max(1, cnt.yes + cnt.no), yP = Math.round((cnt.yes / total) * 100);
 openShareModal({ card: c, side: votes[c.id] || (yP >= 50 ? "yes" : "no"), yesPct: yP, noPct: 100 - yP, total });
 }
@@ -3810,7 +3817,7 @@ sv(LS_M, meta); renderHot();
 });
 root.querySelectorAll("[data-recent-clear]").forEach(b => b.onclick = () => {
 meta.recentSearch = []; sv(LS_M, meta); renderHot();
-toast("최근 검색어 전체 지우기 완료");
+toast(T("toast.recentCleared", "최근 검색어 전체 지우기 완료"));
 });
 }
 function refreshRecentRow() {
@@ -3885,7 +3892,7 @@ ${ageBlock}
 ${quickRow}
 </div>`;}
 function bindHotCards(root) {
-root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(`${catLabel(cj)} 방으로 이동했어요`); }); 
+root.querySelectorAll("[data-catjump]").forEach(b => b.onclick = e => { e.stopPropagation(); const cj = b.dataset.catjump; enterRoom("전체", cj); toast(T("toast.movedToRoom", `${catLabel(cj)} 방으로 이동했어요`, { room: catLabel(cj) })); }); 
 root.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); }); 
 root.querySelectorAll("[data-qv]").forEach(b => b.onclick = e => { e.stopPropagation(); quickVote(b.dataset.qid, b.dataset.qv); }); 
 root.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => openComments(b.dataset.cm));
@@ -3985,7 +3992,7 @@ el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.
 const uoBtn = document.getElementById("hotUnvotedOnly"); if (uoBtn) uoBtn.onclick = () => { hotUnvotedOnly = !hotUnvotedOnly; renderHot(); }; 
 el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; if (meta.feedTopic !== hotTopic) { meta.feedTopic = hotTopic; sv(LS_M, meta); } renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); 
 el.querySelectorAll("[data-mood]").forEach(b => b.onclick = () => { const cur = (meta.ux && meta.ux.mood) || ""; meta.ux = { ...(meta.ux || {}), mood: cur === b.dataset.mood ? "" : b.dataset.mood }; sv(LS_M, meta); renderHot(); const ml = document.getElementById("hotList"); if (ml) ml.scrollTop = 0; }); // r74.6: 지금 기분 1탭 #칩 필터(1탭 토글 · meta.ux.mood)
-el.querySelectorAll("[data-topicgo]").forEach(b => b.onclick = () => { const cg = b.dataset.topicgo; enterRoom("전체", cg); toast(`${catLabel(cg)} 방으로 이동했어요`); }); 
+el.querySelectorAll("[data-topicgo]").forEach(b => b.onclick = () => { const cg = b.dataset.topicgo; enterRoom("전체", cg); toast(T("toast.movedToRoom", `${catLabel(cg)} 방으로 이동했어요`, { room: catLabel(cg) })); }); 
 el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
 bindFeedNotice(el); 
 bindHotCards(el);
@@ -4178,14 +4185,14 @@ function achLockToast(sku) {
 const ix = String(sku || "").indexOf(":"); if (ix < 0) return;
 const t = sku.slice(0, ix), id = sku.slice(ix + 1), d = achDefOf(t, id); if (!d) return;
 const pr = achProgressOf(d.key);
-toast(`${d.req} 달성 후 받을 수 있어요 · ${fmtNum(pr.cur)} / ${fmtNum(pr.goal)}${pr.unit}`);
+toast(T("toast.achProgress", `${d.req} 달성 후 받을 수 있어요 · ${fmtNum(pr.cur)} / ${fmtNum(pr.goal)}${pr.unit}`, { req: d.req, cur: fmtNum(pr.cur), goal: fmtNum(pr.goal), unit: pr.unit }));
 }
 const achClaimBusy = new Set();
 async function claimAchievement(sku) {
 const ix = String(sku || "").indexOf(":"); if (ix < 0) return;
 const t = sku.slice(0, ix), id = sku.slice(ix + 1), d = achDefOf(t, id); if (!d) return;
 if (!Array.isArray(shop[t])) return;
-if (shop[t].includes(id)) { toast("이미 보유한 아이템이에요"); return; }
+if (shop[t].includes(id)) { toast(T("toast.alreadyOwned", "이미 보유한 아이템이에요")); return; }
 const pr = achProgressOf(d.key);
 if (pr.cur < pr.goal) { achLockToast(sku); return; }
 if (achClaimBusy.has(sku)) return; achClaimBusy.add(sku);
@@ -4198,13 +4205,13 @@ const r = await Server.rpc("api_claim_achievement", { p_key: d.key });
 if (r && r.ok === true) serverMet = true;
 } catch (e) {
 const m = String((e && e.message) || "");
-if (m.indexOf("ACHIEVEMENT_NOT_MET") >= 0) { toast(`아직 달성하지 못했어요 · ${d.req}`); return; }
+if (m.indexOf("ACHIEVEMENT_NOT_MET") >= 0) { toast(T("toast.achLocked", `아직 달성하지 못했어요 · ${d.req}`, { req: d.req })); return; }
 
 }
 if (!serverMet) {   }
 }
 grantShopItem(t, id);
-toast(`업적 달성 · ${name} 획득!`);
+toast(T("toast.achReward", `업적 달성 · ${name} 획득!`, { name: name }));
 } finally { achClaimBusy.delete(sku); }
 }
 const r73BonusBusy = new Set();
@@ -4215,13 +4222,13 @@ if (kind === "attend7" || kind === "attend30") {
 const days = kind === "attend7" ? 7 : 30;
 ref = kind === "attend7" ? attend7Ref() : ("attend30:" + today.slice(0, 7));
 amt = days === 7 ? 25 : 120; label = `${days}일 개근`;
-if (attendRecentDays(days) < days) { toast(`${label}을 채우면 받을 수 있어요 · ${attendRecentDays(days)} / ${days}일`); return; }
+if (attendRecentDays(days) < days) { toast(T("toast.attendProgress", `${label}을 채우면 받을 수 있어요 · ${attendRecentDays(days)} / ${days}일`, { label: label, done: attendRecentDays(days), total: days })); return; }
 } else if (kind === "qm50") {
 const best = myMaxQuestionVotes(); const q = qid || best.id;
-if (!q || best.n < 50) { toast("내 질문 50표를 달성하면 받을 수 있어요"); return; }
+if (!q || best.n < 50) { toast(T("toast.myQ50Locked", "내 질문 50표를 달성하면 받을 수 있어요")); return; }
 ref = "qm50:" + q; amt = 20; label = "내 질문 50표";
 } else return;
-if (r73BonusClaimed(ref)) { toast("이미 받은 보너스예요"); return; }
+if (r73BonusClaimed(ref)) { toast(T("toast.bonusClaimed", "이미 받은 보너스예요")); return; }
 if (r73BonusBusy.has(ref)) return; r73BonusBusy.add(ref);
 try {
 let srvCoins = null;
@@ -4233,8 +4240,8 @@ const r = kind === "qm50"
 if (r && r.ok === true && typeof r.coins === "number") srvCoins = r.coins;
 } catch (e) {
 const m = String((e && e.message) || "");
-if (m.indexOf("ALREADY_CLAIMED") >= 0) { r73MarkBonus(ref); toast("이미 받은 보너스예요"); return; }
-if (m.indexOf("ATTENDANCE_REQUIRED") >= 0 || m.indexOf("MILESTONE_NOT_REACHED") >= 0) { toast(`${label} 조건을 아직 못 채웠어요`); return; }
+if (m.indexOf("ALREADY_CLAIMED") >= 0) { r73MarkBonus(ref); toast(T("toast.bonusClaimed", "이미 받은 보너스예요")); return; }
+if (m.indexOf("ATTENDANCE_REQUIRED") >= 0 || m.indexOf("MILESTONE_NOT_REACHED") >= 0) { toast(T("toast.condNotMet", `${label} 조건을 아직 못 채웠어요`, { label: label })); return; }
 
 }
 }
@@ -4247,7 +4254,7 @@ meta.coins = (Number(meta.coins) || 0) + amt; meta.coinsEarned = (meta.coinsEarn
 }
 sv(LS_M, meta); updateHeader();
 try { if (document.getElementById("view-me").classList.contains("on")) renderMe(); } catch (_) {}
-toast(`${label} 보너스 +${amt} 코인!`);
+toast(T("toast.comboBonus", `${label} 보너스 +${amt} 코인!`, { label: label, amount: amt }));
 } finally { r73BonusBusy.delete(ref); }
 }
 
@@ -4378,16 +4385,16 @@ if (sfxPv.key === key && sfxPv.btn === btn) { sfxPvStop(); return; } // 같은 �
 sfxPvStop(); // 다른 팩·번들 탭 = 이전 재생 즉시 중단
 try { haptic(8); } catch (_) {}
 const packs = sfxPvPacksOf(key);
-if (!SSEUK_SFXP || !SSEUK_SFXP.play || !packs.length || !packs.every(p => SSEUK_SFXP.has(p))) { toast(SFX_PV_TXT.err); return; }
+if (!SSEUK_SFXP || !SSEUK_SFXP.play || !packs.length || !packs.every(p => SSEUK_SFXP.has(p))) { toast(T("toast.sfxLoadFail", SFX_PV_TXT.err)); return; }
 const muted = sfxPvMuted(), n = ++sfxPv.n;
 sfxPv.key = key; sfxPv.btn = btn; sfxPv.t = [];
 sfxPvPaint(SFX_PV_TXT.load, true);
-if (muted) toast(SFX_PV_TXT.mute);
+if (muted) toast(T("toast.sfxMuteNote", SFX_PV_TXT.mute));
 const cx = ensureAudio();
 const ready = cx ? Promise.all(packs.map(p => SSEUK_SFXP.preload(cx, p))) : Promise.resolve([]);
 ready.then(ok => {
 if (n !== sfxPv.n) return;
-if (cx && !ok.every(Boolean)) { sfxPvStop(); toast(SFX_PV_TXT.err); return; }
+if (cx && !ok.every(Boolean)) { sfxPvStop(); toast(T("toast.sfxLoadFail", SFX_PV_TXT.err)); return; }
 const list = []; let at = 0;
 if (packs.length === 1) ["yes", "no", "stamp"].forEach(k => { const m = SSEUK_SFXP.meta(packs[0], k); if (!m) return; if (list.length) at += 200; list.push([packs[0], k, at, m.ms]); at += m.ms; });
 else packs.forEach(p => { const m = SSEUK_SFXP.meta(p, "stamp"); if (!m) return; if (list.length) at += 180; list.push([p, "stamp", at, m.ms]); at += m.ms; });
@@ -4397,7 +4404,7 @@ list.forEach((it, i) => { if (i) sfxPv.t.push(setTimeout(() => sfxPvHit(n, muted
 sfxPvHit(n, muted, list[0][0], list[0][1]);
 const last = list[list.length - 1];
 sfxPv.t.push(setTimeout(() => { if (n === sfxPv.n) sfxPvStop(); }, last[2] + last[3] + 140));
-}, () => { if (n === sfxPv.n) { sfxPvStop(); toast(SFX_PV_TXT.err); } });
+}, () => { if (n === sfxPv.n) { sfxPvStop(); toast(T("toast.sfxLoadFail", SFX_PV_TXT.err)); } });
 }
 
 function renderShop() {
@@ -4513,7 +4520,7 @@ renderShop();el.scrollTop = 0;});const vaultBtn = document.getElementById("shopV
 const buyOnlyBtn = document.getElementById("shopBuyBtn"); if (buyOnlyBtn) buyOnlyBtn.onclick = () => { shopBuyOnly = !shopBuyOnly; if (shopBuyOnly) shopVault = false; renderShop(); el.scrollTop = 0; }; // r74.6: 살 수 있는 것만 1탭 토글
 el.querySelectorAll("[data-buybundle]").forEach(b => b.onclick = () => lockBtn(b, () => buyBundle(b.dataset.buybundle))); // r74.6: 신화 풀세트 번들 구매 · r76 0.3s 디바운스
 el.scrollTop = keepShopTop;el.querySelectorAll(".shelf[data-shelf]").forEach(sh => { const r = sh.querySelector(".shelf-rail"); if (r && keepRails[sh.dataset.shelf] != null) r.scrollLeft = keepRails[sh.dataset.shelf]; });if (!shopVault) setShopJump(shopCat); 
-const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => lockBtn(b, () => {const [t, id, p] = b.dataset.buy.split(":");return buyShopItem(t, id, p); }));el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {const [t, id] = b.dataset.eq.split(":");if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); meta.sfxPack = it ? it.pack : "default"; sv(LS_M, meta); } else shop[m[t]] = id;refreshShopEverywhere();toast(`${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`);});
+const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => lockBtn(b, () => {const [t, id, p] = b.dataset.buy.split(":");return buyShopItem(t, id, p); }));el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {const [t, id] = b.dataset.eq.split(":");if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); meta.sfxPack = it ? it.pack : "default"; sv(LS_M, meta); } else shop[m[t]] = id;refreshShopEverywhere();toast(T("toast.equipped", `${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: itemOf(t, id) }));});
 el.querySelectorAll("[data-sfx-pv]").forEach(b => b.onclick = e => { e.stopPropagation(); sfxPvTap(b, b.dataset.sfxPv); });
 el.querySelectorAll("[data-ach-claim]").forEach(b => b.onclick = () => claimAchievement(b.dataset.achClaim)); 
 el.querySelectorAll("[data-ach-lock]").forEach(b => b.onclick = () => achLockToast(b.dataset.achLock)); 
@@ -4644,22 +4651,22 @@ ${TFILTERS.map(f => `<button class="hchip ${titleFilter === f.id ? "on" : ""}" d
 <button class="lang-chip${meta.lang === "ja" ? " on" : ""}" data-lang="ja" type="button" aria-pressed="${meta.lang === "ja"}">日本語</button>
 </div>
 <p class="lang-note" id="langNote" data-lang="${esc(lang)}">자동 = 폰 언어를 따라가요 (한국어 · English · 日本語)</p>
-</div>`;const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;const bugMailBtn = document.getElementById("bugMailBtn");if (bugMailBtn) bugMailBtn.onclick = () => { if (!QH) { toast("제보 도우미를 불러오지 못했어요"); return; } const b = QH.buildBugReportMailto({ version: R746_VER, lastError: lastErrText || "없음" }); window.__sseukBugMailto = b.mailto; const a = document.createElement("a"); a.href = b.mailto; a.style.display = "none"; document.body.appendChild(a); try { a.click(); } catch (_) {} a.remove(); toast("메일 앱으로 제보 내용을 채웠어요 · " + b.to); };const bugCopyBtn = document.getElementById("bugCopyBtn");if (bugCopyBtn) bugCopyBtn.onclick = () => { if (!QH) return; const b = QH.buildBugReportMailto({ version: R746_VER, lastError: lastErrText || "없음" }); window.__sseukBugCopy = b.copyText; copyText(b.copyText); copyDone("제보 내용"); };const langChips = document.getElementById("langChips"); 
+</div>`;const bkCopyBtn = document.getElementById("bkCopyBtn"); if (bkCopyBtn) bkCopyBtn.onclick = copyBackupCode;const bkRestoreBtn = document.getElementById("bkRestoreBtn"); if (bkRestoreBtn) bkRestoreBtn.onclick = openBackupRestoreModal;const bugMailBtn = document.getElementById("bugMailBtn");if (bugMailBtn) bugMailBtn.onclick = () => { if (!QH) { toast(T("toast.helperLoadFail", "제보 도우미를 불러오지 못했어요")); return; } const b = QH.buildBugReportMailto({ version: R746_VER, lastError: lastErrText || "없음" }); window.__sseukBugMailto = b.mailto; const a = document.createElement("a"); a.href = b.mailto; a.style.display = "none"; document.body.appendChild(a); try { a.click(); } catch (_) {} a.remove(); toast(T("toast.mailReportFilled", "메일 앱으로 제보 내용을 채웠어요 · " + b.to, { email: b.to })); };const bugCopyBtn = document.getElementById("bugCopyBtn");if (bugCopyBtn) bugCopyBtn.onclick = () => { if (!QH) return; const b = QH.buildBugReportMailto({ version: R746_VER, lastError: lastErrText || "없음" }); window.__sseukBugCopy = b.copyText; copyText(b.copyText); copyDone("제보 내용"); };const langChips = document.getElementById("langChips"); 
 if (langChips) langChips.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));const nickRoll = document.getElementById("nickRoll"); 
-if (nickRoll) nickRoll.onclick = () => {const nn = EXT ? EXT.generateRandomNickname({ exclude: [meta.nick || ""] }) : "";if (!nn) { toast("닉네임 주사위를 불러오지 못했어요"); return; }meta.nick = nn; sv(LS_M, meta);const nel = document.getElementById("meNick"); if (nel) nel.textContent = nn;try { haptic(12); } catch (_) {}toast(`닉네임: ${nn}`);};
+if (nickRoll) nickRoll.onclick = () => {const nn = EXT ? EXT.generateRandomNickname({ exclude: [meta.nick || ""] }) : "";if (!nn) { toast(T("toast.nickDiceFail", "닉네임 주사위를 불러오지 못했어요")); return; }meta.nick = nn; sv(LS_M, meta);const nel = document.getElementById("meNick"); if (nel) nel.textContent = nn;try { haptic(12); } catch (_) {}toast(T("toast.nicknameRolled", `닉네임: ${nn}`, { nickname: nn }));};
 const matchCreateBtn = document.getElementById("matchCreateBtn"); if (matchCreateBtn) matchCreateBtn.onclick = openMatchCreate; 
 const bgmCardToggle = document.getElementById("bgmCardToggle"); if (bgmCardToggle) bgmCardToggle.onclick = () => bgmSetOn(meta.bgmOn !== true);
 const bgmOpenBtn = document.getElementById("bgmOpenBtn"); if (bgmOpenBtn) bgmOpenBtn.onclick = openBgmSheet;
-el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
+el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge })); syncAgeBandToServer(meta.myAge); });
 el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
-el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(`[${meta.myTitle}] 장착`); });
+el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { meta.myTitle = b.dataset.t; sv(LS_M, meta); renderMe(); toast(T("toast.equippedTitle", `[${meta.myTitle}] 장착`, { title: meta.myTitle })); });
 const hapticToggle = document.getElementById("hapticToggle");
 if (hapticToggle) hapticToggle.onclick = () => {
 meta.haptic = meta.haptic === false; 
 sv(LS_M, meta);
 if (meta.haptic) haptic(14);
 renderMe();
-toast(meta.haptic ? "진동 피드백 켜짐" : "진동 피드백 꺼짐");
+toast(meta.haptic ? T("toast.hapticOn", "진동 피드백 켜짐") : T("toast.hapticOff", "진동 피드백 꺼짐"));
 };
 
 const skinViewToggle = document.getElementById("skinViewToggle");
@@ -4671,28 +4678,28 @@ renderMe();
 renderDeck();
 if (document.getElementById("view-hot").classList.contains("on")) renderHot();
 drawResultSeal();
-toast(meta.skinView ? "질문자 스킨으로 보기" : "내 스킨으로 보기 · 모든 카드에 내 장착 스킨 적용");
+toast(meta.skinView ? T("toast.skinViewAsk", "질문자 스킨으로 보기") : T("toast.skinViewMine", "내 스킨으로 보기 · 모든 카드에 내 장착 스킨 적용"));
 };
 
 const volRange = document.getElementById("volRange");
 if (volRange) {
 volRange.oninput = () => { setSfxVolPct(volRange.value); };
-volRange.onchange = () => { const v = setSfxVolPct(volRange.value); toast(v <= 0 ? "효과음 무음 · 0%" : `효과음 볼륨 ${v}%`); };
+volRange.onchange = () => { const v = setSfxVolPct(volRange.value); toast(v <= 0 ? T("toast.sfxMuted", "효과음 무음 · 0%") : T("toast.sfxVolume", `효과음 볼륨 ${v}%`, { v: v })); };
 }
 el.querySelectorAll("#volChips [data-vol]").forEach(b => b.onclick = () => {
 const v = setSfxVolPct(b.dataset.vol);
-toast(v <= 0 ? "효과음 무음 · 0%" : `효과음 볼륨 ${v}%`);
+toast(v <= 0 ? T("toast.sfxMuted", "효과음 무음 · 0%") : T("toast.sfxVolume", `효과음 볼륨 ${v}%`, { v: v }));
 });
 const volPreview = document.getElementById("volPreview");
 if (volPreview) volPreview.onclick = () => {
-if (meta.sound === false || sfxVolume() <= 0) { toast("무음 상태예요 · 볼륨을 올려 보세요"); return; }
+if (meta.sound === false || sfxVolume() <= 0) { toast(T("toast.muted", "무음 상태예요 · 볼륨을 올려 보세요")); return; }
 ensureAudio(); playPop("yes", 1); haptic(14);
-toast(`효과음 미리듣기 · ${Math.round(sfxVolume() * 100)}%`);
+toast(T("toast.sfxPreview", `효과음 미리듣기 · ${Math.round(sfxVolume() * 100)}%`, { volume: Math.round(sfxVolume() * 100) }));
 };
 
 el.querySelectorAll("[data-ach-claim]").forEach(b => b.onclick = () => claimAchievement(b.dataset.achClaim));
 el.querySelectorAll("[data-ach-lock]").forEach(b => b.onclick = () => achLockToast(b.dataset.achLock));
-el.querySelectorAll("[data-ach-eq]").forEach(b => b.onclick = () => { const [t, id] = b.dataset.achEq.split(":"); shop[WALLET_SHOP_EQ[t]] = id; refreshShopEverywhere(); toast(`${shopItemNameOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`); });
+el.querySelectorAll("[data-ach-eq]").forEach(b => b.onclick = () => { const [t, id] = b.dataset.achEq.split(":"); shop[WALLET_SHOP_EQ[t]] = id; refreshShopEverywhere(); toast(T("toast.equipped", `${shopItemNameOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: shopItemNameOf(t, id) })); });
 el.querySelectorAll("[data-r73-bonus]").forEach(b => b.onclick = () => claimR73Bonus(b.dataset.r73Bonus, b.dataset.qid || ""));
 bindMeSubTabs(el); 
 }
@@ -5378,7 +5385,7 @@ const hkEl = document.getElementById("shareHook"); if (hkEl) { hkEl.textContent 
 const pn = document.getElementById("sharePrevNote"); if (pn) pn.hidden = !preview; 
 const kit = document.getElementById("shareKitRow"); if (kit) kit.hidden = !!preview || !VIRAL; 
 drawShareCanvas(res);shareModal.classList.add("on");}document.getElementById("closeShare").onclick = () => shareModal.classList.remove("on");shareModal.addEventListener("click", e => { if (e.target === shareModal) shareModal.classList.remove("on"); });document.getElementById("btnCopyShareTxt").onclick = () => { copyText(shareTxt); copyDone(); }; // r74.6: 복사 완료! 1.5초 상단 필
-document.getElementById("btnSaveShareImg").onclick = () => { try { const a = document.createElement("a"); a.download = "sseuktik-stamp.png"; a.href = document.getElementById("shareCanvas").toDataURL("image/png"); a.click(); toast("도장 이미지 저장"); } catch {} };document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => {const t = b.dataset.tab, v = document.getElementById(`view-${t}`);if (v && v.classList.contains("on")) { const sc = document.getElementById(t === "hot" ? "hotList" : (t === "shop" ? "shopList" : (t === "me" ? "meList" : "lobbyBody"))); if (sc) sc.scrollTop = 0; v.dataset.retap = String(Date.now()); return; } 
+document.getElementById("btnSaveShareImg").onclick = () => { try { const a = document.createElement("a"); a.download = "sseuktik-stamp.png"; a.href = document.getElementById("shareCanvas").toDataURL("image/png"); a.click(); toast(T("toast.stampSaved", "도장 이미지 저장")); } catch {} };document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => {const t = b.dataset.tab, v = document.getElementById(`view-${t}`);if (v && v.classList.contains("on")) { const sc = document.getElementById(t === "hot" ? "hotList" : (t === "shop" ? "shopList" : (t === "me" ? "meList" : "lobbyBody"))); if (sc) sc.scrollTop = 0; v.dataset.retap = String(Date.now()); return; } 
 showTab(t);});
 const postModal = document.getElementById("postModal");
 document.getElementById("btnOpenPost").onclick = () => { renderPostPreview(); renderQuickChips(); postMetaUpdate(); postHint(""); postModal.classList.add("on"); }; // r74.6: 예시 칩·카운터 초기화
@@ -5397,9 +5404,9 @@ if (msg) toast(msg);
 }
 document.getElementById("pImg").onchange = e => {
 const f = e.target.files?.[0]; if (!f) return;
-if (!IMG_TYPES.includes(f.type)) { resetPostImage("사진은 JPG·PNG·WebP·GIF만 올릴 수 있어요"); return; }
-if (f.size > MAX_IMG_BYTES) { resetPostImage("사진은 2MB 이하만 올릴 수 있어요"); return; }
-if (hasBanned(f.name)) { resetPostImage("사진 파일명에 금지어가 있어요"); return; }
+if (!IMG_TYPES.includes(f.type)) { resetPostImage(T("toast.photoType", "사진은 JPG·PNG·WebP·GIF만 올릴 수 있어요")); return; }
+if (f.size > MAX_IMG_BYTES) { resetPostImage(T("toast.photoSize", "사진은 2MB 이하만 올릴 수 있어요")); return; }
+if (hasBanned(f.name)) { resetPostImage(T("toast.photoNameBanned", "사진 파일명에 금지어가 있어요")); return; }
 const r = new FileReader();
 r.onload = () => {
 pendingImgData = r.result;
@@ -5414,26 +5421,26 @@ const nowT = Date.now();
 if (nowT < postLockUntil) return; // r74.6: 0.8초 중복 제출 방지 잠금(연타·더블탭)
 let rawQ = document.getElementById("pText").value;
 if (QH) { const nrm = QH.normalizeQuestionText(rawQ); if (nrm.changed) { rawQ = nrm.cleaned; document.getElementById("pText").value = rawQ; postMetaUpdate(); } } // r74.6: 공백·줄바꿈 도배 자동 정리
-const q = rawQ.trim(); if (!q) { toast("질문을 적어 주세요"); return; }
+const q = rawQ.trim(); if (!q) { toast(T("toast.writeQuestion", "질문을 적어 주세요")); return; }
 const sub = document.getElementById("pSub").value.trim();
 const noLbl = document.getElementById("pNo").value.trim() || "NO";
 const yesLbl = document.getElementById("pYes").value.trim() || "YES";
 const imgCap = document.getElementById("pImgCap").value.trim();
 
 const cfq = checkContent(q, sub, noLbl, yesLbl, imgCap); 
-if (!cfq.ok) { postHint(cfq.message); toast(cfq.message); showAppealOffer(cfq, q, "question", "postAppealBtn"); return; } // r74.6: 금지어 걸린 사유 1줄 힌트
+if (!cfq.ok) { postHint(cfq.message); toast(T(cfq.code === "PROMO_SPAM" ? "toast.promoSpam" : "toast.banned", cfq.message)); showAppealOffer(cfq, q, "question", "postAppealBtn"); return; } // r74.6: 금지어 걸린 사유 1줄 힌트
 if (!requireConsent(trySubmitPost)) return; 
 postLockUntil = nowT + 800; const plb = document.getElementById("btnSubmitPost"); if (plb) { plb.dataset.lock = "1"; plb.setAttribute("aria-disabled", "true"); clearTimeout(postLockT); postLockT = setTimeout(() => { plb.dataset.lock = "0"; plb.removeAttribute("aria-disabled"); }, 800); } // r74.6: 0.8초 중복 제출 방지 잠금
 if (Server.mode === "server") { maybeServerSubmitPost(); return; } 
 const wantBoost = document.getElementById("pBoost").checked;
-if (wantBoost && meta.coins < 5) { toast("5 코인이 필요해요"); return; }
+if (wantBoost && meta.coins < 5) { toast(T("toast.coinNeed5", "5 코인이 필요해요")); return; }
 if (wantBoost) { meta.coins -= 5; sv(LS_M, meta); }
 const age = document.getElementById("pAge").value;
 const firstPost = !meta.cbPost; if (firstPost) meta.cbPost = true; 
 userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.getElementById("pCat").value, age, icon: shop.eqAvatar, author: "나 (익명)", title: meta.myTitle, ago: "방금", q, sub, noLbl, yesLbl, yes: 0, no: 0, boosted: wantBoost, skin: mySharedSkin(), img: pendingImgData || null, imgCap: pendingImgData ? imgCap : "", comments: [] });
 _cardsCache = null;
 sv(LS_P, userPosts); document.getElementById("pText").value = ""; document.getElementById("pSub").value = ""; document.getElementById("pBoost").checked = false; resetPostImage(); postHint(""); postMetaUpdate(); // r74.6: 제출 후 힌트·카운터 초기화
-postModal.classList.remove("on"); updateHeader(); enterRoom(age, "전체"); toast("질문을 올렸어요");
+postModal.classList.remove("on"); updateHeader(); enterRoom(age, "전체"); toast(T("toast.posted", "질문을 올렸어요"));
 if (firstPost) { sv(LS_M, meta); celebrate("post", "첫 질문 올리기 성공!", "질문 메이커 · 친구들의 답을 기다려요"); } 
 }
 document.getElementById("btnSubmitPost").onclick = trySubmitPost;
@@ -5459,13 +5466,13 @@ const txt = inp.value.trim(); if (!txt || !cmTargetId) return;
 const c = getCard(cmTargetId); if (!c) return;
 const nickname = "나 (익명)";
 const cfc = checkContent(nickname, txt); 
-if (!cfc.ok) { toast(cfc.message); showAppealOffer(cfc, txt, "comment", "cmAppealBtn"); return; }
+if (!cfc.ok) { toast(T(cfc.code === "PROMO_SPAM" ? "toast.promoSpam" : "toast.banned", cfc.message)); showAppealOffer(cfc, txt, "comment", "cmAppealBtn"); return; }
 if (!requireConsent(trySendComment)) return; 
 if (c._server && Server.mode === "server") { serverSendComment(c, txt); return; } 
 if (!userCms[cmTargetId]) userCms[cmTargetId] = [];
 userCms[cmTargetId].unshift({ id: "c_" + Date.now().toString(36), a: nickname, title: meta.myTitle, side: votes[cmTargetId] || null, t: txt });
 const firstCm = !meta.cbComment; if (firstCm) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", "첫 댓글 등록!", "첫 한 줄 생각을 남겼어요"); } 
-sv(LS_C, userCms); inp.value = ""; renderCmList(c); toast("댓글을 등록했어요");
+sv(LS_C, userCms); inp.value = ""; renderCmList(c); toast(T("toast.commentPosted", "댓글을 등록했어요"));
 }
 document.getElementById("btnSendCm").onclick = trySendComment;
 
@@ -5488,7 +5495,7 @@ return false;
 }
 function declineConsent() {
 consentModal.classList.remove("on"); pendingConsentAction = null;
-toast("동의하지 않으면 글·댓글을 쓸 수 없어요");
+toast(T("onboarding.declineToast", "동의하지 않으면 글·댓글을 쓸 수 없어요"));
 }
 document.getElementById("consentAgree").onclick = () => {
 consent = { ok: true, age14: true, v: 1, at: new Date().toISOString() };
@@ -5539,7 +5546,7 @@ document.getElementById("closeReport").onclick = closeReport;
 reportModal.addEventListener("click", e => { if (e.target === reportModal) closeReport(); });
 document.getElementById("repHideBtn").onclick = async () => {
 const t = reportTarget; if (!t) return;
-if (!reportReason) { toast("신고 사유를 먼저 골라 주세요"); return; }
+if (!reportReason) { toast(T("toast.reportReasonFirst", "신고 사유를 먼저 골라 주세요")); return; }
 let rep = { serverQueued: false }; let failed = false;
 try { rep = await submitReport(t, reportReason); } catch (e) { failed = true; rep = { serverQueued: false }; }
 if (t.kind === "card") { if (!hiddenIds.includes(t.cardId)) hiddenIds.push(t.cardId); }
@@ -5555,13 +5562,13 @@ if (Server.mode === "server" && rep.serverQueued) {
 if (rep.hidden && t.kind === "card") Server.refreshFeed().then(() => { if (!folded) refreshViews(); }).catch(() => {}); 
 if (rep.hidden && t.kind !== "card" && t.cardId) { Server.loadComments(t.cardId).then(() => { const c2 = getCard(t.cardId); if (c2 && document.getElementById("cmModal").classList.contains("on")) renderCmList(c2); }).catch(() => {}); } 
 if (!folded) refreshViews();
-toast(rep.hidden ? "신고 접수 · 운영자 확인 중이에요 · 목록에서 숨겼어요" : (rep.already ? "이미 접수된 신고예요 · 이 기기에서도 숨겼어요" : "신고 접수됐어요 · 운영자가 확인해요"));
+toast(rep.hidden ? T("toast.reportHiddenQueued", "신고 접수 · 운영자 확인 중이에요 · 목록에서 숨겼어요") : (rep.already ? T("toast.reportAlreadyHidden", "이미 접수된 신고예요 · 이 기기에서도 숨겼어요") : T("toast.reportSent", "신고 접수됐어요 · 운영자가 확인해요")));
 return;
 }
 if (!folded) refreshViews();
-if (failed) toast("신고를 서버로 못 보냈어요 · 이 기기에서만 숨겼어요");
-else if (Server.mode === "server") toast("숨김 처리했어요 · 신고 접수는 연결되면 다시 시도돼요");
-else toast("숨김 처리했어요 · 이 기기에서만");
+if (failed) toast(T("toast.reportOfflineHidden", "신고를 서버로 못 보냈어요 · 이 기기에서만 숨겼어요"));
+else if (Server.mode === "server") toast(T("toast.hiddenReportQueued", "숨김 처리했어요 · 신고 접수는 연결되면 다시 시도돼요"));
+else toast(T("toast.hiddenLocal", "숨김 처리했어요 · 이 기기에서만"));
 };
 document.getElementById("repBlockBtn").onclick = async () => {
 const t = reportTarget; if (!t) return;
@@ -5572,7 +5579,7 @@ blockAuthor(author, akey);
 };
 function blockAuthor(author, authorKey) {
 if (!author && !authorKey) return;
-if (author === "나 (익명)") { toast("내 닉네임은 차단할 수 없어요"); return; }
+if (author === "나 (익명)") { toast(T("toast.cantBlockSelf", "내 닉네임은 차단할 수 없어요")); return; }
 if (author && !blockedAuthors.includes(author)) blockedAuthors.push(author);
 saveBlocked();
 if (authorKey) {
@@ -5586,7 +5593,7 @@ const c = getCard(cmTargetId);
 if (c) renderCmList(c); else cmModal.classList.remove("on");
 }
 refreshViews();
-toast(Server.mode === "server" ? "차단했어요 · 이 기기와 내 피드에서 안 보여요" : (author ? `'${author}' 차단했어요 · 내 기기에서만` : "차단했어요 · 내 기기에서만"));
+toast(Server.mode === "server" ? T("toast.blockedServer", "차단했어요 · 이 기기와 내 피드에서 안 보여요") : (author ? T("toast.blockedAuthor", `'${author}' 차단했어요 · 내 기기에서만`, { author: author }) : T("toast.blockedLocal", "차단했어요 · 내 기기에서만")));
 }
 function blockAuthorFromKey(author) { blockAuthor(author); }
 function refreshViews() {
@@ -5682,7 +5689,7 @@ acctBtn.disabled = !srv;
 acctBtn.dataset.srv = srv ? "1" : "0";
 const h = body.querySelector("#acctDelHint");
 if (h) { h.textContent = srv ? "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요" : "체험 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요"; h.dataset.srv = srv ? "1" : "0"; }
-acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast("서버에 연결되면 계정 삭제를 할 수 있어요"); };
+acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast(T("toast.deleteNeedsServer", "서버에 연결되면 계정 삭제를 할 수 있어요")); };
 const wb = body.querySelector("#btnLocalWipe");
 if (wb) wb.onclick = () => onLocalWipeTap(wb);
 }
@@ -5703,14 +5710,14 @@ if (Server.mode === "server") removed.forEach(e => Server.rpc("api_unblock_autho
 _cardsCache = null;
 if (document.getElementById("policyModal").classList.contains("on") && policyTab === "manage") renderDoc("manage");
 refreshViews();
-toast("차단을 풀었어요");
+toast(T("toast.blockUndone", "차단을 풀었어요"));
 }
 function unhideItem(k) {
 hiddenIds = hiddenIds.filter(x => x !== k);
 saveHidden();
 if (document.getElementById("policyModal").classList.contains("on") && policyTab === "manage") renderDoc("manage");
 refreshViews();
-toast("복원했어요");
+toast(T("toast.restoredPlain", "복원했어요"));
 }
 
 function openFinal(card) {
@@ -6065,19 +6072,19 @@ sv(SRV_LS.outbox, rest);
 rpc86(name, args, retry) { return this.rpc(name, args, retry); }, 
 toastError(e) {
 const m = String((e && e.message) || "");
-if (m.indexOf("RATE_LIMITED:question") === 0) toast("질문은 잠시 후에 더 올릴 수 있어요");
-else if (m.indexOf("RATE_LIMITED:comment") === 0) toast("댓글을 너무 빨리 달았어요 · 조금 뒤에요");
-else if (m.indexOf("RATE_LIMITED:vote") === 0) toast("잠깐 쉬었다가 다시 넘겨 주세요");
-else if (m.indexOf("RATE_LIMITED:report") === 0) toast("신고는 하루 한도가 있어요");
-else if (m.indexOf("RATE_LIMITED") === 0) toast("요청이 너무 많아요 · 잠시 후 다시");
-else if (m.indexOf("USER_BANNED") === 0) toast("이용이 제한된 세션이에요");
-else if (m.indexOf("AUTH_REQUIRED") === 0) toast("서버 세션이 만료됐어요 · 다시 연결할게요");
-else if (m.indexOf("QUESTION_CLOSED") === 0) toast("방금 24시간이 끝났어요 · 마감 결과는 피드에서");
-else if (m.indexOf("QUESTION_NOT_FOUND") === 0 || m.indexOf("TARGET_NOT_FOUND") === 0) toast("이미 숨김 처리된 글이에요");
-else if (m.indexOf("SELF_REPORT") === 0 || m.indexOf("SELF_BLOCK") === 0) toast("내 글·내 차단은 안 돼요");
-else if (m.indexOf("BANNED_WORD") === 0) toast("욕설·비방·개인정보·선거 금지어가 있어요");
-else if (m.indexOf("INVALID_INPUT") === 0) toast("입력 내용을 확인해 주세요");
-else toast("서버가 잠시 바빠요 · 나중에 다시 시도해 주세요");
+if (m.indexOf("RATE_LIMITED:question") === 0) toast(T("toast.questionRateLimited", "질문은 잠시 후에 더 올릴 수 있어요"));
+else if (m.indexOf("RATE_LIMITED:comment") === 0) toast(T("toast.commentTooFast", "댓글을 너무 빨리 달았어요 · 조금 뒤에요"));
+else if (m.indexOf("RATE_LIMITED:vote") === 0) toast(T("toast.voteCooldown", "잠깐 쉬었다가 다시 넘겨 주세요"));
+else if (m.indexOf("RATE_LIMITED:report") === 0) toast(T("toast.reportDailyLimit", "신고는 하루 한도가 있어요"));
+else if (m.indexOf("RATE_LIMITED") === 0) toast(T("toast.rateLimitedShort", "요청이 너무 많아요 · 잠시 후 다시"));
+else if (m.indexOf("USER_BANNED") === 0) toast(T("error.sessionRestricted", "이용이 제한된 세션이에요"));
+else if (m.indexOf("AUTH_REQUIRED") === 0) toast(T("toast.sessionExpired", "서버 세션이 만료됐어요 · 다시 연결할게요"));
+else if (m.indexOf("QUESTION_CLOSED") === 0) toast(T("error.timeUp", "방금 24시간이 끝났어요 · 마감 결과는 피드에서"));
+else if (m.indexOf("QUESTION_NOT_FOUND") === 0 || m.indexOf("TARGET_NOT_FOUND") === 0) toast(T("toast.alreadyHidden", "이미 숨김 처리된 글이에요"));
+else if (m.indexOf("SELF_REPORT") === 0 || m.indexOf("SELF_BLOCK") === 0) toast(T("toast.cantReportSelf", "내 글·내 차단은 안 돼요"));
+else if (m.indexOf("BANNED_WORD") === 0) toast(T("toast.banned", "욕설·비방·개인정보·선거 금지어가 있어요"));
+else if (m.indexOf("INVALID_INPUT") === 0) toast(T("toast.checkInput", "입력 내용을 확인해 주세요"));
+else toast(T("toast.serverBusy", "서버가 잠시 바빠요 · 나중에 다시 시도해 주세요"));
 },
 async vote(card, side) {
 try {
@@ -6089,12 +6096,12 @@ return true;
 } catch (e) {
 const m = String((e && e.message) || "");
 if (m.indexOf("ALREADY_VOTED") === 0) return true; 
-if (m.indexOf("QUESTION_CLOSED") === 0) { card.state = "closed"; toast("방금 24시간이 끝났어요 · 마감 결과는 피드에서"); this.refreshFeed().then(() => refreshViews()).catch(() => {}); return false; }
+if (m.indexOf("QUESTION_CLOSED") === 0) { card.state = "closed"; toast(T("error.timeUp", "방금 24시간이 끝났어요 · 마감 결과는 피드에서")); this.refreshFeed().then(() => refreshViews()).catch(() => {}); return false; }
 if (m.indexOf("QUESTION_NOT_FOUND") === 0) { this.dropCard(card.id); refreshViews(); return false; }
-if (m.indexOf("USER_BANNED") === 0) { toast("이용이 제한된 세션이에요"); return false; }
-if (m.indexOf("RATE_LIMITED") === 0) { toast("잠깐 쉬었다가 다시 넘겨 주세요"); return false; }
+if (m.indexOf("USER_BANNED") === 0) { toast(T("error.sessionRestricted", "이용이 제한된 세션이에요")); return false; }
+if (m.indexOf("RATE_LIMITED") === 0) { toast(T("toast.voteCooldown", "잠깐 쉬었다가 다시 넘겨 주세요")); return false; }
 this.enqueue({ kind: "vote", id: card.id, side, at: Date.now() });
-toast("오프라인 · 연결되면 자동 반영할게요");
+toast(T("offline.banner", "오프라인 · 연결되면 자동 반영할게요"));
 return false;
 }
 },
@@ -6249,13 +6256,13 @@ const price = Math.max(0, Math.floor(Number(pRaw) || 0));
 if ((!WALLET_SHOP_EQ[t] && t !== "sfx") || !Array.isArray(shop[t])) return;
 if (isAchievementOnly(t, id)) { achLockToast(t + ":" + id); return; } 
 const name = shopItemNameOf(t, id);
-if (t === "sfx" && id.indexOf("sfx_bundle_") === 0 && sfxBundleOwned(shopItemOf(t, id))) { toast("이미 보유한 번들이에요"); return; }
-if (shop[t].includes(id)) { toast("이미 보유한 아이템이에요"); return; }
-if (price <= 0) { grantShopItem(t, id); toast(`${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`); return; } 
+if (t === "sfx" && id.indexOf("sfx_bundle_") === 0 && sfxBundleOwned(shopItemOf(t, id))) { toast(T("toast.bundleGiftOwned", "이미 보유한 번들이에요")); return; }
+if (shop[t].includes(id)) { toast(T("toast.alreadyOwned", "이미 보유한 아이템이에요")); return; }
+if (price <= 0) { grantShopItem(t, id); toast(T("toast.equipped", `${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: name })); return; } 
 if (Server.isOn()) {
 const itemId = walletItemId(t, id);
 if (walletBuyBusy.has(itemId)) return; 
-if ((Number(meta.coins) || 0) < price) { toast(`코인이 부족해요 · 필요 ${price} / 보유 ${meta.coins}`); syncWalletFromServer(); return; }
+if ((Number(meta.coins) || 0) < price) { toast(T("toast.coinShortNeedHave", `코인이 부족해요 · 필요 ${price} / 보유 ${meta.coins}`, { need: price, have: meta.coins })); syncWalletFromServer(); return; }
 walletBuyBusy.add(itemId);
 try {
 const r = await Server.rpc("api_spend_coins", { p_item_id: itemId, p_price: price });
@@ -6264,24 +6271,24 @@ meta.coins = Math.max(0, Math.floor(Number(r.coins) || 0));
 walletSrvCoins = meta.coins;
 if ((meta.coinsEarned || 0) < meta.coins) meta.coinsEarned = meta.coins;
 grantShopItem(t, id);
-toast(`${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`);
+toast(T("toast.equipped", `${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: name }));
 } catch (e) {
 const msg = String((e && e.message) || "");
-if (msg.indexOf("INSUFFICIENT_COINS") === 0) { toast(`코인이 부족해요 · 필요 ${price}`); syncWalletFromServer(); }
-else if (msg.indexOf("ALREADY_OWNED") === 0) { toast("이미 보유한 아이템이에요 · 보유 목록을 새로 맞췄어요"); syncWalletFromServer(); }
-else if (msg.indexOf("PRICE_TOO_LOW") === 0) { toast("가격 정보가 바뀌었어요 · 잠시 후 다시 시도해 주세요"); syncWalletFromServer(); }
-else if (msg.indexOf("AUTH_REQUIRED") === 0) { toast("서버 세션을 다시 맞추는 중이에요 · 잠시 후 다시 시도해 주세요"); syncWalletFromServer(); }
-else if (msg.indexOf("RATE_LIMITED") === 0) { toast("요청이 너무 많아요 · 잠시 후 다시 시도해 주세요"); }
-else if (msg.indexOf("INVALID_INPUT") === 0) { toast("구매 정보를 확인하지 못했어요 · 잠시 후 다시 시도해 주세요"); }
-else { toast("서버 확인이 안 돼요 · 연결을 확인하고 다시 시도해 주세요"); } 
+if (msg.indexOf("INSUFFICIENT_COINS") === 0) { toast(T("toast.coinShortDetail", `코인이 부족해요 · 필요 ${price}`, { need: price })); syncWalletFromServer(); }
+else if (msg.indexOf("ALREADY_OWNED") === 0) { toast(T("toast.alreadyOwnedResynced", "이미 보유한 아이템이에요 · 보유 목록을 새로 맞췄어요")); syncWalletFromServer(); }
+else if (msg.indexOf("PRICE_TOO_LOW") === 0) { toast(T("toast.priceChanged", "가격 정보가 바뀌었어요 · 잠시 후 다시 시도해 주세요")); syncWalletFromServer(); }
+else if (msg.indexOf("AUTH_REQUIRED") === 0) { toast(T("error.sessionResync", "서버 세션을 다시 맞추는 중이에요 · 잠시 후 다시 시도해 주세요")); syncWalletFromServer(); }
+else if (msg.indexOf("RATE_LIMITED") === 0) { toast(T("toast.requestLimit", "요청이 너무 많아요 · 잠시 후 다시 시도해 주세요")); }
+else if (msg.indexOf("INVALID_INPUT") === 0) { toast(T("error.purchaseCheck", "구매 정보를 확인하지 못했어요 · 잠시 후 다시 시도해 주세요")); }
+else { toast(T("error.network", "서버 확인이 안 돼요 · 연결을 확인하고 다시 시도해 주세요")); } 
 } finally { walletBuyBusy.delete(itemId); }
 return;
 }
 
-if ((Number(meta.coins) || 0) < price) { toast("코인이 부족해요"); return; }
+if ((Number(meta.coins) || 0) < price) { toast(T("toast.coinShort", "코인이 부족해요")); return; }
 meta.coins -= price;
 grantShopItem(t, id);
-toast(`${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`);
+toast(T("toast.equipped", `${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: name }));
 }
 
 function paintSrvBadge() {
@@ -6321,7 +6328,7 @@ Server.failN = 0; hideBootError(); loadNotices(); if (!Server._ntc) Server._ntc 
 const msg = String((e && e.message) || "");
 Server.mode = "offline"; paintSrvBadge(); Server.failN = (Number(Server.failN) || 0) + 1; if (Server.failN >= 3) showBootError(); 
 
-if (msg.indexOf("anonymous_provider_disabled") >= 0) toast("서버 설정이 아직 안 끝났어요 · 로컬 저장 모드로 실행");
+if (msg.indexOf("anonymous_provider_disabled") >= 0) toast(T("error.serverNotReady", "서버 설정이 아직 안 끝났어요 · 로컬 저장 모드로 실행"));
 clearTimeout(Server._reTimer);
 Server._reTimer = setTimeout(() => { if (Server.mode === "offline") serverInit(); }, 30000);
 }
@@ -6341,7 +6348,7 @@ if (onFeed) renderHot(); else if (onLobby) renderLobby();
 
 
 async function maybeServerSubmitPost() {
-if (pendingImgData) { toast("사진 첨부는 서버 버전 다음 업데이트에 열려요"); resetPostImage(); return; }
+if (pendingImgData) { toast(T("toast.photoNextUpdate", "사진 첨부는 서버 버전 다음 업데이트에 열려요")); resetPostImage(); return; }
 const q = document.getElementById("pText").value.trim(), sub = document.getElementById("pSub").value.trim();
 const noLbl = document.getElementById("pNo").value.trim() || "NO", yesLbl = document.getElementById("pYes").value.trim() || "YES";
 try {
@@ -6354,7 +6361,7 @@ postModal.classList.remove("on");
 updateHeader(); refreshViews();
 if (!meta.cbPost) { meta.cbPost = true; sv(LS_M, meta); celebrate("post", "첫 질문 올리기 성공!", "질문 메이커 · 친구들의 답을 기다려요"); } 
 if (card) enterRoom(card.age === "전체" ? "전체" : card.age, "전체");
-toast("질문 올리기 완료!");
+toast(T("toast.postDone", "질문 올리기 완료!"));
 } catch (e) { Server.toastError(e); }
 }
 async function serverSendComment(c, txt) {
@@ -6369,7 +6376,7 @@ c.comment_count = (c.comment_count || 0) + 1; _cardsCache = null;
 document.getElementById("cmInput").value = "";
 renderCmList(c);
 if (!meta.cbComment) { meta.cbComment = true; sv(LS_M, meta); celebrate("comment", "첫 댓글 등록!", "첫 한 줄 생각을 남겼어요"); } 
-toast("댓글을 등록했어요");
+toast(T("toast.commentPosted", "댓글을 등록했어요"));
 } catch (e) { Server.toastError(e); }
 }
 Server.nick = function () { return (this.me && this.me.nick) ? String(this.me.nick) : ""; };
@@ -6462,17 +6469,17 @@ return `<button class="fbtn mq-edit" data-mq-edit="${esc(card.id)}" type="button
 </div>
 <div class="mq-list" id="mqList">${cardsHTML}</div>`;bindMeSubTabs(el);el.querySelectorAll("[data-mq-final]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.mqFinal); if (c) openFinal(c); });el.querySelectorAll("[data-mq-ask]").forEach(b => b.onclick = () => openFriendLinkFor(b.dataset.mqAsk));el.querySelectorAll("[data-mq-boost]").forEach(b => b.onclick = () => boostQuestion(b.dataset.mqBoost));el.querySelectorAll("[data-mq-edit]").forEach(b => b.onclick = () => { if (b.disabled) return; openQEdit(b.dataset.mqEdit); }); 
 el.querySelectorAll("[data-mq-del]").forEach(b => b.onclick = () => { if (b.disabled) return; const c0 = getCard(b.dataset.mqDel); if (c0 && c0._server) openQDel(b.dataset.mqDel); else deleteMyQuestion(b.dataset.mqDel); }); 
-el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(`내 나이대: ${meta.myAge}`); syncAgeBandToServer(meta.myAge); });
+el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge })); syncAgeBandToServer(meta.myAge); });
 }
 function boostQuestion(id) {
 const c = getCard(id); if (!c) return;
-if (c.boosted) { toast("이미 부스트 중이에요"); return; }
-if (meta.coins < BOOST_COST) { toast(`코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`); return; }
+if (c.boosted) { toast(T("toast.boostAlready", "이미 부스트 중이에요")); return; }
+if (meta.coins < BOOST_COST) { toast(T("toast.coinShortCount", `코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`, { short: BOOST_COST - meta.coins, need: BOOST_COST, have: meta.coins })); return; }
 meta.coins -= BOOST_COST; sv(LS_M, meta);
 c.boosted = true;
 if (!c._server) { const p = userPosts.find(x => x.id === c.id); if (p) { p.boosted = true; sv(LS_P, userPosts); } }
 _cardsCache = null; updateHeader();
-toast("부스트 적용 · 이 기기에서 먼저 보여요");
+toast(T("toast.boostApplied", "부스트 적용 · 이 기기에서 먼저 보여요"));
 if (document.getElementById("view-me").classList.contains("on")) renderMe();
 }
 function deleteMyQuestion(id) {
@@ -6480,7 +6487,7 @@ const c = getCard(id); if (!c) return;
 if (c._server) {
 if (!hiddenIds.includes(id)) hiddenIds.push(id);
 saveHidden(); Server.dropCard(id); refreshViews();
-toast("이 기기에서 숨겼어요 · 서버 글 삭제는 문의 이메일로 요청해요");
+toast(T("toast.hiddenDeviceDeleteMail", "이 기기에서 숨겼어요 · 서버 글 삭제는 문의 이메일로 요청해요"));
 if (document.getElementById("view-me").classList.contains("on")) renderMe();
 return;
 }
@@ -6488,7 +6495,7 @@ const i = userPosts.findIndex(p => p.id === id); if (i >= 0) userPosts.splice(i,
 delete votes[id]; delete userCms[id];
 sv(LS_P, userPosts); sv(LS_V, votes); sv(LS_C, userCms);
 _cardsCache = null; refreshViews();
-toast("질문을 삭제했어요");
+toast(T("toast.questionDeleted", "질문을 삭제했어요"));
 if (document.getElementById("view-me").classList.contains("on")) renderMe();
 }
 
@@ -6519,7 +6526,7 @@ function openFriendLinkFor(id) {
 const c = getCard(id); if (!c) return;
 const mySide = votes[c.id] || null;
 const link = buildFriendLink(c, mySide);
-if (!link) { toast("공유 링크를 만들지 못했어요"); return; }
+if (!link) { toast(T("error.linkFail", "공유 링크를 만들지 못했어요")); return; }
 showFriendLink(link, mySide, c);
 }
 function showFriendLink(link, mySide, c) {
@@ -6544,8 +6551,8 @@ const txt = inp.value; if (!txt) return;
 let ok = false;
 try { inp.focus(); inp.select(); inp.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } catch (_) { ok = false; }
 if (ok) { copyDone("친구에게 붙여넣어 보내 보세요"); return; }
-if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => copyDone("친구에게 붙여넣어 보내 보세요")).catch(() => toast("링크를 길게 눌러 복사해 주세요")); return; }
-toast("링크를 길게 눌러 복사해 주세요");
+if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => copyDone("친구에게 붙여넣어 보내 보세요")).catch(() => toast(T("toast.copyLinkManual", "링크를 길게 눌러 복사해 주세요"))); return; }
+toast(T("toast.copyLinkManual", "링크를 길게 눌러 복사해 주세요"));
 }
 const Friend = { data: null, mySide: null };
 function friendBoot() {
@@ -6623,7 +6630,7 @@ ${fskAv}
 </div>
 <button class="btn-main" id="frAskBack" type="button">${ico("send")}나도 친구에게 물어보기</button>
 <button class="btn-sub" id="frAgain" type="button">내 선택 다시 하기</button>
-<button class="btn-sub" id="frSkip2" type="button">방 목록으로</button>`;host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); });host.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));skinVidsSoon();document.getElementById("frAskBack").onclick = () => {const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat, skin: d.sk }, Friend.mySide);if (!link) { toast("공유 링크를 만들지 못했어요"); return; }showFriendLink(link, Friend.mySide, { yesLbl: d.yes, noLbl: d.no });};document.getElementById("frAgain").onclick = () => { Friend.mySide = null; renderFriend(); };document.getElementById("frSkip2").onclick = () => leaveFriend();}
+<button class="btn-sub" id="frSkip2" type="button">방 목록으로</button>`;host.querySelectorAll("[data-skjump]").forEach(b => b.onclick = e => { e.stopPropagation(); openShopSku(b.dataset.skjump); });host.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPreview(cv, cv.dataset.seal));skinVidsSoon();document.getElementById("frAskBack").onclick = () => {const link = buildFriendLink({ id: d.id, q: d.q, sub: d.sub, noLbl: d.no, yesLbl: d.yes, cat: d.cat, skin: d.sk }, Friend.mySide);if (!link) { toast(T("error.linkFail", "공유 링크를 만들지 못했어요")); return; }showFriendLink(link, Friend.mySide, { yesLbl: d.yes, noLbl: d.no });};document.getElementById("frAgain").onclick = () => { Friend.mySide = null; renderFriend(); };document.getElementById("frSkip2").onclick = () => leaveFriend();}
 
 
 
@@ -6644,7 +6651,7 @@ seen[c.id] = 1;
 }
 return true;
 }
-function seedApply(list) { SEED_CARDS = list; seedIndex(); _cardsCache = null; try { refreshViews(); } catch (_) {} }
+function seedApply(list) { SEED_BASE = list; SEED_CARDS = (window.SSEUK_GLOBAL_PACKS ? window.SSEUK_GLOBAL_PACKS.merge(list, lang) : list); seedIndex(); _cardsCache = null; try { refreshViews(); } catch (_) {} }
 function loadSeedCards() {
 if (SEED_LOAD_P) return SEED_LOAD_P;
 return (SEED_LOAD_P = new Promise(resolve => {
@@ -6807,24 +6814,24 @@ const linkHTML = link ? `
 <div class="mc-list">${rowsFixed}${rowsPool}</div>
 ${linkHTML}${link ? "" : `<button class="btn-main mc-create-btn" id="mcCreateBtn" type="button" aria-disabled="${full ? "false" : "true"}">${ico("heart")}궁합 테스트 링크 만들기 (${total}/5)</button>`}
 <p class="mc-priv">링크에는 질문 ID와 내 YES/NO 선택만 담겨요 · 닉네임·이메일·토큰은 담기지 않아요</p>
-<button class="btn-sub mc-close-btn" id="mcCloseBtn" type="button">닫기</button>`;host.querySelectorAll("[data-mc-pick]").forEach(b => b.onclick = () => {const id = b.dataset.mcPick, side = b.dataset.side === "yes" ? "yes" : "no";if (MatchCreate.picks[id] === side) delete MatchCreate.picks[id]; else MatchCreate.picks[id] = side;MatchCreate.link = "";renderMatchCreate();});const cbtn = document.getElementById("mcCreateBtn");if (cbtn) cbtn.onclick = () => {const items = matchCreateItems();if (items.length < 5) { toast(`질문 5개를 먼저 골라 주세요 (${items.length}/5)`); return; }
+<button class="btn-sub mc-close-btn" id="mcCloseBtn" type="button">닫기</button>`;host.querySelectorAll("[data-mc-pick]").forEach(b => b.onclick = () => {const id = b.dataset.mcPick, side = b.dataset.side === "yes" ? "yes" : "no";if (MatchCreate.picks[id] === side) delete MatchCreate.picks[id]; else MatchCreate.picks[id] = side;MatchCreate.link = "";renderMatchCreate();});const cbtn = document.getElementById("mcCreateBtn");if (cbtn) cbtn.onclick = () => {const items = matchCreateItems();if (items.length < 5) { toast(T("toast.matchPick5", `질문 5개를 먼저 골라 주세요 (${items.length}/5)`, { picked: items.length })); return; }
 const linkOut = buildMatchLink(items);
-if (!linkOut) { toast("궁합 링크를 만들지 못했어요 · 질문을 조금 줄여 다시 시도해 주세요"); return; }
+if (!linkOut) { toast(T("toast.matchLinkFail", "궁합 링크를 만들지 못했어요 · 질문을 조금 줄여 다시 시도해 주세요")); return; }
 MatchCreate.link = linkOut;
 renderMatchCreate();
-toast("궁합 테스트 링크를 만들었어요!");
+toast(T("match.linkReady", "궁합 테스트 링크를 만들었어요!"));
 };
 const cp = document.getElementById("mcCopyBtn"); if (cp) cp.onclick = () => copyMatchLink(MatchCreate.link);
 const sh = document.getElementById("mcShareBtn"); if (sh) sh.onclick = () => shareMatchLink(MatchCreate.link);
 const cl = document.getElementById("mcCloseBtn"); if (cl) cl.onclick = closeMatchCreate;
 }
 function copyMatchLink(txt) {
-if (!txt) { toast("먼저 궁합 테스트 링크를 만들어 주세요"); return; }
+if (!txt) { toast(T("match.linkFirst", "먼저 궁합 테스트 링크를 만들어 주세요")); return; }
 const fallback = () => {
 const inp = document.getElementById("mcLink");
 let ok = false;
 try { if (inp) { inp.focus(); inp.select(); inp.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); } } catch (_) { ok = false; }
-if (ok) copyDone("친구에게 보내 보세요"); else toast("링크를 길게 눌러 복사해 주세요");
+if (ok) copyDone("친구에게 보내 보세요"); else toast(T("toast.copyLinkManual", "링크를 길게 눌러 복사해 주세요"));
 };
 if (navigator.clipboard && navigator.clipboard.writeText) {
 navigator.clipboard.writeText(txt).then(() => copyDone("친구에게 보내 보세요")).catch(fallback);
@@ -6851,7 +6858,7 @@ let raw = null;
 try { raw = new URLSearchParams(location.search).get("match"); } catch (_) {}
 if (raw == null) return false;
 const d = parseMatchLink(raw);
-if (!d) { setTimeout(() => { try { toast("궁합 링크가 올바르지 않아요 · 새 링크를 만들어 보내 주세요"); } catch (_) {} }, 520); return false; }
+if (!d) { setTimeout(() => { try { toast(T("match.linkBad", "궁합 링크가 올바르지 않아요 · 새 링크를 만들어 보내 주세요")); } catch (_) {} }, 520); return false; }
 Match.active = true; Match.items = d.items; Match.idx = 0; Match.finished = false; Match.same = 0; Match.pct = 0; Match.grade = null;
 showTab("match"); renderMatch();
 return true;
@@ -6927,7 +6934,7 @@ ${mc ? `<div class="mt-humor" id="mtHumor" data-tier="${esc(mc.tier)}" data-vari
 <button class="btn-sub mt-act" id="mtRemake" type="button">${ico("replay")}나도 새 궁합 링크 만들기</button>
 </div>
 <p class="mt-res-note">친구에게 결과 카드를 보내고, 너도 링크를 만들어 친구 궁합을 물어보세요</p>
-</div>`;const sp = document.getElementById("mtSavePng"); if (sp) sp.onclick = () => { try { openMatchCardModal(); } catch (_) { toast("결과 카드를 만들지 못했어요"); } };const rm = document.getElementById("mtRemake"); if (rm) rm.onclick = () => { matchClose(); setTimeout(() => { try { openMatchCreate(); } catch (_) {} }, 60); };}
+</div>`;const sp = document.getElementById("mtSavePng"); if (sp) sp.onclick = () => { try { openMatchCardModal(); } catch (_) { toast(T("error.imageFail", "결과 카드를 만들지 못했어요")); } };const rm = document.getElementById("mtRemake"); if (rm) rm.onclick = () => { matchClose(); setTimeout(() => { try { openMatchCreate(); } catch (_) {} }, 60); };}
 function attachMatchSwipe(el) {
 if (!el) return;
 let sx = null, sy = 0, tid = null, mx = null;
@@ -7051,13 +7058,13 @@ if (!Match.finished || !Match.grade) return;
 const ok = drawMatchCardCanvas({ pct: Match.pct, same: Match.same, grade: Match.grade, items: Match.items });
 const cv = document.getElementById("matchCardCanvas");
 let url = ""; try { url = cv.toDataURL("image/png"); } catch (_) { url = ""; }
-if (!ok || !url) { toast("결과 카드를 만들지 못했어요"); return; }
+if (!ok || !url) { toast(T("error.imageFail", "결과 카드를 만들지 못했어요")); return; }
 const fname = `sseuktik-match-${Match.pct}.png`;
 const img = document.getElementById("mtPngImg"); if (img) img.src = url;
 const dl = document.getElementById("mtPngDownload"); if (dl) { dl.href = url; dl.setAttribute("download", fname); }
 const modal = document.getElementById("matchPngModal"); if (modal) modal.classList.add("on");
 try { const a = document.createElement("a"); a.download = fname; a.href = url; a.style.display = "none"; document.body.appendChild(a); a.click(); setTimeout(() => { try { a.remove(); } catch (_) {} }, 1200); } catch (_) {}
-toast("결과 카드 PNG를 만들었어요 · 저장이 안 되면 이미지를 길게 눌러 저장하세요");
+toast(T("error.imageReady", "결과 카드 PNG를 만들었어요 · 저장이 안 되면 이미지를 길게 눌러 저장하세요"));
 }
 (function matchBind() {
 const mc = document.getElementById("matchCreateModal");
@@ -7143,7 +7150,7 @@ _cardsCache = null;
 }
 function restoreBackupCode(raw) {
 const d = parseBackupCode(raw);
-if (!d) { bkSetMsg(BK_BAD); toast(BK_BAD); return false; }
+if (!d) { bkSetMsg(BK_BAD); toast(T("toast.backupBadCode", BK_BAD)); return false; }
 const prev = {}; BK_KEYS.forEach(k => { try { prev[k] = localStorage.getItem(k); } catch (_) {} });
 try {
 BK_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
@@ -7151,7 +7158,7 @@ Object.keys(d.data).forEach(k => localStorage.setItem(k, d.data[k]));
 } catch (_) {
 BK_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (__) {} });
 BK_KEYS.forEach(k => { if (prev[k] !== null && prev[k] !== undefined) { try { localStorage.setItem(k, prev[k]); } catch (__) {} } });
-bkSetMsg(BK_BAD); toast(BK_BAD); return false;
+bkSetMsg(BK_BAD); toast(T("toast.backupBadCode", BK_BAD)); return false;
 }
 bkReloadState();
 updateHeader();
@@ -7159,7 +7166,7 @@ try { if (meta.bgmOn === true) bgmPlayIdx(bgmTrackIdx()); else bgmSyncUI(); } ca
 document.getElementById("backupRestoreModal").classList.remove("on");
 showTab("me");
 try { renderNotiBadge(); } catch (_) {}
-toast("내 기록을 복원했어요!");
+toast(T("toast.restored", "내 기록을 복원했어요!"));
 return true;
 }
 function openBackupRestoreModal() {
@@ -7184,7 +7191,7 @@ const ok = document.execCommand("copy"); ta.remove(); return ok;
 }
 function copyBackupCode() {
 const code = buildBackupCode();
-if (!code) { toast("저장된 기록이 없어요 · 먼저 한 장 넘겨 보세요"); return; }
+if (!code) { toast(T("toast.historyNone", "저장된 기록이 없어요 · 먼저 한 장 넘겨 보세요")); return; }
 const done = () => copyDone("백업 코드 · 메모장에 저장해 두세요");
 const fallback = () => showBackupCodeFallback(code);
 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -7227,7 +7234,7 @@ function bgmFail() {
 meta.bgmOn = false; sv(LS_M, meta);
 try { const a = bgmAudioEl; if (a) { a.pause(); a.removeAttribute("src"); a.dataset.src = ""; try { a.load(); } catch (_) {} } } catch (_) {}
 bgmSyncUI();
-toast("외부 음원을 불러오지 못했어요 · 웹 링크에서 들을 수 있어요");
+toast(T("error.audioFallback", "외부 음원을 불러오지 못했어요 · 웹 링크에서 들을 수 있어요"));
 }
 function bgmPlayIdx(i) {
 const a = bgmEnsureAudio();
@@ -7274,7 +7281,7 @@ sv(LS_M, meta); updateHeader(); applyMasterGain();
 if (meta.sound === false) { stopSfxFallback(); if (SSEUK_SFXP) SSEUK_SFXP.stop(); } else ensureAudio();
 try { syncVolUI(); } catch (_) {}
 bgmSyncUI();
-toast(meta.sound ? "효과음 켜짐" : "효과음 꺼짐");
+toast(meta.sound ? T("toast.sfxOn", "효과음 켜짐") : T("toast.sfxOff", "효과음 꺼짐"));
 }
 function bgmSyncUI() {
 const on = meta.bgmOn === true, t = bgmTrack(), pct = Math.round(bgmVolume() * 100);
@@ -7467,7 +7474,7 @@ checkClosedNotices();
 
 if (!meta.demoNoticeShown && !Server.configured()) {
 meta.demoNoticeShown = true; sv(LS_M, meta);
-setTimeout(() => toast("로컬 저장 모드예요 · 샘플 질문의 참여 수와 %는 예시예요"), 450);
+setTimeout(() => toast(T("error.localMode", "로컬 저장 모드예요 · 샘플 질문의 참여 수와 %는 예시예요")), 450);
 }
 
 
@@ -7487,7 +7494,7 @@ try { const _stg = document.getElementById("resultPop").parentElement; if (_stg)
 if (document.getElementById("view-swipe").classList.contains("on")) renderDeck();
 }
 refreshViews();
-toast("24시간이 지나 질문이 마감됐어요 · 피드에서 마감 결과를 확인하세요");
+toast(T("closed.end", "24시간이 지나 질문이 마감됐어요 · 피드에서 마감 결과를 확인하세요"));
 }
 }, 20000);
 
@@ -7532,6 +7539,7 @@ const LANG_TOAST = { ko: "언어 설정을 바꿨어요", en: "Language updated"
 function setLang(v) {
 meta.lang = (["", "ko", "en", "ja"].indexOf(v) >= 0) ? v : "";
 sv(LS_M, meta); lang = computeLang(); applyI18n();
+try { if (window.SSEUK_GLOBAL_PACKS) { window.SSEUK_GLOBAL_PACKS.setLang(lang); if (SEED_BASE) { SEED_CARDS = window.SSEUK_GLOBAL_PACKS.merge(SEED_BASE, lang); seedIndex(); _cardsCache = null; } } } catch (_) {}
 try { refreshViews(); } catch (_) {}
 if (document.getElementById("view-me").classList.contains("on")) renderMe();
 toast(LANG_TOAST[lang] || LANG_TOAST.ko);
@@ -7600,7 +7608,7 @@ return out;
 }
 function passShowView(id) { ["passSetup", "passHandoff", "passCardView", "passReveal", "passSummary"].forEach(v => { const el = document.getElementById(v); if (el) el.hidden = v !== id; }); }
 function openPass() {
-if (!BALANCE_READY) { toast("밸런스 100을 아직 불러오지 못했어요"); return; }
+if (!BALANCE_READY) { toast(T("toast.balanceLoadFail", "밸런스 100을 아직 불러오지 못했어요")); return; }
 pass = { pack: balPack, spice: balSpice, count: 4, names: [], rounds: 10, qs: [], qi: 0, pi: 0, answers: [], busy: false };
 const cntEl = document.getElementById("passCountVal"); if (cntEl) cntEl.textContent = "4";
 const nm = document.getElementById("passNames"); if (nm) nm.value = "";
@@ -7615,7 +7623,7 @@ if (pk) pk.innerHTML = BAL_PACKS.map(p => `<button class="bal-chip${pass.pack ==
 function passStart() {
 if (!pass) return;
 const pool = passPool(pass.pack, pass.spice);
-let rounds = Math.min(pass.rounds, pool.length); if (rounds < 1) { toast("이 팩에는 문항이 없어요"); return; }
+let rounds = Math.min(pass.rounds, pool.length); if (rounds < 1) { toast(T("toast.balancePackEmpty", "이 팩에는 문항이 없어요")); return; }
 pass.count = Math.max(2, Math.min(8, pass.count || 4));
 pass.names = passParseNames();
 const arr = pool.slice();
@@ -7759,7 +7767,7 @@ viralSvg = VIRAL.generateQrSvg(base, { ecc: "M", size: 300, title: "슥틱 QR �
 body.innerHTML = viralSvg;
 body.dataset.qrUrl = base;
 act.disabled = false; act.textContent = "이미지로 저장(SVG)";
-act.onclick = () => { try { const blob = new Blob([viralSvg], { type: "image/svg+xml" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = "sseuktik-qr.svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => { try { URL.revokeObjectURL(u); } catch (_) {} }, 1000); toast("QR 이미지 저장"); } catch (_) { toast("QR 이미지를 저장하지 못했어요"); } };
+act.onclick = () => { try { const blob = new Blob([viralSvg], { type: "image/svg+xml" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = "sseuktik-qr.svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => { try { URL.revokeObjectURL(u); } catch (_) {} }, 1000); toast(T("toast.qrSaved", "QR 이미지 저장")); } catch (_) { toast(T("toast.qrSaveFail", "QR 이미지를 저장하지 못했어요")); } };
 note.textContent = "인쇄·포스터·부스에 붙이면 스캔하면 바로 열려요 · 카드별 질문 링크는 길어서 QR 대신 공유 문구로 보내요";
 } else if (viralTab === "embed") {
 const c = shareCtx.card;
@@ -7823,7 +7831,7 @@ const sum = sm ? ` · 익명화한 질문 ${qN} · 댓글 ${cN}` : "";
 if (m) { m.dataset.done = "1"; m.dataset.busy = "0"; }
 if (body) body.innerHTML = `<p class="ad-lead" id="acctDelDoneMsg"><b>삭제 완료</b> · 새 익명 계정으로 다시 시작해요${sum}</p><div class="row2"><button class="btn-main" id="acctDelDoneBtn" type="button">새 계정으로 시작</button></div>`;
 const db = document.getElementById("acctDelDoneBtn"); if (db) db.onclick = () => { try { location.reload(); } catch (_) {} };
-toast("계정과 데이터를 삭제했어요");
+toast(T("toast.accountDeleted", "계정과 데이터를 삭제했어요"));
 } catch (e) {
 const msg = String((e && e.message) || ""), ecd = String((e && e.code) || "");
 let code = "network", txt = "네트워크 오류로 삭제하지 못했어요 · 연결을 확인하고 다시 시도해 주세요";
@@ -7843,8 +7851,8 @@ function qEditCount() { const b = document.getElementById("qeBody"), c = documen
 function refreshMyQIfOn() { if (document.getElementById("view-me").classList.contains("on") && meSub === "myq") renderMyQ(); }
 function closeQEdit() { const m = document.getElementById("qEditModal"); if (m) m.classList.remove("on"); qEditTarget = null; qEditErr(""); }
 function openQEdit(id) {
-const c = getCard(id); if (!c) { toast("질문을 찾을 수 없어요"); return; }
-if (qLocked[id]) { toast("표가 모여서 수정할 수 없어요 · 결과 조작 방지를 위해 잠겼어요"); return; }
+const c = getCard(id); if (!c) { toast(T("toast.questionNotFound", "질문을 찾을 수 없어요")); return; }
+if (qLocked[id]) { toast(T("toast.editLocked", "표가 모여서 수정할 수 없어요 · 결과 조작 방지를 위해 잠겼어요")); return; }
 qEditTarget = id;
 const qeBody = document.getElementById("qeBody"), qeSub = document.getElementById("qeSub"), qeCat = document.getElementById("qeCat"), qeYes = document.getElementById("qeYes"), qeNo = document.getElementById("qeNo");
 qeBody.value = c.q || ""; qeSub.value = c.sub || "";
@@ -7867,38 +7875,38 @@ if (sub !== orig.sub) args.p_sub = sub;
 if (cat !== orig.cat) args.p_category = cat;
 if (yes !== orig.yesLbl) args.p_yes_label = yes;
 if (no !== orig.noLbl) args.p_no_label = no;
-if (Object.keys(args).length === 1) { toast("바뀐 내용이 없어요"); return; }
+if (Object.keys(args).length === 1) { toast(T("toast.noChanges", "바뀐 내용이 없어요")); return; }
 const saveBtn = document.getElementById("qeSave"); if (saveBtn) saveBtn.disabled = true;
 try {
 const r = await Server.rpc("api_edit_my_question", args);
 if (!r || r.ok !== true) throw new Error("EDIT_NOT_OK");
 card.q = body; card.sub = sub; card.cat = cat; card.yesLbl = yes; card.noLbl = no;
 if (r.item) { try { const nc = fromServer(r.item); Object.assign(card, nc); } catch (_) {} }
-_cardsCache = null; closeQEdit(); toast("질문을 수정했어요");
+_cardsCache = null; closeQEdit(); toast(T("toast.questionEdited", "질문을 수정했어요"));
 Server.refreshFeed().then(() => { refreshViews(); }).catch(() => {});
 refreshViews(); refreshMyQIfOn();
 } catch (e) {
 const m = String((e && e.message) || "");
-if (m.indexOf("HAS_VOTES") >= 0) { qLocked[id] = 1; closeQEdit(); toast("표가 모여서 수정할 수 없어요 · 결과 조작 방지를 위해 잠겼어요"); refreshMyQIfOn(); }
-else if (m.indexOf("NOT_QUESTION_OWNER") >= 0) toast("내 질문만 수정할 수 있어요");
-else if (m.indexOf("QUESTION_NOT_FOUND") >= 0) { Server.dropCard(id); closeQEdit(); toast("이미 삭제된 질문이에요"); refreshViews(); refreshMyQIfOn(); }
+if (m.indexOf("HAS_VOTES") >= 0) { qLocked[id] = 1; closeQEdit(); toast(T("toast.editLocked", "표가 모여서 수정할 수 없어요 · 결과 조작 방지를 위해 잠겼어요")); refreshMyQIfOn(); }
+else if (m.indexOf("NOT_QUESTION_OWNER") >= 0) toast(T("toast.editOwnOnly", "내 질문만 수정할 수 있어요"));
+else if (m.indexOf("QUESTION_NOT_FOUND") >= 0) { Server.dropCard(id); closeQEdit(); toast(T("toast.alreadyDeleted", "이미 삭제된 질문이에요")); refreshViews(); refreshMyQIfOn(); }
 else if (m.indexOf("BANNED_WORD") >= 0 || m.indexOf("PROMO_SPAM") >= 0) qEditErr("금지어·홍보 문구가 있어요 · 조금 바꿔 주세요");
 else if (m.indexOf("INVALID_INPUT") >= 0) qEditErr("질문은 4~90자 · 부연은 110자 · 라벨은 1~8자로 맞춰 주세요");
-else if (m.indexOf("USER_BANNED") >= 0) toast("이용이 제한된 상태예요");
+else if (m.indexOf("USER_BANNED") >= 0) toast(T("toast.restricted", "이용이 제한된 상태예요"));
 else qEditErr("저장하지 못했어요 · 잠시 후 다시 시도해 주세요");
 } finally { if (saveBtn) saveBtn.disabled = false; }
 } else {
-if (body === orig.q && sub === orig.sub && cat === orig.cat && yes === orig.yesLbl && no === orig.noLbl) { toast("바뀐 내용이 없어요"); return; }
-const p = userPosts.find(x => x.id === id); if (!p) { toast("질문을 찾을 수 없어요"); return; }
+if (body === orig.q && sub === orig.sub && cat === orig.cat && yes === orig.yesLbl && no === orig.noLbl) { toast(T("toast.noChanges", "바뀐 내용이 없어요")); return; }
+const p = userPosts.find(x => x.id === id); if (!p) { toast(T("toast.questionNotFound", "질문을 찾을 수 없어요")); return; }
 p.q = body; p.sub = sub; p.cat = cat; p.yesLbl = yes; p.noLbl = no;
 sv(LS_P, userPosts); _cardsCache = null;
-closeQEdit(); toast("질문을 수정했어요"); refreshViews(); refreshMyQIfOn();
+closeQEdit(); toast(T("toast.questionEdited", "질문을 수정했어요")); refreshViews(); refreshMyQIfOn();
 }
 }
 function closeQDel() { const m = document.getElementById("qDelModal"); if (m) m.classList.remove("on"); qDelTarget = null; }
 function openQDel(id) {
 const c = getCard(id); if (!c) return;
-if (qLocked[id]) { toast("표가 모여서 삭제할 수 없어요 · 결과 조작 방지를 위해 잠겼어요"); return; }
+if (qLocked[id]) { toast(T("toast.deleteLocked", "표가 모여서 삭제할 수 없어요 · 결과 조작 방지를 위해 잠겼어요")); return; }
 qDelTarget = id;
 const lead = document.getElementById("qdLead");
 if (lead) lead.textContent = `질문을 삭제할까요? 댓글 ${Number(c.comment_count) || 0}개·신고·집계도 함께 정리되고 되돌릴 수 없어요. 아직 아무도 투표하지 않은 질문만 삭제돼요.`;
@@ -7911,17 +7919,17 @@ try {
 const r = await Server.rpc("api_delete_my_question", { p_question_id: id });
 if (!r || r.ok !== true) throw new Error("DEL_NOT_OK");
 Server.dropCard(id); closeQDel();
-toast(`질문을 삭제했어요 · 댓글 ${Number(r.comments_deleted || 0)} · 신고 ${Number(r.reports_deleted || 0)} 함께 정리`);
+toast(T("toast.questionDeletedWith", `질문을 삭제했어요 · 댓글 ${Number(r.comments_deleted || 0)} · 신고 ${Number(r.reports_deleted || 0)} 함께 정리`, { comments: Number(r.comments_deleted || 0), reports: Number(r.reports_deleted || 0) }));
 Server.refreshFeed().catch(() => {});
 refreshViews(); refreshMyQIfOn();
 } catch (e) {
 const m = String((e && e.message) || "");
 closeQDel();
-if (m.indexOf("HAS_VOTES") >= 0) { qLocked[id] = 1; toast("표가 모여서 삭제할 수 없어요 · 결과 조작 방지를 위해 잠겼어요"); refreshMyQIfOn(); }
-else if (m.indexOf("NOT_QUESTION_OWNER") >= 0) toast("내 질문만 삭제할 수 있어요");
-else if (m.indexOf("QUESTION_NOT_FOUND") >= 0) { Server.dropCard(id); toast("이미 삭제된 질문이에요"); refreshViews(); refreshMyQIfOn(); }
-else if (m.indexOf("USER_BANNED") >= 0) toast("이용이 제한된 상태예요");
-else toast("삭제하지 못했어요 · 잠시 후 다시 시도해 주세요");
+if (m.indexOf("HAS_VOTES") >= 0) { qLocked[id] = 1; toast(T("toast.deleteLocked", "표가 모여서 삭제할 수 없어요 · 결과 조작 방지를 위해 잠겼어요")); refreshMyQIfOn(); }
+else if (m.indexOf("NOT_QUESTION_OWNER") >= 0) toast(T("toast.deleteOwnOnly", "내 질문만 삭제할 수 있어요"));
+else if (m.indexOf("QUESTION_NOT_FOUND") >= 0) { Server.dropCard(id); toast(T("toast.alreadyDeleted", "이미 삭제된 질문이에요")); refreshViews(); refreshMyQIfOn(); }
+else if (m.indexOf("USER_BANNED") >= 0) toast(T("toast.restricted", "이용이 제한된 상태예요"));
+else toast(T("toast.deleteFail", "삭제하지 못했어요 · 잠시 후 다시 시도해 주세요"));
 } finally { if (go) go.disabled = false; }
 }
 
@@ -7968,15 +7976,15 @@ if (!appealCtx) return;
 try {
 const r = await Server.rpc86("api_submit_filter_appeal", { p_blocked_text: appealCtx.text, p_code: appealCtx.code, p_rules: appealCtx.rules, p_surface: appealCtx.surface, p_note: "" });
 if (!r || r.ok !== true) throw new Error("APPEAL_FAILED");
-toast("제보 완료 · 확인 후 필터를 조정할게요");
+toast(T("toast.appealSent", "제보 완료 · 확인 후 필터를 조정할게요"));
 if (btn) btn.hidden = true;
 } catch (e) {
 const m = String((e && e.message) || ""), cd = String((e && e.code) || "");
-if (m.indexOf("AUTH_REQUIRED") >= 0) toast("서버 연결이 필요해요 · 잠시 후 다시 시도해 주세요");
-else if (m.indexOf("RATE_LIMITED") >= 0) toast("오늘은 이미 5건 제보했어요");
-else if (cd.indexOf("PGRST202") >= 0 || m.indexOf("PGRST202") >= 0 || m.indexOf("does not exist") >= 0 || (e && e.status === 404)) { adminSqlOff = true; toast("지금은 제보를 받을 수 없어요"); if (btn) btn.hidden = true; }
-else if (m.indexOf("ALREADY_SUBMITTED") >= 0) toast("이미 제보한 내용이에요");
-else toast("제보를 보내지 못했어요 · 잠시 후 다시 시도해 주세요");
+if (m.indexOf("AUTH_REQUIRED") >= 0) toast(T("toast.appealNeedServer", "서버 연결이 필요해요 · 잠시 후 다시 시도해 주세요"));
+else if (m.indexOf("RATE_LIMITED") >= 0) toast(T("toast.appealDailyLimit", "오늘은 이미 5건 제보했어요"));
+else if (cd.indexOf("PGRST202") >= 0 || m.indexOf("PGRST202") >= 0 || m.indexOf("does not exist") >= 0 || (e && e.status === 404)) { adminSqlOff = true; toast(T("toast.appealUnavailable", "지금은 제보를 받을 수 없어요")); if (btn) btn.hidden = true; }
+else if (m.indexOf("ALREADY_SUBMITTED") >= 0) toast(T("toast.appealAlready", "이미 제보한 내용이에요"));
+else toast(T("toast.appealFail", "제보를 보내지 못했어요 · 잠시 후 다시 시도해 주세요"));
 }
 }
 function showBootError() { const be = document.getElementById("bootError"); if (!be) return; const off = document.getElementById("beOffline"); if (off) off.hidden = (navigator.onLine !== false); be.hidden = false; }

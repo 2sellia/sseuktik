@@ -1,0 +1,350 @@
+/*! 슥틱(SSEUKTIK) r77.1 — 공식 마스코트 슥귄 UI 스킨 (로딩 · 빈 화면 · 오류 · 소개/정보)
+ *  드롭인 구성: seukgwin-ui.css + seukgwin-ui.js + seukgwin/seukgwin-{512,256,128}.{webp,png}
+ *  톤: 앱 다크(#131622) · 스튜디오 네이비(#141F31 → #2A445F) 조화 · 민트/코랄 포인트
+ *  성능: 애니메이션은 transform · opacity 만 사용(레이아웃/페인트 애니메이션 0 · 60fps 무렉)
+ *  접근성: prefers-reduced-motion 존중 · 기존 앱 CSS 는 덮어쓰지 않는 추가(additive) 규칙만
+ */
+
+:root{
+  --sg-mint:#A9E5D8;
+  --sg-coral:#F3A6A0;
+  --sg-gold:#C9A227;
+  --sg-white:#F7F4EE;
+  --sg-app-surface:#131622;
+  --sg-studio-a:#141F31;
+  --sg-studio-b:#2A445F;
+}
+
+/* =====================================================================
+ * 1) 로딩 — #sgLoading (JS 가 부팅 직후 주입 · 자동 페이드아웃 · 실패 시 미주입)
+ * ===================================================================== */
+#sgLoading.sg-loading{
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);
+  background:radial-gradient(118% 78% at 50% 34%,#233c5b 0%,#16253c 34%,var(--sg-studio-a) 58%,#0a0e18 100%);
+  color:var(--sg-white);
+  text-align:center;
+  overflow:hidden;
+  opacity:1;
+  transition:opacity .22s ease;
+  will-change:opacity;
+}
+#sgLoading.sg-loading.sg-out{opacity:0;pointer-events:none}
+#sgLoading .sg-loading-stage{
+  position:relative;
+  width:min(66vw,284px);
+  height:min(66vw,284px);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#sgLoading .sg-loading-glow{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 48%,rgba(169,229,216,.22) 0%,rgba(243,166,160,.10) 42%,rgba(42,68,95,.06) 62%,rgba(10,14,24,0) 74%);
+  transform:scale(1);
+  opacity:.8;
+  animation:sgGlow 2.6s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+#sgLoading .sg-loading-shadow{
+  position:absolute;
+  left:50%;
+  bottom:2px;
+  width:56%;
+  height:14px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.48) 0%,rgba(0,0,0,0) 72%);
+  transform:translateX(-50%) scale(1);
+  opacity:.82;
+  animation:sgShadow 2.1s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+#sgLoading .sg-loading-pic{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  margin:0;
+}
+#sgLoading .sg-loading-mascot{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+  transform:translate3d(0,0,0);
+  animation:sgFloat 2.1s ease-in-out infinite;
+  will-change:transform;
+}
+#sgLoading .sg-loading-brand{
+  position:relative;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:8px;
+  margin-top:2px;
+  animation:sgFadeIn .45s ease .08s both;
+}
+#sgLoading .sg-loading-brand b{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:#f8fafc;
+}
+#sgLoading .sg-loading-brand span{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.26em;
+  line-height:1;
+  color:var(--sg-mint);
+}
+#sgLoading .sg-loading-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:6px;
+  margin-top:14px;
+}
+#sgLoading .sg-loading-dots i{
+  display:block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--sg-white);
+  opacity:.32;
+  animation:sgDot 1.05s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+#sgLoading .sg-loading-dots i:nth-child(2){background:var(--sg-mint);animation-delay:.14s}
+#sgLoading .sg-loading-dots i:nth-child(3){background:var(--sg-coral);animation-delay:.28s}
+
+@keyframes sgFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-7px,0)}
+}
+@keyframes sgShadow{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.82}
+  50%{transform:translateX(-50%) scale(.86);opacity:.5}
+}
+@keyframes sgGlow{
+  0%,100%{transform:scale(1);opacity:.78}
+  50%{transform:scale(1.06);opacity:1}
+}
+@keyframes sgFadeIn{
+  from{opacity:0;transform:translate3d(0,6px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes sgDot{
+  0%,100%{opacity:.28;transform:translate3d(0,0,0) scale(.86)}
+  50%{opacity:1;transform:translate3d(0,-4px,0) scale(1)}
+}
+
+/* =====================================================================
+ * 2) 빈 화면 — .hot-empty · .shop-empty · .noti-empty · .manage-empty
+ *    CSS 유사요소(::before)로 부착 → 앱이 innerHTML 로 다시 그려도 유지 · JS 0 · 리플로우 0
+ * ===================================================================== */
+.hot-empty::before,
+.shop-empty::before,
+.noti-empty::before{
+  content:"";
+  display:block;
+  width:86px;
+  height:86px;
+  margin:0 auto 10px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 46%,rgba(169,229,216,.16) 0%,rgba(243,166,160,.08) 44%,rgba(20,31,49,0) 72%),url("seukgwin/seukgwin-256.webp") center/contain no-repeat;
+  transform:translate3d(0,0,0);
+  animation:sgEmptyIn .32s cubic-bezier(.2,.7,.2,1) both;
+}
+.shop-empty::before{width:92px;height:92px}
+.noti-empty::before{width:68px;height:68px;margin-bottom:8px}
+.hot-empty{padding-top:18px;padding-bottom:20px}
+.shop-empty{padding-top:16px;padding-bottom:22px}
+.noti-empty{padding-top:12px;padding-bottom:18px}
+.manage-empty::before{
+  content:"";
+  display:inline-block;
+  vertical-align:middle;
+  width:42px;
+  height:42px;
+  margin:-6px 8px -6px 0;
+  background:url("seukgwin/seukgwin-128.webp") center/contain no-repeat;
+  transform:translate3d(0,0,0);
+  animation:sgEmptyIn .32s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes sgEmptyIn{
+  from{opacity:0;transform:translate3d(0,7px,0) scale(.97)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+
+/* =====================================================================
+ * 3) 오류 — #bootError .be-card 안 .sg-be-hero (JS 가 첫 자식으로 1회 주입)
+ * ===================================================================== */
+#bootError .sg-be-hero{
+  position:relative;
+  width:108px;
+  height:108px;
+  margin:2px auto 0;
+  flex:0 0 auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 34%,var(--sg-studio-b) 0%,var(--sg-studio-a) 56%,#0c1322 100%);
+  border:1px solid rgba(169,229,216,.34);
+  box-shadow:0 10px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);
+}
+#bootError .sg-be-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 42%,rgba(169,229,216,.16) 0%,rgba(169,229,216,0) 62%);
+}
+#bootError .sg-be-pic{
+  position:relative;
+  z-index:1;
+  width:88px;
+  height:88px;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#bootError .sg-be-mascot{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transform:translate3d(0,0,0);
+}
+#bootError:not([hidden]) .sg-be-mascot{
+  animation:sgFloatSoft 2.8s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes sgFloatSoft{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
+}
+
+/* =====================================================================
+ * 4) 소개/정보 — #policyModal .sheet 상단 .sg-info (약관·정책 정보 모달 히어로)
+ * ===================================================================== */
+#policyModal .sg-info{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex-shrink:0;
+  padding:8px 12px 8px 10px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(42,68,95,.58) 0%,rgba(20,31,49,.80) 48%,rgba(19,22,34,.94) 100%);
+  border:1px solid rgba(169,229,216,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.26);
+}
+#policyModal .sg-info::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 10% 50%,rgba(169,229,216,.16) 0%,rgba(169,229,216,0) 46%),radial-gradient(circle at 96% 8%,rgba(243,166,160,.11) 0%,rgba(243,166,160,0) 42%);
+}
+#policyModal .sg-info-badge{
+  position:relative;
+  z-index:1;
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 34%,var(--sg-studio-b),var(--sg-studio-a) 74%);
+  border:1px solid rgba(243,166,160,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#policyModal .sg-info-pic{
+  width:40px;
+  height:40px;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#policyModal .sg-info-mascot{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+#policyModal .sg-info-tx{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  min-width:0;
+  text-align:left;
+}
+#policyModal .sg-info-name{
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:-.01em;
+  line-height:1.2;
+  color:#f8fafc;
+}
+#policyModal .sg-info-sub{
+  font-size:8.5px;
+  font-weight:800;
+  letter-spacing:.22em;
+  line-height:1.2;
+  color:var(--sg-mint);
+}
+#policyModal .sg-info-dot{
+  position:relative;
+  z-index:1;
+  margin-left:auto;
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--sg-mint),var(--sg-coral));
+  box-shadow:0 0 10px rgba(169,229,216,.45);
+}
+
+/* =====================================================================
+ * 5) 모션 최소화 — 모든 무한/진입 애니메이션 정지 · 로딩 페이드 제거
+ * ===================================================================== */
+@media (prefers-reduced-motion:reduce){
+  #sgLoading.sg-loading{transition:none}
+  #sgLoading .sg-loading-glow,
+  #sgLoading .sg-loading-shadow,
+  #sgLoading .sg-loading-mascot,
+  #sgLoading .sg-loading-brand,
+  #sgLoading .sg-loading-dots i,
+  #bootError:not([hidden]) .sg-be-mascot,
+  .hot-empty::before,
+  .shop-empty::before,
+  .noti-empty::before,
+  .manage-empty::before{animation:none}
+  #sgLoading .sg-loading-brand{opacity:1}
+}
