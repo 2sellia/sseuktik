@@ -18,6 +18,18 @@
   Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'
 
 # ---------------------------------------------------------------------
+# r76: /embed.html — 외부 사이트 iframe 임베드 전용 페이지(R76_FINAL_LAUNCH_SPEC §1)
+#  · /* 블록 '뒤'에 두고 `! 헤더명` 으로 상위 규칙의 X-Frame-Options·CSP 를 분리한다.
+#  · 둘 중 하나라도 남으면 브라우저가 iframe 삽입을 차단한다.
+#  · 루트(/)의 DENY · frame-ancestors 'none' · CSP 나머지는 그대로 유지.
+# ---------------------------------------------------------------------
+/embed.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'
+  Cache-Control: no-cache
+
+# ---------------------------------------------------------------------
 # [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.2: PWA·필터·Critical CSS 반영,
 #  index.html 559,820 B / app.css 309,294 B / sha256 22490294… 기준)]
 #  - script-src 'unsafe-inline' 이 필요한 이유
@@ -84,6 +96,10 @@
 /skins/*
   Cache-Control: public, max-age=604800, immutable
 
+# r76 r78 자산 — 시즌 스킨 2종은 /skins/* 규칙, 타격음 MP3 12개는 /sfx-extra/*
+/sfx-extra/*
+  Cache-Control: public, max-age=604800, immutable
+
 /bgm/*
   Cache-Control: public, max-age=604800, immutable
 
@@ -127,6 +143,10 @@
   Cache-Control: no-cache
 
 /sfx-pack.js
+  Cache-Control: no-cache
+
+# r76 r78: 타격음 팩 4종 매니페스트 — index.html 과 함께 배포마다 바뀔 수 있어 no-cache
+/sfx-packs-extra.js
   Cache-Control: no-cache
 
 # seed-cards.json — 시드 질문 240장(공개 질문 데이터 · 비밀 없음).
