@@ -1886,6 +1886,7 @@ placeToastAboveSnackbar(document.getElementById("qvUndoBar"));
 if (tab === "lobby") renderLobby();
 if (tab === "swipe") { renderDrawer(); renderDeck(); }
 if (tab === "hot") renderHot();
+if (tab !== "shop") sfxPvStop();
 if (tab === "shop") renderShop();
 if (tab === "me") renderMe();
 skinVidsSoon(); 
@@ -4138,7 +4139,53 @@ if (shopStatus === "unowned") return "모든 아이템을 보유하고 있어요
 if (shopStatus === "new") return "새로 추가된 아이템이 없어요";
 return "";
 }
+// r76.11: 타격음 상점 1탭 미리듣기 — 팩=YES·NO·STAMP 3음 순차(길이 실측 ms 간격) · 번들=4팩 대표음(stamp) 릴레이 · 다른 버튼 탭 시 이전 재생 즉시 중단 · 무음 설정이면 안내 + 1회 체험 재생(설정은 그대로)
+const SFX_PV_PACKS = sfxPacks().map(x => x.pack);
+const SFX_PV_TXT = { on: "■ 정지", off: "▶ 들어보기", all: "▶ 4종 릴레이", load: "… 준비 중", err: "타격음을 불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요", mute: "무음 설정이에요 · 미리듣기는 이번 한 번만 소리를 켜서 들려드려요" };
+const sfxPv = { key: "", t: [], n: 0, btn: null };
+function sfxPvMuted() { return meta.sound === false || sfxVolume() <= 0; }
+function sfxPvBtn(key, name) { const all = key === "all"; return `<button class="fbtn sfxpv" data-sfx-pv="${key}" type="button" aria-pressed="false" aria-label="${esc(name)} ${all ? "4종 대표음 릴레이" : "3종"} 미리듣기">${all ? SFX_PV_TXT.all : SFX_PV_TXT.off}</button>`; }
+function sfxPvPaint(txt, on) { const b = sfxPv.btn; if (!b) return; b.textContent = txt; b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+function sfxPvStop() {
+sfxPv.n++; sfxPv.t.forEach(clearTimeout); sfxPv.t = [];
+if (SSEUK_SFXP && SSEUK_SFXP.stop) SSEUK_SFXP.stop();
+if (sfxPv.btn) sfxPvPaint(sfxPv.key === "all" ? SFX_PV_TXT.all : SFX_PV_TXT.off, false);
+sfxPv.key = ""; sfxPv.btn = null;
+}
+function sfxPvHit(n, muted, p, k) {
+if (n !== sfxPv.n) return;
+if (muted !== sfxPvMuted()) { sfxPvStop(); return; } // 재생 도중 효과음 설정이 바뀌면 즉시 중단
+const cx = actx, dest = muted ? cx && cx.destination : cx && (getMaster(cx).gain || getMaster(cx).input);
+SSEUK_SFXP.play(p, k, { ctx: cx, dest: dest, volume: muted ? 0.72 : 0.8 });
+}
+function sfxPvTap(btn, key) {
+if (sfxPv.key === key && sfxPv.btn === btn) { sfxPvStop(); return; } // 같은 버튼 재탭 = 정지
+sfxPvStop(); // 다른 팩·번들 탭 = 이전 재생 즉시 중단
+try { haptic(8); } catch (_) {}
+const packs = key === "all" ? SFX_PV_PACKS : [key];
+if (!SSEUK_SFXP || !SSEUK_SFXP.play || !packs.length || !packs.every(p => SSEUK_SFXP.has(p))) { toast(SFX_PV_TXT.err); return; }
+const muted = sfxPvMuted(), n = ++sfxPv.n;
+sfxPv.key = key; sfxPv.btn = btn; sfxPv.t = [];
+sfxPvPaint(SFX_PV_TXT.load, true);
+if (muted) toast(SFX_PV_TXT.mute);
+const cx = ensureAudio();
+const ready = cx ? Promise.all(packs.map(p => SSEUK_SFXP.preload(cx, p))) : Promise.resolve([]);
+ready.then(ok => {
+if (n !== sfxPv.n) return;
+if (cx && !ok.every(Boolean)) { sfxPvStop(); toast(SFX_PV_TXT.err); return; }
+const list = []; let at = 0;
+if (packs.length === 1) ["yes", "no", "stamp"].forEach(k => { const m = SSEUK_SFXP.meta(packs[0], k); if (!m) return; if (list.length) at += 200; list.push([packs[0], k, at, m.ms]); at += m.ms; });
+else packs.forEach(p => { const m = SSEUK_SFXP.meta(p, "stamp"); if (!m) return; if (list.length) at += 180; list.push([p, "stamp", at, m.ms]); at += m.ms; });
+if (!list.length) { sfxPvStop(); return; }
+sfxPvPaint(SFX_PV_TXT.on, true);
+list.forEach((it, i) => { if (i) sfxPv.t.push(setTimeout(() => sfxPvHit(n, muted, it[0], it[1]), it[2])); });
+sfxPvHit(n, muted, list[0][0], list[0][1]);
+const last = list[list.length - 1];
+sfxPv.t.push(setTimeout(() => { if (n === sfxPv.n) sfxPvStop(); }, last[2] + last[3] + 140));
+}, () => { if (n === sfxPv.n) { sfxPvStop(); toast(SFX_PV_TXT.err); } });
+}
 function renderShop() {
+sfxPvStop();
 const el = document.getElementById("shopList");
 const keepShopTop = el.scrollTop;
 const keepRails = {}; 
@@ -4183,7 +4230,7 @@ const tr = tierOf("stamps", st.id), eq = shop.eqStamp === st.id;
 return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="stamps:${st.id}" data-tier="${tr}"${newAttr("stamps", st.id)}>${newTag("stamps", st.id)}${tierTag(tr)}${achBadge("stamps", st.id)}${stampWrapHTML(st.id, "stamp-prev", 240, 120, st.name + " 도장 미리보기")}<div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), eq)}${achProg("stamps", st.id)}</div>`;
 };
 const sfxTile = x => {
-const eq = !x.bundle && meta.sfxPack === x.pack; return `<div class="sitem${eq ? " eq" : ""}" data-sku="sfx:${x.id}" data-tier="${tierOf("sfx", x.id)}"><div class="sprev" style="font-size:12px;font-weight:900;letter-spacing:.04em;">${esc(x.lbl)}</div><div class="sname">${esc(x.name)}</div>${buyBtn("sfx", x.id, x.price, shop.sfx.includes(x.id), eq)}</div>`;
+const eq = !x.bundle && meta.sfxPack === x.pack; return `<div class="sitem${eq ? " eq" : ""}" data-sku="sfx:${x.id}" data-tier="${tierOf("sfx", x.id)}"><div class="sprev" style="font-size:12px;font-weight:900;letter-spacing:.04em;">${esc(x.lbl)}</div><div class="sname">${esc(x.name)}</div>${sfxPvBtn(x.bundle ? "all" : x.pack, x.name)}${buyBtn("sfx", x.id, x.price, shop.sfx.includes(x.id), eq)}</div>`;
 };
 const tileOf = (cat, x) => cat === "skins" ? skinTile(x) : (cat === "chars" ? avTile(x) : (cat === "frames" ? frTile(x) : (cat === "sfx" ? sfxTile(x) : stTile(x))));
 
@@ -4246,6 +4293,7 @@ const buyOnlyBtn = document.getElementById("shopBuyBtn"); if (buyOnlyBtn) buyOnl
 el.querySelectorAll("[data-buybundle]").forEach(b => b.onclick = () => lockBtn(b, () => buyBundle(b.dataset.buybundle))); // r74.6: 신화 풀세트 번들 구매 · r76 0.3s 디바운스
 el.scrollTop = keepShopTop;el.querySelectorAll(".shelf[data-shelf]").forEach(sh => { const r = sh.querySelector(".shelf-rail"); if (r && keepRails[sh.dataset.shelf] != null) r.scrollLeft = keepRails[sh.dataset.shelf]; });if (!shopVault) setShopJump(shopCat); 
 const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => lockBtn(b, () => {const [t, id, p] = b.dataset.buy.split(":");return buyShopItem(t, id, p); }));el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {const [t, id] = b.dataset.eq.split(":");if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); meta.sfxPack = it ? it.pack : "default"; sv(LS_M, meta); } else shop[m[t]] = id;refreshShopEverywhere();toast(`${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`);});
+el.querySelectorAll("[data-sfx-pv]").forEach(b => b.onclick = e => { e.stopPropagation(); sfxPvTap(b, b.dataset.sfxPv); });
 el.querySelectorAll("[data-ach-claim]").forEach(b => b.onclick = () => claimAchievement(b.dataset.achClaim)); 
 el.querySelectorAll("[data-ach-lock]").forEach(b => b.onclick = () => achLockToast(b.dataset.achLock)); 
 const pvStampBtn = document.getElementById("shopPvStamp"); 

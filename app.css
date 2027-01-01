@@ -171,3 +171,4 @@
 .ap-btn{margin-top:6px;align-self:flex-start;min-height:34px;font-size:11.5px}
 @media (prefers-reduced-motion:reduce){.ntc-dot{box-shadow:none}}
 @supports(padding:max(0px)){.sheet{padding-bottom:max(14px,env(safe-area-inset-bottom))}}
+.sfxpv{min-height:34px;padding:0 10px;font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfxpv.on{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.14);color:#67e8f9}
