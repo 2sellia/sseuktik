@@ -1,0 +1,208 @@
+/*! r77.8 (2027-01-02) — 동양풍 수묵·자개 18종 (캐릭터 6 · 테두리 6 · 도장 6) CSS
+ *   index.html <head> 의 global-items.css 링크 다음 줄에:  <link rel="stylesheet" href="oriental-items.css?v=r778" />
+ *   <script src="oriental-items-apply.js"></script> 와 함께 동작(데이터 병합 + 캐릭터·테두리 FX 레이어 부착).
+ *
+ *   [1] 테두리 6종 링 이미지(or_fr_*) — manifest 의 r_in·r_out·rimg 그대로 (rimg = 0.5/r_in*0.965)
+ *   [2] 도장 6종 색 토큰(or_st_*) — app.css 의 신화 도장 FX(st-wrap-myth .st-fx · #rpSealFx · .rp-mfx) 색 상속 + 1:1 추가 연출
+ *   [3] 캐릭터 6종 색 토큰(or_av_*) — 1:1 오라·스위프·모트
+ *   [4] 캐릭터 1:1 FX (.ori-av-fx) · [5] 테두리 1:1 FX (.ori-fr-fx) · [6] 도장 1:1 FX (::before/::after · rp-mfx 한 방 버스트)
+ *   [7] 60fps 자동 정지 가드: data-or-fx-off(화면 밖 ±120px) · sw-dragging · #stage.rp-open · prefers-reduced-motion
+ *   [8] html[data-theme="light"] 라이트 보정
+ *
+ *   60fps 규칙: 새 @keyframes 전부 transform / opacity 만 사용(filter·box-shadow·blur·background-position 애니 0).
+ *   backdrop-filter 0 · blur 0 · 폴링 루프 0. r76.13 기존 가드(상점 화면 밖·타일 offscreen·드래그·결과팝업 뒤)를 그대로 상속한다.
+ */
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [1] 테두리 6종 링 — manifest r_in / r_out / rimg 100% 반영
+ *     rimg → ::after 한 변 = rimg*100%  ·  --ori-rin/rout = 2*r_in / 2*r_out (closest-side 기준 %, 림 글로우 마스크용)
+ * ════════════════════════════════════════════════════════════════════════════ */
+.avatar[class*="av-or_av_"],.avatar[class*="frame-or_fr_"]{position:relative}
+.avatar[class*="av-or_av_"]{border-color:transparent;background:transparent}
+
+.avatar.frame-or_fr_najeon{--fr-img:url("skins/or_fr_najeon.webp");--ori-rimg:1.732;--ori-rin:55.72%;--ori-rout:86.24%;--ori-rgb:228,208,246;--ori-c:#f6e7ff;--ori-c2:#ffe7bd;--ori-fr-spin:7s;--ori-fr-rim:3.4s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_najeon::after{content:"";position:absolute;left:50%;top:50%;width:173.2%;height:173.2%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-or_fr_dancheong{--fr-img:url("skins/or_fr_dancheong.webp");--ori-rimg:1.943;--ori-rin:49.68%;--ori-rout:90.32%;--ori-rgb:245,201,106;--ori-c:#ffe3a3;--ori-c2:#8fe6c4;--ori-fr-spin:10s;--ori-fr-rim:3.6s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_dancheong::after{content:"";position:absolute;left:50%;top:50%;width:194.3%;height:194.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-or_fr_maehwa{--fr-img:url("skins/or_fr_maehwa.webp");--ori-rimg:1.923;--ori-rin:50.18%;--ori-rout:78.56%;--ori-rgb:233,237,245;--ori-c:#fbfaf6;--ori-c2:#cfd6e4;--ori-fr-spin:14s;--ori-fr-rim:4.2s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_maehwa::after{content:"";position:absolute;left:50%;top:50%;width:192.3%;height:192.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-or_fr_dragon{--fr-img:url("skins/or_fr_dragon.webp");--ori-rimg:2.031;--ori-rin:47.5%;--ori-rout:105.32%;--ori-rgb:244,180,84;--ori-c:#ffe0a0;--ori-c2:#ff9a3d;--ori-fr-spin:5.2s;--ori-fr-rim:2.4s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_dragon::after{content:"";position:absolute;left:50%;top:50%;width:203.1%;height:203.1%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-or_fr_chilbo{--fr-img:url("skins/or_fr_chilbo.webp");--ori-rimg:1.943;--ori-rin:49.68%;--ori-rout:84.3%;--ori-rgb:232,96,112;--ori-c:#ffb3bd;--ori-c2:#f7d087;--ori-fr-spin:8.6s;--ori-fr-rim:3.0s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_chilbo::after{content:"";position:absolute;left:50%;top:50%;width:194.3%;height:194.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-or_fr_bamboo{--fr-img:url("skins/or_fr_bamboo.webp");--ori-rimg:1.843;--ori-rin:52.36%;--ori-rout:92.3%;--ori-rgb:170,222,206;--ori-c:#e3f4f2;--ori-c2:#9be0b0;--ori-fr-spin:11.5s;--ori-fr-rim:3.8s;border-color:transparent;box-shadow:none}
+.avatar.frame-or_fr_bamboo::after{content:"";position:absolute;left:50%;top:50%;width:184.3%;height:184.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [2] 도장 6종 색 토큰 — app.css 의 [data-mst]/[data-seal] 색 변수(--st-c/--st-rgb)를 그대로 채워
+ *     st-wrap-myth(.st-fx 의 st-halo/sweep/glint/spk) · #rpSealFx · .rp-mfx(충격파 링·스파크) 가 1:1 색으로 물든다.
+ *     --ori-c/--ori-c2 = oriental-items 전용 추가 광택 색 · --ori-st-b/--ori-st-a = ::before/::after 애니메이션
+ * ════════════════════════════════════════════════════════════════════════════ */
+[data-mst="or_st_oksa"],[data-seal="or_st_oksa"]{--st-c:#f0c869;--st-rgb:240,200,105;--ori-c:#ffe6a3;--ori-c2:#fff3c9;--ori-st-b:oriStSpin 5s linear infinite;--ori-st-a:oriStTw 2.6s ease-in-out infinite}
+[data-mst="or_st_jusa"],[data-seal="or_st_jusa"]{--st-c:#e0524a;--st-rgb:224,82,74;--ori-c:#ff8f84;--ori-c2:#ffd8c8;--ori-st-b:oriStRimPulse 2.8s ease-in-out infinite;--ori-st-a:oriStTw 3s ease-in-out infinite}
+[data-mst="or_st_brush"],[data-seal="or_st_brush"]{--st-c:#b9c4d4;--st-rgb:185,196,212;--ori-c:#e6edf6;--ori-c2:#d9c08a;--ori-st-b:oriStRimPulse 4.2s ease-in-out infinite;--ori-st-a:oriStSpin 7.5s linear infinite}
+[data-mst="or_st_najeon_flower"],[data-seal="or_st_najeon_flower"]{--st-c:#e6d0f7;--st-rgb:230,208,247;--ori-c:#f6e6ff;--ori-c2:#c5f6e6;--ori-st-b:oriStSpin 5.6s linear infinite;--ori-st-a:oriStTw 3.2s ease-in-out infinite}
+[data-mst="or_st_baekho_seal"],[data-seal="or_st_baekho_seal"]{--st-c:#efc76b;--st-rgb:239,199,107;--ori-c:#ffe9b0;--ori-c2:#fff6dd;--ori-st-b:oriStSpin 4.6s linear infinite;--ori-st-a:oriStTw 2.5s ease-in-out infinite}
+[data-mst="or_st_celadon"],[data-seal="or_st_celadon"]{--st-c:#7fd6b9;--st-rgb:127,214,185;--ori-c:#b4f2de;--ori-c2:#f0fff9;--ori-st-b:oriStRipple 3.2s ease-out infinite;--ori-st-a:oriStRipple 3.2s ease-out 1.6s infinite}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [3] 캐릭터 6종 색 토큰 (1:1 — 은백+금박 / 남청 뇌전 / 금박 구름 / 만월 달빛 / 홍화 루비 / 청자 비취)
+ * ════════════════════════════════════════════════════════════════════════════ */
+.avatar.av-or_av_baekho{--ori-rgb:232,238,247;--ori-c:#eef3fb;--ori-c2:#f5d58c;--ori-av-spin:5.4s;--ori-av-breath:3s;--ori-av-sweep:4.8s;--ori-sw1:rgba(255,255,255,.58);--ori-sw2:rgba(245,213,140,.46)}
+.avatar.av-or_av_cheongryong{--ori-rgb:86,152,255;--ori-c:#7fb4ff;--ori-c2:#d6f0ff;--ori-av-spin:2.2s;--ori-av-breath:2.6s;--ori-av-sweep:2.9s;--ori-sw1:rgba(214,240,255,.6);--ori-sw2:rgba(95,157,255,.5)}
+.avatar.av-or_av_haetae{--ori-rgb:242,197,107;--ori-c:#ffe2a0;--ori-c2:#fff3d0;--ori-av-spin:6.4s;--ori-av-breath:3.6s;--ori-av-sweep:5.2s;--ori-sw1:rgba(255,243,208,.62);--ori-sw2:rgba(242,197,107,.5)}
+.avatar.av-or_av_baekhak{--ori-rgb:223,233,255;--ori-c:#f4f7ff;--ori-c2:#fff6dd;--ori-av-spin:7s;--ori-av-breath:3.8s;--ori-av-sweep:5.6s;--ori-sw1:rgba(255,250,235,.58);--ori-sw2:rgba(223,233,255,.46)}
+.avatar.av-or_av_hongyeou{--ori-rgb:255,111,125;--ori-c:#ff8392;--ori-c2:#ffd2c8;--ori-av-spin:4.6s;--ori-av-breath:2.6s;--ori-av-sweep:3.8s;--ori-sw1:rgba(255,226,220,.6);--ori-sw2:rgba(255,111,125,.5)}
+.avatar.av-or_av_oktokki{--ori-rgb:134,224,196;--ori-c:#8fe6cc;--ori-c2:#eafcf4;--ori-av-spin:6s;--ori-av-breath:3.2s;--ori-av-sweep:4.4s;--ori-sw1:rgba(234,252,244,.6);--ori-sw2:rgba(134,224,196,.46)}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [4] 캐릭터 .ori-av-fx — 오라 링 숨결(aura) + 금박/달빛/비취 미세 스위프(sweep) + 모트 4점
+ * ════════════════════════════════════════════════════════════════════════════ */
+.ori-fx{pointer-events:none}
+.ori-av-fx{position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none}
+.ori-av-aura{position:absolute;inset:-14%;border-radius:50%;background:conic-gradient(from 0deg,rgba(var(--ori-rgb),0) 0deg,var(--ori-c) 34deg,var(--ori-c2,#fff) 62deg,var(--ori-c) 90deg,rgba(var(--ori-rgb),0) 138deg,rgba(var(--ori-rgb),0) 180deg,var(--ori-c) 214deg,var(--ori-c2,#fff) 242deg,var(--ori-c) 270deg,rgba(var(--ori-rgb),0) 318deg,rgba(var(--ori-rgb),0) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent 85%,#000 89%,#000 98%,transparent 100%);mask:radial-gradient(farthest-side,transparent 85%,#000 89%,#000 98%,transparent 100%);animation:oriAvSpin var(--ori-av-spin,5.4s) linear infinite,oriAvBreath var(--ori-av-breath,3s) ease-in-out infinite;will-change:transform,opacity}
+.ori-av-sweep{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.ori-av-sweep b{position:absolute;top:-20%;bottom:-20%;left:-60%;width:60%;display:block;background:linear-gradient(105deg,transparent 0%,var(--ori-sw1,rgba(255,255,255,.55)) 38%,var(--ori-sw2,rgba(var(--ori-rgb),.42)) 52%,transparent 100%);opacity:0;transform:translateX(-180%) skewX(-18deg);animation:oriAvSweep var(--ori-av-sweep,4.6s) cubic-bezier(.4,0,.25,1) infinite;will-change:transform,opacity}
+.ori-av-mote{position:absolute;width:var(--ms,7px);height:var(--ms,7px);border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0%,var(--ori-c2,#fff) 44%,rgba(var(--ori-rgb),0) 72%);opacity:0;animation:oriAvMote var(--md,3.8s) ease-in-out var(--mdl,0s) infinite;will-change:transform,opacity}
+.ori-av-mote.m1{left:10%;top:6%;--ms:8px;--md:3.6s;--mdl:0s}
+.ori-av-mote.m2{right:6%;top:22%;--ms:5px;--md:4.4s;--mdl:.9s}
+.ori-av-mote.m3{left:4%;bottom:16%;--ms:6px;--md:4.1s;--mdl:1.7s}
+.ori-av-mote.m4{right:12%;bottom:4%;--ms:9px;--md:3.9s;--mdl:2.4s}
+
+/* 1:1 캐릭터 고유 아우라 패턴·모트 */
+.avatar.av-or_av_baekho .ori-av-aura{background:conic-gradient(from 0deg,rgba(232,238,247,0) 0deg,#eef3fb 28deg,#f5d58c 52deg,#eef3fb 76deg,rgba(232,238,247,0) 128deg,rgba(232,238,247,0) 180deg,#eef3fb 206deg,#f7dda0 230deg,#eef3fb 254deg,rgba(232,238,247,0) 306deg,rgba(232,238,247,0) 360deg)}
+.avatar.av-or_av_cheongryong .ori-av-aura{background:conic-gradient(from 0deg,rgba(86,152,255,0) 0deg,#7fb4ff 12deg,#d6f0ff 20deg,rgba(86,152,255,0) 34deg,rgba(86,152,255,0) 80deg,#6aa6ff 92deg,#c6e8ff 100deg,rgba(86,152,255,0) 114deg,rgba(86,152,255,0) 170deg,#7fb4ff 182deg,#d6f0ff 190deg,rgba(86,152,255,0) 204deg,rgba(86,152,255,0) 250deg,#6aa6ff 262deg,#c6e8ff 270deg,rgba(86,152,255,0) 284deg,rgba(86,152,255,0) 360deg);animation:oriAvSpin 2.2s linear infinite,oriAvFlicker 2.6s ease-in-out infinite}
+.avatar.av-or_av_cheongryong .ori-av-mote{width:calc(var(--ms)*.62);height:calc(var(--ms)*1.5);border-radius:50%;background:linear-gradient(180deg,#eaf6ff,#5f9dff 70%,rgba(86,152,255,0))}
+.avatar.av-or_av_haetae .ori-av-aura{background:conic-gradient(from 0deg,rgba(242,197,107,0) 0deg,#ffe2a0 44deg,#fff3d0 72deg,#ffd98a 100deg,rgba(242,197,107,0) 152deg,rgba(242,197,107,0) 180deg,#ffe2a0 224deg,#fff3d0 252deg,#ffd98a 280deg,rgba(242,197,107,0) 332deg,rgba(242,197,107,0) 360deg)}
+.avatar.av-or_av_haetae .ori-av-mote{background:radial-gradient(circle at 50% 45%,#fff 0%,#ffe2a0 38%,rgba(242,197,107,0) 70%)}
+.avatar.av-or_av_baekhak .ori-av-aura{background:conic-gradient(from 250deg,rgba(223,233,255,0) 0deg,#f4f7ff 40deg,#fff9e8 78deg,#dfe9ff 116deg,rgba(223,233,255,0) 170deg,rgba(223,233,255,0) 190deg,#eaf1ff 250deg,#f4f7ff 290deg,rgba(223,233,255,0) 350deg,rgba(223,233,255,0) 360deg)}
+.avatar.av-or_av_baekhak .ori-av-mote{border-radius:80% 0 80% 0;background:linear-gradient(135deg,#fff,#dfe9ff 62%,rgba(223,233,255,0))}
+.avatar.av-or_av_hongyeou .ori-av-aura{background:conic-gradient(from 0deg,rgba(255,111,125,0) 0deg,#ff8392 26deg,#ffd2c8 46deg,#ff7386 66deg,rgba(255,111,125,0) 104deg,rgba(255,111,125,0) 150deg,#ff8392 176deg,#ffd2c8 196deg,#ff7386 216deg,rgba(255,111,125,0) 254deg,rgba(255,111,125,0) 300deg,#ff7c8d 326deg,rgba(255,111,125,0) 356deg,rgba(255,111,125,0) 360deg)}
+.avatar.av-or_av_hongyeou .ori-av-mote{border-radius:50% 0 50% 0;background:linear-gradient(135deg,#ffe3dc,#ff8b98 58%,#ff6f7d)}
+.avatar.av-or_av_oktokki .ori-av-aura{background:radial-gradient(circle,transparent 60%,rgba(180,242,222,.5) 82%,rgba(180,242,222,0) 92%),conic-gradient(from 0deg,rgba(134,224,196,0) 0deg,#8fe6cc 40deg,#eafcf4 68deg,#8fe6cc 96deg,rgba(134,224,196,0) 148deg,rgba(134,224,196,0) 180deg,#8fe6cc 220deg,#eafcf4 248deg,#8fe6cc 276deg,rgba(134,224,196,0) 328deg,rgba(134,224,196,0) 360deg)}
+.avatar.av-or_av_oktokki .ori-av-mote{border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:radial-gradient(circle at 40% 32%,#f2fffa,#8fe6cc 70%)}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [5] 테두리 .ori-fr-fx — 고유 색 림 글로우 맥동(rim) + 미세 코닉 광택(conic) + 링 글린트(glint)
+ * ════════════════════════════════════════════════════════════════════════════ */
+.ori-fr-fx{position:absolute;left:50%;top:50%;width:calc(var(--ori-rimg,1.9)*100%);height:calc(var(--ori-rimg,1.9)*100%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:3}
+.ori-fr-rim{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side at 50% 50%,rgba(var(--ori-rgb),0) calc(var(--ori-rin,52%) - 8%),rgba(var(--ori-rgb),.42) calc(var(--ori-rin,52%) + 2%),rgba(var(--ori-rgb),.16) var(--ori-rout,88%),rgba(var(--ori-rgb),0) calc(var(--ori-rout,88%) + 8%));opacity:.6;animation:oriFrRim var(--ori-fr-rim,3.4s) ease-in-out infinite;will-change:transform,opacity}
+.ori-fr-conic{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(var(--ori-rgb),0) 0deg,var(--ori-c) 40deg,var(--ori-c2,#fff) 70deg,var(--ori-c) 100deg,rgba(var(--ori-rgb),0) 150deg,rgba(var(--ori-rgb),0) 180deg,var(--ori-c) 220deg,var(--ori-c2,#fff) 250deg,var(--ori-c) 280deg,rgba(var(--ori-rgb),0) 330deg,rgba(var(--ori-rgb),0) 360deg);-webkit-mask:radial-gradient(circle closest-side at 50% 50%,transparent calc(var(--ori-rin,52%) - 1.5%),#000 var(--ori-rin,52%),#000 var(--ori-rout,88%),transparent calc(var(--ori-rout,88%) + 2%));mask:radial-gradient(circle closest-side at 50% 50%,transparent calc(var(--ori-rin,52%) - 1.5%),#000 var(--ori-rin,52%),#000 var(--ori-rout,88%),transparent calc(var(--ori-rout,88%) + 2%));opacity:.78;animation:oriFrSpin var(--ori-fr-spin,8s) linear infinite;will-change:transform,opacity}
+.ori-fr-glint{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 4%,#fff 0 1.5%,var(--ori-c) 3.2%,rgba(var(--ori-rgb),0) 8%),radial-gradient(circle at 50% 96%,#fff 0 1.2%,var(--ori-c2,#fff) 3%,rgba(var(--ori-rgb),0) 7.5%);opacity:.8;animation:oriFrSpin calc(var(--ori-fr-spin,8s)*1.4) linear infinite reverse,oriFrTw 2.6s ease-in-out infinite;will-change:transform,opacity}
+
+/* 1:1 테두리 고유 코닉 패턴 */
+.avatar.frame-or_fr_najeon .ori-fr-conic{background:conic-gradient(from 0deg,rgba(255,214,236,0) 0deg,#ffd6ec 26deg,#c5f6e6 54deg,#bfe2ff 82deg,#e4c9ff 110deg,rgba(255,231,184,0) 146deg,rgba(255,214,236,0) 180deg,#ffd6ec 206deg,#c5f6e6 234deg,#bfe2ff 262deg,#e4c9ff 290deg,rgba(255,231,184,0) 326deg,rgba(255,214,236,0) 360deg)}
+.avatar.frame-or_fr_dancheong .ori-fr-conic{background:conic-gradient(from 0deg,rgba(245,201,106,0) 0deg,#f5c96a 22deg,#56c79a 46deg,#e8644f 66deg,#4f7fe0 88deg,#f5c96a 110deg,rgba(245,201,106,0) 142deg,rgba(245,201,106,0) 180deg,#f5c96a 202deg,#56c79a 226deg,#e8644f 246deg,#4f7fe0 268deg,#f5c96a 290deg,rgba(245,201,106,0) 322deg,rgba(245,201,106,0) 360deg)}
+.avatar.frame-or_fr_maehwa .ori-fr-conic{background:conic-gradient(from 0deg,rgba(243,240,232,0) 0deg,#f3f0e8 30deg,rgba(48,52,60,.85) 58deg,#f3f0e8 86deg,rgba(243,240,232,0) 128deg,rgba(243,240,232,0) 180deg,#e9edf5 212deg,rgba(48,52,60,.8) 240deg,#f3f0e8 268deg,rgba(243,240,232,0) 310deg,rgba(243,240,232,0) 360deg)}
+.avatar.frame-or_fr_dragon .ori-fr-conic{background:conic-gradient(from 0deg,rgba(244,192,90,0) 0deg,#f4c05a 20deg,#ff9a3d 42deg,#ffe6a3 64deg,#f4c05a 86deg,rgba(244,192,90,0) 122deg,rgba(244,192,90,0) 180deg,#f4c05a 200deg,#ff9a3d 222deg,#ffe6a3 244deg,#f4c05a 266deg,rgba(244,192,90,0) 302deg,rgba(244,192,90,0) 360deg)}
+.avatar.frame-or_fr_chilbo .ori-fr-conic{background:conic-gradient(from 0deg,rgba(232,72,95,0) 0deg,#e8485f 30deg,#f3c96e 58deg,#ff9aa6 82deg,#e8485f 106deg,rgba(232,72,95,0) 144deg,rgba(232,72,95,0) 180deg,#e8485f 210deg,#f3c96e 238deg,#ff9aa6 262deg,#e8485f 286deg,rgba(232,72,95,0) 324deg,rgba(232,72,95,0) 360deg)}
+.avatar.frame-or_fr_bamboo .ori-fr-conic{background:conic-gradient(from 0deg,rgba(207,226,239,0) 0deg,#cfe2ef 18deg,#7fd39a 34deg,#cfe2ef 50deg,rgba(207,226,239,0) 74deg,rgba(207,226,239,0) 120deg,#cfe2ef 140deg,#7fd39a 156deg,#cfe2ef 172deg,rgba(207,226,239,0) 196deg,rgba(207,226,239,0) 240deg,#cfe2ef 260deg,#7fd39a 276deg,#cfe2ef 292deg,rgba(207,226,239,0) 316deg,rgba(207,226,239,0) 360deg)}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [6] 도장 1:1 FX — 상점 타일·미리보기(.st-wrap-myth .st-fx) + 결과 팝업(#rpSealFx) + 한 방 버스트(.rp-mfx)
+ * ════════════════════════════════════════════════════════════════════════════ */
+.st-wrap-myth[data-mst^="or_st_"] .st-fx::before,
+#rpSealFx[data-mst^="or_st_"]::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(var(--st-rgb),0) 0deg,var(--ori-c,var(--st-c)) 30deg,var(--ori-c2,#fff) 54deg,var(--ori-c,var(--st-c)) 78deg,rgba(var(--st-rgb),0) 122deg,rgba(var(--st-rgb),0) 180deg,var(--ori-c,var(--st-c)) 210deg,var(--ori-c2,#fff) 234deg,var(--ori-c,var(--st-c)) 258deg,rgba(var(--st-rgb),0) 302deg,rgba(var(--st-rgb),0) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent 84%,#000 88%,#000 97%,transparent 100%);mask:radial-gradient(farthest-side,transparent 84%,#000 88%,#000 97%,transparent 100%);opacity:.78;animation:var(--ori-st-b,oriStSpin 6s linear infinite);will-change:transform,opacity}
+.st-wrap-myth[data-mst^="or_st_"] .st-fx::after,
+#rpSealFx[data-mst^="or_st_"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 6%,#fff 0 2.4%,var(--ori-c2,#fff) 5%,rgba(var(--st-rgb),0) 12%),radial-gradient(circle at 94% 50%,#fff 0 2%,var(--ori-c2,#fff) 4.2%,rgba(var(--st-rgb),0) 10%),radial-gradient(circle at 50% 94%,#fff 0 2.2%,var(--ori-c2,#fff) 4.6%,rgba(var(--st-rgb),0) 11%),radial-gradient(circle at 6% 50%,#fff 0 2%,var(--ori-c2,#fff) 4.2%,rgba(var(--st-rgb),0) 10%);opacity:.85;animation:var(--ori-st-a,oriStTw 2.8s ease-in-out infinite);will-change:transform,opacity}
+
+/* 1:1 도장 고유 ::before / ::after — 6종 */
+[data-mst="or_st_oksa"] .st-fx::before,#rpSealFx[data-mst="or_st_oksa"]::before{background:conic-gradient(from 0deg,rgba(240,200,105,0) 0deg,#ffe6a3 22deg,#fff3c9 46deg,#f2b84a 70deg,#ffe6a3 92deg,rgba(240,200,105,0) 132deg,rgba(240,200,105,0) 180deg,#ffe6a3 202deg,#fff3c9 226deg,#f2b84a 250deg,#ffe6a3 272deg,rgba(240,200,105,0) 312deg,rgba(240,200,105,0) 360deg)}
+[data-mst="or_st_oksa"] .st-fx::after,#rpSealFx[data-mst="or_st_oksa"]::after{background:radial-gradient(circle at 50% 3%,#fff 0 2.8%,#ffe6a3 6%,rgba(240,200,105,0) 14%),radial-gradient(circle at 97% 50%,#ffe6a3 0 3.6%,rgba(240,200,105,0) 10%),radial-gradient(circle at 50% 97%,#ffe6a3 0 3.6%,rgba(240,200,105,0) 10%),radial-gradient(circle at 3% 50%,#ffe6a3 0 3.6%,rgba(240,200,105,0) 10%)}
+[data-mst="or_st_jusa"] .st-fx::before,#rpSealFx[data-mst="or_st_jusa"]::before{inset:1%;background:none;border:2px solid rgba(224,82,74,.9);border-radius:16%;-webkit-mask:none;mask:none;opacity:.85}
+[data-mst="or_st_jusa"] .st-fx::after,#rpSealFx[data-mst="or_st_jusa"]::after{background:radial-gradient(circle at 18% 20%,#ff8f84 0 3%,rgba(224,82,74,0) 9%),radial-gradient(circle at 82% 18%,#ffd8c8 0 2.4%,rgba(224,82,74,0) 8%),radial-gradient(circle at 88% 80%,#ff8f84 0 2.8%,rgba(224,82,74,0) 9%),radial-gradient(circle at 16% 82%,#ffd8c8 0 2.2%,rgba(224,82,74,0) 8%)}
+[data-mst="or_st_brush"] .st-fx::before,#rpSealFx[data-mst="or_st_brush"]::before{background:radial-gradient(circle closest-side at 50% 50%,rgba(185,196,212,0) 58%,rgba(185,196,212,.45) 76%,rgba(230,237,246,.8) 88%,rgba(185,196,212,0) 100%);-webkit-mask:none;mask:none;opacity:.55}
+[data-mst="or_st_brush"] .st-fx::after,#rpSealFx[data-mst="or_st_brush"]::after{border-radius:50%;background:conic-gradient(from 40deg,rgba(230,237,246,0) 0deg,#e6edf6 70deg,#b9c4d4 180deg,#d9c08a 250deg,rgba(230,237,246,0) 320deg,rgba(230,237,246,0) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent 84%,#000 88%,#000 92%,transparent 96%);mask:radial-gradient(farthest-side,transparent 84%,#000 88%,#000 92%,transparent 96%);opacity:.55}
+[data-mst="or_st_najeon_flower"] .st-fx::before,#rpSealFx[data-mst="or_st_najeon_flower"]::before{background:conic-gradient(from 0deg,rgba(255,214,236,0) 0deg,#ffd6ec 22deg,#c5f6e6 44deg,#bfe2ff 66deg,#e4c9ff 88deg,#ffe7b8 110deg,rgba(255,214,236,0) 142deg,rgba(255,214,236,0) 180deg,#ffd6ec 202deg,#c5f6e6 224deg,#bfe2ff 246deg,#e4c9ff 268deg,#ffe7b8 290deg,rgba(255,214,236,0) 322deg,rgba(255,214,236,0) 360deg);opacity:.86}
+[data-mst="or_st_najeon_flower"] .st-fx::after,#rpSealFx[data-mst="or_st_najeon_flower"]::after{background:radial-gradient(circle at 50% 5%,#ffd6ec 0 3%,rgba(230,208,247,0) 10%),radial-gradient(circle at 92% 30%,#c5f6e6 0 2.8%,rgba(230,208,247,0) 9%),radial-gradient(circle at 92% 72%,#bfe2ff 0 2.8%,rgba(230,208,247,0) 9%),radial-gradient(circle at 50% 95%,#ffe7b8 0 3%,rgba(230,208,247,0) 10%),radial-gradient(circle at 8% 72%,#e4c9ff 0 2.8%,rgba(230,208,247,0) 9%),radial-gradient(circle at 8% 30%,#ffd6ec 0 2.8%,rgba(230,208,247,0) 9%)}
+[data-mst="or_st_baekho_seal"] .st-fx::before,#rpSealFx[data-mst="or_st_baekho_seal"]::before{background:repeating-conic-gradient(from 0deg,rgba(239,199,107,.92) 0deg 12deg,rgba(24,18,10,.72) 12deg 20deg,rgba(239,199,107,0) 20deg 46deg);opacity:.82}
+[data-mst="or_st_baekho_seal"] .st-fx::after,#rpSealFx[data-mst="or_st_baekho_seal"]::after{background:radial-gradient(circle at 50% 5%,#fff 0 2.4%,#ffe9b0 5%,rgba(239,199,107,0) 12%),radial-gradient(circle at 88% 26%,#ffe9b0 0 2.2%,rgba(239,199,107,0) 9%),radial-gradient(circle at 90% 78%,#fff6dd 0 2%,rgba(239,199,107,0) 8%),radial-gradient(circle at 12% 74%,#ffe9b0 0 2.4%,rgba(239,199,107,0) 9%),radial-gradient(circle at 14% 28%,#fff6dd 0 2%,rgba(239,199,107,0) 8%)}
+[data-mst="or_st_celadon"] .st-fx::before,#rpSealFx[data-mst="or_st_celadon"]::before{background:radial-gradient(circle closest-side at 50% 50%,rgba(127,214,185,0) 60%,rgba(127,214,185,.55) 78%,rgba(180,242,222,.85) 88%,rgba(127,214,185,0) 100%);-webkit-mask:none;mask:none;opacity:.7}
+[data-mst="or_st_celadon"] .st-fx::after,#rpSealFx[data-mst="or_st_celadon"]::after{border-radius:50%;background:radial-gradient(circle closest-side at 50% 50%,rgba(127,214,185,0) 66%,rgba(180,242,222,.6) 82%,rgba(127,214,185,0) 96%);opacity:.6}
+
+/* 결과 팝업 — r76.6(#resultPop * animation:none!important)을 우리 도장 광택에 한해 높은 특이도로 해제 */
+#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::before{animation:var(--ori-st-b,oriStSpin 6s linear infinite)!important}
+#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::after{animation:var(--ori-st-a,oriStTw 2.8s ease-in-out infinite)!important}
+#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"] > .st-halo{animation:oriStHaloCenter 6s linear infinite!important}
+#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"] > .st-glint{animation:oriStGlint 2.8s ease-in-out infinite!important}
+
+/* 찍히는 순간 1회 버스트 — .rp-mfx(#stage 자식 · rp-mfx-ring/spk 는 --st-c/--st-rgb 로 자동 착색) + 도장별 ::after 한 방 */
+.rp-mfx[data-mst^="or_st_"]::after{content:"";position:absolute;left:0;top:0;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;pointer-events:none;opacity:0;animation:var(--ori-st-burst,oriStBurst .72s cubic-bezier(.16,.8,.3,1) forwards);will-change:transform,opacity}
+.rp-mfx[data-mst="or_st_oksa"]::after{background:radial-gradient(circle,rgba(255,230,163,0) 44%,rgba(255,230,163,.6) 60%,rgba(240,200,105,.25) 72%,rgba(240,200,105,0) 84%)}
+.rp-mfx[data-mst="or_st_jusa"] .rp-mfx-ring{border-radius:16%;border-width:3px;border-style:double}
+.rp-mfx[data-mst="or_st_jusa"]::after{border:3px double #e0524a;border-radius:16%;--ori-st-burst:oriStSealSlam .74s cubic-bezier(.16,.8,.3,1) forwards;background:radial-gradient(circle,rgba(255,143,132,.18) 0%,rgba(224,82,74,0) 66%)}
+.rp-mfx[data-mst="or_st_brush"] .rp-mfx-ring{border-color:rgba(230,237,246,.85);box-shadow:0 0 10px rgba(185,196,212,.7)}
+.rp-mfx[data-mst="or_st_brush"]::after{--ori-st-burst:oriStInk .8s ease-out forwards;background:radial-gradient(circle,rgba(230,237,246,.58) 0%,rgba(185,196,212,.34) 40%,rgba(185,196,212,0) 68%)}
+.rp-mfx[data-mst="or_st_najeon_flower"]::after{--ori-st-burst:oriStPrism .78s cubic-bezier(.16,.8,.3,1) forwards;background:conic-gradient(from 0deg,rgba(255,214,236,0),#ffd6ec 40deg,#c5f6e6 80deg,#bfe2ff 120deg,#e4c9ff 160deg,#ffe7b8 200deg,rgba(255,214,236,0) 260deg);-webkit-mask:radial-gradient(farthest-side,transparent 64%,#000 70%,#000 90%,transparent 100%);mask:radial-gradient(farthest-side,transparent 64%,#000 70%,#000 90%,transparent 100%)}
+.rp-mfx[data-mst="or_st_baekho_seal"]::after{--ori-st-burst:oriStPrism .74s cubic-bezier(.16,.8,.3,1) forwards;background:repeating-conic-gradient(from 0deg,rgba(255,233,176,.9) 0deg 12deg,rgba(239,199,107,0) 12deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent 62%,#000 68%,#000 92%,transparent 100%);mask:radial-gradient(farthest-side,transparent 62%,#000 68%,#000 92%,transparent 100%)}
+.rp-mfx[data-mst="or_st_celadon"] .rp-mfx-ring.r2{border-width:1px}
+.rp-mfx[data-mst="or_st_celadon"]::after{--ori-st-burst:oriStRipple .8s ease-out forwards;background:radial-gradient(circle,rgba(127,214,185,0) 56%,rgba(180,242,222,.7) 70%,rgba(127,214,185,0) 86%)}
+
+/* ── 키프레임: 전부 transform / opacity 만 ── */
+@keyframes oriAvSpin{to{transform:rotate(360deg)}}
+@keyframes oriAvBreath{0%,100%{opacity:.38}50%{opacity:.95}}
+@keyframes oriAvFlicker{0%,100%{opacity:.35}12%{opacity:1}22%{opacity:.45}36%{opacity:.95}48%{opacity:.4}70%{opacity:.9}82%{opacity:.5}}
+@keyframes oriAvSweep{0%{transform:translateX(-180%) skewX(-18deg);opacity:0}10%{opacity:.95}46%{transform:translateX(420%) skewX(-18deg);opacity:.95}58%,100%{transform:translateX(420%) skewX(-18deg);opacity:0}}
+@keyframes oriAvMote{0%{transform:translate3d(0,10px,0) scale(.5);opacity:0}18%{opacity:.95}55%{transform:translate3d(5px,-10px,0) scale(1.06);opacity:.85}100%{transform:translate3d(-3px,-30px,0) scale(.45);opacity:0}}
+@keyframes oriFrSpin{to{transform:rotate(360deg)}}
+@keyframes oriFrRim{0%,100%{transform:scale(.97);opacity:.35}50%{transform:scale(1.035);opacity:.9}}
+@keyframes oriFrTw{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes oriStSpin{to{transform:rotate(360deg)}}
+@keyframes oriStTw{0%,100%{transform:scale(.62);opacity:.25}50%{transform:scale(1.1);opacity:1}}
+@keyframes oriStRimPulse{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.05);opacity:.9}}
+@keyframes oriStRipple{0%{transform:scale(.82);opacity:.75}70%{opacity:.25}100%{transform:scale(1.28);opacity:0}}
+@keyframes oriStHaloCenter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes oriStGlint{0%,60%,100%{transform:scale(.4) rotate(0deg);opacity:0}74%{transform:scale(1.08) rotate(45deg);opacity:1}84%{transform:scale(.86) rotate(80deg);opacity:.75}}
+@keyframes oriStBurst{0%{transform:scale(.45);opacity:.95}70%{opacity:.55}100%{transform:scale(1.55);opacity:0}}
+@keyframes oriStSealSlam{0%{transform:scale(1.6) rotate(-8deg);opacity:0}35%{opacity:.95}100%{transform:scale(1) rotate(0deg);opacity:0}}
+@keyframes oriStInk{0%{transform:scale(.3);opacity:0}18%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes oriStPrism{0%{transform:scale(.5) rotate(0deg);opacity:0}25%{opacity:.95}100%{transform:scale(1.32) rotate(70deg);opacity:0}}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [7] 60fps 자동 정지 가드 — data-or-fx-off(화면 밖 ±120px) · sw-dragging · #stage.rp-open · 헤더/초소형 · reduced-motion
+ *   (상점 화면 밖 · 오프스크린 타일 · 드래그 · 결과팝업 뒤 카드는 r76.13 기존 가드가 이미 정지 — 여기서 한 번 더 명시)
+ * ════════════════════════════════════════════════════════════════════════════ */
+#hdrAvatar .ori-fx,.avatar.cm-av .ori-fx,.avatar.f-av .ori-fx{display:none!important}
+[data-or-fx-off="1"] .ori-fx,[data-or-fx-off="1"] .ori-fx *,[data-or-fx-off="1"] .ori-fx *::before,[data-or-fx-off="1"] .ori-fx *::after,[data-or-fx-off="1"] .st-fx::before,[data-or-fx-off="1"] .st-fx::after{animation-play-state:paused!important}
+#view-shop:not(.on) #shopList .ori-fx,#view-shop:not(.on) #shopList .ori-fx *,#view-shop:not(.on) #shopList .ori-fx *::before,
+#shopList .sitem:not([data-fx-on="1"]) .ori-fx,#shopList .sitem:not([data-fx-on="1"]) .ori-fx *,#shopList .sitem:not([data-fx-on="1"]) .st-fx::before,#shopList .sitem:not([data-fx-on="1"]) .st-fx::after,
+#view-swipe .card.sw-dragging .ori-fx,#view-swipe .card.sw-dragging .ori-fx *,#view-swipe .card.sw-dragging .ori-fx *::before,
+#stage.rp-open .card .ori-fx,#stage.rp-open .card .ori-fx *,#stage.rp-open .card .ori-fx *::before{animation:none!important}
+
+@media (prefers-reduced-motion: reduce){
+  .ori-fx,.ori-fx *,.ori-fx *::before,.ori-fx *::after,
+  .st-wrap-myth[data-mst^="or_st_"] .st-fx::before,.st-wrap-myth[data-mst^="or_st_"] .st-fx::after,
+  #rpSealFx[data-mst^="or_st_"]::before,#rpSealFx[data-mst^="or_st_"]::after,
+  #resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::before,#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::after,#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"] > .st-halo,#resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"] > .st-glint,
+  .rp-mfx[data-mst^="or_st_"]::after{animation:none!important}
+  .ori-av-aura{opacity:.62}
+  .ori-av-sweep{display:none}
+  .ori-av-mote{opacity:.7}
+  .ori-fr-rim{opacity:.55}
+  .ori-fr-conic{opacity:.6}
+  .ori-fr-glint{opacity:.55}
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * [8] html[data-theme="light"] 보정 — 흰 바탕에서도 영롱하지만 지저분하지 않게(진한 보석 테두리 + 광택 완화)
+ *   높은 특이도(!important)로 r77.6 라이트 규칙(추후 로드)을 덮는다.
+ * ════════════════════════════════════════════════════════════════════════════ */
+html[data-theme="light"] .avatar[class*="av-or_av_"],html[data-theme="light"] .avatar[class*="frame-or_fr_"]{border-color:transparent!important;background:transparent!important}
+html[data-theme="light"] .avatar[class*="av-or_av_"]{box-shadow:0 0 0 1.5px rgba(var(--ori-rgb),.85),0 3px 9px rgba(15,23,42,.18)!important}
+html[data-theme="light"] .avatar[class*="av-or_av_"]:not([class*="frame-or_fr_"]){box-shadow:0 0 0 1.5px rgba(var(--ori-rgb),.85),0 0 10px rgba(var(--ori-rgb),.35),0 3px 9px rgba(15,23,42,.18)!important}
+html[data-theme="light"] .avatar[class*="frame-or_fr_"]{box-shadow:0 0 0 1px rgba(var(--ori-rgb),.55),0 0 10px rgba(var(--ori-rgb),.32),0 3px 9px rgba(15,23,42,.14)!important}
+html[data-theme="light"] .ori-av-sweep{opacity:.5}
+html[data-theme="light"] .ori-av-mote{opacity:.8}
+html[data-theme="light"] .ori-fr-rim{opacity:.78}
+html[data-theme="light"] .ori-fr-conic{opacity:.88}
+html[data-theme="light"] .ori-fr-glint{opacity:.7}
+html[data-theme="light"] [data-mst="or_st_oksa"],html[data-theme="light"] [data-seal="or_st_oksa"]{--st-c:#b47a12;--st-rgb:180,122,18}
+html[data-theme="light"] [data-mst="or_st_jusa"],html[data-theme="light"] [data-seal="or_st_jusa"]{--st-c:#b32b25;--st-rgb:179,43,37}
+html[data-theme="light"] [data-mst="or_st_brush"],html[data-theme="light"] [data-seal="or_st_brush"]{--st-c:#5c6b82;--st-rgb:92,107,130}
+html[data-theme="light"] [data-mst="or_st_najeon_flower"],html[data-theme="light"] [data-seal="or_st_najeon_flower"]{--st-c:#8a5fc0;--st-rgb:138,95,192}
+html[data-theme="light"] [data-mst="or_st_baekho_seal"],html[data-theme="light"] [data-seal="or_st_baekho_seal"]{--st-c:#a8771c;--st-rgb:168,119,28}
+html[data-theme="light"] [data-mst="or_st_celadon"],html[data-theme="light"] [data-seal="or_st_celadon"]{--st-c:#2c8f76;--st-rgb:44,143,118}
+html[data-theme="light"] #shopList .st-wrap-myth[data-mst^="or_st_"] .st-fx::before{opacity:.82}
+html[data-theme="light"] #shopList .st-wrap-myth[data-mst^="or_st_"] .st-fx::after{opacity:.9}
+html[data-theme="light"] #resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::before{opacity:.85}
+html[data-theme="light"] #resultPop.rp-myth-stamp #rpSealFx[data-mst^="or_st_"]::after{opacity:.92}
