@@ -1,0 +1,48 @@
+/*!
+ * cute-items.css — 슥틱 큐트 44종 "표시"용 CSS (필수)
+ *   index.html <head> 에서 app.css 를 불러온 다음 줄에 추가하세요:
+ *     <link rel="stylesheet" href="cute-items.css" />
+ *
+ *   1) 카드스킨 11종 (.skin-hq_cute_skin_*)
+ *      - 사이트의 기존 [class*="skin-hq_"] 공용 규칙이 그대로 동작하도록, 그 규칙이 읽는 CSS 변수만 채웁니다.
+ *        --hq-img(배경 이미지) · --hq-a(포인트 rgb) · --hq-s/--hq-s2(가운데 스크림) · --hq-p0~p2(상단 스크림)
+ *   2) 테두리 11종 (.avatar.frame-cute_frame_*)
+ *      - 기존 fr_hq_* 와 100% 같은 구조: ::after 링 이미지 한 장.
+ *      - width/height % = 100 / holeRatio → 링의 빈 원 지름이 아바타 이미지(원) 지름과 정확히 같아집니다.
+ */
+
+.skin-hq_cute_skin_chick{--hq-img:url("skins/cute_skin_chick.webp");--hq-a:255,226,138;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_capybara{--hq-img:url("skins/cute_skin_capybara.webp");--hq-a:255,186,138;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_duck{--hq-img:url("skins/cute_skin_duck.webp");--hq-a:140,216,255;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_penguin{--hq-img:url("skins/cute_skin_penguin.webp");--hq-a:176,204,255;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_hippo{--hq-img:url("skins/cute_skin_hippo.webp");--hq-a:204,174,255;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_cat{--hq-img:url("skins/cute_skin_cat.webp");--hq-a:255,168,196;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_dog{--hq-img:url("skins/cute_skin_dog.webp");--hq-a:255,216,150;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_bunny{--hq-img:url("skins/cute_skin_bunny.webp");--hq-a:255,186,214;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_otter{--hq-img:url("skins/cute_skin_otter.webp");--hq-a:127,216,240;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_hamster{--hq-img:url("skins/cute_skin_hamster.webp");--hq-a:255,210,138;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+.skin-hq_cute_skin_quokka{--hq-img:url("skins/cute_skin_quokka.webp");--hq-a:157,224,168;--hq-s:0.30;--hq-s2:0.21;--hq-p0:0.88;--hq-p1:0.72;--hq-p2:0.38}
+
+.avatar.frame-cute_frame_chick{--fr-img:url("skins/cute_frame_chick.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_chick::after{content:"";position:absolute;left:50%;top:50%;width:209.6%;height:209.6%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_capybara{--fr-img:url("skins/cute_frame_capybara.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_capybara::after{content:"";position:absolute;left:50%;top:50%;width:192.7%;height:192.7%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_duck{--fr-img:url("skins/cute_frame_duck.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_duck::after{content:"";position:absolute;left:50%;top:50%;width:204.9%;height:204.9%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_penguin{--fr-img:url("skins/cute_frame_penguin.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_penguin::after{content:"";position:absolute;left:50%;top:50%;width:205.8%;height:205.8%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_hippo{--fr-img:url("skins/cute_frame_hippo.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_hippo::after{content:"";position:absolute;left:50%;top:50%;width:211.9%;height:211.9%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_cat{--fr-img:url("skins/cute_frame_cat.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_cat::after{content:"";position:absolute;left:50%;top:50%;width:220.3%;height:220.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_dog{--fr-img:url("skins/cute_frame_dog.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_dog::after{content:"";position:absolute;left:50%;top:50%;width:156.0%;height:156.0%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_bunny{--fr-img:url("skins/cute_frame_bunny.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_bunny::after{content:"";position:absolute;left:50%;top:50%;width:203.3%;height:203.3%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_otter{--fr-img:url("skins/cute_frame_otter.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_otter::after{content:"";position:absolute;left:50%;top:50%;width:222.7%;height:222.7%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_hamster{--fr-img:url("skins/cute_frame_hamster.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_hamster::after{content:"";position:absolute;left:50%;top:50%;width:221.7%;height:221.7%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+.avatar.frame-cute_frame_quokka{--fr-img:url("skins/cute_frame_quokka.webp");position:relative;border-color:transparent;box-shadow:none}
+.avatar.frame-cute_frame_quokka::after{content:"";position:absolute;left:50%;top:50%;width:203.7%;height:203.7%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
+
