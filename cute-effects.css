@@ -1,0 +1,211 @@
+/*!
+ * cute-effects.css — (선택) 슥틱 큐트 스킨 11종 캐릭터 이펙트 + 투표 버스트 + ON/OFF
+ *   index.html <head> 에서 cute-items.css 다음 줄에 추가하세요:
+ *     <link rel="stylesheet" href="cute-effects.css" />
+ *   index.html </body> 앞에 cute-effects.js 도 같이 추가해야 동작합니다.
+ *
+ *   · 모든 클래스가 .cute- 로 시작해서 기존 슥틱 스타일(.shock-ring, .spark, .stamp …)과 충돌하지 않습니다.
+ *   · 끄기: <html data-cute-fx="off"> (cute-effects.js 의 "큐트 스킨 이펙트" 스위치가 자동으로 바꿔 줌)
+ *   · 프리뷰 미니앱에서 확정한 11종 연출(반짝임/버블/물방울/눈/하트/꽃잎/조개/씨앗/나뭇잎 + 글로우·시머·림)을
+ *     사이트 카드용 DOM 레이어로 옮긴 것입니다.
+ */
+
+/* 이펙트 레이어를 카드 배경 위·글자 아래에 두기 위한 스태킹 컨텍스트 */
+.card[data-cute-fx],
+.pvcard[data-cute-fx],
+.post-me[data-cute-fx],
+.result-pop[data-cute-fx] { isolation: isolate; }
+.pvcard[data-cute-fx],
+.post-me[data-cute-fx] { position: relative; overflow: hidden; }
+.card[data-cute-fx] { overflow: hidden; }
+
+.cute-fx-layer {
+  position: absolute; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.cute-fx-sheen {
+  position: absolute; inset: -40%;
+  background: linear-gradient(115deg, transparent 38%, var(--cute-sheen, rgba(255,255,255,0.16)) 50%, transparent 62%);
+  animation: cuteSoftSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.cute-fx-rim {
+  position: absolute; inset: 4px;
+  border-radius: inherit;
+  border: 2px solid var(--cute-glow-strong, rgba(255,214,170,0.5));
+  opacity: 0.45;
+  box-shadow: inset 0 0 22px var(--cute-glow, rgba(255,214,170,0.3)), 0 0 18px var(--cute-glow, rgba(255,214,170,0.3));
+  animation: cuteRimPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes cuteRimPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
+@keyframes cuteSoftSheen {
+  0%, 12% { transform: translateX(-52%) rotate(8deg); opacity: 0; }
+  26% { opacity: 1; }
+  60% { transform: translateX(52%) rotate(8deg); opacity: 0; }
+  100% { transform: translateX(52%) rotate(8deg); opacity: 0; }
+}
+
+.cute-fx-dot { position: absolute; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.cute-fx-dot.sparkle {
+  width: var(--sz, 11px); height: var(--sz, 11px);
+  background: var(--col, #ffe8a3);
+  filter: drop-shadow(0 0 6px var(--col, #ffe8a3));
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: cuteTwinkle var(--dur, 2.8s) ease-in-out var(--del, 0s) infinite;
+}
+.cute-fx-dot.bubble {
+  width: var(--sz, 15px); height: var(--sz, 15px);
+  border-radius: 50%;
+  border: 1.8px solid rgba(255,235,216,0.88);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.68), rgba(255,190,150,0.16));
+  box-shadow: 0 0 10px rgba(255,190,145,0.45);
+  animation: cuteFloatUp var(--dur, 4.8s) ease-in-out var(--del, 0s) infinite;
+}
+.cute-fx-dot.drop {
+  width: var(--sz, 11px); height: calc(var(--sz, 11px) * 1.28);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 35% 30%, #f2fcff, var(--col, #6bc9ff));
+  box-shadow: 0 0 10px var(--col, rgba(110,206,255,0.58));
+  animation: cuteGentleBob var(--dur, 3.2s) ease-in-out var(--del, 0s) infinite;
+}
+.cute-fx-dot.snow {
+  width: var(--sz, 8px); height: var(--sz, 8px);
+  border-radius: 50%;
+  background: rgba(240,248,255,0.96);
+  box-shadow: 0 0 10px rgba(164,212,255,0.85);
+  animation: cuteDriftDown var(--dur, 5.2s) linear var(--del, 0s) infinite;
+}
+.cute-fx-dot.heart {
+  width: var(--sz, 11px); height: var(--sz, 11px);
+  background: var(--col, #ff9fbe);
+  filter: drop-shadow(0 0 6px var(--col, #ff9fbe));
+  transform: rotate(-45deg);
+  border-radius: 2px;
+  animation: cuteHeartFloat var(--dur, 4.4s) ease-in-out var(--del, 0s) infinite;
+}
+.cute-fx-dot.heart::before, .cute-fx-dot.heart::after {
+  content: ""; position: absolute; width: 100%; height: 100%;
+  background: inherit; border-radius: 50%;
+}
+.cute-fx-dot.heart::before { top: -50%; left: 0; }
+.cute-fx-dot.heart::after { left: 50%; top: 0; }
+@keyframes cuteHeartFloat {
+  0% { transform: translateY(18px) rotate(-45deg) scale(0.7); opacity: 0; }
+  22%, 78% { opacity: 0.9; }
+  100% { transform: translateY(-76px) rotate(-32deg) scale(1.08); opacity: 0; }
+}
+.cute-fx-dot.petal {
+  width: var(--sz, 10px); height: calc(var(--sz, 10px) * 0.65);
+  background: linear-gradient(135deg, var(--pc1, #ffd6e4), var(--pc2, #ff9ec0));
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 0 8px var(--pglow, rgba(255,168,200,0.58));
+  animation: cutePetalDrift var(--dur, 5.6s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes cutePetalDrift {
+  0% { transform: translateY(-16px) translateX(0) rotate(0deg); opacity: 0; }
+  15%, 85% { opacity: 0.88; }
+  100% { transform: translateY(190px) translateX(26px) rotate(140deg); opacity: 0; }
+}
+.cute-fx-dot.shell {
+  width: var(--sz, 15px); height: calc(var(--sz, 15px) * 0.92);
+  background:
+    repeating-linear-gradient(90deg, rgba(214,150,110,0.42) 0 1.2px, transparent 1.2px 4px),
+    radial-gradient(circle at 50% 105%, var(--col2, #f5c59c) 0%, #ffe3cc 55%, #fff3e6 100%);
+  clip-path: polygon(50% 100%, 7% 66%, 0% 38%, 14% 12%, 34% 0%, 50% 18%, 66% 0%, 86% 12%, 100% 38%, 93% 66%);
+  filter: drop-shadow(0 0 6px rgba(245,197,156,0.7));
+  animation: cuteShellFloat var(--dur, 5.2s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes cuteShellFloat {
+  0% { transform: translateY(18px) rotate(-14deg) scale(0.8); opacity: 0; }
+  22%, 78% { opacity: 0.92; }
+  100% { transform: translateY(-70px) translateX(12px) rotate(12deg) scale(1.04); opacity: 0; }
+}
+.cute-fx-dot.seed {
+  width: calc(var(--sz, 12px) * 0.7); height: var(--sz, 12px);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: repeating-linear-gradient(90deg, #6b4a2f 0 1.4px, #f8e6c4 1.4px 3.2px, #ffd28a 3.2px 4.8px);
+  border: 1px solid #6b4a2f;
+  box-shadow: 0 0 8px rgba(255,210,138,0.62);
+  animation: cuteSeedFloat var(--dur, 4.4s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes cuteSeedFloat {
+  0% { transform: translateY(16px) rotate(0deg) scale(0.75); opacity: 0; }
+  24%, 76% { opacity: 0.92; }
+  100% { transform: translateY(-76px) translateX(-10px) rotate(46deg) scale(1.05); opacity: 0; }
+}
+.cute-fx-dot.leaf {
+  width: var(--sz, 12px); height: calc(var(--sz, 12px) * 1.08);
+  background: linear-gradient(135deg, #d6f4cf, var(--col, #9de0a8) 55%, #6fbf85);
+  border-radius: 0 100% 0 100%;
+  box-shadow: 0 0 8px rgba(157,224,168,0.58);
+  animation: cuteLeafDrift var(--dur, 5.4s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes cuteLeafDrift {
+  0% { transform: translateY(-18px) translateX(0) rotate(-24deg); opacity: 0; }
+  15%, 85% { opacity: 0.9; }
+  100% { transform: translateY(190px) translateX(-24px) rotate(150deg); opacity: 0; }
+}
+@keyframes cuteTwinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0; }
+  45%, 55% { transform: scale(1.25) rotate(28deg); opacity: 0.96; }
+}
+@keyframes cuteFloatUp {
+  0% { transform: translateY(24px) translateX(0) scale(0.8); opacity: 0; }
+  18%, 78% { opacity: 0.9; }
+  100% { transform: translateY(-135px) translateX(16px) scale(1.1); opacity: 0; }
+}
+@keyframes cuteGentleBob {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 0.95; }
+}
+@keyframes cuteDriftDown {
+  0% { transform: translateY(-18px) translateX(0); opacity: 0; }
+  15%, 85% { opacity: 0.92; }
+  100% { transform: translateY(210px) translateX(20px); opacity: 0; }
+}
+
+/* 아바타 살짝 둥실 (프리뷰의 fx-bob) — 링(::after)도 같이 따라 움직입니다 */
+.card[data-cute-fx] .card-top .avatar { animation: cuteAvBob 2.6s ease-in-out infinite; }
+@keyframes cuteAvBob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.04); } }
+
+/* 투표 직후 결과 팝업 위 충격파 + 버스트 (cute-effects.js 가 #stage 에 붙임) */
+.cute-shock-ring {
+  position: absolute;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  pointer-events: none;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  animation: cuteShockExpand 560ms ease-out forwards;
+}
+@keyframes cuteShockExpand {
+  from { transform: translate(-50%, -50%) scale(0.8); opacity: 0.9; }
+  to { transform: translate(-50%, -50%) scale(8.5); opacity: 0; }
+}
+.cute-burst-dot {
+  position: absolute;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 21;
+  box-shadow: 0 0 8px currentColor;
+  transform: translate(-50%, -50%);
+  animation: cuteBurstOut 620ms cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes cuteBurstOut {
+  from { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 0.9; }
+  to { transform: translate(-50%, -50%) translate(var(--bx, 0px), var(--by, 0px)) scale(0.35); opacity: 0; }
+}
+
+/* ON/OFF */
+html[data-cute-fx="off"] .cute-fx-layer { display: none; }
+html[data-cute-fx="off"] .card[data-cute-fx] .card-top .avatar { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cute-fx-sheen, .cute-fx-rim, .cute-fx-dot, .card[data-cute-fx] .card-top .avatar { animation: none !important; }
+}
