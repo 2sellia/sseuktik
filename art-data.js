@@ -84,7 +84,7 @@
         { t: "d", d: "M42.5 15.4l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3Z", f: "#e2e8f0" },
         { t: "d", d: "M50 28.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z", f: "#94a3b8", o: 0.85 }
       ] },
-    fox: { name: "여우 판사", price: 35,
+    fox: { name: "여우 판사", price: 10,
       g: {
         head: { t: "l", x1: 12, y1: 12, x2: 52, y2: 56, st: [[0, "#3b1d10"], [1, "#140a12"]] },
         earL: { t: "l", x1: 10, y1: 5, x2: 27, y2: 21, st: [[0, "#fcd34d"], [0.5, "#f59e0b"], [1, "#7c2d12"]] },
@@ -110,7 +110,7 @@
         { t: "d", d: "M32 12L27.5 20L32 26L36.5 20Z", f: "#ffffff", o: 0.10 },
         { t: "d", d: "M13 19.5L32 12L51 19.5", s: "#fef3c7", w: 0.9, o: 0.55 }
       ] },
-    capy: { name: "힐링 카피바라", price: 35,
+    capy: { name: "힐링 카피바라", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 24, r: 34, st: [[0, "#134e3f"], [0.55, "#0a2a24"], [1, "#051210"]] },
         rim: { t: "l", x1: 10, y1: 10, x2: 54, y2: 56, st: [[0, "#d1fae5"], [0.5, "#34d399"], [1, "#047857"]] },
@@ -132,7 +132,7 @@
         { t: "e", cx: 46.2, cy: 37.4, rx: 1.1, ry: 1.5, f: "#04211a", o: 0.85 },
         { t: "d", d: "M14 58.2c5 2.2 11.2 3 18 3s13-.8 18-3", s: "#34d399", w: 1.4, gl: "#10b981", o: 0.9 }
       ] },
-    crown: { name: "골든 크라운", price: 25,
+    crown: { name: "골든 크라운", price: 50,
       g: {
         au: { t: "l", x1: 8, y1: 10, x2: 54, y2: 56, st: [[0, "#fff7d6"], [0.3, "#fcd34d"], [0.62, "#f59e0b"], [1, "#92400e"]] },
         au2: { t: "l", x1: 30, y1: 12, x2: 58, y2: 50, st: [[0, "#fbbf24"], [1, "#78350f"]] },
@@ -154,7 +154,7 @@
         { t: "d", d: "M42 49.5l2 2-2 2-2-2Z", f: "#f472b6" },
         { t: "d", d: "M10 46L6 17L20 29L32 9L44 29L58 17L54 46", s: "#fff7d6", w: 0.8, o: 0.55 }
       ] },
-    penguin: { name: "꼬마 펭귄", price: 35,
+    penguin: { name: "꼬마 펭귄", price: 10,
       g: {
         ice: { t: "l", x1: 12, y1: 4, x2: 52, y2: 60, st: [[0, "#f0f9ff"], [0.35, "#7dd3fc"], [0.7, "#0284c7"], [1, "#0c4a6e"]] },
         ice2: { t: "r", cx: 32, cy: 30, r: 28, st: [[0, "#0c1a2e"], [1, "#050a14"]] },
@@ -174,7 +174,7 @@
         { t: "d", d: "M41.5 22.6l3.2 1.9-3.2 1.9-3.2-1.9Z", f: "#67e8f9", gl: "#22d3ee" },
         { t: "d", d: "M32 4L52 15L52 49L32 60L12 49L12 15Z", s: "#bae6fd", w: 1.1, o: 0.8 }
       ] },
-    panda: { name: "느긋 판다", price: 35,
+    panda: { name: "느긋 판다", price: 10,
       g: {
         silver: { t: "l", x1: 12, y1: 8, x2: 54, y2: 58, st: [[0, "#ffffff"], [0.35, "#e2e8f0"], [0.7, "#94a3b8"], [1, "#334155"]] },
         silver2: { t: "l", x1: 32, y1: 10, x2: 56, y2: 52, st: [[0, "#cbd5e1"], [1, "#1e293b"]] },
@@ -220,7 +220,7 @@
         { t: "d", d: "M32 10L27 19L32 24L37 19Z", f: "#ffffff", o: 0.09 },
         { t: "d", d: "M12 24L32 10L52 24", s: "#cffafe", w: 0.8, o: 0.5 }
       ] },
-    panther: { name: "블랙 팬서", price: 55,
+    panther: { name: "블랙 팬서", price: 50,
       g: {
         ob: { t: "r", cx: 32, cy: 26, r: 36, st: [[0, "#42307a"], [0.45, "#1b1338"], [1, "#05030c"]] },
         ob2: { t: "l", x1: 10, y1: 8, x2: 54, y2: 58, st: [[0, "#5b21b6"], [0.5, "#221a52"], [1, "#08060f"]] },
@@ -248,7 +248,7 @@
         { t: "d", d: "M17.5 24.5C20.5 21.8 24.5 20.8 28.5 21.8", s: "#a78bfa", w: 0.9, o: 0.7 },
         { t: "d", d: "M46.5 24.5C43.5 21.8 39.5 20.8 35.5 21.8", s: "#a78bfa", w: 0.9, o: 0.7 }
       ] },
-    phoenix: { name: "네온 피닉스", price: 60,
+    phoenix: { name: "네온 피닉스", price: 50,
       g: {
         wingO: { t: "l", x1: 6, y1: 8, x2: 44, y2: 50, st: [[0, "#fda4af"], [0.4, "#fb7185"], [0.75, "#c026d3"], [1, "#7c3aed"]] },
         wingI: { t: "l", x1: 20, y1: 10, x2: 36, y2: 44, st: [[0, "#fef3c7"], [0.4, "#fdba74"], [0.75, "#fb7185"], [1, "#a858f5"]] },
@@ -267,7 +267,7 @@
         { t: "d", d: "M7.5 9.5C14 16 20 22 25 29", s: "#fecdd3", w: 0.8, o: 0.55 },
         { t: "d", d: "M56.5 9.5C50 16 44 22 39 29", s: "#fecdd3", w: 0.8, o: 0.35 }
       ] },
-    dragon: { name: "오닉스 드래곤", price: 70,
+    dragon: { name: "오닉스 드래곤", price: 50,
       g: {
         em: { t: "l", x1: 12, y1: 8, x2: 52, y2: 58, st: [[0, "#6ee7b7"], [0.35, "#10b981"], [0.7, "#047857"], [1, "#022c22"]] },
         emL: { t: "l", x1: 12, y1: 14, x2: 32, y2: 50, st: [[0, "#d1fae5"], [0.5, "#34d399"], [1, "#059669"]] },
@@ -289,7 +289,7 @@
         { t: "d", d: "M29.5 49.5L27.5 55L30.5 53ZM34.5 49.5L36.5 55L33.5 53Z", f: "#ecfdf5", o: 0.8 },
         { t: "d", d: "M13 20L32 9L51 20", s: "#a7f3d0", w: 0.8, o: 0.5 }
       ] },
-    knight: { name: "프리즘 나이트", price: 55,
+    knight: { name: "프리즘 나이트", price: 50,
       g: {
         holo: { t: "l", x1: 10, y1: 6, x2: 54, y2: 58, st: [[0, "#67e8f9"], [0.35, "#a78bfa"], [0.65, "#f472b6"], [1, "#fde68a"]] },
         steel: { t: "l", x1: 16, y1: 12, x2: 48, y2: 54, st: [[0, "#312e81"], [0.5, "#141338"], [1, "#07081a"]] },
@@ -333,7 +333,7 @@
         { t: "d", d: "M12.5 21.5L32 27.8L51.5 21.5", s: "#7dd3fc", w: 1, gl: "#38bdf8", o: 0.9 },
         { t: "d", d: "M23.5 55.5L32 51L40.5 55.5", s: "#7dd3fc", w: 0.8, o: 0.5 }
       ] },
-    ronin: { name: "크림슨 로닌", price: 65,
+    ronin: { name: "크림슨 로닌", price: 50,
       g: {
         dome: { t: "l", x1: 14, y1: 8, x2: 50, y2: 36, st: [[0, "#9f1239"], [0.45, "#4c0519"], [1, "#14060c"]] },
         rose: { t: "l", x1: 8, y1: 6, x2: 56, y2: 34, st: [[0, "#fecdd3"], [0.4, "#fb7185"], [1, "#be123c"]] },
@@ -357,7 +357,7 @@
         { t: "d", d: "M32 10C42.5 10 50.5 15 50.5 27", s: "#fda4af", w: 0.8, o: 0.35 },
         { t: "d", d: "M18 34.5H46", s: "#fb7185", w: 1, o: 0.5 }
       ] },
-    swan: { name: "세레스트 스완", price: 55,
+    swan: { name: "세레스트 스완", price: 50,
       g: {
         pearl: { t: "l", x1: 12, y1: 26, x2: 56, y2: 56, st: [[0, "#ffffff"], [0.45, "#e9d5ff"], [1, "#a78bfa"]] },
         wing: { t: "l", x1: 20, y1: 30, x2: 52, y2: 46, st: [[0, "#faf5ff"], [0.5, "#ddd6fe"], [1, "#a78bfa"]] },
@@ -376,7 +376,7 @@
         { t: "d", d: "M11 48.5C18 54 30 56.5 41 54", s: "#f5f3ff", w: 0.8, o: 0.35 },
         { t: "d", d: "M13.5 13l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2Z", f: "#ede9fe", o: 0.9 }
       ] },
-    tiger: { name: "볼트 타이거", price: 65,
+    tiger: { name: "볼트 타이거", price: 50,
       g: {
         amber: { t: "l", x1: 12, y1: 8, x2: 52, y2: 58, st: [[0, "#fef3c7"], [0.3, "#fcd34d"], [0.65, "#f59e0b"], [1, "#7c2d12"]] },
         amberD: { t: "l", x1: 32, y1: 12, x2: 56, y2: 52, st: [[0, "#f59e0b"], [0.6, "#b45309"], [1, "#431407"]] },
@@ -402,7 +402,7 @@
         { t: "d", d: "M32 11L12 19.5", s: "#fffbeb", w: 0.8, o: 0.55 },
         { t: "d", d: "M32 11L52 19.5", s: "#fffbeb", w: 0.8, o: 0.25 }
       ] },
-    monarch: { name: "아우라 모나크", price: 90,
+    monarch: { name: "아우라 모나크", price: 50,
       g: {
         c: { t: "l", x1: 10, y1: 6, x2: 30, y2: 22, st: [[0, "#cffafe"], [0.5, "#22d3ee"], [1, "#0e7490"]] },
         v: { t: "l", x1: 22, y1: 4, x2: 42, y2: 22, st: [[0, "#ede9fe"], [0.5, "#a78bfa"], [1, "#6d28d9"]] },
@@ -426,7 +426,7 @@
         { t: "d", d: "M32 4L32 15", s: "#ede9fe", w: 0.8, o: 0.6 },
         { t: "d", d: "M28.5 26.5L32 23.5L35.5 26.5L32 30Z", f: "#ffffff", o: 0.55 }
       ] },
-    comet: { name: "네온 코멧", price: 60,
+    comet: { name: "네온 코멧", price: 50,
       g: {
         orb: { t: "r", cx: 42, cy: 20, r: 34, st: [[0, "#155e75"], [0.5, "#082f49"], [1, "#020617"]] },
         trail: { t: "l", x1: 6, y1: 54, x2: 44, y2: 16, st: [[0, "#0e7490"], [0.5, "#22d3ee"], [1, "#a5f3fc"]] },
@@ -446,7 +446,7 @@
         { t: "c", cx: 28, cy: 30, r: 1.2, f: "#e0f2fe" },
         { t: "c", cx: 10, cy: 44, r: 1.1, f: "#67e8f9", o: 0.8 }
       ] },
-    lotus: { name: "사이버 로터스", price: 55,
+    lotus: { name: "사이버 로터스", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 24, r: 36, st: [[0, "#312e81"], [0.5, "#1e1b4b"], [1, "#050510"]] },
         petal: { t: "l", x1: 32, y1: 6, x2: 32, y2: 56, st: [[0, "#f5d0fe"], [0.4, "#c084fc"], [1, "#7c3aed"]] },
@@ -466,7 +466,7 @@
         { t: "c", cx: 14, cy: 48, r: 1.2, f: "#a5f3fc" },
         { t: "c", cx: 50, cy: 48, r: 1.2, f: "#a5f3fc" }
       ] },
-    raven: { name: "미드나잇 레이븐", price: 55,
+    raven: { name: "미드나잇 레이븐", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 22, r: 36, st: [[0, "#3b0764"], [0.5, "#1e1038"], [1, "#05030c"]] },
         wingL: { t: "l", x1: 4, y1: 14, x2: 32, y2: 48, st: [[0, "#c4b5fd"], [0.45, "#7c3aed"], [1, "#2e1065"]] },
@@ -488,7 +488,7 @@
         { t: "c", cx: 22, cy: 50, r: 1.1, f: "#ddd6fe", o: 0.8 },
         { t: "c", cx: 42, cy: 50, r: 1.1, f: "#ddd6fe", o: 0.8 }
       ] },
-    glacier: { name: "글레이셔 크리스탈", price: 55,
+    glacier: { name: "글레이셔 크리스탈", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 24, r: 34, st: [[0, "#0c4a6e"], [0.5, "#082f49"], [1, "#020617"]] },
         ice: { t: "l", x1: 14, y1: 6, x2: 50, y2: 58, st: [[0, "#ffffff"], [0.35, "#bae6fd"], [0.7, "#38bdf8"], [1, "#0369a1"]] },
@@ -509,7 +509,7 @@
         { t: "c", cx: 52, cy: 22, r: 1.3, f: "#e0f2fe" },
         { t: "c", cx: 32, cy: 32, r: 2.2, f: "#f0f9ff", gl: "#22d3ee" }
       ] },
-    nebula: { name: "네뷸라 오브", price: 65,
+    nebula: { name: "네뷸라 오브", price: 50,
       g: {
         orb: { t: "r", cx: 30, cy: 26, r: 30, st: [[0, "#f5d0fe"], [0.4, "#a855f7"], [0.75, "#3b0764"], [1, "#090314"]] },
         ring: { t: "l", x1: 2, y1: 36, x2: 62, y2: 28, st: [[0, "#22d3ee"], [0.5, "#a78bfa"], [1, "#f472b6"]] },
@@ -529,7 +529,7 @@
         { t: "c", cx: 52, cy: 48, r: 1.2, f: "#ddd6fe" },
         { t: "c", cx: 14, cy: 48, r: 1.0, f: "#c4b5fd" }
       ] },
-    abyss: { name: "어비스 웨이브", price: 60,
+    abyss: { name: "어비스 웨이브", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 26, r: 36, st: [[0, "#0e7490"], [0.5, "#083344"], [1, "#020617"]] },
         wave: { t: "l", x1: 6, y1: 22, x2: 58, y2: 46, st: [[0, "#a5f3fc"], [0.45, "#22d3ee"], [1, "#0e7490"]] },
@@ -549,7 +549,7 @@
         { t: "d", d: "M24 40C28 36 36 36 40 40C36 44 28 44 24 40Z", f: "#a5f3fc", o: 0.6 },
         { t: "c", cx: 32, cy: 12, r: 1.0, f: "#e0f2fe", o: 0.8 }
       ] },
-    specter: { name: "스펙터 마스크", price: 65,
+    specter: { name: "스펙터 마스크", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 24, r: 34, st: [[0, "#4c1d95"], [0.5, "#1e1b4b"], [1, "#05030c"]] },
         mask: { t: "l", x1: 14, y1: 10, x2: 50, y2: 56, st: [[0, "#f5f3ff"], [0.4, "#c4b5fd"], [0.8, "#7c3aed"], [1, "#312e81"]] },
@@ -569,7 +569,7 @@
         { t: "c", cx: 10, cy: 48, r: 1.0, f: "#c4b5fd", o: 0.8 },
         { t: "c", cx: 54, cy: 48, r: 1.0, f: "#c4b5fd", o: 0.8 }
       ] },
-    valkyrie: { name: "발키리 윙", price: 65,
+    valkyrie: { name: "발키리 윙", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 22, r: 34, st: [[0, "#7c2d12"], [0.5, "#3b1d10"], [1, "#0a0505"]] },
         gold: { t: "l", x1: 12, y1: 8, x2: 52, y2: 56, st: [[0, "#fffbeb"], [0.4, "#fcd34d"], [0.75, "#d97706"], [1, "#78350f"]] },
@@ -591,7 +591,7 @@
         { t: "c", cx: 20, cy: 52, r: 1.0, f: "#fbbf24", o: 0.8 },
         { t: "c", cx: 44, cy: 52, r: 1.0, f: "#fbbf24", o: 0.8 }
       ] },
-    titan: { name: "타이탄 코어", price: 70,
+    titan: { name: "타이탄 코어", price: 50,
       g: {
         orb: { t: "r", cx: 32, cy: 32, r: 32, st: [[0, "#f97316"], [0.35, "#9a3412"], [0.7, "#1c1917"], [1, "#050505"]] },
         metal: { t: "l", x1: 10, y1: 8, x2: 54, y2: 58, st: [[0, "#e2e8f0"], [0.4, "#94a3b8"], [0.75, "#475569"], [1, "#0f172a"]] },
@@ -612,7 +612,7 @@
         { t: "c", cx: 48, cy: 41, r: 1.3, f: "#fdba74" },
         { t: "c", cx: 32, cy: 56, r: 1.4, f: "#fef3c7", gl: "#fbbf24" }
       ] },
-    eclipse: { name: "이클립스 모나크", price: 75,
+    eclipse: { name: "이클립스 모나크", price: 50,
       g: {
         dark: { t: "r", cx: 32, cy: 30, r: 30, st: [[0, "#1e1b4b"], [0.55, "#0b0a1a"], [1, "#000000"]] },
         halo: { t: "l", x1: 6, y1: 6, x2: 58, y2: 58, st: [[0, "#fef3c7"], [0.35, "#fbbf24"], [0.7, "#f472b6"], [1, "#a78bfa"]] },
@@ -746,16 +746,16 @@
   };
   const SHOP_SHELF_DEFS = {
     skins: [
-      { key: "mythic", name: "신화 · MYTHIC 컬렉션", ico: "crown", tier: "mythic", band: "myth", ids: ["ach_najeon_dragon", "mythic_mv_01", "mythic_mv_02", "mythic_mv_03", "mythic_mv_04", "mythic_mv_05", "mythic_me_07", "mythic_me_08", "mythic_me_09", "mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
-      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10"] },
+      { key: "mythic", name: "신화 · MYTHIC 컬렉션", ico: "crown", tier: "mythic", band: "myth", ids: ["ach_najeon_dragon", "mythic_mv_01", "mythic_mv_02", "mythic_mv_03", "mythic_mv_04", "mythic_mv_05", "mythic_me_07", "mythic_me_08", "mythic_me_09", "hq_rose", "hq_champagne", "hq_01", "hq_02", "hq_03", "hq_04", "hq_05", "hq_06", "hq_07", "hq_08", "hq_09", "hq_10", "mythic_m2_01", "mythic_m2_02", "mythic_m2_03", "mythic_m2_04", "mythic_m2_05", "mythic_m2_06", "mythic_m2_07", "mythic_m2_08", "mythic_m2_09", "mythic_m2_10", "mythic_sakura", "mythic_swan", "mythic_nebula", "mythic_fleur", "mythic_griffin", "mythic_burgundy"] },
+      { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", id: "shopHqBand", ids: ["mythic_me_01", "mythic_me_02", "mythic_me_03", "mythic_me_04", "mythic_me_05", "mythic_me_06"] },
       { key: "epic", name: "에픽 · 홀로", ico: "sparkles", tier: "epic", ids: ["indigo", "amber", "jade", "frost", "carbon", "moon", "cobalt", "plasma", "galaxy", "velvet", "solar", "chrome", "celestial", "prism", "royal", "pulse", "cyan", "violet", "crimson", "emerald", "arctic", "sakura"] },
       { key: "basic", name: "기본 · 클래식", ico: "palette", tier: "basic", id: "shopRegSkins", ids: ["default", "gold", "holo", "mint", "nordic", "rosegold"] }
     ],
     chars: [
       { key: "mythic", name: "신화 · MYTHIC 캐릭터", ico: "crown", tier: "mythic", band: "myth", ids: ["mythic_av_m2_11", "mythic_av_m2_12", "mythic_av_m2_13", "mythic_av_m2_01", "mythic_av_m2_02", "mythic_av_m2_03", "mythic_av_m2_04", "mythic_av_m2_05", "mythic_av_m2_06", "mythic_av_m2_07", "mythic_av_m2_08", "mythic_av_m2_09", "mythic_av_m2_10", "mythic_av_01", "mythic_av_02", "mythic_av_03"] },
       { key: "hq", name: "시그니처 HQ", ico: "crown", tier: "sig", band: "hq", ids: ["av_hq_01", "av_hq_02", "av_hq_03", "av_hq_04", "av_hq_05", "av_hq_06"] },
-      { key: "epic", name: "에픽 · 로열 & 네온", ico: "sparkles", tier: "epic", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse", "wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "fox", "capy", "penguin", "panda"] },
-      { key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic", ids: ["smile"] }
+      { key: "epic", name: "에픽 · 로열 & 네온", ico: "sparkles", tier: "epic", ids: ["crown", "phoenix", "knight", "dragon", "ronin", "swan", "valkyrie", "titan", "monarch", "eclipse", "wolf", "panther", "owl", "tiger", "comet", "lotus", "raven", "glacier", "nebula", "abyss", "specter", "capy"] },
+      { key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic", ids: ["smile", "fox", "penguin", "panda"] }
     ],
     frames: [
       { key: "mythic", name: "신화 · MYTHIC 테두리", ico: "crown", tier: "mythic", band: "myth", ids: ["ach_taegeuk_ring", "mythic_fr_m2_11", "mythic_fr_m2_12", "mythic_fr_m2_13", "mythic_fr_m2_01", "mythic_fr_m2_02", "mythic_fr_m2_03", "mythic_fr_m2_04", "mythic_fr_m2_05", "mythic_fr_m2_06", "mythic_fr_m2_07", "mythic_fr_m2_08", "mythic_fr_m2_09", "mythic_fr_m2_10", "mythic_fr_01", "mythic_fr_02", "mythic_fr_03"] },
