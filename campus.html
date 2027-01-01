@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07070c" />
+<meta name="description" content="슥틱(SSEUKTIK) 대학 축제 · 동아리 박람회 · MT 0원 제휴 패키지 — 부스용 QR 코드 현장 투표 · 단톡방 링크 · 100문항 밸런스 게임 · 얼리버드 뱃지 지원 · 셀프 신청 폼" />
+<meta property="og:title" content="대학 축제 0원 제휴 · 슥틱 SSEUKTIK" />
+<meta property="og:description" content="부스 QR 하나, 단톡방 링크 한 줄이면 현장 투표 시작. 대학 축제 · 동아리 박람회 · MT 0원 제휴 패키지." />
+<meta property="og:type" content="website" />
+<title>대학 축제 · 동아리 박람회 0원 제휴 · 슥틱 SSEUKTIK</title>
+<style>
+  :root {
+    --bg: #07070c; --panel: #101017;
+    --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.13);
+    --gold: #e5c88e; --gold-soft: #f5e6c4; --gold-deep: #c9a45c;
+    --cyan: #22d3ee; --cyan-soft: rgba(34, 211, 238, 0.14); --cyan-line: rgba(34, 211, 238, 0.4);
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #9d988a;
+    --yes: #5fd4a8; --no: #fb7185;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; color-scheme: dark;
+    background:
+      radial-gradient(760px 500px at 90% -6%, rgba(34, 211, 238, 0.10), transparent 62%),
+      radial-gradient(820px 540px at -8% 4%, rgba(229, 200, 142, 0.10), transparent 60%),
+      radial-gradient(700px 520px at 50% 108%, rgba(229, 200, 142, 0.06), transparent 62%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  button { font-family: inherit; }
+  svg { display: block; flex: none; }
+
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 20px calc(44px + env(safe-area-inset-bottom)); }
+
+  /* ===== 상단 바 ===== */
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 2px 18px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; text-decoration: none; color: var(--text); }
+  .brand-k { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--gold); }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+
+  /* ===== 공통 ===== */
+  .eyebrow { font-size: 10.5px; font-weight: 900; letter-spacing: 0.2em; color: var(--gold); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(229, 200, 142, 0.06); color: var(--gold-soft); font-size: 13.5px; font-weight: 800;
+    text-decoration: none; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { background: rgba(229, 200, 142, 0.12); border-color: rgba(229, 200, 142, 0.45); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, .chk input:focus-visible + span, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--cyan); outline-offset: 2px;
+  }
+  .btn.primary {
+    background: linear-gradient(180deg, #f3dfb4 0%, #e5c88e 55%, #cfae6c 100%);
+    color: #1b1407; border-color: rgba(245, 230, 196, 0.8);
+    box-shadow: 0 14px 32px rgba(229, 200, 142, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .btn.primary:hover { background: linear-gradient(180deg, #f8e8c6 0%, #ecd3a0 55%, #d6b676 100%); }
+  .btn.ghost { color: var(--sub); border-color: rgba(219, 215, 202, 0.2); background: rgba(255, 255, 255, 0.02); }
+  .btn.ghost:hover { border-color: rgba(219, 215, 202, 0.4); }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.02em;
+    color: #1b1407; background: linear-gradient(180deg, #f3dfb4, #d9b877); vertical-align: 1px;
+  }
+  .nw { white-space: nowrap; }
+
+  .sec { margin-top: 46px; scroll-margin-top: 16px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 14px; flex-wrap: wrap; }
+  .sec-no { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan); opacity: 0.9; }
+  .sec-head h2 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .sec-head h2 em { font-style: normal; color: var(--gold); }
+  .sec-sub { margin: -6px 2px 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* ===== 히어로 ===== */
+  .hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 30px; align-items: center; padding: 14px 2px 0; }
+  .hero h1 { margin: 12px 0 14px; font-size: 40px; line-height: 1.18; font-weight: 900; letter-spacing: -0.035em; }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #f7e9c9 0%, #e5c88e 55%, #c9a45c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--sub); max-width: 540px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; color: var(--sub);
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(219, 215, 202, 0.18);
+  }
+  .chip.gold { color: var(--gold-soft); border-color: rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.10); }
+  .chip.cyan { color: #b9f3fc; border-color: var(--cyan-line); background: var(--cyan-soft); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+
+  /* 히어로 목업 — 부스 QR + 투표 카드 */
+  .mock { position: relative; border-radius: 26px; padding: 16px 14px 12px; background: linear-gradient(168deg, #12121c 0%, #07070c 74%); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(229, 200, 142, 0.12); }
+  .mock-tag { position: absolute; top: -10px; right: 16px; padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em; color: #06222a; background: var(--cyan); }
+  .qr-panel { display: flex; align-items: center; gap: 13px; padding: 11px; border-radius: 18px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(229, 200, 142, 0.2); }
+  .qr-box { width: 116px; height: 116px; flex: none; border-radius: 12px; overflow: hidden; background: #ffffff; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+  .qr-box svg { width: 100%; height: 100%; }
+  .qr-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .qr-txt b { font-size: 14px; font-weight: 900; letter-spacing: -0.015em; color: var(--gold-soft); }
+  .qr-txt span { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
+  .qr-txt code { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .mock-card { margin-top: 10px; border-radius: 18px; padding: 14px 15px 13px; background: linear-gradient(180deg, #1b2033, #10131e); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+  .mock-sp { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--gold-soft); }
+  .mock-sp .rw { margin-left: auto; color: var(--gold); font-weight: 800; }
+  .mock-q { margin: 11px 0 9px; font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.38; }
+  .mock-opts { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .mock-opts .no { color: #f4a4ae; } .mock-opts .yes { color: #86e3c4; }
+  .mock-bar { display: flex; height: 8px; margin: 7px 0 6px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+  .mock-bar .y { background: linear-gradient(90deg, #38bdf8, #22d3ee); }
+  .mock-bar .n { background: rgba(251, 113, 133, 0.55); }
+  .mock-nums { display: flex; justify-content: space-between; font-size: 11.5px; }
+  .mock-nums .y { color: #7fe7f7; } .mock-nums .n { color: #f4a4ae; }
+  .mock-note { margin: 9px 2px 0; font-size: 10.5px; color: var(--muted); text-align: right; }
+
+  /* ===== 01 이런 행사에 ===== */
+  .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fcard { padding: 16px 15px 15px; border-radius: 20px; background: linear-gradient(168deg, #12121c 0%, #0a0a11 78%); border: 1px solid var(--line-soft); box-shadow: inset 0 1px 0 rgba(229, 200, 142, 0.08); }
+  .fcard .ico { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: var(--gold); background: rgba(229, 200, 142, 0.08); border: 1px solid rgba(229, 200, 142, 0.24); margin-bottom: 11px; }
+  .fcard:nth-child(2) .ico { color: var(--cyan); background: var(--cyan-soft); border-color: var(--cyan-line); }
+  .fcard h3 { margin: 0 0 5px; font-size: 14px; font-weight: 900; letter-spacing: -0.015em; }
+  .fcard p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.62; }
+  .fcard .tag { display: inline-block; margin-top: 9px; font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--cyan); }
+
+  /* ===== 02 패키지 ===== */
+  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .pcard { position: relative; padding: 17px 16px 15px; border-radius: 22px; background: linear-gradient(176deg, #1b2033 0%, #10131e 56%, #0a0c14 100%); border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+  .pcard.cyan { border-color: var(--cyan-line); }
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+  .p-ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: var(--gold); background: rgba(229, 200, 142, 0.09); border: 1px solid rgba(229, 200, 142, 0.28); }
+  .pcard.cyan .p-ico { color: var(--cyan); background: var(--cyan-soft); border-color: var(--cyan-line); }
+  .p-free { font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold); padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(229, 200, 142, 0.36); background: rgba(229, 200, 142, 0.08); }
+  .pcard.cyan .p-free { color: #b9f3fc; border-color: var(--cyan-line); background: var(--cyan-soft); }
+  .pcard h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .pcard p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.66; }
+  .pcard ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+  .pcard li { position: relative; padding-left: 14px; font-size: 12px; color: #cfcabd; line-height: 1.5; }
+  .pcard li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 5px; height: 5px; border-radius: 2px; background: var(--gold); opacity: 0.85; }
+  .pcard.cyan li::before { background: var(--cyan); }
+  .pack-note { margin: 11px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== 03 진행 순서 ===== */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .steps li { padding: 13px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(229, 200, 142, 0.24); }
+  .steps .day { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 4px; }
+  .steps b { display: block; font-size: 13px; font-weight: 900; }
+  .steps p { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ===== 04 원칙 ===== */
+  .rules { padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(168deg, #12121c 0%, #07070c 74%); border: 1px solid var(--line); box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(229, 200, 142, 0.12); }
+  .rule-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .rule-list li { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 11px 2px; border-top: 1px solid rgba(229, 200, 142, 0.13); font-size: 13px; color: var(--sub); line-height: 1.62; }
+  .rule-list li:first-child { border-top: 0; padding-top: 2px; }
+  .rule-list b { font-size: 12.5px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  .rule-list li.cyan b { color: var(--cyan); }
+  .honest { margin-top: 13px; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.06); font-size: 12.5px; line-height: 1.66; color: #eadfc6; }
+  .honest b { color: #ffe9bd; font-weight: 900; }
+
+  /* ===== 05 신청 폼 ===== */
+  .apply-card { padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(170deg, rgba(24, 24, 35, 0.9), rgba(9, 9, 15, 0.96)); border: 1px solid var(--line); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.46); }
+  .form-cols { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 16px; align-items: start; }
+  .fields { display: grid; gap: 11px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field > span, .group-label { font-size: 12px; font-weight: 800; color: var(--sub); letter-spacing: -0.01em; }
+  .field > span i { font-style: normal; color: var(--cyan); }
+  .field > span small { font-weight: 700; color: var(--muted); font-size: 11px; margin-left: 3px; }
+  input[type="text"], input[type="email"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%; font-family: inherit; font-size: 14px; color: var(--text); line-height: 1.5;
+    background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(229, 200, 142, 0.22); border-radius: 12px;
+    padding: 11px 12px; min-height: 44px; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  textarea { resize: vertical; min-height: 68px; }
+  input::placeholder, textarea::placeholder { color: #77726a; }
+  input:hover, select:hover, textarea:hover { border-color: rgba(229, 200, 142, 0.4); }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); background: rgba(34, 211, 238, 0.05); outline: none; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e5c88e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+
+  .chks { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chk span { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; color: var(--sub); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(219, 215, 202, 0.18); transition: border-color 0.15s ease, background 0.15s ease; }
+  .chk span::before { content: ""; width: 15px; height: 15px; flex: none; border-radius: 5px; border: 1.5px solid rgba(219, 215, 202, 0.4); background: transparent; }
+  .chk input:checked + span { color: var(--gold-soft); border-color: rgba(229, 200, 142, 0.6); background: rgba(229, 200, 142, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .chk input:checked + span::before { border-color: var(--gold); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1407' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 12px 12px no-repeat, linear-gradient(180deg, #f3dfb4, #d9b877); }
+
+  .pv-box { border-radius: 16px; border: 1px solid rgba(229, 200, 142, 0.22); background: #08080e; overflow: hidden; display: flex; flex-direction: column; min-height: 100%; }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(229, 200, 142, 0.14); background: rgba(229, 200, 142, 0.05); font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.02em; }
+  .pv-to { font-weight: 700; color: var(--muted); font-size: 10.5px; }
+  .pv { flex: 1 1 auto; margin: 0; padding: 12px 13px; font-family: var(--mono); font-size: 11px; line-height: 1.62; color: #cfc9b8; white-space: pre-wrap; word-break: break-word; overflow: auto; }
+  .pv-note { margin: 0; padding: 9px 12px 10px; border-top: 1px solid rgba(229, 200, 142, 0.12); font-size: 11px; color: var(--muted); line-height: 1.55; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; align-items: center; }
+  .actions .btn.primary { flex: 1 1 260px; }
+  .actions .btn.copy { flex: 0 1 auto; }
+  .form-msg { flex: 1 1 100%; margin: 0; min-height: 18px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .form-msg.ok { color: #8eeefc; }
+  .form-msg.err { color: #ffb3bd; }
+  .mail-direct { margin: 10px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .mail-direct a { font-weight: 800; }
+
+  .toast {
+    position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -16px);
+    padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #06222a;
+    background: linear-gradient(180deg, #9df2fb, #22d3ee); box-shadow: 0 14px 34px rgba(34, 211, 238, 0.34);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 50; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== 하단 ===== */
+  footer { margin-top: 40px; padding: 18px 2px 0; border-top: 1px solid var(--line-soft); display: grid; gap: 7px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  footer .foot-brand { display: flex; align-items: baseline; gap: 7px; }
+  footer .brand-k { font-size: 19px; color: var(--text); }
+  footer a { color: var(--gold); }
+  footer .foot-links a { color: var(--muted); text-decoration: none; }
+  footer p { margin: 0; }
+  .ai-note { padding-top: 8px; border-top: 1px solid rgba(229, 200, 142, 0.08); font-size: 11.5px; }
+
+  /* ===== 반응형 ===== */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 22px; }
+    .hero h1 { font-size: 34px; }
+    .mock { max-width: 440px; }
+    .form-cols { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 16px 14px calc(38px + env(safe-area-inset-bottom)); }
+    header.top { padding-bottom: 12px; }
+    .sec { margin-top: 36px; }
+    .hero { padding-top: 6px; }
+    .hero h1 { font-size: 30px; margin: 10px 0 12px; }
+    .lead { font-size: 13.5px; }
+    .fit-grid, .pack-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 7px; }
+    .steps li { display: grid; grid-template-columns: 58px 1fr; grid-template-areas: "day title" "day sub"; column-gap: 10px; row-gap: 1px; align-items: baseline; }
+    .steps .day { grid-area: day; margin: 0; }
+    .steps b { grid-area: title; }
+    .steps p { grid-area: sub; }
+    .rule-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 2px; }
+    .fgrid { grid-template-columns: 1fr; }
+    .fgrid > .field[aria-hidden="true"] { display: none; }
+    input[type="text"], input[type="email"], input[type="date"], input[type="number"], select, textarea { font-size: 16px; }
+    .sec-head h2 { font-size: 18px; }
+    .apply-card, .rules { padding: 15px 13px 13px; }
+    .actions .btn.primary { flex: 1 1 100%; }
+    .actions .btn.copy { flex: 1 1 100%; }
+    .qr-box { width: 104px; height: 104px; }
+  }
+  @media (max-width: 350px) {
+    .hero h1 { font-size: 27px; }
+    .chk span { padding: 8px 10px; font-size: 12px; }
+    .qr-box { width: 92px; height: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="슥틱 앱 열기">
+      <span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span>
+    </a>
+    <nav aria-label="안내 페이지">
+      <a href="./">앱 열기</a>
+      <a href="sponsor.html">협찬 안내</a>
+      <a class="on" href="campus.html" aria-current="page">축제 제휴</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="heroH">
+    <div class="hero-copy">
+      <span class="eyebrow">CAMPUS PARTNERSHIP · 대학 축제 · 동아리 박람회 · MT</span>
+      <h1 id="heroH">축제 부스에,<br><em>0원으로</em><br>슥틱 한 칸</h1>
+      <p class="lead">대학 축제와 동아리 박람회, MT를 여는 학생회·동아리 운영진께 슥틱의 현장 투표 패키지를 <b>0원</b>으로 열어 드립니다. 부스 앞 QR 하나, 단톡방 링크 한 줄이면 가입·로그인 없이 바로 YES / NO 투표가 시작됩니다.</p>
+      <div class="chips" aria-label="제휴 요약">
+        <span class="chip gold">0원 · 베타 기간 한정</span>
+        <span class="chip cyan">QR 하나로 현장 투표</span>
+        <span class="chip">가입·로그인 없음</span>
+        <span class="chip">배너 광고 0</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#apply">제휴 신청서 쓰기
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="#package">패키지 먼저 보기</a>
+      </div>
+    </div>
+
+    <aside class="mock" aria-label="부스 QR과 현장 투표 화면 예시">
+      <span class="mock-tag">예시 화면</span>
+      <div class="qr-panel">
+        <div class="qr-box" role="img" aria-label="슥틱 앱으로 연결되는 부스용 QR 코드 예시">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="41" height="41" fill="#ffffff"/>
+            <path fill="#07070c" d="M6,6h7v1h-7zM15,6h1v1h-1zM19,6h1v1h-1zM23,6h4v1h-4zM28,6h7v1h-7zM6,7h1v1h-1zM12,7h1v1h-1zM14,7h2v1h-2zM17,7h5v1h-5zM24,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM6,8h1v1h-1zM8,8h3v1h-3zM12,8h1v1h-1zM15,8h3v1h-3zM20,8h1v1h-1zM22,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h3v1h-3zM34,8h1v1h-1zM6,9h1v1h-1zM8,9h3v1h-3zM12,9h1v1h-1zM14,9h2v1h-2zM17,9h1v1h-1zM21,9h3v1h-3zM25,9h1v1h-1zM28,9h1v1h-1zM30,9h3v1h-3zM34,9h1v1h-1zM6,10h1v1h-1zM8,10h3v1h-3zM12,10h1v1h-1zM16,10h1v1h-1zM18,10h2v1h-2zM22,10h1v1h-1zM24,10h3v1h-3zM28,10h1v1h-1zM30,10h3v1h-3zM34,10h1v1h-1zM6,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM19,11h4v1h-4zM24,11h1v1h-1zM28,11h1v1h-1zM34,11h1v1h-1zM6,12h7v1h-7zM14,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM28,12h7v1h-7zM18,13h2v1h-2zM21,13h2v1h-2zM26,13h1v1h-1zM6,14h5v1h-5zM12,14h5v1h-5zM18,14h1v1h-1zM20,14h2v1h-2zM23,14h3v1h-3zM27,14h1v1h-1zM29,14h1v1h-1zM31,14h1v1h-1zM33,14h1v1h-1zM7,15h1v1h-1zM10,15h2v1h-2zM13,15h3v1h-3zM22,15h9v1h-9zM34,15h1v1h-1zM7,16h1v1h-1zM9,16h2v1h-2zM12,16h2v1h-2zM15,16h1v1h-1zM17,16h2v1h-2zM21,16h1v1h-1zM23,16h1v1h-1zM26,16h5v1h-5zM7,17h1v1h-1zM11,17h1v1h-1zM13,17h5v1h-5zM20,17h3v1h-3zM24,17h1v1h-1zM26,17h1v1h-1zM28,17h4v1h-4zM33,17h1v1h-1zM8,18h5v1h-5zM14,18h2v1h-2zM17,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM29,18h1v1h-1zM31,18h2v1h-2zM6,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM13,19h4v1h-4zM18,19h3v1h-3zM22,19h1v1h-1zM25,19h2v1h-2zM28,19h3v1h-3zM34,19h1v1h-1zM7,20h2v1h-2zM10,20h4v1h-4zM16,20h1v1h-1zM19,20h3v1h-3zM23,20h1v1h-1zM26,20h1v1h-1zM29,20h4v1h-4zM6,21h3v1h-3zM13,21h1v1h-1zM18,21h2v1h-2zM22,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM29,21h2v1h-2zM33,21h1v1h-1zM6,22h1v1h-1zM8,22h2v1h-2zM11,22h2v1h-2zM18,22h1v1h-1zM20,22h1v1h-1zM23,22h1v1h-1zM26,22h1v1h-1zM31,22h2v1h-2zM6,23h3v1h-3zM11,23h1v1h-1zM14,23h2v1h-2zM23,23h8v1h-8zM32,23h1v1h-1zM34,23h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h3v1h-3zM14,24h1v1h-1zM16,24h3v1h-3zM21,24h3v1h-3zM27,24h3v1h-3zM32,24h1v1h-1zM6,25h1v1h-1zM8,25h2v1h-2zM11,25h1v1h-1zM13,25h1v1h-1zM16,25h2v1h-2zM20,25h1v1h-1zM25,25h1v1h-1zM30,25h1v1h-1zM33,25h1v1h-1zM6,26h2v1h-2zM9,26h1v1h-1zM11,26h2v1h-2zM15,26h1v1h-1zM17,26h1v1h-1zM21,26h3v1h-3zM26,26h5v1h-5zM32,26h3v1h-3zM14,27h3v1h-3zM18,27h3v1h-3zM22,27h1v1h-1zM25,27h2v1h-2zM30,27h5v1h-5zM6,28h7v1h-7zM14,28h1v1h-1zM19,28h3v1h-3zM23,28h4v1h-4zM28,28h1v1h-1zM30,28h3v1h-3zM6,29h1v1h-1zM12,29h1v1h-1zM18,29h2v1h-2zM24,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM6,30h1v1h-1zM8,30h3v1h-3zM12,30h1v1h-1zM14,30h1v1h-1zM18,30h1v1h-1zM20,30h4v1h-4zM26,30h5v1h-5zM32,30h1v1h-1zM6,31h1v1h-1zM8,31h3v1h-3zM12,31h1v1h-1zM14,31h1v1h-1zM22,31h3v1h-3zM26,31h1v1h-1zM29,31h1v1h-1zM31,31h4v1h-4zM6,32h1v1h-1zM8,32h3v1h-3zM12,32h1v1h-1zM14,32h5v1h-5zM21,32h13v1h-13zM6,33h1v1h-1zM12,33h1v1h-1zM14,33h2v1h-2zM17,33h1v1h-1zM20,33h3v1h-3zM26,33h4v1h-4zM31,33h1v1h-1zM33,33h1v1h-1zM6,34h7v1h-7zM14,34h2v1h-2zM17,34h1v1h-1zM21,34h1v1h-1zM23,34h1v1h-1zM28,34h1v1h-1zM30,34h3v1h-3z"/>
+          </svg>
+        </div>
+        <div class="qr-txt">
+          <b>부스 QR 예시</b>
+          <span>지금 찍으면 슥틱 앱이 열려요</span>
+          <code>sseuktik.2sellia.workers.dev</code>
+        </div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-sp"><span class="badge">부스 투표</span><span>익명 · 3초</span><span class="rw">24시간</span></div>
+        <p class="mock-q">MT 회식 메뉴, 삼겹살 vs 치킨?</p>
+        <div class="mock-opts"><span class="no">← NO · 치킨</span><span class="yes">삼겹살 · YES →</span></div>
+        <div class="mock-bar" aria-hidden="true"><span class="y" style="width:57%"></span><span class="n" style="width:43%"></span></div>
+        <div class="mock-nums"><b class="y">YES 57%</b><b class="n">43% NO</b></div>
+      </div>
+      <p class="mock-note">화면 구성은 예시이며 실제와 조금 다를 수 있어요</p>
+    </aside>
+  </section>
+
+  <!-- 01 이런 행사에 -->
+  <section class="sec" aria-labelledby="fitH">
+    <div class="sec-head"><span class="sec-no">01</span><h2 id="fitH">이런 행사에 <em>딱 맞아요</em></h2></div>
+    <div class="fit-grid">
+      <article class="fcard">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-5h6v5"/></svg></div>
+        <h3>대학 축제 부스</h3>
+        <p>지나가던 학생이 부스 앞 QR을 찍고 3초 만에 투표. 줄 세우거나 앱을 설치하게 하지 않아도 돼요.</p>
+        <span class="tag">FESTIVAL BOOTH</span>
+      </article>
+      <article class="fcard">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V17c2.8 1.6 7.2 1.6 10 0v-5.5"/></svg></div>
+        <h3>동아리 박람회</h3>
+        <p>신입 모집 부스에서 "지금 가입할래? vs 구경만?" 같은 질문으로 발길을 붙잡아 보세요. 결과 화면이 그대로 홍보물이 돼요.</p>
+        <span class="tag">CLUB FAIR</span>
+      </article>
+      <article class="fcard">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></div>
+        <h3>MT · OT · 개강총회</h3>
+        <p>단톡방 링크 하나로 방 전체 의견을 모아요. 회식 메뉴, MT 장소, 밤샘 게임까지 투표로 정리.</p>
+        <span class="tag">MT · ORIENTATION</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 0원 제휴 패키지 -->
+  <section class="sec" id="package" aria-labelledby="packH">
+    <div class="sec-head"><span class="sec-no">02</span><h2 id="packH">0원 제휴 패키지 <em>4가지</em></h2></div>
+    <p class="sec-sub">행사 규모와 상관없이 4가지를 한 번에 드립니다. 별도 비용·수수료는 없어요.</p>
+    <div class="pack-grid">
+      <article class="pcard cyan">
+        <div class="p-top">
+          <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4z"/></svg></div>
+          <span class="p-free">0원</span>
+        </div>
+        <h3>부스용 QR 코드 현장 투표</h3>
+        <p>부스에 붙일 수 있는 인쇄용 QR 이미지를 보내 드려요. 스캔하면 설치·가입 없이 바로 투표 화면이 열립니다.</p>
+        <ul>
+          <li>인쇄용 QR 이미지(A4·배너용)</li>
+          <li>왼쪽 예시 QR처럼 지금 찍으면 실제로 앱이 열려요</li>
+        </ul>
+      </article>
+      <article class="pcard">
+        <div class="p-top">
+          <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01"/><path d="M12 11h.01"/><path d="M15.5 11h.01"/></svg></div>
+          <span class="p-free">0원</span>
+        </div>
+        <h3>단톡방 링크</h3>
+        <p>단체 채팅방에 공유 링크 한 줄이면 끝. 링크를 누르면 앱으로 넘어가 1초 만에 투표하고, 다음 사람에게 다시 이어서 보낼 수 있어요.</p>
+        <ul>
+          <li>질문 하나당 공유 링크 1개</li>
+          <li>MT·OT·개강총회처럼 자리에서 바로 쓰기 좋아요</li>
+        </ul>
+      </article>
+      <article class="pcard">
+        <div class="p-top">
+          <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 10h16"/><path d="M9 10v9"/></svg></div>
+          <span class="p-free">0원</span>
+        </div>
+        <h3>100문항 밸런스 게임</h3>
+        <p>부스 진행자가 바로 읽고 던질 수 있는 100문항. 소개팅·커플·찐친·극한 4종 × 25문항으로 정리해 드려요.</p>
+        <ul>
+          <li>A vs B 밸런스 질문 100선 목록</li>
+          <li>행사 성격에 맞는 세트를 골라 쓰세요</li>
+        </ul>
+      </article>
+      <article class="pcard cyan">
+        <div class="p-top">
+          <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></svg></div>
+          <span class="p-free">0원</span>
+        </div>
+        <h3>얼리버드 뱃지 지원</h3>
+        <p>초기 1,000명 한정 <b>얼리버드 베타 영구 뱃지</b>. 제휴 행사 참여자분들께 우선 지급될 수 있도록 신청 명단에 올려 드립니다.</p>
+        <ul>
+          <li>행사 참여자 얼리버드 명단 지원</li>
+          <li>뱃지 지급 일정은 회신 때 안내</li>
+        </ul>
+      </article>
+    </div>
+    <p class="pack-note">모든 구성은 베타 기간 한정 0원이며, 준비가 필요한 항목(인쇄용 QR 이미지·100문항 목록·얼리버드 뱃지)은 신청 후 회신으로 안내합니다.</p>
+  </section>
+
+  <!-- 03 진행 순서 -->
+  <section class="sec" aria-labelledby="stepH">
+    <div class="sec-head"><span class="sec-no">03</span><h2 id="stepH">진행은 <em>이렇게</em></h2></div>
+    <ol class="steps">
+      <li>
+        <span class="day">STEP 01</span>
+        <b>신청서 보내기</b>
+        <p>아래 신청서를 채워 메일로 보내 주세요. 학교·행사·날짜만 있으면 돼요.</p>
+      </li>
+      <li>
+        <span class="day">STEP 02</span>
+        <b>준비물 회신</b>
+        <p>평일 기준 하루 안에 인쇄용 QR 이미지·100문항 목록·진행 팁을 회신해 드려요.</p>
+      </li>
+      <li>
+        <span class="day">STEP 03</span>
+        <b>행사 당일</b>
+        <p>부스에 QR을 붙이고 단톡방에 링크 한 줄. 결제·정산은 없어요.</p>
+      </li>
+      <li>
+        <span class="day">STEP 04</span>
+        <b>결과 확인</b>
+        <p>YES / NO 비율과 나이대별 갈림표는 투표 화면에서 바로 볼 수 있어요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 04 원칙 -->
+  <section class="sec" aria-labelledby="ruleH">
+    <div class="sec-head"><span class="sec-no">04</span><h2 id="ruleH">슥틱이 <em>지키는 원칙</em></h2></div>
+    <div class="rules">
+      <ul class="rule-list">
+        <li><b>무광고</b><span>배너·전면 광고를 넣지 않습니다. 광고·추적·분석 SDK는 0건이고, 어떤 데이터도 광고를 위해 팔지 않아요.</span></li>
+        <li class="cyan"><b>익명 참여</b><span>가입·로그인·이름·이메일·전화번호를 받지 않습니다. 나이대는 유저가 고른 값만 익명 통계에 쓰이고, 만 14세 미만은 이용할 수 없어요.</span></li>
+        <li><b>0원의 조건</b><span>제휴 비용은 베타 기간 동안 0원입니다. 얼리버드 뱃지·100문항 목록처럼 준비 중인 항목은 순차적으로 지원해요.</span></li>
+        <li class="cyan"><b>과장하지 않음</b><span>참여 인원 수를 보장하거나 부풀리지 않습니다. 행사 규모와 부스 동선에 따라 결과가 달라질 수 있어요.</span></li>
+      </ul>
+      <p class="honest"><b>먼저 솔직하게 말씀드리면,</b> 슥틱은 아직 베타 초기라 앱 전체 사용자 수가 많지 않습니다. 그래서 "부스에 사람이 몰린다"는 식의 약속은 드리지 않아요. 대신 부스에 찾아온 사람끼리 그 자리에서 바로 투표하고 결과를 함께 보는 재미는 확실히 만들어 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- 05 셀프 신청 폼 -->
+  <section class="sec" id="apply" aria-labelledby="applyH">
+    <div class="sec-head"><span class="sec-no">05</span><h2 id="applyH">제휴 <em>셀프 신청서</em></h2></div>
+    <p class="sec-sub">아래 칸을 채우면 메일 본문이 자동으로 만들어집니다. 발송은 메일 앱에서 한 번만 눌러 주세요.</p>
+    <div class="apply-card">
+      <form id="applyForm" novalidate autocomplete="on">
+        <div class="form-cols">
+          <div class="fields">
+            <div class="fgrid">
+              <label class="field">
+                <span>학교명 <i>*</i></span>
+                <input type="text" id="f-school" name="school" autocomplete="organization" maxlength="40" placeholder="예: 한국대학교" required />
+              </label>
+              <label class="field">
+                <span>주최 · 단체 <small>선택</small></span>
+                <input type="text" id="f-org" name="org" maxlength="40" placeholder="예: 경영학과 학생회 · 댄스 동아리" />
+              </label>
+              <label class="field">
+                <span>행사 유형</span>
+                <select id="f-type" name="type">
+                  <option value="대학 축제">대학 축제</option>
+                  <option value="동아리 박람회">동아리 박람회</option>
+                  <option value="MT · OT">MT · OT</option>
+                  <option value="개강총회 · 종강파티">개강총회 · 종강파티</option>
+                  <option value="기타">기타</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>행사 날짜 <small>선택</small></span>
+                <input type="date" id="f-date" name="date" />
+              </label>
+              <label class="field">
+                <span>예상 인원</span>
+                <select id="f-scale" name="scale">
+                  <option value="50명 미만">50명 미만</option>
+                  <option value="50~100명" selected>50~100명</option>
+                  <option value="100~300명">100~300명</option>
+                  <option value="300~1,000명">300~1,000명</option>
+                  <option value="1,000명 이상">1,000명 이상</option>
+                  <option value="아직 미정">아직 미정</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>담당자 <small>선택</small></span>
+                <input type="text" id="f-name" name="name" autocomplete="name" maxlength="40" placeholder="예: 김하늘 총무" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>회신 연락처 <small>선택 · 이메일이나 카톡·인스타 ID</small></span>
+              <input type="text" id="f-contact" name="contact" maxlength="80" placeholder="예: sky@univ.ac.kr 또는 @sky_events" />
+            </label>
+
+            <div class="field">
+              <span class="group-label" id="partsLabel">원하는 구성</span>
+              <div class="chks" role="group" aria-labelledby="partsLabel">
+                <label class="chk"><input type="checkbox" name="parts" value="부스용 QR 코드 현장 투표" checked /><span>부스용 QR 코드</span></label>
+                <label class="chk"><input type="checkbox" name="parts" value="단톡방 링크" checked /><span>단톡방 링크</span></label>
+                <label class="chk"><input type="checkbox" name="parts" value="100문항 밸런스 게임" checked /><span>100문항 밸런스 게임</span></label>
+                <label class="chk"><input type="checkbox" name="parts" value="얼리버드 뱃지 지원" checked /><span>얼리버드 뱃지 지원</span></label>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>추가 메모 <small>선택</small></span>
+              <textarea id="f-memo" name="memo" rows="3" maxlength="400" placeholder="부스 위치, 진행 시간대, 행사 성격 등을 자유롭게 적어 주세요."></textarea>
+            </label>
+          </div>
+
+          <aside class="pv-box" aria-label="메일 본문 미리보기">
+            <div class="pv-head"><span>메일 본문 미리보기</span><span class="pv-to">받는 사람 · 2sellia@naver.com</span></div>
+            <pre class="pv" id="pv"></pre>
+            <p class="pv-note">입력한 내용은 이 브라우저 밖으로 자동 전송되지 않습니다. ‘메일 앱으로 신청서 보내기’를 누르면 메일 앱에 받는 사람·제목·본문이 채워지고, 발송은 직접 누르시면 됩니다.</p>
+          </aside>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="btnMail">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+            메일 앱으로 신청서 보내기
+          </button>
+          <button type="button" class="btn ghost copy" id="btnCopy">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            본문 복사
+          </button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mail-direct">메일 앱이 열리지 않으면 <a href="mailto:2sellia@naver.com?subject=%5B%EC%8A%A5%ED%8B%B1%20%EC%B6%95%EC%A0%9C%20%EC%A0%9C%ED%9C%B4%20%EC%8B%A0%EC%B2%AD%5D">2sellia@naver.com</a> 으로 직접 보내 주세요. 보통 평일 기준 하루 안에 답장드립니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand"><span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span></div>
+    <p>대학 축제 · 동아리 박람회 0원 제휴 · 문의 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> · 대표 주소 <a href="https://sseuktik.2sellia.workers.dev/">sseuktik.2sellia.workers.dev</a></p>
+    <p class="foot-links"><a href="./">앱 열기</a> · <a href="sponsor.html">브랜드 협찬 안내</a> · <a href="terms.html">이용약관·운영정책</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요. · 만 14세 미만은 이용할 수 없습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var TO = "2sellia@naver.com";
+  var $ = function (id) { return document.getElementById(id); };
+  var school = $("f-school"), org = $("f-org"), typeEl = $("f-type"), dateEl = $("f-date"),
+      scaleEl = $("f-scale"), nameEl = $("f-name"), contactEl = $("f-contact"), memoEl = $("f-memo"),
+      pv = $("pv"), msg = $("formMsg"), form = $("applyForm"), toast = $("toast");
+
+  function clean(v) { return String(v == null ? "" : v).replace(/\r/g, "").trim(); }
+  function oneLine(v) { return clean(v).replace(/\s*\n+\s*/g, " / "); }
+  function parts() {
+    var out = [];
+    var boxes = form.querySelectorAll('input[name="parts"]:checked');
+    for (var i = 0; i < boxes.length; i++) out.push(boxes[i].value);
+    return out;
+  }
+  function partsText() { var p = parts(); return p.length ? p.join(", ") : "상담 후 결정"; }
+
+  function subject() {
+    var s = oneLine(school.value) || "학교명";
+    var t = typeEl.value;
+    return "[슥틱 축제 제휴 신청] " + s + " · " + t;
+  }
+  function body() {
+    var lines = [
+      "안녕하세요, 슥틱(SSEUKTIK) 대학 축제 0원 제휴를 신청합니다.",
+      "",
+      "· 학교명: " + (oneLine(school.value) || "-"),
+      "· 주최 · 단체: " + (oneLine(org.value) || "-"),
+      "· 행사 유형: " + typeEl.value,
+      "· 행사 날짜: " + (clean(dateEl.value) || "-"),
+      "· 예상 인원: " + scaleEl.value,
+      "· 담당자: " + (oneLine(nameEl.value) || "-"),
+      "· 회신 연락처: " + (oneLine(contactEl.value) || "-"),
+      "· 원하는 구성: " + partsText(),
+      "",
+      "[추가 메모]",
+      (clean(memoEl.value) || "-"),
+      "",
+      "—",
+      "슥틱 축제 제휴 안내: https://sseuktik.2sellia.workers.dev/campus.html"
+    ];
+    return lines.join("\n");
+  }
+  function mailtoHref() {
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(body());
+  }
+  function copyText() {
+    return "받는 사람: " + TO + "\n제목: " + subject() + "\n\n" + body();
+  }
+  function refresh() {
+    pv.textContent = "받는 사람: " + TO + "\n제목: " + subject() + "\n\n" + body();
+  }
+
+  function setMsg(text, kind) {
+    msg.textContent = text || "";
+    msg.className = "form-msg" + (kind ? " " + kind : "");
+  }
+  var toastTimer = null;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1500);
+  }
+
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    refresh();
+    if (!clean(school.value)) {
+      setMsg("학교명을 먼저 적어 주세요. 메일 제목과 본문에 들어갑니다.", "err");
+      school.focus();
+      return;
+    }
+    if (!parts().length) {
+      setMsg("원하는 구성을 하나 이상 골라 주세요.", "err");
+      return;
+    }
+    var mail = clean(contactEl.value);
+    if (mail && mail.indexOf("@") > 0 && mail.indexOf(" ") < 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+      setMsg("이메일 형식을 한 번 확인해 주세요. 카톡·인스타 ID라면 그대로 두셔도 됩니다.", "err");
+      contactEl.focus();
+      return;
+    }
+    setMsg("메일 앱에 받는 사람·제목·본문을 채웠어요. 메일 앱에서 발송 버튼만 눌러 주세요.", "ok");
+    var a = document.createElement("a");
+    a.href = mailtoHref();
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.parentNode && a.parentNode.removeChild(a); }, 400);
+  });
+
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  $("btnCopy").addEventListener("click", function () {
+    var text = copyText();
+    function done(ok) {
+      if (ok) { showToast("복사 완료!"); setMsg("신청서 본문을 복사했어요. 메일 앱 본문에 붙여넣으면 됩니다.", "ok"); }
+      else { setMsg("자동 복사가 막혀 있어요. 오른쪽 미리보기를 길게 눌러 복사해 주세요.", "err"); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyFallback(text)); });
+    } else {
+      done(copyFallback(text));
+    }
+  });
+
+  // 검증·테스트용 (읽기 전용 계산 함수)
+  window.SSEUK_CAMPUS = { subject: subject, body: body, mailto: mailtoHref, copyText: copyText, recipient: TO, parts: parts };
+  refresh();
+})();
+</script>
+</body>
+</html>

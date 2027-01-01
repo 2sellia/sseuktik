@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07070c" />
+<meta name="description" content="슥틱(SSEUKTIK) 브랜드 협찬 안내 · 배너 광고 대신 참여형 YES/NO 투표 협찬 · 3단계 견적 구간과 셀프 문의 · [협찬] 표시 · 무광고 원칙" />
+<title>브랜드 협찬 안내 · 슥틱 SSEUKTIK</title>
+<style>
+  :root {
+    --bg: #07070c; --panel: #101017;
+    --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.13);
+    --gold: #e5c88e; --gold-soft: #f5e6c4; --gold-deep: #c9a45c;
+    --cyan: #22d3ee; --cyan-soft: rgba(34, 211, 238, 0.14); --cyan-line: rgba(34, 211, 238, 0.4);
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #9d988a;
+    --yes: #5fd4a8; --no: #fb7185;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; color-scheme: dark;
+    background:
+      radial-gradient(760px 500px at 90% -6%, rgba(34, 211, 238, 0.10), transparent 62%),
+      radial-gradient(820px 540px at -8% 4%, rgba(229, 200, 142, 0.10), transparent 60%),
+      radial-gradient(700px 520px at 50% 108%, rgba(229, 200, 142, 0.06), transparent 62%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  button { font-family: inherit; }
+  svg { display: block; flex: none; }
+
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 20px calc(44px + env(safe-area-inset-bottom)); }
+
+  /* ===== 상단 바 ===== */
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 2px 18px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; text-decoration: none; color: var(--text); }
+  .brand-k { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--gold); }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+
+  /* ===== 공통 ===== */
+  .eyebrow { font-size: 10.5px; font-weight: 900; letter-spacing: 0.2em; color: var(--gold); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(229, 200, 142, 0.06); color: var(--gold-soft); font-size: 13.5px; font-weight: 800;
+    text-decoration: none; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { background: rgba(229, 200, 142, 0.12); border-color: rgba(229, 200, 142, 0.45); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, .tier-pick:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--cyan); outline-offset: 2px;
+  }
+  .btn.primary {
+    background: linear-gradient(180deg, #f3dfb4 0%, #e5c88e 55%, #cfae6c 100%);
+    color: #1b1407; border-color: rgba(245, 230, 196, 0.8);
+    box-shadow: 0 14px 32px rgba(229, 200, 142, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .btn.primary:hover { background: linear-gradient(180deg, #f8e8c6 0%, #ecd3a0 55%, #d6b676 100%); }
+  .btn.ghost { color: var(--sub); border-color: rgba(219, 215, 202, 0.2); background: rgba(255, 255, 255, 0.02); }
+  .btn.ghost:hover { border-color: rgba(219, 215, 202, 0.4); }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.02em;
+    color: #1b1407; background: linear-gradient(180deg, #f3dfb4, #d9b877); vertical-align: 1px;
+  }
+  .nw { white-space: nowrap; }
+
+  .sec { margin-top: 46px; scroll-margin-top: 16px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 14px; flex-wrap: wrap; }
+  .sec-no { font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan); opacity: 0.9; }
+  .sec-head h2 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .sec-head h2 em { font-style: normal; color: var(--gold); }
+  .sec-sub { margin: -6px 2px 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* ===== 히어로 ===== */
+  .hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 30px; align-items: center; padding: 14px 2px 0; }
+  .hero h1 { margin: 12px 0 14px; font-size: 40px; line-height: 1.18; font-weight: 900; letter-spacing: -0.035em; }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #f7e9c9 0%, #e5c88e 55%, #c9a45c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--sub); max-width: 520px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; color: var(--sub);
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(219, 215, 202, 0.18);
+  }
+  .chip.gold { color: var(--gold-soft); border-color: rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.10); }
+  .chip.cyan { color: #b9f3fc; border-color: var(--cyan-line); background: var(--cyan-soft); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+
+  /* 히어로 목업 카드 */
+  .mock { position: relative; border-radius: 26px; padding: 16px 14px 12px; background: linear-gradient(168deg, #12121c 0%, #07070c 74%); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(229, 200, 142, 0.12); }
+  .mock-tag { position: absolute; top: -10px; right: 16px; padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em; color: #06222a; background: var(--cyan); }
+  .mock-card { border-radius: 18px; padding: 15px 15px 14px; background: linear-gradient(180deg, #1b2033, #10131e); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+  .mock-sp { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--gold-soft); }
+  .mock-sp .rw { margin-left: auto; color: var(--gold); font-weight: 800; }
+  .mock-q { margin: 12px 0 10px; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.38; }
+  .mock-opts { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .mock-opts .no { color: #f4a4ae; } .mock-opts .yes { color: #86e3c4; }
+  .mock-bar { display: flex; height: 8px; margin: 7px 0 6px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+  .mock-bar .y { background: linear-gradient(90deg, #38bdf8, #22d3ee); }
+  .mock-bar .n { background: rgba(251, 113, 133, 0.55); }
+  .mock-nums { display: flex; justify-content: space-between; font-size: 11.5px; }
+  .mock-nums .y { color: #7fe7f7; } .mock-nums .n { color: #f4a4ae; }
+  .mock-ages { display: grid; gap: 6px; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .mock-ages div { display: grid; grid-template-columns: 36px 1fr 34px; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .mock-ages i { display: block; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--c, #e5c88e) var(--w), rgba(255, 255, 255, 0.07) var(--w)); opacity: 0.88; }
+  .mock-ages b { text-align: right; color: var(--sub); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .mock-note { margin: 9px 2px 0; font-size: 10.5px; color: var(--muted); text-align: right; }
+
+  /* ===== 01 왜 ===== */
+  .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .why-list li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 16px 16px 15px; border-radius: 20px; background: linear-gradient(170deg, rgba(24, 24, 35, 0.86), rgba(10, 10, 16, 0.94)); border: 1px solid var(--line-soft); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36); }
+  .why-ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--gold); background: rgba(229, 200, 142, 0.08); border: 1px solid rgba(229, 200, 142, 0.26); }
+  .why-list li:nth-child(2) .why-ico { color: var(--cyan); background: var(--cyan-soft); border-color: var(--cyan-line); }
+  .why-list b { display: block; font-size: 15px; font-weight: 900; letter-spacing: -0.015em; margin: 1px 0 3px; }
+  .why-list p { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.66; }
+  .why-num { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; margin-right: 6px; }
+
+  /* ===== 02 받으시는 것 ===== */
+  .get-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gcard { padding: 16px 15px 15px; border-radius: 20px; background: linear-gradient(168deg, #12121c 0%, #0a0a11 78%); border: 1px solid var(--line-soft); box-shadow: inset 0 1px 0 rgba(229, 200, 142, 0.08); }
+  .gico { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: var(--gold); background: rgba(229, 200, 142, 0.08); border: 1px solid rgba(229, 200, 142, 0.24); margin-bottom: 11px; }
+  .gcard h3 { margin: 0 0 5px; font-size: 14px; font-weight: 900; letter-spacing: -0.015em; }
+  .gcard p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+  .days { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .days li { padding: 13px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(229, 200, 142, 0.24); }
+  .days .day { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 4px; }
+  .days b { display: block; font-size: 13px; font-weight: 900; }
+  .days p { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ===== 03 견적 구간 ===== */
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }
+  .tier { position: relative; display: flex; flex-direction: column; padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(178deg, #1b2033 0%, #10131e 52%, #0a0c14 100%); border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+  .tier.beta { border-color: var(--cyan-line); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(34, 211, 238, 0.08) inset; }
+  .tier.grow { background: linear-gradient(178deg, #241f17 0%, #16130e 50%, #0b0a08 100%); border-color: rgba(229, 200, 142, 0.46); }
+  .tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .tier-k { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+  .tier-e { font-family: var(--mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-align: right; }
+  .tier.beta .tier-e { color: var(--cyan); }
+  .tier.grow .tier-e { color: var(--gold); }
+  .tier-price { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid rgba(229, 200, 142, 0.16); }
+  .tier-price b { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tier.beta .tier-price b { color: #8eeefc; }
+  .tier.grow .tier-price b { color: var(--gold-soft); }
+  .tier.scale .tier-price b { font-size: 22px; color: var(--sub); }
+  .tier-price span { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .tier-desc { margin: 10px 0 8px; font-size: 12.5px; color: var(--sub); line-height: 1.6; min-height: 42px; }
+  .tier ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+  .tier li { position: relative; padding-left: 16px; font-size: 12px; color: #cfcabd; line-height: 1.5; }
+  .tier li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--gold); opacity: 0.8; }
+  .tier.beta li::before { background: var(--cyan); }
+  .tier-pick {
+    margin-top: auto; min-height: 42px; border-radius: 12px; border: 1px solid var(--line); background: rgba(229, 200, 142, 0.06);
+    color: var(--gold-soft); font-size: 12.5px; font-weight: 800; cursor: pointer; width: 100%;
+  }
+  .tier-pick:hover { background: rgba(229, 200, 142, 0.13); }
+  .tier.beta .tier-pick { border-color: var(--cyan-line); background: rgba(34, 211, 238, 0.10); color: #b9f3fc; }
+  .tier.beta .tier-pick:hover { background: rgba(34, 211, 238, 0.18); }
+  .tier-note { margin: 11px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ===== 04 원칙 ===== */
+  .rules { padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(168deg, #12121c 0%, #07070c 74%); border: 1px solid var(--line); box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(229, 200, 142, 0.12); }
+  .rule-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .rule-list li { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 11px 2px; border-top: 1px solid rgba(229, 200, 142, 0.13); font-size: 13px; color: var(--sub); line-height: 1.62; }
+  .rule-list li:first-child { border-top: 0; padding-top: 2px; }
+  .rule-list b { font-size: 12.5px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  .rule-list li.cyan b { color: var(--cyan); }
+  .honest { margin-top: 13px; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.06); font-size: 12.5px; line-height: 1.66; color: #eadfc6; }
+  .honest b { color: #ffe9bd; font-weight: 900; }
+
+  /* ===== 05 문의 폼 ===== */
+  .inq-card { padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(170deg, rgba(24, 24, 35, 0.9), rgba(9, 9, 15, 0.96)); border: 1px solid var(--line); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.46); }
+  .form-cols { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 16px; align-items: start; }
+  .fields { display: grid; gap: 11px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field > span, .group-label { font-size: 12px; font-weight: 800; color: var(--sub); letter-spacing: -0.01em; }
+  .field > span i { font-style: normal; color: var(--cyan); }
+  .field > span small { font-weight: 700; color: var(--muted); font-size: 11px; margin-left: 3px; }
+  input[type="text"], input[type="email"], input[type="date"], select, textarea {
+    width: 100%; font-family: inherit; font-size: 14px; color: var(--text); line-height: 1.5;
+    background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(229, 200, 142, 0.22); border-radius: 12px;
+    padding: 11px 12px; min-height: 44px; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  textarea { resize: vertical; min-height: 68px; }
+  input::placeholder, textarea::placeholder { color: #77726a; }
+  input:hover, select:hover, textarea:hover { border-color: rgba(229, 200, 142, 0.4); }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); background: rgba(34, 211, 238, 0.05); outline: none; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e5c88e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  input[type="date"] { min-height: 44px; }
+
+  .radios { display: flex; flex-wrap: wrap; gap: 7px; }
+  .radio { position: relative; cursor: pointer; }
+  .radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .radio span { display: inline-flex; align-items: baseline; gap: 5px; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; color: var(--sub); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(219, 215, 202, 0.18); transition: border-color 0.15s ease, background 0.15s ease; }
+  .radio span em { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .radio input:checked + span { color: var(--gold-soft); border-color: rgba(229, 200, 142, 0.6); background: rgba(229, 200, 142, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .radio input:checked + span em { color: var(--gold); }
+  .radio input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .radio.flash span { animation: radioFlash 0.9s ease; }
+  @keyframes radioFlash { 0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); } }
+
+  .pv-box { border-radius: 16px; border: 1px solid rgba(229, 200, 142, 0.22); background: #08080e; overflow: hidden; display: flex; flex-direction: column; min-height: 100%; }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(229, 200, 142, 0.14); background: rgba(229, 200, 142, 0.05); font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.02em; }
+  .pv-to { font-weight: 700; color: var(--muted); font-size: 10.5px; }
+  .pv { flex: 1 1 auto; margin: 0; padding: 12px 13px; font-family: var(--mono); font-size: 11px; line-height: 1.62; color: #cfc9b8; white-space: pre-wrap; word-break: break-word; overflow: auto; }
+  .pv-note { margin: 0; padding: 9px 12px 10px; border-top: 1px solid rgba(229, 200, 142, 0.12); font-size: 11px; color: var(--muted); line-height: 1.55; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; align-items: center; }
+  .actions .btn.primary { flex: 1 1 260px; }
+  .actions .btn.copy { flex: 0 1 auto; }
+  .form-msg { flex: 1 1 100%; margin: 0; min-height: 18px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .form-msg.ok { color: #8eeefc; }
+  .form-msg.err { color: #ffb3bd; }
+  .mail-direct { margin: 10px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .mail-direct a { font-weight: 800; }
+
+  .toast {
+    position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -16px);
+    padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #06222a;
+    background: linear-gradient(180deg, #9df2fb, #22d3ee); box-shadow: 0 14px 34px rgba(34, 211, 238, 0.34);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 50; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== 하단 ===== */
+  footer { margin-top: 40px; padding: 18px 2px 0; border-top: 1px solid var(--line-soft); display: grid; gap: 7px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  footer .foot-brand { display: flex; align-items: baseline; gap: 7px; }
+  footer .brand-k { font-size: 19px; color: var(--text); }
+  footer a { color: var(--gold); }
+  footer .foot-links a { color: var(--muted); text-decoration: none; }
+  footer p { margin: 0; }
+  .ai-note { padding-top: 8px; border-top: 1px solid rgba(229, 200, 142, 0.08); font-size: 11.5px; }
+
+  /* ===== 반응형 ===== */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 22px; }
+    .hero h1 { font-size: 34px; }
+    .mock { max-width: 440px; }
+    .form-cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 16px 14px calc(38px + env(safe-area-inset-bottom)); }
+    header.top { padding-bottom: 12px; }
+    .sec { margin-top: 36px; }
+    .hero { padding-top: 6px; }
+    .hero h1 { font-size: 30px; margin: 10px 0 12px; }
+    .lead { font-size: 13.5px; }
+    .get-grid, .days, .tier-grid { grid-template-columns: 1fr; }
+    .tier-desc { min-height: 0; }
+    .days { grid-template-columns: 1fr; gap: 7px; }
+    .days li { display: grid; grid-template-columns: 58px 1fr; grid-template-areas: "day title" "day sub"; column-gap: 10px; row-gap: 1px; align-items: baseline; }
+    .days .day { grid-area: day; margin: 0; }
+    .days b { grid-area: title; }
+    .days p { grid-area: sub; }
+    .rule-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 2px; }
+    .fgrid { grid-template-columns: 1fr; }
+    .fgrid > .field[aria-hidden="true"] { display: none; }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea { font-size: 16px; }
+    .sec-head h2 { font-size: 18px; }
+    .inq-card, .rules { padding: 15px 13px 13px; }
+    .actions .btn.primary { flex: 1 1 100%; }
+    .actions .btn.copy { flex: 1 1 100%; }
+  }
+  @media (max-width: 350px) {
+    .hero h1 { font-size: 27px; }
+    .radio span { padding: 8px 10px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="슥틱 앱 열기">
+      <span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span>
+    </a>
+    <nav aria-label="안내 페이지">
+      <a href="./">앱 열기</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보</a>
+      <a class="on" href="sponsor.html" aria-current="page">협찬 안내</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="heroH">
+    <div class="hero-copy">
+      <span class="eyebrow">BRAND SPONSORSHIP · 참여형 투표 협찬</span>
+      <h1 id="heroH">배너 대신,<br><em>사람들이 직접 답하는</em><br>협찬</h1>
+      <p class="lead">슥틱은 한 줄 질문에 YES / NO 스와이프로 답하는 익명 투표 앱입니다. 브랜드의 질문 한 줄을 24시간 동안 게시하고, 전체 비율과 나이대별 갈림표를 리포트로 정리해 드립니다.</p>
+      <div class="chips" aria-label="협찬 원칙 요약">
+        <span class="chip gold"><span class="badge">[협찬]</span> 항상 표시</span>
+        <span class="chip">배너 광고 0</span>
+        <span class="chip">추적·분석 SDK 0</span>
+        <span class="chip cyan">가입·로그인 없음</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#inquiry">견적 문의 작성
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="./">앱 먼저 보기</a>
+      </div>
+    </div>
+
+    <aside class="mock" aria-label="협찬 질문 카드 화면 예시">
+      <span class="mock-tag">예시 화면</span>
+      <div class="mock-card">
+        <div class="mock-sp"><span class="badge">[협찬]</span><span>브랜드명</span><span class="rw">+15 코인</span></div>
+        <p class="mock-q">신메뉴 A vs B, 첫 주문은?</p>
+        <div class="mock-opts"><span class="no">← NO · A</span><span class="yes">B · YES →</span></div>
+        <div class="mock-bar" aria-hidden="true"><span class="y" style="width:57.1%"></span><span class="n" style="width:42.9%"></span></div>
+        <div class="mock-nums"><b class="y">YES 57%</b><b class="n">43% NO</b></div>
+        <div class="mock-ages" aria-hidden="true">
+          <div><span>10대</span><i style="--w:62%;--c:#22d3ee"></i><b>62%</b></div>
+          <div><span>20대</span><i style="--w:58%;--c:#a78bfa"></i><b>58%</b></div>
+          <div><span>30대</span><i style="--w:55%;--c:#fbbf24"></i><b>55%</b></div>
+          <div><span>40대+</span><i style="--w:53%;--c:#fb7185"></i><b>53%</b></div>
+        </div>
+      </div>
+      <p class="mock-note">실제 카드 구성 예시 · 수치는 예시입니다</p>
+    </aside>
+  </section>
+
+  <!-- 01 왜 참여형 투표 협찬인가 -->
+  <section class="sec" aria-labelledby="whyH">
+    <div class="sec-head"><span class="sec-no">01</span><h2 id="whyH">왜 배너 광고가 아니라 <em>참여형 투표 협찬</em>인가</h2></div>
+    <ol class="why-list">
+      <li>
+        <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span>
+        <div><b><span class="why-num">01</span>스치고 지나가지 않습니다</b><p>배너는 눈이 지나가지만, 질문 하나는 손가락으로 답하게 만듭니다. 유저는 카드에서 왼쪽(NO) 또는 오른쪽(YES)으로 한 번 스와이프합니다.</p></div>
+      </li>
+      <li>
+        <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-7"/><path d="M10 19V5"/><path d="M15 19v-6"/><path d="M20 19v-9"/></svg></span>
+        <div><b><span class="why-num">02</span>답이 숫자로 남습니다</b><p>24시간이 지나면 전체 YES / NO 비율과 <span class="nw">10대·20대·30대·40대+</span> 나이대별 갈림표가 공개됩니다. 같은 수치를 브랜드용 리포트 한 장으로 정리해 드립니다.</p></div>
+      </li>
+      <li>
+        <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+        <div><b><span class="why-num">03</span>협찬은 숨기지 않습니다</b><p>협찬 질문에는 <span class="badge">[협찬]</span> 배지와 브랜드명을 항상 표시합니다. 슥틱은 배너 광고를 넣지 않는 무광고 앱이고, 광고·추적 SDK도 쓰지 않습니다.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 02 받으시는 것 -->
+  <section class="sec" aria-labelledby="getH">
+    <div class="sec-head"><span class="sec-no">02</span><h2 id="getH">캠페인 하나로 <em>받으시는 것</em></h2></div>
+    <div class="get-grid">
+      <article class="gcard">
+        <div class="gico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-7"/><path d="M10 19V5"/><path d="M15 19v-6"/><path d="M20 19v-9"/></svg></div>
+        <h3>24시간 결과 리포트</h3>
+        <p>전체 참여 수, YES / NO 비율, <span class="nw">10대·20대·30대·40대+</span> 나이대별 갈림표.</p>
+      </article>
+      <article class="gcard">
+        <div class="gico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 12.2l2.6 2.6L16 9.2"/></svg></div>
+        <h3>결과 도장 카드 720×720</h3>
+        <p>브랜드명·질문·비율이 들어간 정사각 PNG 1장. 유저가 결과 화면에서 저장·공유합니다.</p>
+      </article>
+      <article class="gcard">
+        <div class="gico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L18 9.2 14.8 6 5 15.8z"/><path d="M13 7.8l3.2 3.2"/></svg></div>
+        <h3>질문 카피 2~3안</h3>
+        <p>주신 소재를 슥틱 문구 규칙(질문 4~90자, 선택지 이름 각 8자 이내)에 맞춰 다듬습니다.</p>
+      </article>
+    </div>
+    <ol class="days" aria-label="진행 순서 3일">
+      <li><span class="day">DAY 0</span><b>질문·선택지·문구 확정</b><p>보조설명 110자 이내로 정리합니다.</p></li>
+      <li><span class="day">DAY 1</span><b>게시 + 24시간 투표</b><p><span class="badge">[협찬]</span> 배지와 브랜드명을 붙여 게시합니다.</p></li>
+      <li><span class="day">DAY 2</span><b>마감 → 리포트 전달</b><p>확정 수치 리포트와 도장 카드를 보냅니다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 03 견적 구간 -->
+  <section class="sec" aria-labelledby="tierH">
+    <div class="sec-head"><span class="sec-no">03</span><h2 id="tierH">3단계 <em>견적 구간</em></h2></div>
+    <p class="sec-sub">베타 → 성장기 → 확장기. 지금은 베타로 첫 3건을 무료로 받고 있습니다.</p>
+    <div class="tier-grid">
+      <article class="tier beta">
+        <div class="tier-top"><span class="tier-k">베타</span><span class="tier-e">BETA · 지금</span></div>
+        <div class="tier-price"><b>0원</b><span>첫 3건 무료</span></div>
+        <p class="tier-desc">사례를 모으는 기간입니다. 사례 공개에 동의해 주시면 무료로 진행합니다.</p>
+        <ul>
+          <li>조건: 브랜드명·리포트·후기 1줄 공개 동의</li>
+          <li>질문 카피 2~3안 + 24시간 투표 운영</li>
+          <li>결과 리포트 + 결과 도장 카드</li>
+          <li>참여 수는 초기라 보장하지 않습니다</li>
+        </ul>
+        <button type="button" class="tier-pick" data-tier="베타 (첫 3건 무료)">베타로 문의하기</button>
+      </article>
+      <article class="tier grow">
+        <div class="tier-top"><span class="tier-k">성장기</span><span class="tier-e">GROWTH · 사례 2건 뒤</span></div>
+        <div class="tier-price"><b>19만 원</b><span>싱글 런칭가</span></div>
+        <p class="tier-desc">사례가 쌓이면 정식 단가로 전환합니다. 검증 기간 4~6건은 5만~10만 원입니다.</p>
+        <ul>
+          <li>싱글 1건 · 24시간 투표 + 리포트 + 도장 카드</li>
+          <li>3주 시리즈(주 1건×3 + 주간 요약) 59만 원</li>
+          <li>상세 리포트(댓글 반응·시간대별 추이) +5만 원</li>
+        </ul>
+        <button type="button" class="tier-pick" data-tier="성장기 (싱글 19만 원~)">성장기로 문의하기</button>
+      </article>
+      <article class="tier scale">
+        <div class="tier-top"><span class="tier-k">확장기</span><span class="tier-e">SCALE · 참여 수 기준</span></div>
+        <div class="tier-price"><b>별도 견적</b><span>상담 후 확정</span></div>
+        <p class="tier-desc">유저가 늘어난 뒤에는 24시간 내 참여 수와 캠페인 규모를 기준으로 견적을 냅니다.</p>
+        <ul>
+          <li>크리에이터·카페 체험팩(질문 1건 + 도장 카드) <span class="nw">9.9만 원</span></li>
+          <li>캠페인 묶음·참여 보상 코인 규모에 따라 별도 견적</li>
+          <li>확장기 단가는 베타 실측(24시간 내 투표 수)이 쌓인 뒤 확정</li>
+        </ul>
+        <button type="button" class="tier-pick" data-tier="확장기 (별도 견적)">확장기 상담하기</button>
+      </article>
+    </div>
+    <p class="tier-note">표시된 금액은 초안이며 런칭가 기준입니다. 부가세·결제 방식·최종 조건은 메일 상담에서 확정합니다.</p>
+  </section>
+
+  <!-- 04 지키는 원칙 -->
+  <section class="sec" aria-labelledby="ruleH">
+    <div class="sec-head"><span class="sec-no">04</span><h2 id="ruleH">슥틱이 <em>지키는 원칙</em></h2></div>
+    <div class="rules">
+      <ul class="rule-list">
+        <li><b>[협찬] 표시</b><span>협찬 질문에는 <span class="badge">[협찬]</span> 배지와 브랜드명을 항상 붙입니다. 일반 질문에는 붙이지 않습니다.</span></li>
+        <li class="cyan"><b>무광고</b><span>배너·전면 광고를 넣지 않습니다. 광고·추적·분석 SDK는 0건이고, 어떤 데이터도 광고를 위해 팔지 않습니다.</span></li>
+        <li><b>익명 참여</b><span>가입·로그인·이름·이메일·전화번호를 받지 않습니다. 나이대는 유저가 직접 고른 값만 익명 집계에 쓰고, 만 14세 미만은 이용할 수 없습니다.</span></li>
+        <li class="cyan"><b>참여 보상</b><span>참여 유저에게 앱 안에서만 쓰는 슥틱코인을 적립합니다(현금·상품 아님, 환전 불가). 규모는 캠페인에 맞춰 정합니다.</span></li>
+      </ul>
+      <p class="honest"><b>먼저 솔직하게 말씀드리면,</b> 지금은 베타 초기라 24시간 안의 참여 수가 크지 않을 수 있습니다. 참여 수를 부풀리거나 보장하지 않으며, 표기 방식과 집계 기준은 그대로 공개합니다. 수치가 쌓이면 이 페이지의 견적 구간도 함께 올라갑니다.</p>
+    </div>
+  </section>
+
+  <!-- 05 셀프 문의 폼 -->
+  <section class="sec" id="inquiry" aria-labelledby="inqH">
+    <div class="sec-head"><span class="sec-no">05</span><h2 id="inqH">간단한 <em>셀프 견적 문의</em></h2></div>
+    <p class="sec-sub">아래 칸을 채우면 메일 본문이 자동으로 만들어집니다. 발송은 메일 앱에서 한 번만 눌러 주세요.</p>
+    <div class="inq-card">
+      <form id="inq" novalidate autocomplete="on">
+        <div class="form-cols">
+          <div class="fields">
+            <div class="fgrid">
+              <label class="field">
+                <span>브랜드명 <i>*</i></span>
+                <input type="text" id="f-brand" name="organization" autocomplete="organization" maxlength="40" placeholder="예: 오후의 티룸" required />
+              </label>
+              <label class="field">
+                <span>담당자 · 직함 <small>선택</small></span>
+                <input type="text" id="f-name" name="name" autocomplete="name" maxlength="40" placeholder="예: 김하늘 매니저" />
+              </label>
+              <label class="field">
+                <span>회신 이메일 <small>선택</small></span>
+                <input type="email" id="f-email" name="email" autocomplete="email" maxlength="80" placeholder="name@brand.com" inputmode="email" />
+              </label>
+              <label class="field">
+                <span>문의 유형</span>
+                <select id="f-type" name="type">
+                  <option value="신제품 A/B">신제품 A/B</option>
+                  <option value="신메뉴 A/B">신메뉴 A/B</option>
+                  <option value="콘텐츠 소재">콘텐츠 소재</option>
+                  <option value="브랜드 인지도">브랜드 인지도</option>
+                  <option value="기타">기타</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="group-label" id="tierLabel">희망 구간</span>
+              <div class="radios" role="radiogroup" aria-labelledby="tierLabel">
+                <label class="radio"><input type="radio" name="tier" value="베타 (첫 3건 무료)" checked /><span>베타 <em>0원</em></span></label>
+                <label class="radio"><input type="radio" name="tier" value="성장기 (싱글 19만 원~)" /><span>성장기 <em>19만 원~</em></span></label>
+                <label class="radio"><input type="radio" name="tier" value="확장기 (별도 견적)" /><span>확장기 <em>별도 견적</em></span></label>
+                <label class="radio"><input type="radio" name="tier" value="상담 후 결정" /><span>상담 후 결정</span></label>
+              </div>
+            </div>
+
+            <div class="fgrid">
+              <label class="field">
+                <span>희망 시작일 <small>선택</small></span>
+                <input type="date" id="f-start" name="start" />
+              </label>
+              <div class="field" aria-hidden="true"></div>
+            </div>
+
+            <label class="field">
+              <span>질문 한 줄(안) <small>있으면 적어 주세요</small></span>
+              <textarea id="f-q" name="question" rows="2" maxlength="90" placeholder="예: 신메뉴 A vs B, 출시 첫 주에 뭐가 더 팔릴까?"></textarea>
+            </label>
+
+            <label class="field">
+              <span>추가 메모 <small>선택</small></span>
+              <textarea id="f-memo" name="memo" rows="3" maxlength="400" placeholder="캠페인 기간, 원하는 보상 규모, 참고할 점 등을 자유롭게 적어 주세요."></textarea>
+            </label>
+          </div>
+
+          <aside class="pv-box" aria-label="메일 본문 미리보기">
+            <div class="pv-head"><span>메일 본문 미리보기</span><span class="pv-to">받는 사람 · 2sellia@naver.com</span></div>
+            <pre class="pv" id="pv"></pre>
+            <p class="pv-note">입력한 내용은 이 브라우저 밖으로 자동 전송되지 않습니다. ‘메일 앱으로 문의 보내기’를 누르면 메일 앱에 받는 사람·제목·본문이 채워지고, 발송은 직접 누르시면 됩니다.</p>
+          </aside>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="btnMail">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+            메일 앱으로 문의 보내기
+          </button>
+          <button type="button" class="btn ghost copy" id="btnCopy">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            본문 복사
+          </button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mail-direct">메일 앱이 열리지 않으면 <a href="mailto:2sellia@naver.com?subject=%5B%EC%8A%A5%ED%8B%B1%20%ED%98%91%EC%B0%AC%20%EB%AC%B8%EC%9D%98%5D">2sellia@naver.com</a> 으로 직접 보내 주세요. 보통 평일 기준 하루 안에 답장드립니다.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand"><span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span></div>
+    <p>브랜드 협찬 안내 · 문의 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> · 대표 주소 <a href="https://sseuktik.2sellia.workers.dev/">sseuktik.2sellia.workers.dev</a></p>
+    <p class="foot-links"><a href="./">앱 열기</a> · <a href="terms.html">이용약관·운영정책</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요. · 만 14세 미만은 이용할 수 없습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var TO = "2sellia@naver.com";
+  var $ = function (id) { return document.getElementById(id); };
+  var brand = $("f-brand"), nameEl = $("f-name"), email = $("f-email"), typeEl = $("f-type"),
+      startEl = $("f-start"), qEl = $("f-q"), memoEl = $("f-memo"), pv = $("pv"), msg = $("formMsg"),
+      form = $("inq"), toast = $("toast");
+
+  function tierValue() {
+    var r = form.querySelector('input[name="tier"]:checked');
+    return r ? r.value : "상담 후 결정";
+  }
+  function clean(v) { return String(v == null ? "" : v).replace(/\r/g, "").trim(); }
+  function oneLine(v) { return clean(v).replace(/\s*\n+\s*/g, " / "); }
+
+  function subject() {
+    var b = oneLine(brand.value) || "브랜드명";
+    var t = tierValue().split(" (")[0];
+    return "[슥틱 협찬 문의] " + b + " · " + t;
+  }
+  function body() {
+    var lines = [
+      "안녕하세요, 슥틱(SSEUKTIK) 협찬 문의드립니다.",
+      "",
+      "· 브랜드명: " + (oneLine(brand.value) || "-"),
+      "· 담당자: " + (oneLine(nameEl.value) || "-"),
+      "· 회신 이메일: " + (oneLine(email.value) || "-"),
+      "· 희망 구간: " + tierValue(),
+      "· 문의 유형: " + typeEl.value,
+      "· 희망 시작일: " + (clean(startEl.value) || "-"),
+      "· 질문 한 줄(안): " + (oneLine(qEl.value) || "-"),
+      "",
+      "[추가 메모]",
+      (clean(memoEl.value) || "-"),
+      "",
+      "—",
+      "슥틱 협찬 안내: https://sseuktik.2sellia.workers.dev/sponsor.html"
+    ];
+    return lines.join("\n");
+  }
+  function mailtoHref() {
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(body());
+  }
+  function copyText() {
+    return "받는 사람: " + TO + "\n제목: " + subject() + "\n\n" + body();
+  }
+  function refresh() {
+    pv.textContent = "받는 사람: " + TO + "\n제목: " + subject() + "\n\n" + body();
+  }
+
+  function setMsg(text, kind) {
+    msg.textContent = text || "";
+    msg.className = "form-msg" + (kind ? " " + kind : "");
+  }
+  var toastTimer = null;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1500);
+  }
+
+  // 희망 구간 버튼 → 라디오 선택 + 폼으로 이동
+  var picks = document.querySelectorAll(".tier-pick");
+  for (var i = 0; i < picks.length; i++) {
+    picks[i].addEventListener("click", function () {
+      var v = this.getAttribute("data-tier");
+      var radios = form.querySelectorAll('input[name="tier"]');
+      for (var j = 0; j < radios.length; j++) {
+        if (radios[j].value === v) {
+          radios[j].checked = true;
+          var lab = radios[j].closest(".radio");
+          if (lab) { lab.classList.remove("flash"); void lab.offsetWidth; lab.classList.add("flash"); }
+        }
+      }
+      refresh();
+      $("inquiry").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { try { brand.focus({ preventScroll: true }); } catch (e) { brand.focus(); } }, 380);
+    });
+  }
+
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    refresh();
+    if (!clean(brand.value)) {
+      setMsg("브랜드명을 먼저 적어 주세요. 메일 제목과 본문에 들어갑니다.", "err");
+      brand.focus();
+      return;
+    }
+    var mail = clean(email.value);
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+      setMsg("회신 이메일 형식을 한 번 확인해 주세요.", "err");
+      email.focus();
+      return;
+    }
+    setMsg("메일 앱에 받는 사람·제목·본문을 채웠어요. 메일 앱에서 발송 버튼만 눌러 주세요.", "ok");
+    var a = document.createElement("a");
+    a.href = mailtoHref();
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.parentNode && a.parentNode.removeChild(a); }, 400);
+  });
+
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  $("btnCopy").addEventListener("click", function () {
+    var text = copyText();
+    function done(ok) {
+      if (ok) { showToast("복사 완료!"); setMsg("문의 본문을 복사했어요. 메일 앱 본문에 붙여넣으면 됩니다.", "ok"); }
+      else { setMsg("자동 복사가 막혀 있어요. 오른쪽 미리보기를 길게 눌러 복사해 주세요.", "err"); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyFallback(text)); });
+    } else {
+      done(copyFallback(text));
+    }
+  });
+
+  // 검증·테스트용 (읽기 전용 계산 함수)
+  window.SSEUK_SPONSOR = { subject: subject, body: body, mailto: mailtoHref, copyText: copyText, recipient: TO };
+  refresh();
+})();
+</script>
+</body>
+</html>

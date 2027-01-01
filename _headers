@@ -15,7 +15,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; media-src 'self' data: blob: https://sseuktik.2sellia.workers.dev https://2sellia.github.io; font-src 'self'; connect-src 'self' https://ydenpvwnvmnzqmwloepx.supabase.co https://challenges.cloudflare.com https://sseuktik.2sellia.workers.dev https://2sellia.github.io; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'
 
 # ---------------------------------------------------------------------
 # [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.2: PWA·필터·Critical CSS 반영,
@@ -43,6 +43,7 @@
 #  - 'self' 만으로 부족했던 지점: Turnstile script/iframe, 외부 절대경로 스킨·BGM, Supabase,
 #    data:/blob: 미디어·이미지. 위 목록 밖 출처는 default-src 'self' 로 차단된다.
 #  - r74.2: worker-src 'self' 로 서비스 워커(sw.js) 등록 허용(같은 출처만 · 외부 출처 0). content-filter.js 는 같은 출처 스크립트.
+#  - r75: script-src 에 https://sseuktik.2sellia.workers.dev 1토큰 추가 — 미니앱 80파일 상한으로 빠진 외부 모듈(i18n-pack·viral-kit 등)의 document.write 절대 URL 폴백 전용(같은 서비스의 정적 자산).
 #    Critical CSS 는 index.html 인라인 <style> — style-src 'unsafe-inline' 으로 이미 허용, app.css 는 JS 동적 링크·preload(같은 출처).
 #  - r74.1 분리 파일(app.css · art-data.js · shop-data.js · sfx-pack.js)은 같은 출처 상대 경로만 쓰므로
 #    script-src 'self' · style-src 'self' 로 이미 허용된다(새 출처 0). seed-cards.json 은 connect-src 의 'self' 와
@@ -133,4 +134,12 @@
 # ② 는 교차 출처(미니앱 번들·GitHub Pages)일 수 있어 CORS * 가 필요하다. (json 은 미니앱 번들 파일 형식에 없음)
 /seed-cards.json
   Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+
+# r75: BALANCE_GAME_100.json — 밸런스 게임 100문항(공개 콘텐츠 · 비밀 없음).
+# index.html 은 ① 상대 경로 fetch → ② 실패 시 https://sseuktik.2sellia.workers.dev/BALANCE_GAME_100.json (CORS *).
+# json 은 미니앱 번들 파일 형식이 아니므로 ② 절대 URL 폴백이 필수다.
+/BALANCE_GAME_100.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
   Cache-Control: no-cache

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07070c" />
+<meta name="description" content="슥틱(SSEUKTIK) 브랜드 협찬 결과 리포트 1장 템플릿 · 참여 수 · YES/NO 비율 · 세대별 갈림 · 선택 이유 요약 · PDF 인쇄용 (예시 데이터 포함)" />
+<title>협찬 결과 리포트 템플릿 · 슥틱 SSEUKTIK</title>
+<style>
+  :root {
+    --bg: #07070c; --panel: #101017;
+    --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.14);
+    --gold: #e5c88e; --gold-soft: #f5e6c4;
+    --cyan: #22d3ee; --cyan-soft: rgba(34, 211, 238, 0.12);
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #9d988a;
+    --yes: #22d3ee; --no: #fb7185;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.5;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; color-scheme: dark;
+    background:
+      radial-gradient(700px 460px at 90% -4%, rgba(34, 211, 238, 0.09), transparent 62%),
+      radial-gradient(760px 500px at -6% 2%, rgba(229, 200, 142, 0.09), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    padding: 18px 18px 40px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  svg { display: block; flex: none; }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.02em;
+    color: #1b1407; background: linear-gradient(180deg, #f3dfb4, #d9b877); vertical-align: 1px;
+  }
+
+  /* ===== 도구 막대 (인쇄에서 숨김) ===== */
+  .toolbar {
+    max-width: 794px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 11px 13px; border-radius: 16px; background: rgba(16, 16, 23, 0.86); border: 1px solid var(--line-soft);
+  }
+  .tb-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tb-info b { font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; color: var(--gold-soft); }
+  .tb-info span { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .tb-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .tbtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 13px; border-radius: 11px;
+    border: 1px solid var(--line); background: rgba(229, 200, 142, 0.06); color: var(--gold-soft); font-size: 12px; font-weight: 800; cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .tbtn:hover { background: rgba(229, 200, 142, 0.13); }
+  .tbtn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .tbtn.gold {
+    background: linear-gradient(180deg, #f3dfb4 0%, #e5c88e 55%, #cfae6c 100%); color: #1b1407; border-color: rgba(245, 230, 196, 0.8);
+    box-shadow: 0 10px 26px rgba(229, 200, 142, 0.18); font-weight: 900;
+  }
+
+  /* ===== 1장 시트 ===== */
+  .sheet {
+    position: relative; width: 100%; max-width: 794px; margin: 0 auto; padding: 28px 30px 22px; border-radius: 22px;
+    background:
+      radial-gradient(520px 300px at 100% 0%, rgba(229, 200, 142, 0.09), transparent 62%),
+      radial-gradient(460px 280px at 0% 100%, rgba(34, 211, 238, 0.06), transparent 60%),
+      linear-gradient(172deg, #12121c 0%, #0a0a11 58%, #07070c 100%);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(229, 200, 142, 0.14);
+  }
+
+  .example-flag {
+    display: flex; align-items: center; gap: 7px; margin: 0 0 12px; padding: 8px 12px; border-radius: 11px;
+    border: 1px dashed rgba(34, 211, 238, 0.5); background: rgba(34, 211, 238, 0.09);
+    font-size: 11.5px; font-weight: 800; color: #b9f3fc; line-height: 1.45;
+  }
+
+  .rhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .rbrand { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .rk { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+  .re { font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--gold); }
+  .rtag { font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.12em; color: var(--cyan); margin-left: 4px; }
+  .rhead h1 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.025em; text-align: right; line-height: 1.25; }
+  .rhead h1 small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+
+  .meta { display: grid; grid-template-columns: 1fr 1.35fr 1.35fr 0.8fr; gap: 9px 12px; padding: 11px 0 10px; border-bottom: 1px solid var(--line-soft); }
+  .m { min-width: 0; }
+  .m label { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+  .m .val { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.4; min-height: 19px; }
+
+  /* 편집 가능 텍스트 */
+  .txt { outline: none; border-radius: 6px; transition: background 0.15s ease, box-shadow 0.15s ease; cursor: text; }
+  .txt:hover { background: rgba(255, 255, 255, 0.035); }
+  .txt:focus { background: rgba(34, 211, 238, 0.08); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5); }
+  .txt:empty::before { content: attr(data-ph); color: #6d6a62; font-weight: 600; }
+
+  /* 숫자 입력 */
+  input.num {
+    font-family: inherit; color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; text-align: right;
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(229, 200, 142, 0.22); border-radius: 7px;
+    padding: 3px 6px; font-size: 12px; min-width: 0; width: 100%; height: 26px;
+    outline: none; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  input.num::-webkit-outer-spin-button, input.num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input.num { -moz-appearance: textfield; appearance: textfield; }
+  input.num::placeholder { color: #5f5c55; font-weight: 700; }
+  input.num:hover { border-color: rgba(229, 200, 142, 0.42); }
+  input.num:focus { border-color: var(--cyan); background: rgba(34, 211, 238, 0.07); }
+  input.num.invalid { border-color: rgba(251, 113, 133, 0.7); }
+
+  /* 질문 박스 */
+  .qbox { display: grid; grid-template-columns: 1fr 92px; gap: 14px; align-items: stretch; margin-top: 12px; padding: 13px 14px; border-radius: 16px; background: linear-gradient(180deg, #1b2033, #10131e); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09); }
+  .qkicker { display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 5px; }
+  .qkicker span { color: var(--muted); font-weight: 700; letter-spacing: 0.02em; }
+  .qtext { margin: 0 0 10px; font-size: 18px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.36; min-height: 25px; padding: 1px 2px; }
+  .qopts { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; }
+  .opt { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-weight: 800; max-width: 48%; }
+  .opt b { font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+  .opt.no { color: #f4a4ae; background: rgba(251, 113, 133, 0.10); border: 1px solid rgba(251, 113, 133, 0.32); }
+  .opt.yes { color: #8eeefc; background: rgba(34, 211, 238, 0.10); border: 1px solid rgba(34, 211, 238, 0.34); }
+  .opt .txt { color: inherit; padding: 0 2px; min-width: 18px; }
+  .stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; border-radius: 12px; border: 1px dashed rgba(229, 200, 142, 0.4); background: rgba(7, 7, 12, 0.5); padding: 6px; }
+  .stamp span { font-size: 10px; font-weight: 900; color: var(--gold); line-height: 1.3; }
+  .stamp small { font-size: 8.5px; color: var(--muted); line-height: 1.3; font-weight: 700; }
+
+  /* 핵심 지표 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 11px; }
+  .stat { padding: 9px 11px 8px; border-radius: 13px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line-soft); min-width: 0; }
+  .stat .sl { display: block; font-size: 9.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--muted); }
+  .stat .sv { display: flex; align-items: baseline; gap: 3px; margin: 1px 0 1px; }
+  .stat .sv b { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat .sv i { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .stat .ss { display: block; font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat.yes { border-color: rgba(34, 211, 238, 0.34); background: rgba(34, 211, 238, 0.06); }
+  .stat.yes .sv b { color: #8eeefc; }
+  .stat.no { border-color: rgba(251, 113, 133, 0.28); background: rgba(251, 113, 133, 0.05); }
+  .stat.no .sv b { color: #f4a4ae; }
+  .stat .sv input.num.cmt { width: 58px; height: 30px; padding: 0 4px 0 0; font-size: 25px; font-weight: 900; letter-spacing: -0.03em; text-align: left; background: transparent; border-color: transparent; }
+  .stat .sv input.num.cmt:hover { border-color: rgba(229, 200, 142, 0.3); }
+  .stat .sv input.num.cmt:focus { background: rgba(34, 211, 238, 0.07); border-color: var(--cyan); }
+
+  .split { margin-top: 9px; }
+  .split-bar { display: flex; height: 9px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+  .split-bar .sy { background: linear-gradient(90deg, #38bdf8, #22d3ee); transition: width 0.25s ease; }
+  .split-bar .sn { background: rgba(251, 113, 133, 0.6); transition: width 0.25s ease; }
+  .split-lab { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .split-lab .y { color: #8eeefc; } .split-lab .n { color: #f4a4ae; }
+
+  /* 섹션 공통 */
+  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sh h2 { margin: 0; font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; color: var(--gold); }
+  .sh span { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+
+  .ages { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line-soft); }
+  .age-head, .age-row { display: grid; grid-template-columns: 58px 62px 62px 1fr 66px; gap: 7px; align-items: center; }
+  .age-head { padding: 0 2px 4px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.04em; color: var(--muted); }
+  .age-head span:nth-child(n+2) { text-align: right; }
+  .age-head span:nth-child(4) { text-align: left; padding-left: 10px; }
+  .age-row { padding: 4px 2px; border-top: 1px solid rgba(229, 200, 142, 0.07); }
+  .age-row .an { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+  .age-row .an i { width: 7px; height: 7px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
+  .age-row .abar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+  .age-row .abar span { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--c); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #07070c), var(--c)); transition: width 0.25s ease; }
+  .age-row .ar { text-align: right; line-height: 1.15; }
+  .age-row .pct { display: block; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .age-row .delta { display: block; font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .age-row .delta.up { color: #8eeefc; } .age-row .delta.down { color: #f4a4ae; } .age-row .delta.flat { color: var(--muted); }
+  .age-row.muted .an { color: var(--muted); font-weight: 800; }
+
+  /* 선택 이유 + 한 줄 반응 */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line-soft); }
+  .reasons, .voices { min-width: 0; }
+  .reason-row { position: relative; display: grid; grid-template-columns: 1fr 56px; gap: 6px; align-items: center; margin-bottom: 5px; padding: 2px 3px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(229, 200, 142, 0.10); background: rgba(255, 255, 255, 0.02); }
+  .reason-row .rfill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0.04)); border-left: 2px solid rgba(34, 211, 238, 0.75); transition: width 0.25s ease; pointer-events: none; }
+  .reason-row .rtxt { position: relative; width: 100%; background: transparent; border: 0; outline: none; color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 3px 4px; min-width: 0; height: 26px; }
+  .reason-row .rtxt::placeholder { color: #6d6a62; font-weight: 700; }
+  .reason-row .rtxt:focus { background: rgba(34, 211, 238, 0.10); border-radius: 6px; }
+  .reason-row .rpct-wrap { position: relative; display: flex; align-items: center; gap: 1px; justify-content: flex-end; }
+  .reason-row input.num.rpct { position: relative; width: 38px; height: 24px; padding: 2px 2px; background: transparent; border-color: transparent; font-size: 11.5px; }
+  .reason-row input.num.rpct:hover { border-color: rgba(229, 200, 142, 0.3); }
+  .reason-row input.num.rpct:focus { background: rgba(34, 211, 238, 0.08); border-color: var(--cyan); }
+  .reason-row .rpct-wrap i { position: relative; font-style: normal; font-size: 10px; font-weight: 800; color: var(--muted); padding-right: 4px; }
+  .rnote { margin: 6px 0 0; font-size: 9.5px; color: var(--muted); line-height: 1.5; }
+
+  .vlead { margin: 0 0 7px; padding: 8px 10px; border-radius: 11px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line-soft); font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.62; min-height: 56px; }
+  .vquotes { margin: 0; padding: 7px 10px; border-left: 2px solid rgba(229, 200, 142, 0.6); border-radius: 0 9px 9px 0; background: rgba(229, 200, 142, 0.05); font-size: 11px; font-weight: 700; color: #e7dcc2; line-height: 1.55; min-height: 34px; }
+
+  .rfoot { margin-top: 13px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .fnote { margin: 0 0 5px; font-size: 10px; font-weight: 700; color: #cbbf9f; line-height: 1.5; }
+  .fnote b { color: var(--gold); font-weight: 900; }
+  .frow { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 9.5px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+
+  /* ===== 반응형 ===== */
+  @media (max-width: 700px) {
+    body { padding: 12px 10px 34px; }
+    .sheet { padding: 18px 14px 16px; border-radius: 18px; }
+    .toolbar { padding: 10px 11px; border-radius: 14px; margin-bottom: 10px; }
+    .tb-actions { width: 100%; }
+    .tbtn { flex: 1 1 auto; padding: 0 10px; }
+    .tbtn.gold { flex: 1 1 100%; }
+    .rhead { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .rhead h1 { text-align: left; font-size: 17px; }
+    .meta { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+    .meta .m:nth-child(2) { grid-column: 1 / -1; order: -3; }
+    .meta .m:nth-child(1) { order: -2; }
+    .meta .m:nth-child(4) { order: -1; }
+    .meta .m:nth-child(3) { grid-column: 1 / -1; order: 0; }
+    .qbox { grid-template-columns: 1fr; gap: 9px; padding: 12px 12px; }
+    .qopts { flex-direction: column; align-items: stretch; gap: 6px; }
+    .opt { max-width: none; justify-content: flex-start; }
+    .opt.yes { justify-content: flex-end; }
+    .qtext { font-size: 17px; }
+    .stamp { flex-direction: row; justify-content: center; gap: 6px; padding: 7px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat .sv b { font-size: 22px; }
+    .stat .sv input.num.cmt { font-size: 22px; width: 52px; }
+    .age-head, .age-row { grid-template-columns: 40px 50px 50px 1fr 52px; gap: 5px; }
+    .age-head { font-size: 8.5px; letter-spacing: 0; }
+    .age-row .an { font-size: 11px; gap: 4px; }
+    .age-row .an i { width: 5px; height: 5px; }
+    .age-row .pct { font-size: 11px; }
+    .age-row .delta { font-size: 8.5px; }
+    .age-row input.num { padding: 2px 4px; font-size: 11.5px; }
+    .cols { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 350px) {
+    .age-head, .age-row { grid-template-columns: 38px 46px 46px 1fr 48px; gap: 4px; }
+    .sheet { padding: 15px 11px 14px; }
+  }
+
+  /* ===== 인쇄 · PDF ===== */
+  @page { size: A4; margin: 0; }
+  @media print {
+    .no-print { display: none !important; }
+    html, body { background: #07070c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { padding: 0 !important; min-height: 0; }
+    .sheet {
+      width: 210mm; max-width: none; min-height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+      padding: 9mm 10.5mm 7mm;
+      background:
+        radial-gradient(520px 300px at 100% 0%, rgba(229, 200, 142, 0.09), transparent 62%),
+        linear-gradient(172deg, #12121c 0%, #0a0a11 58%, #07070c 100%) !important;
+    }
+    .txt:hover, .txt:focus, input.num:focus, .reason-row .rtxt:focus { background: transparent !important; box-shadow: none !important; }
+    input.num { background: transparent !important; border-color: transparent !important; padding-left: 0 !important; padding-right: 2px !important; }
+    .reason-row input.num.rpct { border-color: transparent !important; background: transparent !important; }
+    .stat .sv input.num.cmt { border-color: transparent !important; background: transparent !important; }
+    .age-row .abar span, .split-bar .sy, .split-bar .sn, .reason-row .rfill { transition: none !important; }
+    .age-row { break-inside: avoid; }
+    .cols, .stats, .qbox { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print" role="region" aria-label="리포트 도구">
+  <div class="tb-info">
+    <b>슥틱 협찬 결과 리포트 · 1장 템플릿</b>
+    <span>숫자를 고치면 비율·막대·전체 대비 증감이 자동 계산됩니다. 회색 글자는 눌러서 직접 수정하세요.</span>
+  </div>
+  <div class="tb-actions">
+    <button type="button" class="tbtn gold" id="btnPrint">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+      PDF로 저장 · 인쇄
+    </button>
+    <button type="button" class="tbtn" id="btnExample">예시 데이터</button>
+    <button type="button" class="tbtn" id="btnBlank">빈 서식</button>
+  </div>
+</div>
+
+<main class="sheet" id="sheet" aria-label="협찬 캠페인 결과 리포트">
+
+  <div class="example-flag" id="exampleFlag">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4v.2"/></svg>
+    <span>예시 데이터입니다 — 브랜드 전달 전에 실제 캠페인 수치로 바꿔 주세요.</span>
+  </div>
+
+  <header class="rhead">
+    <div class="rbrand"><span class="rk">슥틱</span><span class="re">SSEUKTIK</span><span class="rtag">BRAND SPONSOR REPORT</span></div>
+    <h1>협찬 캠페인 결과 리포트<small>24시간 익명 YES / NO 투표 · 협찬 표기 캠페인</small></h1>
+  </header>
+
+  <div class="meta">
+    <div class="m"><label>브랜드</label><div class="val txt one" id="m-brand" contenteditable="true" spellcheck="false" data-ph="브랜드명"></div></div>
+    <div class="m"><label>캠페인</label><div class="val txt one" id="m-campaign" contenteditable="true" spellcheck="false" data-ph="캠페인 · 질문 요약"></div></div>
+    <div class="m"><label>게시 · 마감 (KST)</label><div class="val txt one" id="m-period" contenteditable="true" spellcheck="false" data-ph="예: 2027-01-05 20:00 ~ 01-06 20:00"></div></div>
+    <div class="m"><label>발행일</label><div class="val txt one" id="m-issued" contenteditable="true" spellcheck="false" data-ph="YYYY-MM-DD"></div></div>
+  </div>
+
+  <section class="qbox" aria-label="협찬 질문과 선택지">
+    <div class="qmain">
+      <div class="qkicker"><span class="badge">[협찬]</span> 협찬 질문 <span>· 앱 카드 본문</span></div>
+      <p class="qtext txt one" id="q-text" contenteditable="true" spellcheck="false" data-ph="질문을 입력하세요 (4~90자)"></p>
+      <div class="qopts">
+        <span class="opt no"><b>← NO</b><span class="txt one" id="q-no" contenteditable="true" spellcheck="false" data-ph="왼쪽 선택지"></span></span>
+        <span class="opt yes"><span class="txt one" id="q-yes" contenteditable="true" spellcheck="false" data-ph="오른쪽 선택지"></span><b>YES →</b></span>
+      </div>
+    </div>
+    <div class="stamp" aria-label="결과 도장 카드 이미지 자리">
+      <span>결과 도장 카드</span>
+      <small>720×720 PNG 자리</small>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="핵심 지표">
+    <div class="stat">
+      <span class="sl">총 참여</span>
+      <div class="sv"><b id="sTotal">—</b><i>명</i></div>
+      <span class="ss">24시간 · 익명 집계</span>
+    </div>
+    <div class="stat yes">
+      <span class="sl">YES</span>
+      <div class="sv"><b id="sYesPct">—</b><i>%</i></div>
+      <span class="ss" id="sYesCnt">—</span>
+    </div>
+    <div class="stat no">
+      <span class="sl">NO</span>
+      <div class="sv"><b id="sNoPct">—</b><i>%</i></div>
+      <span class="ss" id="sNoCnt">—</span>
+    </div>
+    <div class="stat">
+      <span class="sl">한 줄 반응</span>
+      <div class="sv"><input class="num cmt" id="f-cmt" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="한 줄 반응(댓글) 수" /><i>개</i></div>
+      <span class="ss">댓글 · 한 줄 생각</span>
+    </div>
+  </section>
+
+  <div class="split" aria-label="YES NO 비율 막대">
+    <div class="split-bar" aria-hidden="true"><span class="sy" id="barYes"></span><span class="sn" id="barNo"></span></div>
+    <div class="split-lab"><span class="y" id="labYes">YES —</span><span class="n" id="labNo">— NO</span></div>
+  </div>
+
+  <section class="ages" aria-label="세대별 갈림">
+    <div class="sh"><h2>세대별 갈림</h2><span>나이대는 유저가 직접 고른 값만 익명 집계에 씁니다 · 단위: 명</span></div>
+    <div class="age-head" aria-hidden="true"><span>나이대</span><span>참여</span><span>YES</span><span>YES 비율</span><span>전체 대비</span></div>
+
+    <div class="age-row" data-age="10" style="--c:#22d3ee">
+      <span class="an"><i></i>10대</span>
+      <input class="num v" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="10대 참여 수" />
+      <input class="num y" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="10대 YES 수" />
+      <div class="abar" aria-hidden="true"><span></span></div>
+      <div class="ar"><b class="pct">—</b><span class="delta flat">—</span></div>
+    </div>
+    <div class="age-row" data-age="20" style="--c:#a78bfa">
+      <span class="an"><i></i>20대</span>
+      <input class="num v" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="20대 참여 수" />
+      <input class="num y" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="20대 YES 수" />
+      <div class="abar" aria-hidden="true"><span></span></div>
+      <div class="ar"><b class="pct">—</b><span class="delta flat">—</span></div>
+    </div>
+    <div class="age-row" data-age="30" style="--c:#fbbf24">
+      <span class="an"><i></i>30대</span>
+      <input class="num v" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="30대 참여 수" />
+      <input class="num y" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="30대 YES 수" />
+      <div class="abar" aria-hidden="true"><span></span></div>
+      <div class="ar"><b class="pct">—</b><span class="delta flat">—</span></div>
+    </div>
+    <div class="age-row" data-age="40" style="--c:#fb7185">
+      <span class="an"><i></i>40대+</span>
+      <input class="num v" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="40대 이상 참여 수" />
+      <input class="num y" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="40대 이상 YES 수" />
+      <div class="abar" aria-hidden="true"><span></span></div>
+      <div class="ar"><b class="pct">—</b><span class="delta flat">—</span></div>
+    </div>
+    <div class="age-row muted" data-age="none" style="--c:#8a8f9c">
+      <span class="an"><i></i>미선택</span>
+      <input class="num v" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="나이대 미선택 참여 수" />
+      <input class="num y" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="나이대 미선택 YES 수" />
+      <div class="abar" aria-hidden="true"><span></span></div>
+      <div class="ar"><b class="pct">—</b><span class="delta flat">—</span></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="reasons" aria-label="선택 이유 요약">
+      <div class="sh"><h2>선택 이유 요약</h2><span>1탭 이유 칩 · 한 줄 생각 기준</span></div>
+      <div class="reason-row" data-i="0">
+        <div class="rfill" aria-hidden="true"></div>
+        <input class="rtxt" type="text" maxlength="26" placeholder="이유 1" aria-label="선택 이유 1" />
+        <div class="rpct-wrap"><input class="num rpct" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0" aria-label="선택 이유 1 비중" /><i>%</i></div>
+      </div>
+      <div class="reason-row" data-i="1">
+        <div class="rfill" aria-hidden="true"></div>
+        <input class="rtxt" type="text" maxlength="26" placeholder="이유 2" aria-label="선택 이유 2" />
+        <div class="rpct-wrap"><input class="num rpct" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0" aria-label="선택 이유 2 비중" /><i>%</i></div>
+      </div>
+      <div class="reason-row" data-i="2">
+        <div class="rfill" aria-hidden="true"></div>
+        <input class="rtxt" type="text" maxlength="26" placeholder="이유 3" aria-label="선택 이유 3" />
+        <div class="rpct-wrap"><input class="num rpct" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0" aria-label="선택 이유 3 비중" /><i>%</i></div>
+      </div>
+      <div class="reason-row" data-i="3">
+        <div class="rfill" aria-hidden="true"></div>
+        <input class="rtxt" type="text" maxlength="26" placeholder="이유 4" aria-label="선택 이유 4" />
+        <div class="rpct-wrap"><input class="num rpct" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0" aria-label="선택 이유 4 비중" /><i>%</i></div>
+      </div>
+      <p class="rnote">유저가 고른 이유 칩과 한 줄 생각을 묶어 비중이 큰 순서대로 적습니다. 비중 합은 100%에 맞추지 않아도 됩니다.</p>
+    </section>
+
+    <section class="voices" aria-label="한 줄 반응 요약">
+      <div class="sh"><h2>한 줄 반응 요약</h2><span>익명 댓글 요약</span></div>
+      <p class="vlead txt" id="v-lead" contenteditable="true" spellcheck="false" data-ph="댓글 반응을 두세 문장으로 요약하세요."></p>
+      <p class="vquotes txt one" id="v-quotes" contenteditable="true" spellcheck="false" data-ph="대표 한 줄 인용 (선택)"></p>
+    </section>
+  </div>
+
+  <footer class="rfoot">
+    <p class="fnote" id="footNote">위 수치는 <b>예시 데이터</b>입니다. 실제 캠페인 마감 뒤 확정 수치로 교체해 발행합니다.</p>
+    <div class="frow">
+      <span>슥틱(SSEUKTIK) · 협찬 결과 리포트 · 문의 2sellia@naver.com</span>
+      <span>무광고 · 추적 SDK 0 · 가입·로그인 없음 · 만 14세 이상</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var sheet = $("sheet"), flag = $("exampleFlag"), foot = $("footNote");
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".age-row"));
+  var reasonRows = Array.prototype.slice.call(document.querySelectorAll(".reason-row"));
+
+  var EXAMPLE = {
+    brand: "오후의 티룸",
+    campaign: "신메뉴 A vs B · 출시 첫 주",
+    period: "2027-01-05 20:00 ~ 2027-01-06 20:00",
+    issued: "2027-01-07",
+    question: "신메뉴 A vs B, 출시 첫 주에 뭐가 더 팔릴까?",
+    noLbl: "A · 티라미수 밀크티",
+    yesLbl: "B · 말차 크림라떼",
+    ages: { "10": [214, 132], "20": [486, 281], "30": [372, 205], "40": [176, 94], "none": [0, 0] },
+    comments: 86,
+    reasons: [["가격이 더 착해 보여서", 34], ["디자인이 취향이라", 28], ["이름이 더 익숙해서", 21], ["그냥 눈에 띄어서", 17]],
+    lead: "디자인이 더 고급스러워 보인다는 반응이 가장 많았어요. 가격 차이는 크지 않다는 의견과, 선물용으로는 A가 낫다는 의견도 있었습니다.",
+    quotes: "“선물할 때는 A가 무난할 듯” · “B가 사진이 더 잘 나와요”"
+  };
+
+  function toNum(el) {
+    var v = parseFloat(el && el.value);
+    if (!isFinite(v) || v < 0) return 0;
+    return Math.floor(v);
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+  function setText(el, v) { el.textContent = v == null ? "" : String(v); }
+
+  function markInvalid(input, bad) {
+    if (!input) return;
+    input.classList.toggle("invalid", !!bad);
+  }
+
+  function recalc() {
+    var total = 0, yesTot = 0, d = [];
+    rows.forEach(function (r) {
+      var vEl = r.querySelector(".v"), yEl = r.querySelector(".y");
+      var v = toNum(vEl), y = toNum(yEl);
+      markInvalid(yEl, v > 0 && y > v);
+      var ye = Math.min(y, v);
+      total += v; yesTot += ye;
+      d.push({ r: r, v: v, y: ye });
+    });
+
+    var has = total > 0;
+    var yesPct = has ? yesTot / total * 100 : null;
+    var noPct = has ? 100 - yesPct : null;
+    var noTot = total - yesTot;
+
+    $("sTotal").textContent = has ? fmt(total) : "—";
+    $("sYesPct").textContent = has ? yesPct.toFixed(1) : "—";
+    $("sNoPct").textContent = has ? noPct.toFixed(1) : "—";
+    $("sYesCnt").textContent = has ? fmt(yesTot) + "표" : "—";
+    $("sNoCnt").textContent = has ? fmt(noTot) + "표" : "—";
+    $("barYes").style.width = has ? yesPct.toFixed(2) + "%" : "0%";
+    $("barNo").style.width = has ? noPct.toFixed(2) + "%" : "0%";
+    $("labYes").textContent = has ? "YES " + fmt(yesTot) + " · " + yesPct.toFixed(1) + "%" : "YES —";
+    $("labNo").textContent = has ? fmt(noTot) + " · " + noPct.toFixed(1) + "% NO" : "— NO";
+
+    d.forEach(function (x) {
+      var bar = x.r.querySelector(".abar span");
+      var pctEl = x.r.querySelector(".pct");
+      var dEl = x.r.querySelector(".delta");
+      if (x.v > 0 && has) {
+        var p = x.y / x.v * 100;
+        bar.style.width = p.toFixed(1) + "%";
+        pctEl.textContent = p.toFixed(1) + "%";
+        var df = p - yesPct;
+        if (df > 0.05) { dEl.textContent = "+" + df.toFixed(1) + "%p"; dEl.className = "delta up"; }
+        else if (df < -0.05) { dEl.textContent = "−" + Math.abs(df).toFixed(1) + "%p"; dEl.className = "delta down"; }
+        else { dEl.textContent = "±0.0%p"; dEl.className = "delta flat"; }
+      } else {
+        bar.style.width = "0%";
+        pctEl.textContent = "—";
+        dEl.textContent = "—";
+        dEl.className = "delta flat";
+      }
+    });
+  }
+
+  function recalcReasons() {
+    reasonRows.forEach(function (r) {
+      var pEl = r.querySelector(".rpct");
+      var v = parseFloat(pEl.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      if (v > 100) v = 100;
+      r.querySelector(".rfill").style.width = v + "%";
+    });
+  }
+
+  function apply(data) {
+    setText($("m-brand"), data ? data.brand : "");
+    setText($("m-campaign"), data ? data.campaign : "");
+    setText($("m-period"), data ? data.period : "");
+    setText($("m-issued"), data ? data.issued : "");
+    setText($("q-text"), data ? data.question : "");
+    setText($("q-no"), data ? data.noLbl : "");
+    setText($("q-yes"), data ? data.yesLbl : "");
+    setText($("v-lead"), data ? data.lead : "");
+    setText($("v-quotes"), data ? data.quotes : "");
+    rows.forEach(function (r) {
+      var k = r.getAttribute("data-age");
+      var pair = data ? data.ages[k] : null;
+      r.querySelector(".v").value = pair && pair[0] ? pair[0] : "";
+      r.querySelector(".y").value = pair && pair[1] ? pair[1] : "";
+    });
+    $("f-cmt").value = data && data.comments ? data.comments : "";
+    reasonRows.forEach(function (r, i) {
+      var item = data ? data.reasons[i] : null;
+      r.querySelector(".rtxt").value = item ? item[0] : "";
+      r.querySelector(".rpct").value = item ? item[1] : "";
+    });
+    var isExample = !!data;
+    flag.hidden = !isExample;
+    foot.innerHTML = isExample
+      ? '위 수치는 <b>예시 데이터</b>입니다. 실제 캠페인 마감 뒤 확정 수치로 교체해 발행합니다.'
+      : '수치는 서버 DB 집계로만 계산하며, 나이대는 유저가 스스로 고른 값만 익명 집계에 사용합니다.';
+    recalc();
+    recalcReasons();
+  }
+
+  sheet.addEventListener("input", function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains("num")) { recalc(); recalcReasons(); }
+  });
+  sheet.addEventListener("change", function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains("num")) { recalc(); recalcReasons(); }
+  });
+
+  // 한 줄 입력칸: Enter는 줄바꿈 대신 입력 종료
+  sheet.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target && e.target.isContentEditable && e.target.classList.contains("one")) {
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+  // 붙여넣기는 서식 없는 텍스트만
+  sheet.addEventListener("paste", function (e) {
+    var t = e.target;
+    if (!t || !t.isContentEditable) return;
+    e.preventDefault();
+    var txt = ((e.clipboardData || window.clipboardData).getData("text/plain") || "").replace(/\r/g, "");
+    if (!t.classList.contains("one")) { txt = txt.slice(0, 800); }
+    var ok = false;
+    try { ok = document.execCommand("insertText", false, txt); } catch (err) { ok = false; }
+    if (!ok) { t.textContent = (t.textContent + txt).slice(0, t.classList.contains("one") ? 160 : 800); }
+  });
+  // 빈 편집칸 정리 → 자리표시자(:empty) 복원
+  sheet.addEventListener("blur", function (e) {
+    var t = e.target;
+    if (!t || !t.isContentEditable) return;
+    if (!t.textContent.replace(/\u00a0/g, " ").trim()) t.innerHTML = "";
+    else if (t.classList.contains("one")) t.textContent = t.textContent.replace(/\s+/g, " ").trim();
+  }, true);
+
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  $("btnExample").addEventListener("click", function () { apply(EXAMPLE); });
+  $("btnBlank").addEventListener("click", function () { apply(null); });
+
+  window.SSEUK_REPORT = { recalc: recalc, recalcReasons: recalcReasons, applyExample: function () { apply(EXAMPLE); }, applyBlank: function () { apply(null); }, EXAMPLE: EXAMPLE };
+  apply(EXAMPLE);
+})();
+</script>
+</body>
+</html>
