@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#07070c" />
-<meta name="description" content="슥틱(SSEUKTIK) 개인정보처리방침 v1.2 · 시행일 2027-01-01" />
+<meta name="description" content="슥틱(SSEUKTIK) 개인정보처리방침 v1.3 · 시행일 2027-01-01 · 한국어 정본 + English Summary + 日本語要約" />
 <title>개인정보처리방침 · 슥틱 SSEUKTIK</title>
 <style>
   :root {
     --bg: #07070c; --panel: #101017; --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.13);
-    --text: #f6f3ea; --sub: #dbd7ca; --muted: #9d988a; --gold: #e5c88e; --gold-soft: #f5e6c4; --yes: #5fd4a8;
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #a39e90; --gold: #e5c88e; --gold-soft: #f5e6c4; --yes: #5fd4a8; --rose: #f2a3ae;
     --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -24,17 +24,19 @@
       var(--bg);
     background-attachment: fixed;
   }
+  :lang(en), :lang(ja) { word-break: normal; overflow-wrap: break-word; }
+  :lang(ja) { line-break: strict; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px calc(40px + env(safe-area-inset-bottom)); }
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 14px; }
   .brand { display: flex; align-items: baseline; gap: 7px; }
   .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
   .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
-  nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
-  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; white-space: nowrap; }
   nav a.on { color: var(--gold); font-weight: 900; }
   h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
-  .meta { margin: 0 2px 14px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .meta { margin: 0 2px 14px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .ver { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(229, 200, 142, 0.14); border: 1px solid rgba(229, 200, 142, 0.4); color: var(--gold-soft); font-weight: 900; font-size: 11px; letter-spacing: 0.02em; }
 
   /* 1장 요약 박스 */
@@ -55,6 +57,14 @@
   .sum-row.keep b { color: #7fd9bb; }
   .sum-row.del b { color: var(--gold); }
 
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .jump a {
+    display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(229, 200, 142, 0.3); background: rgba(229, 200, 142, 0.07);
+    color: var(--gold-soft); font-size: 11.5px; font-weight: 800; text-decoration: none;
+  }
+  .jump a.on { background: rgba(229, 200, 142, 0.2); border-color: rgba(229, 200, 142, 0.6); }
+
   .changelog {
     margin: 0 0 14px; padding: 9px 12px; border-radius: 13px;
     background: rgba(229, 200, 142, 0.06); border: 1px solid rgba(229, 200, 142, 0.18);
@@ -69,7 +79,8 @@
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
     display: flex; flex-direction: column; gap: 14px;
   }
-  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+  .card + .card { margin-top: 12px; }
+  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; scroll-margin-top: 12px; }
   section p { margin: 0; font-size: 13.5px; color: var(--sub); }
   section p + p { margin-top: 6px; }
   section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
@@ -79,6 +90,19 @@
     border: 1px dashed rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.07);
     border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe9bd; line-height: 1.55;
   }
+  .tbl-wrap { border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; margin-top: 6px; }
+  table.tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .tbl th { background: rgba(229, 200, 142, 0.1); color: var(--gold-soft); font-size: 11.5px; text-align: left; padding: 8px 10px; font-weight: 900; letter-spacing: 0.02em; }
+  .tbl td { padding: 9px 10px; font-size: 12.5px; line-height: 1.5; color: var(--sub); vertical-align: top; border-top: 1px solid var(--line-soft); word-break: keep-all; overflow-wrap: anywhere; }
+  .tbl td:first-child { font-weight: 800; color: var(--text); }
+  .tbl col.c1 { width: 42%; }
+  .tbl tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+  h2.part { margin: 22px 2px 8px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+  h2.part small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+  h3.sub { margin: 12px 0 4px; font-size: 12.5px; font-weight: 900; color: var(--gold-soft); letter-spacing: 0.01em; }
+  .lead-quote { margin: 0 0 8px; padding: 10px 12px; border-left: 3px solid rgba(229, 200, 142, 0.55); background: rgba(229, 200, 142, 0.06); border-radius: 0 12px 12px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .en, .ja { font-size: 13.5px; color: var(--sub); }
+  .ja { font-size: 13px; }
   footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
   footer a { color: var(--muted); }
   .ph { color: #ffe9bd; font-weight: 800; }
@@ -87,11 +111,15 @@
   @media (max-width: 360px) {
     .wrap { padding-left: 13px; padding-right: 13px; }
     h1 { font-size: 22px; }
+    nav { font-size: 12px; gap: 4px 10px; }
     .sum-row { grid-template-columns: 1fr; gap: 1px; padding: 4px 2px; }
     .sum-row b { font-size: 11.5px; padding-top: 0; }
     .sum-row span { font-size: 12px; }
     .card { padding: 16px 13px 14px; }
     section p, section ul { font-size: 13px; }
+    .tbl th, .tbl td { padding: 8px 8px; }
+    .tbl td { font-size: 12px; }
+    .tbl col.c1 { width: 44%; }
   }
 </style>
 </head>
@@ -99,24 +127,32 @@
 <div class="wrap">
   <header>
     <div class="brand"><span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span></div>
-    <nav>
+    <nav aria-label="문서 이동">
       <a href="./">앱 열기</a>
       <a href="terms.html">이용약관·운영정책</a>
-      <a class="on" href="privacy.html">개인정보처리방침</a>
+      <a class="on" href="privacy.html" aria-current="page">개인정보처리방침</a>
+      <a href="account-deletion.html">계정·데이터 삭제</a>
     </nav>
   </header>
 
-  <h1>개인정보처리방침</h1>
-  <p class="meta"><span class="ver">버전 v1.2</span><span> · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</span></p>
+  <h1 id="ko">개인정보처리방침</h1>
+  <p class="meta"><span class="ver">버전 v1.3</span><span> · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</span></p>
 
   <section class="summary" aria-label="개인정보 처리 한눈에 요약">
-    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.2 · 2027-01-01</span></div>
+    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.3 · 2027-01-01</span></div>
     <div class="sum-row no"><b>수집 안 하는 것</b><span>이름 · 이메일 · 전화번호 · 주소 · 위치 · 연락처 · 광고ID (회원가입·로그인 없음 · 광고 SDK 0건 · 추적 0건)</span></div>
     <div class="sum-row keep"><b>저장하는 것</b><span>익명 세션 식별자 · 질문 · 투표 · 한 줄 생각 · 신고·차단 · 나이대(선택) · 슥틱코인·꾸미기 아이템 — 서버 모드에서만 저장</span></div>
     <div class="sum-row del"><b>즉시 삭제</b><span>앱의 <b>내 계정·데이터 완전 삭제</b>(DELETE 입력) · 내 기기 관리에서 숨김·차단·초기화 · 질문·댓글은 30일 뒤 자동 삭제</span></div>
   </section>
 
-  <p class="changelog"><b>변경 내역</b><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준·앱 내 계정/데이터 완전 삭제 안내·AI 제작 고지·대표 주소(workers.dev) 반영</span></p>
+  <div class="jump" aria-label="언어 바로가기">
+    <a class="on" href="#ko">한국어 정본</a>
+    <a href="#en">English Summary</a>
+    <a href="#ja">日本語要約</a>
+    <a href="#sec5">계정·데이터 삭제</a>
+  </div>
+
+  <p class="changelog"><b>변경 내역</b><span>v1.3 (2027-01-01): 글로벌 출시(한국·일본·영미권)에 맞춰 영문·일문 핵심 요약 병기 · 계정·데이터 완전 삭제 경로(앱 내 DELETE·이메일·웹 안내) 명확화 · 서로 다른 이용자 3명 신고 시 자동 임시 숨김 명시 · 생성형 AI 제작 고지 명확화(정적 아트워크 일부·배경음악, 실시간 AI 기능 없음)</span><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준 · 앱 내 계정·데이터 완전 삭제 안내 · AI 제작 고지 · 대표 주소(workers.dev) 반영 · v1.1 (2026-12-30): 익명 인증·서버 저장 반영 · v1.0 (2026-12-29): 기기 단독 저장 기준</span></p>
 
   <div class="card">
     <div class="highlight">
@@ -126,7 +162,7 @@
       서버에 연결되지 않으면 어떤 데이터도 기기 밖으로 나가지 않아요.
     </div>
 
-    <section>
+    <section id="sec1">
       <h2>1. 수집하는 개인정보 항목</h2>
       <p>이름·이메일·전화번호·주소·위치·연락처·광고ID는 <b>수집하지 않아요.</b> 계정과 비밀번호도 없어요.</p>
       <p>서버 모드에서만 다음 항목이 저장돼요.</p>
@@ -141,7 +177,7 @@
       </ul>
     </section>
 
-    <section>
+    <section id="sec2">
       <h2>2. 서버에 저장되는 정보</h2>
       <p>서버는 Supabase(인증·데이터베이스 호스팅)를 이용해요. 앱은 <b>공개(publishable) 키</b>만 사용하고, 서버는 행 수준 보안(RLS)과 함수 단위 검증으로 접근을 제한해요.</p>
       <ul>
@@ -151,12 +187,12 @@
       </ul>
     </section>
 
-    <section>
+    <section id="sec3">
       <h2>3. 기기 안에 저장되는 정보(localStorage)</h2>
       <ul>
         <li>투표 기록(어떤 질문에 YES/NO를 골랐는지)</li>
         <li>내가 올린 질문·댓글·첨부 사진, 사진 캡션</li>
-        <li>나이대 설정(10대·20대·30대·40대+ 중 선택한 값)</li>
+        <li>나이대 설정(10대·20대·30대·40대+ 중 선택한 값), 언어 설정</li>
         <li>슥틱코인·꾸미기 아이템(스킨·캐릭터·테두리·도장) 보유 캐시, 칭호</li>
         <li>숨김·차단 목록, 운영정책 동의 여부, 소리·진동 설정</li>
         <li>서버 모드의 익명 세션 토큰과 오프라인 때 쌓아 둔 투표·차단 요청</li>
@@ -164,72 +200,137 @@
       <p>앱의 <b>내 기록 백업 · 복원</b> 기능은 이 기기의 기록 일부를 <code>SSEUK1:</code> 코드로 묶어 주는 기능이에요. 이 코드는 이용자가 직접 복사·보관할 때만 기기 밖으로 나가고, 앱이 자동으로 전송하지 않아요.</p>
     </section>
 
-    <section>
+    <section id="sec4">
       <h2>4. 이용 목적</h2>
-      <p>화면 표시, 투표 집계와 나이대별 갈림표 계산, 24시간 마감 결과 제공, 댓글·신고·차단 운영, 도배·스팸 방지(요청 한도), 내 기록 복원에만 써요. 다른 목적이나 제3자에게 쓰지 않아요.</p>
+      <p>화면 표시, 투표 집계와 나이대별 갈림표 계산, 24시간 마감 결과 제공, 댓글·신고·차단 운영, 도배·스팸 방지(요청 한도), 내 기록 복원, 언어별 화면 표시에만 써요. 다른 목적이나 제3자에게 쓰지 않아요.</p>
     </section>
 
-    <section>
+    <section id="sec5">
       <h2>5. 보유 기간과 파기 방법</h2>
       <p>서버에 저장된 질문과 댓글은 작성 후 <b>30일</b>이 지나면 관련 투표·댓글·신고·집계와 함께 삭제돼요. 신고 기록은 처리 후 <b>90일</b> 보관 뒤 삭제하고, 요청 한도 카운터는 1~2분 뒤 사라져요.</p>
-      <p><b>앱 안에서 계정·데이터 완전 삭제:</b> 앱의 <b>내 계정·데이터 완전 삭제</b>에서 <code>DELETE</code>를 입력하고 확인하면, 서버의 익명 계정과 연결된 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기 아이템·선물 코드 등)가 삭제돼요. 질문·댓글은 작성자 연결을 끊어(익명화) 누구의 글인지 알 수 없게 정리하고, 슥틱코인 원장은 법정 보존을 위해 개인 연결만 끊어요. 삭제 뒤에는 새 익명 계정으로 다시 시작해요.</p>
+      <p><b>앱 안에서 계정·데이터 완전 삭제:</b> 앱의 <b>내 계정·데이터 완전 삭제</b>에서 <code>DELETE</code>를 입력하고 확인하면, 서버의 익명 계정과 연결된 데이터가 아래와 같이 처리돼요.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <colgroup><col class="c1" /><col /></colgroup>
+          <thead><tr><th scope="col">대상</th><th scope="col">처리</th></tr></thead>
+          <tbody>
+            <tr><td>익명 프로필 · 나이대 · 투표 · 신고·차단 기록 · 보유 꾸미기 아이템 · 선물 코드</td><td><b>즉시 삭제</b></td></tr>
+            <tr><td>내가 올린 질문 · 댓글</td><td>작성자 연결을 끊어 <b>익명화</b>(누구의 글인지 알 수 없게 정리, 다른 사람의 표·댓글 집계는 유지)</td></tr>
+            <tr><td>슥틱코인 원장</td><td>법정 보존을 위해 <b>개인 연결만 해제</b></td></tr>
+            <tr><td>익명 인증 계정(<code>auth.users</code>)</td><td><b>영구 삭제</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>삭제가 끝나면 새 익명 계정으로 다시 시작해요.</p>
+
+      <h3 class="sub">접수 경로</h3>
+      <ul>
+        <li>앱 안의 <b>내 계정·데이터 완전 삭제</b>(서버 계정·데이터까지 한 번에) — 앱의 상단 <b>약관·정책</b> → <b>내 기기 관리</b> 탭에 있어요.</li>
+        <li>이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> — 본인 확인을 위해 앱의 익명 세션 정보(백업 코드 등)를 함께 확인하며, 접수 후 지체 없이(늦어도 10일 이내) 처리 결과를 알려 드려요.</li>
+        <li>웹 삭제 안내 페이지 <a href="account-deletion.html">https://sseuktik.2sellia.workers.dev/account-deletion.html</a> — 앱 없이도 삭제 방법과 범위를 확인할 수 있어요.</li>
+      </ul>
+
       <p>기기 안 기록은 아래 방법으로 언제든 바로 지울 수 있어요.</p>
       <ul>
         <li>앱 안의 <b>내 계정·데이터 완전 삭제</b>(서버 계정·데이터까지 한 번에)</li>
-        <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제)</li>
+        <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제) · <b>이 기기 기록 초기화</b></li>
         <li>브라우저·앱의 사이트 데이터 삭제 또는 앱 삭제</li>
         <li>서버에 올린 질문·댓글의 삭제를 원하면 문의 이메일로 요청해 주세요(익명 세션이라 기기 안 세션 정보로 확인해요).</li>
       </ul>
     </section>
 
-    <section>
+    <section id="sec6">
       <h2>6. 제3자 제공 · 처리위탁</h2>
       <p>이용자의 데이터를 광고·분석을 위해 판매하거나 제3자에게 제공하지 않아요.</p>
       <p>서버 운영을 위해 <b>Supabase Inc.</b>의 인증·데이터베이스 호스팅을 처리위탁으로 이용해요.</p>
     </section>
 
-    <section>
+    <section id="sec7">
       <h2>7. 국외 이전</h2>
       <p>서버 모드에서 위 항목이 Supabase 클라우드(미국)에 저장·이전돼요. 이전 목적은 서비스 제공, 보유 기간은 위 5항과 같아요.</p>
     </section>
 
-    <section>
+    <section id="sec8">
       <h2>8. 광고 · 분석 도구</h2>
       <p>없음. <b>완전 무광고</b> 앱이며 광고·추적·분석 SDK를 사용하지 않아요(광고 SDK 0건 · 추적 0건).</p>
     </section>
 
-    <section>
+    <section id="sec9">
       <h2>9. 아동 · 청소년 (만 14세 미만)</h2>
       <p>슥틱은 <b>만 14세 미만은 이용할 수 없어요.</b> 법정대리인의 동의를 받는 구조가 아니므로 만 14세 미만 아동의 개인정보를 처리하지 않아요. 만 14세 이상인 이용자만 사용해 주세요.</p>
     </section>
 
-    <section>
+    <section id="sec10">
       <h2>10. 이용자의 권리</h2>
-      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화하거나 백업 코드로 내보내고 복원할 수 있어요. 서버에 저장된 정보의 열람·정정·삭제는 앱의 <b>내 계정·데이터 완전 삭제</b> 또는 문의 이메일로 요청할 수 있고, 질문·댓글은 30일 뒤 자동으로 삭제돼요.</p>
+      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화하거나 백업 코드로 내보내고 복원할 수 있어요. 서버에 저장된 정보의 열람·정정·삭제는 앱의 <b>내 계정·데이터 완전 삭제</b> 또는 문의 이메일로 요청할 수 있고, 질문·댓글은 30일 뒤 자동으로 삭제돼요. 거주 국가의 개인정보 법령에 따라 열람·정정·삭제·처리 정지·이의 제기를 요청할 수 있으며, 대리인을 통한 요청도 받아요.</p>
     </section>
 
-    <section>
+    <section id="sec11">
       <h2>11. 안전성 확보 조치</h2>
       <p>모든 통신은 HTTPS로 암호화돼요. 서버는 익명 세션별 접근 제한(RLS)과 함수 단위 검증·요청 한도를 적용하고, 앱에는 비밀 키가 아닌 공개 키만 들어가요. 다만 기기를 다른 사람과 함께 쓰면 브라우저 저장소의 기록과 익명 세션을 그 사람이 볼 수 있으니 주의해 주세요.</p>
     </section>
 
-    <section>
+    <section id="sec12">
       <h2>12. 개인정보처리방침의 변경</h2>
-      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. <b>2027-01-01 버전 1.2</b>에서 만 14세 이상 이용 기준, 앱 내 계정·데이터 완전 삭제, AI 제작 고지, 대표 주소(<a href="https://sseuktik.2sellia.workers.dev/">https://sseuktik.2sellia.workers.dev/</a>)를 반영했어요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
+      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. 2027-01-01 버전 1.2에서 만 14세 이상 이용 기준, 앱 내 계정·데이터 완전 삭제, AI 제작 고지, 대표 주소(workers.dev)를 반영했어요. <b>버전 1.3(2027-01-01)</b>에서 글로벌 출시용 영문·일문 핵심 요약 병기, 계정·데이터 완전 삭제 경로(앱·이메일·웹 안내) 명확화, 신고 3회 자동 임시 숨김, 생성형 AI 제작 고지 명확화를 반영해요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
     </section>
 
-    <section>
+    <section id="sec13">
       <h2>13. 문의처</h2>
-      <p>운영자 이메일: <span class="ph">2sellia@naver.com</span></p>
+      <p>운영자 이메일: <a class="ph" href="mailto:2sellia@naver.com">2sellia@naver.com</a></p>
       <p>대표 주소: <a href="https://sseuktik.2sellia.workers.dev/">https://sseuktik.2sellia.workers.dev/</a></p>
     </section>
 
-    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요.</p>
+    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요. 실시간 생성형 AI 기능은 없어요 — 질문·댓글을 AI가 생성·요약·응답하지 않고, AI 챗봇·이미지 생성·음성 생성 기능이 없어요.</p>
+  </div>
+
+  <h2 class="part" id="en">English Summary <small>Privacy Policy v1.3 (Key Points)</small></h2>
+  <div class="card">
+    <section class="en" lang="en">
+      <p class="lead-quote">This summary is provided for convenience. The Korean text is the authoritative version; mandatory privacy laws of your country still apply.</p>
+      <ul>
+        <li><b>No account required.</b> SSEUKTIK has no sign-up, login, email, phone number, or password. We do <b>not</b> collect your name, email address, phone number, address, location, contacts, photos, or advertising ID.</li>
+        <li><b>Anonymous session.</b> In server mode, Supabase anonymous auth issues a random <b>UUID</b> session and a random anonymous profile (author key and nickname).</li>
+        <li><b>Stored on the server (server mode only):</b> questions you post (text, sub-line, YES/NO labels, topic, room, title, avatar icon, timestamp), your votes, one-line comments, reports and blocks, your <b>optional</b> age band (Teens / 20s / 30s / 40s+ / unset), your SSEUKTIK Coin balance and ledger, and owned cosmetic items.</li>
+        <li><b>Stored on your device (localStorage):</b> vote history, your posts/comments and local photo captions, age and language settings, coin/cosmetic cache and titles, hidden/blocked lists, policy consent, sound/vibration settings, anonymous session token, and offline-queued requests. The optional backup code (<code>SSEUK1:</code>) stays on your device and is never sent automatically.</li>
+        <li><b>Purpose:</b> app functionality only — vote tallies, 24-hour closing results and age-band splits, comments/reports/blocks moderation, spam/rate limiting, backup/restore, and language display. <b>No ads, analytics, tracking, sale, or third-party sharing.</b></li>
+        <li><b>Hosting &amp; security:</b> Supabase Inc. (United States) as a data processor. All traffic is encrypted with HTTPS/TLS; row-level security (RLS), per-function validation, and rate limits apply. Only a public (publishable) key ships in the app. IP addresses are not stored — only a salted daily hash counter kept for 1–2 minutes.</li>
+        <li><b>Retention:</b> server questions and comments are auto-deleted <b>30 days</b> after posting together with related votes/comments/reports/tallies. Report records are kept <b>90 days</b> after handling. Rate-limit counters disappear after 1–2 minutes.</li>
+        <li><b>Account &amp; data deletion (in-app):</b> open <b>"Delete account &amp; data"</b> (내 계정·데이터 완전 삭제) → type <code>DELETE</code> → confirm. This immediately deletes your anonymous profile, age band, votes, reports, blocks, owned cosmetics, and gift codes; <b>anonymizes</b> your questions/comments (author link removed; other users' vote/comment tallies remain); <b>unlinks</b> the coin ledger for legal retention; and <b>permanently deletes</b> the auth account. You then start fresh with a new anonymous account.</li>
+        <li><b>Other deletion routes:</b> email <b>2sellia@naver.com</b> (we confirm your anonymous session info such as the backup code and respond without undue delay, within 10 days at the latest) or see Section 5. A dedicated web guide is available at <b>/account-deletion.html</b>.</li>
+        <li><b>Your rights:</b> depending on the privacy laws of your country, you may request access, correction, deletion, restriction of processing, or object, including through an authorized representative.</li>
+        <li><b>Age:</b> SSEUKTIK is <b>not available to children under 14</b>; we do not process personal data of children under 14.</li>
+        <li><b>Generative AI notice:</b> Some decorative artwork and background music were created with generative AI. These are static assets made before launch (9 optional BGM tracks, OFF by default). <b>There is no real-time generative AI feature</b>, no AI chatbot, no image or voice generation.</li>
+        <li><b>Contact:</b> 2sellia@naver.com · https://sseuktik.2sellia.workers.dev/</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2 class="part" id="ja">日本語要約 <small>個人情報処理方針 v1.3（要点）</small></h2>
+  <div class="card">
+    <section class="ja" lang="ja">
+      <p class="lead-quote">この要約は理解を助けるための参考です。韓国語本文が正本であり、お住まいの国の必須の法令は引き続き適用されます。</p>
+      <ul>
+        <li><b>会員登録・ログイン不要。</b>スックティックには会員登録・ログイン・メール・電話番号・パスワードがありません。氏名・メールアドレス・電話番号・住所・位置情報・連絡先・写真・広告IDは<b>収集しません</b>。</li>
+        <li><b>匿名セッション。</b>サーバーモードでは Supabase の匿名認証でランダムな <b>UUID</b> セッションと匿名プロフィール（投稿者キー・ニックネーム）が発行されます。</li>
+        <li><b>サーバーに保存する情報（サーバーモード時のみ）：</b>投稿した質問（本文・サブ文・YES/NOラベル・トピック・部屋・称号・アバターアイコン・投稿時刻）、投票履歴、ひとことコメント、通報・ブロック記録、<b>任意</b>の年代（10代・20代・30代・40代以上・未設定）、コイン残高と台帳、所持している着せ替えアイテム。</li>
+        <li><b>端末内に保存する情報（localStorage）：</b>投票履歴、自分の投稿・コメントと端末内の写真キャプション、年代・言語設定、コイン・アイテムのキャッシュ、称号、非表示・ブロック一覧、ポリシー同意、音・振動設定、匿名セッショントークン、オフライン時の保留リクエスト。任意のバックアップコード（<code>SSEUK1:</code>）は端末内にだけ保存され、自動送信されません。</li>
+        <li><b>利用目的：</b>アプリ機能のみ（投票の集計、24時間締切の結果と年代別の分かれ方、コメント・通報・ブロック対応、スパム・レート制限、バックアップ復元、言語表示）。<b>広告・分析・追跡・販売・第三者提供はありません。</b></li>
+        <li><b>保存先・安全性：</b>処理委託先は Supabase Inc.（米国）。通信はすべて HTTPS/TLS で暗号化し、行レベルセキュリティ（RLS）・関数単位の検証・レート制限を適用。アプリには公開（publishable）キーのみが含まれます。IPアドレス原本は保存せず、日次ソルトハッシュのカウンターを1〜2分だけ保持します。</li>
+        <li><b>保持期間：</b>サーバーの質問・コメントは投稿から <b>30日</b> で関連する投票・コメント・通報・集計と共に自動削除。通報記録は処理後 <b>90日</b> で削除。レート制限カウンターは1〜2分で消えます。</li>
+        <li><b>アカウント・データの完全削除（アプリ内）：</b>「アカウント・データの完全削除」で <code>DELETE</code> と入力して確認すると、匿名プロフィール・年代・投票・通報・ブロック・所持アイテム・ギフトコードを<b>即時削除</b>し、質問・コメントは投稿者との紐付けを外して<b>匿名化</b>（他の人の投票・コメント集計は維持）、コイン台帳は法令保存のため<b>個人との紐付けのみ解除</b>し、認証アカウントを<b>完全に削除</b>します。削除後は新しい匿名アカウントで始まります。</li>
+        <li><b>その他の削除窓口：</b>メール <b>2sellia@naver.com</b>（バックアップコードなど匿名セッション情報で本人確認し、遅滞なく、遅くとも10日以内に対応）または第5条の方法。専用Webページ <b>/account-deletion.html</b> でも確認できます。</li>
+        <li><b>ご本人の権利：</b>お住まいの国の個人情報法令に基づき、開示・訂正・削除・処理の停止・異議申立てを請求できます（代理人による請求も可）。</li>
+        <li><b>年齢：</b><b>14歳未満は利用できません。</b>14歳未満の子どもの個人情報は処理しません。</li>
+        <li><b>生成AIの表示：</b>着せ替えアートの一部とBGMは生成AIで制作しました。いずれも公開前に制作した静的素材（BGM 9曲は任意・初期OFF）です。<b>リアルタイムの生成AI機能はありません</b>（AIチャット・画像生成・音声生成なし）。</li>
+        <li><b>お問い合わせ：</b>2sellia@naver.com ・ https://sseuktik.2sellia.workers.dev/</li>
+      </ul>
+    </section>
   </div>
 
   <footer>
-    <span>슥틱 · SSEUKTIK · 버전 v1.2 · 시행일 2027-01-01</span>
-    <span><a href="terms.html">이용약관·운영정책</a> · <a href="./">앱으로 돌아가기</a></span>
+    <span>슥틱 · SSEUKTIK · 버전 v1.3 · 시행일 2027-01-01</span>
+    <span><a href="terms.html">이용약관·운영정책</a> · <a href="account-deletion.html">계정·데이터 삭제</a> · <a href="./">앱으로 돌아가기</a></span>
   </footer>
 </div>
 </body>
