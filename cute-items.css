@@ -46,3 +46,55 @@
 .avatar.frame-cute_frame_quokka{--fr-img:url("skins/cute_frame_quokka.webp");position:relative;border-color:transparent;box-shadow:none}
 .avatar.frame-cute_frame_quokka::after{content:"";position:absolute;left:50%;top:50%;width:203.7%;height:203.7%;transform:translate(-50%,-50%);background:var(--fr-img) center / contain no-repeat;pointer-events:none;z-index:2}
 
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * r76.16 (2027-01-01) 핫픽스 — '슥틱 큐트' 카드 스킨 11종(hq_cute_skin_*) 하단 동물 잘림·어두운 가림 수정
+ *
+ *  [원인] 공용 [class*="skin-hq_"] 규칙(배경 cover + center)이 세로 일러스트(640×1138)의
+ *         하단을 화면 비율에 따라 잘라내고(짧은 화면일수록 더), 배경 linear-gradient 하단 0.46 +
+ *         .card-foot::before 스크림(0.82) + 좌우로 붙은 하단 메타 줄이 동물들을 덮어 어둡게 죽였음.
+ *  [수정] 일러스트를 contain + center bottom 으로 항상 '전체'가 보이게 두고(비율 유지·왜곡 0),
+ *         바탕색을 일러스트 배경색(#0f131b)과 맞춰 좌우/상단 여백을 이음새 없이 채움.
+ *         하단 그라데이션·스크림 제거(가운데 질문 가독성용 스크림만 유지),
+ *         하단 .card-foot 은 동물이 없는 가운데 아래 여백으로 모아 2줄 컴팩트 정렬(겹침 0).
+ *  [범위] 선택자가 [class*="skin-hq_cute_skin_"] 뿐이라 기존 hq_01~ · mythic_ · season_ 스킨은 100% 무영향.
+ *         애니메이션·필터 추가 0 (정적 배경/정렬만).
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* 1) 덱 실카드 (.card) — 11종 공통 */
+.card[class*="skin-hq_cute_skin_"]{
+  background-color:#0f131b!important;
+  background-image:
+    radial-gradient(ellipse 60% 36% at 50% 42%,rgba(6,5,10,var(--hq-s)) 0%,rgba(6,5,10,var(--hq-s2)) 46%,rgba(6,5,10,0) 80%),
+    linear-gradient(180deg,rgba(6,4,8,.22) 0%,rgba(6,4,8,.08) 22%,rgba(6,4,8,0) 40%),
+    var(--hq-img)!important;
+  background-size:cover,cover,contain!important;
+  background-position:center,center,center bottom!important;
+  background-repeat:no-repeat!important;
+}
+.card[class*="skin-hq_cute_skin_"] .card-foot{
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:1px!important;
+  padding:0 8% 16%!important;
+  border-top-color:transparent!important;
+  font-size:11px!important;
+  line-height:1.34!important;
+  text-align:center!important;
+}
+.card[class*="skin-hq_cute_skin_"] .card-foot::before{display:none!important}
+
+/* 2) 결과 팝업 (.result-pop) — 하단 동물 전체 노출 + 하단만 스크림 완화 */
+.result-pop[class*="skin-hq_cute_skin_"]{
+  background-color:#0f131b!important;
+  background-image:linear-gradient(180deg,rgba(6,6,10,.72) 0%,rgba(6,6,10,.66) 54%,rgba(6,6,10,.26) 76%,rgba(6,6,10,.04) 100%),var(--hq-img)!important;
+  background-size:cover,contain!important;
+  background-position:center,center bottom!important;
+  background-repeat:no-repeat!important;
+}
+
+/* 3) 상점 타일 (.sprev-hq · 스킨 선반) — 미리보기 이미지도 contain + 하단 정렬 */
+.sprev-hq[class*="skin-hq_cute_skin_"]{background-color:#0f131b!important;background-size:cover,cover,contain!important;background-position:center,center,center bottom!important}
+.sprev-hq[class*="skin-hq_cute_skin_"] .sprev-lzimg{object-fit:contain!important;object-position:center bottom!important}
+.sprev-hq[class*="skin-hq_cute_skin_"]::after{display:none!important}
