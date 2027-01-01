@@ -214,13 +214,24 @@
     // r73: 🏆 업적 전용 신화(비매품) 도장 — 내 질문 100표 달성 · price null · achOnly · 구매 100% 차단 · skins/ach_golden_eobo.webp
     { id: "ach_golden_eobo", name: "황금 어보 · 매화 낙관 실", price: null, lbl: "MYTHIC", img: true, cx: 511.5, cy: 443, r: 220, wf: 0.80, accent: "214,170,84", achOnly: true, achKey: "q_100", achReq: "내 질문 100표 달성" }
   ];
-  /* r76 r78: 자체 합성 타격음 팩 4종 + ALL 번들 — 저장은 meta.sfxPack(장착)·shop.sfx(보유), 새 localStorage 키 0 */
+  /* r76.14: 자체 합성 타격음 15팩(클래식 4 + 모던 6 + 동양풍 5) + 번들 — 저장은 meta.sfxPack(장착)·shop.sfx(보유), 새 localStorage 키 0 */
   const SHOP_SFX = [
     { id: "sfx_typewriter", pack: "typewriter", name: "타자기 타격음", price: 100, lbl: "SFX", blurb: "경쾌한 타건과 벨로 “쓱”의 손맛을 살리는 클래식 팩" },
     { id: "sfx_droplet", pack: "droplet", name: "물방울 타격음", price: 100, lbl: "SFX", blurb: "맑은 물방울 블루프 — 조용하고 감성적인 팩" },
     { id: "sfx_katana", pack: "katana", name: "검기 타격음", price: 100, lbl: "SFX", blurb: "칼날이 공기를 가르는 슈윙과 메탈릭 링 — 손맛 최강" },
     { id: "sfx_arcade", pack: "arcade", name: "오락실 타격음", price: 100, lbl: "SFX", blurb: "코인 인서트와 파워업 런 — 레트로의 현대식 재해석" },
-    { id: "sfx_bundle_all", pack: "", bundle: true, name: "타격음 4팩 번들", price: 320, lbl: "BUNDLE", blurb: "4팩 전체 320코인(20% 할인) — 전부 갖고 스와이프마다 기분 전환" }
+    { id: "sfx_mech", pack: "mech", name: "기계식 청축 키보드", price: 100, lbl: "SFX", blurb: "경쾌한 청축 더블 클릭과 4연타 롤 — 타건 손맛 그대로" },
+    { id: "sfx_wood", pack: "wood", name: "우드 묵직한 도장", price: 100, lbl: "SFX", blurb: "마른 원목 톡톡 · 묵직한 도장 쾅까지 — 손에 잡히는 타격" },
+    { id: "sfx_crystal", pack: "crystal", name: "크리스탈 샴페인", price: 100, lbl: "SFX", blurb: "샴페인 잔이 울리는 맑은 크리스탈 클링크" },
+    { id: "sfx_laser", pack: "laser", name: "레이저 SF 펄스", price: 100, lbl: "SFX", blurb: "상승 사이버 스윕과 레이저 펄스 — SF 감성" },
+    { id: "sfx_jazz", pack: "jazz", name: "재즈 피아노 터치", price: 100, lbl: "SFX", blurb: "Cmaj7 재즈 화음으로 부드럽게 — 피아노 터치" },
+    { id: "sfx_bubble", pack: "bubble", name: "버블 팝 쿠션", price: 100, lbl: "SFX", blurb: "탱글한 버블 팝과 통통 튀는 연쇄 버블 — 가벼운 손맛" },
+    { id: "sfx_gayageum", pack: "gayageum", name: "가야금 탄음", price: 100, lbl: "SFX", blurb: "가야금 탄음과 농현 — 애절한 동양의 울림" },
+    { id: "sfx_chime", pack: "chime", name: "절 풍경 (풍령)", price: 100, lbl: "SFX", blurb: "절 풍경의 맑은 여운 — 바람결처럼 잔잔하게" },
+    { id: "sfx_moktak", pack: "moktak", name: "목탁 · 죽비", price: 100, lbl: "SFX", blurb: "목탁 딱딱 · 죽비 탁 — 단정하고 깊은 울림" },
+    { id: "sfx_gong", pack: "gong", name: "청동 징 / 대북", price: 100, lbl: "SFX", blurb: "청동 징과 대북의 공명 — 신화적 도장" },
+    { id: "sfx_daegeum", pack: "daegeum", name: "대금 / 옥피리", price: 100, lbl: "SFX", blurb: "대금과 옥피리의 숨결 — 상승 휘몰이" },
+    { id: "sfx_bundle_all", pack: "", bundle: true, packs: ["typewriter", "droplet", "katana", "arcade"], name: "타격음 4팩 번들", price: 320, lbl: "BUNDLE", blurb: "4팩 전체 320코인(20% 할인) — 전부 갖고 스와이프마다 기분 전환" }
   ];
   window.SSEUK_SHOP_DATA = Object.freeze({ SHOP_SKINS: SHOP_SKINS, SHOP_AVATARS: SHOP_AVATARS, SHOP_FRAMES: SHOP_FRAMES, SHOP_STAMPS: SHOP_STAMPS, SHOP_SFX: SHOP_SFX });
 })();
