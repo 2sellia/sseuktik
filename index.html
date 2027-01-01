@@ -7,6 +7,7 @@
 <!-- r77.4 applied (apply_r774.py): 꾸미기 초슬림 — 실시간 미리보기 1줄 접힘 · 핵심 3칩+[필터] · 선반 1줄 아코디언(첫 선반만 펼침) · 섹션 제목 복구 -->
 <!-- r77.5 applied (apply_r775.py): 신화·시그니처 선반 제목 글씨 가시성 핫픽스(r775MythTitleCss) -->
 <!-- r77.6 applied (apply_r776.py): 다크/라이트 1탭 테마 토글(칭호·나 > 소리·진동·설정) + html[data-theme="light"] 스코프 라이트 CSS(r776LightCss) · 기본 다크 무변경 -->
+<!-- r77.7 applied (apply_r777.py): Turnstile 12s/10s + 빈 토큰 가입 차단 · Supabase 8s·병렬 부팅·지수 백오프 · SW v3 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
@@ -34,6 +35,8 @@
 <meta name="twitter:description" content="가볍게 슥, 딱 결정! 연애·소비·직장·인간관계 한 줄 고민을 좌우 스와이프로 투표하는 무광고 앱" />
 <meta name="twitter:image" content="https://sseuktik.2sellia.workers.dev/og-cover.png" />
 <link rel="preconnect" href="https://ydenpvwnvmnzqmwloepx.supabase.co" crossorigin />
+<link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
+<link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
 <link rel="preconnect" href="https://sseuktik.2sellia.workers.dev" />
 <link rel="dns-prefetch" href="https://ydenpvwnvmnzqmwloepx.supabase.co" />
 <link rel="dns-prefetch" href="https://sseuktik.2sellia.workers.dev" />
@@ -1375,7 +1378,7 @@ for (var i = 0; i < M.length; i++) if (!window[M[i][0]]) try { document.write('<
 #shopList .hq-band .shelf-h .shelf-more,#shopList .hq-band .shelf-h .sh-tog{color:#e2e8f0!important;-webkit-text-fill-color:#e2e8f0!important}
 </style>
 <script>
-(() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 12000, timeoutMs: 3000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
+(() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 25000, timeoutMs: 8000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
 ? { ok: false, code: "BANNED_WORD", message: "욕설·비방·개인정보·선거 금지어가 있어요" }: { ok: true, code: "OK", message: "" };}const SSEUK_ART = window.SSEUK_ART_DATA || {}, SSEUK_SHOP = window.SSEUK_SHOP_DATA || {}, SSEUK_SFX = window.SSEUK_SFX_PACK || {};const UXP = window.SSEUK_UX_PACKS || null, QH = window.SSEUK_QUALITY || null, EXT = window.SSEUK_EXT || null;const I18N = window.SSEUK_I18N || null, VIRAL = window.SSEUK_VIRAL || null; const SSEUK_SFXP = window.SSEUK_SFX_PACKS || null, SHOP_SFX = SSEUK_SHOP.SHOP_SFX || []; 
 
 const ICONS = SSEUK_ART.ICONS || { circle: '<circle cx="12" cy="12" r="9"/>' };function ico(name, cls = "") {const body = ICONS[name] || ICONS.circle;return `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;}
@@ -6464,7 +6467,7 @@ const t0 = Date.now();
 const tick = () => {
 if (done) return;
 if (window.turnstile && typeof window.turnstile.render === "function") { fin(true); return; }
-if (Date.now() - t0 >= 3000) { fin(false); return; }
+if (Date.now() - t0 >= 12000) { fin(false); return; } /* r77.7: 3s→12s */
 setTimeout(tick, 70);
 };
 try {
@@ -6495,7 +6498,7 @@ host.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:1px;height:1
 const cleanup = () => { try { if (wid != null && window.turnstile && window.turnstile.remove) window.turnstile.remove(wid); } catch (_) {} try { host.remove(); } catch (_) {} };
 let tm = 0;
 const fin = tok => { if (done) return; done = true; clearTimeout(tm); cleanup(); resolve(typeof tok === "string" ? tok : ""); };
-tm = setTimeout(() => fin(""), 2200);
+tm = setTimeout(() => fin(""), 10000); /* r77.7: 2.2s→10s */
 try {
 document.body.appendChild(host);
 wid = window.turnstile.render(host, {
@@ -6514,7 +6517,7 @@ try { window.turnstile.execute(wid); } catch (_) { try { window.turnstile.execut
 } catch (_) { return ""; }
 }
 const Server = {
-mode: "local", session: null, me: null, skewMs: 0, feed: [], comments: {}, lastFeedAt: 0, _poll: 0, _reTimer: 0,
+mode: "local", session: null, me: null, skewMs: 0, feed: [], comments: {}, lastFeedAt: 0, _poll: 0, _reTimer: 0, lastErr: "", _lastInitAt: 0, _retryAt: 0, /* r77.7 */
 configured() { return !!(SSEUK_SERVER.url && SSEUK_SERVER.key); },
 isOn() { return this.mode === "server"; },
 loadSession() { const s = ld(SRV_LS.session, null); return s && s.access_token ? s : null; },
@@ -6524,9 +6527,10 @@ serverNow() { return Date.now() + this.skewMs; },
 blockedList() { const a = ld(SRV_LS.blocked, []); return Array.isArray(a) ? a.filter(x => x && x.k) : []; },
 saveBlockedList(a) { sv(SRV_LS.blocked, a); },
 isBlockedKey(k) { return !!k && this.blockedList().some(e => e.k === k); },
-async req(url, opts) {
+async req(url, opts, timeoutMs) {
 const ctl = new AbortController();
-const tid = setTimeout(() => { try { ctl.abort(); } catch (_) {} }, SSEUK_SERVER.timeoutMs);
+const _tmo = (typeof timeoutMs === "number" && timeoutMs > 0) ? timeoutMs : SSEUK_SERVER.timeoutMs; /* r77.7 */
+const tid = setTimeout(() => { try { ctl.abort(); } catch (_) {} }, _tmo);
 try {
 const res = await fetch(url, Object.assign({}, opts, { signal: ctl.signal }));
 let data = null; try { data = await res.json(); } catch (_) {}
@@ -6537,9 +6541,20 @@ pack(d) {
 return { access_token: String(d.access_token || ""), refresh_token: String(d.refresh_token || ""), expires_at: d.expires_at ? Number(d.expires_at) * 1000 : (Date.now() + (Number(d.expires_in) || 3600) * 1000), user_id: (d.user && d.user.id) ? String(d.user.id) : "" };
 },
 async signIn() {
-let captchaToken = ""; try { captchaToken = await getTurnstileToken(); } catch (_) { captchaToken = ""; } 
-const metaSec = captchaToken ? { captcha_token: captchaToken } : {};
-const r = await this.req(`${SSEUK_SERVER.url}/auth/v1/signup`, { method: "POST", headers: { apikey: SSEUK_SERVER.key, Authorization: `Bearer ${SSEUK_SERVER.key}`, "Content-Type": "application/json" }, body: JSON.stringify({ data: {}, gotrue_meta_security: metaSec }) });
+/* r77.7: Turnstile 토큰이 빈 문자열이면 가입 POST 금지 — 1회 재시도 후 사유를 남기고 중단 */
+let captchaToken = ""; let _tsWhy = "";
+for (let _att = 0; _att < 2 && !captchaToken; _att++) {
+if (_att > 0) await new Promise(_r => setTimeout(_r, 600));
+try { captchaToken = await getTurnstileToken(); if (!captchaToken) _tsWhy = _tsWhy || "TURNSTILE_EMPTY_TOKEN"; } catch (_e) { _tsWhy = "TURNSTILE_ERROR:" + String((_e && _e.message) || _e); }
+}
+if (!captchaToken) {
+const _ce = new Error("AUTH_SIGNUP:CAPTCHA_TOKEN_MISSING"); _ce.status = 0; _ce.code = "CAPTCHA_TOKEN_MISSING"; _ce.why = _tsWhy;
+this.lastErr = "CAPTCHA_TOKEN_MISSING" + (_tsWhy ? " (" + _tsWhy + ")" : "");
+try { console.warn("[sseuk] r77.7 signIn blocked: empty Turnstile token after retry", _tsWhy); } catch (_) {}
+throw _ce;
+} 
+const metaSec = { captcha_token: captchaToken }; /* r77.7: 빈 토큰이면 위에서 이미 중단 */
+const r = await this.req(`${SSEUK_SERVER.url}/auth/v1/signup`, { method: "POST", headers: { apikey: SSEUK_SERVER.key, Authorization: `Bearer ${SSEUK_SERVER.key}`, "Content-Type": "application/json" }, body: JSON.stringify({ data: {}, gotrue_meta_security: metaSec }) }, 12000); /* r77.7: signup 12s */
 if (!r.res.ok || !r.data || !r.data.access_token) {
 const code = (r.data && (r.data.error_code || r.data.code || r.data.msg || r.data.error_description || r.data.message)) || ("HTTP_" + r.res.status);
 const e = new Error("AUTH_SIGNUP:" + code); e.status = r.res.status; throw e;
@@ -6575,7 +6590,7 @@ const err = new Error(String(msg)); err.status = r.res.status; err.code = r.data
 return r.data;
 },
 async refreshFeed() {
-const r = await this.rpc("api_feed", { p_room: "전체", p_cat: "전체", p_limit: 50, p_before: null });
+const r = await this.rpc("api_feed", { p_room: "전체", p_cat: "전체", p_limit: 25, p_before: null }); /* r77.7: 회당 80KB→40KB */
 const items = (r && Array.isArray(r.items)) ? r.items : [];
 this.feed = items.map(fromServer);
 if (r && r.server_time) this.skewMs = Date.parse(r.server_time) - Date.now();
@@ -6835,22 +6850,22 @@ const el = document.getElementById("srvBadge"); if (!el) return;
 const set = (cls, longT, shortT, aria) => { el.className = "srv-badge " + cls; el.innerHTML = '<span class="sb-long">' + longT + '</span><span class="sb-short">' + shortT + '</span>'; el.setAttribute("aria-label", aria); el.setAttribute("title", aria); };
 if (!Server.configured()) { set("local", "로컬 모드", "로컬", "로컬 저장 모드 · 이 기기에만 임시 저장"); return; }
 if (Server.mode === "server") set("on", "서버 연결", "서버", "서버 연결됨");
-else if (Server.mode === "offline") set("off", "오프라인", "오프", "서버 연결 안 됨 · 로컬 임시 저장 중");
+else if (Server.mode === "offline") set("off", "오프라인", "오프", "서버 연결 안 됨 · 로컬 임시 저장 중" + (Server.lastErr ? " · 사유: " + String(Server.lastErr).slice(0, 80) : "")); /* r77.7 */
 else set("local", "연결 중", "연결", "서버 연결 중");
 }
 
 async function serverInit() {
 if (!Server.configured()) { Server.mode = "local"; paintSrvBadge(); return; }
-Server.mode = "connecting"; paintSrvBadge();
+Server._lastInitAt = Date.now(); Server.mode = "connecting"; paintSrvBadge(); /* r77.7 */
 try {
 await Server.ensureSession();
 const b = await Server.rpc("api_bootstrap", {});
 Server.me = (b && b.me) ? b.me : null;
 if (b && b.server_time) Server.skewMs = Date.parse(b.server_time) - Date.now();
-await Server.refreshFeed();
+/* r77.7: api_bootstrap 뒤 feed·wallet 을 Promise.all 로 병렬(순차 3왕복→2왕복) */
 Server.mode = "server";
+await Promise.all([ Server.refreshFeed(), syncWalletFromServer() ]);
 paintSrvBadge(); Server.applyServerUi();
-await syncWalletFromServer(); 
 flushPendingCoinClaims();
 if (Server.me && !Server.me.age_band) {
 const _ab = ageBandForServer(meta.myAge);
@@ -6862,16 +6877,28 @@ refreshViews();
 if (document.getElementById("view-me").classList.contains("on")) renderMe();
 checkClosedNotices();
 renderNotiBadge();
-Server.failN = 0; hideBootError(); loadNotices(); if (!Server._ntc) Server._ntc = setInterval(loadNotices, 60000); 
+Server.failN = 0; hideBootError(); Server.lastErr = ""; clearTimeout(Server._reTimer); loadNotices(); if (!Server._ntc) Server._ntc = setInterval(loadNotices, 60000); 
 } catch (e) {
 const msg = String((e && e.message) || "");
+Server.lastErr = msg || "UNKNOWN"; try { console.warn("[sseuk] r77.7 serverInit failed:", msg, (e && e.status) || ""); } catch (_) {}
 Server.mode = "offline"; paintSrvBadge(); Server.failN = (Number(Server.failN) || 0) + 1; if (Server.failN >= 3) showBootError(); 
 
 if (msg.indexOf("anonymous_provider_disabled") >= 0) toast(T("error.serverNotReady", "서버 설정이 아직 안 끝났어요 · 로컬 저장 모드로 실행"));
 clearTimeout(Server._reTimer);
-Server._reTimer = setTimeout(() => { if (Server.mode === "offline") serverInit(); }, 30000);
+/* r77.7: 30s 고정 → 3s → 6s → 12s → 30s 지수 백오프 */
+const _bk = [3000, 6000, 12000, 30000]; const _bd = _bk[Math.min(Math.max((Number(Server.failN) || 1) - 1, 0), _bk.length - 1)];
+Server._retryAt = Date.now() + _bd;
+Server._reTimer = setTimeout(() => { if (Server.mode === "offline") serverInit(); }, _bd);
 }
 }
+/* r77.7: online · visibilitychange(복귀) 시 오프라인이면 대기 없이 즉시 재연결(1.5s 스로틀) */
+(function () {
+if (typeof window === "undefined" || !window.addEventListener || window.__sseukR777Net) return;
+window.__sseukR777Net = true;
+var _reNow = function () { if (Server.mode === "offline" && Date.now() - (Number(Server._lastInitAt) || 0) >= 1500) { clearTimeout(Server._reTimer); serverInit(); } };
+window.addEventListener("online", _reNow);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) _reNow(); });
+})();
 async function serverPoll() {
 if (Server.mode !== "server" || document.hidden) return;
 const onFeed = document.getElementById("view-hot").classList.contains("on");
