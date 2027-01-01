@@ -104,6 +104,21 @@
 #shopFilter::-webkit-scrollbar{display:none!important}
 #shopFilter>.sft{flex:0 0 auto!important}
 </style>
+<style id="r765Css">/* r76.5: 안드로이드 스와이프 버터 60/120Hz — 카드 내부 backdrop-filter 0 · 드래그 중 애니메이션 정지 · GPU 레이어 승격 · 글로우 opacity 전용 */
+#view-swipe .card,#view-swipe .card *,#view-swipe .card *::before,#view-swipe .card *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#view-swipe .card .sk-badge{background:rgba(10,8,13,.94)}
+#view-swipe .card[class*="skin-hq_"] .rep-btn,#view-swipe .card[class*="skin-mythic_"] .rep-btn{background:rgba(10,8,13,.90)}
+#view-swipe .card[class*="skin-hq_"] .cat-badge,#view-swipe .card[class*="skin-mythic_"] .cat-badge{background:rgba(10,8,13,.88)}
+#view-swipe .card[class*="skin-hq_"] .cp.no,#view-swipe .card[class*="skin-mythic_"] .cp.no{background:rgba(24,9,13,.90)}
+#view-swipe .card[class*="skin-hq_"] .cp.yes,#view-swipe .card[class*="skin-mythic_"] .cp.yes{background:rgba(6,20,16,.90)}
+#view-swipe .card{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:layout style}
+#view-swipe .card .stamp{will-change:transform,opacity}
+#view-swipe .card.sw-dragging,#view-swipe .card.sw-dragging::before,#view-swipe .card.sw-dragging::after,#view-swipe .card.sw-dragging *,#view-swipe .card.sw-dragging *::before,#view-swipe .card.sw-dragging *::after{animation:none!important;transition:none!important}
+#view-swipe .card.sw-dragging .card-top::before{filter:none!important}
+#view-swipe #stage.sw-dragmode .card.behind,#view-swipe #stage.sw-dragmode .card.behind2,#view-swipe #stage.sw-dragmode .card.behind::before,#view-swipe #stage.sw-dragmode .card.behind2::before,#view-swipe #stage.sw-dragmode .card.behind *,#view-swipe #stage.sw-dragmode .card.behind2 *,#view-swipe #stage.sw-dragmode .card.behind *::before,#view-swipe #stage.sw-dragmode .card.behind2 *::before{animation:none!important;transition:none!important}
+#view-swipe #stage.sw-dragmode .card.behind .card-top::before,#view-swipe #stage.sw-dragmode .card.behind2 .card-top::before{filter:none!important}
+.glow-yes,.glow-no{will-change:opacity;transform:translateZ(0)}
+</style>
 <script>/* r74.2: app.css 비차단(렌더 차단 해제) — Critical CSS 먼저 페인트 후 전체 스타일 합류 */
 (function () { try { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "app.css"; l.id = "appCssLink"; document.head.appendChild(l); } catch (_) {} })();
 </script>
@@ -1571,7 +1586,7 @@ const dk = v.closest(".card");
 const behind = dk && (dk.classList.contains("behind") || dk.classList.contains("behind2"));
 const vw = v.closest(".view");
 const viewOn = !vw || vw.classList.contains("on");
-const on = vis && viewOn && !behind && !reduce;
+const on = vis && viewOn && !behind && !reduce && !(dk && dk.classList.contains("sw-dragging")); // r76.5: 드래그 중 신화 video 텍스처 복사 0
 if (on) { if (v.paused) { try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } }
 else { try { v.pause(); } catch (_) {} }
 });
@@ -2371,9 +2386,10 @@ const swipeFlightTf = d => `translate3d(${d * 560}px, -20px, 0) rotate(${d * 28}
 const SW_STAMP_OFF = 56;
 const swTx = off => `calc(-50% ${off >= 0 ? "+" : "-"} ${Math.abs(Math.round(off))}px)`;
 const SW_STAMP_MARGIN = 16, SW_STAMP_MIN_SCALE = 0.85;
-let swCache = null;
+let swCache = null, swVw = window.innerWidth || 390; // r76.5: 드래그 중 window.innerWidth 재조회(강제 레이아웃) 제거 — resize 1회만 갱신
+window.addEventListener("resize", () => { swVw = window.innerWidth || 390; }, { passive: true });
 function stampTx(side, node, el, dx, scale) {
-if (!swCache) { const cr0 = el.getBoundingClientRect(); swCache = { vw: window.innerWidth || 390, yw: node ? node.offsetWidth : 0, yh: node ? node.offsetHeight : 0, nw: node ? node.offsetWidth : 0, nh: node ? node.offsetHeight : 0, eh: el.offsetHeight, cr: { left: cr0.left, right: cr0.right } }; }
+if (!swCache) { const cr0 = el.getBoundingClientRect(); swCache = { vw: swVw, yw: node ? node.offsetWidth : 0, yh: node ? node.offsetHeight : 0, nw: node ? node.offsetWidth : 0, nh: node ? node.offsetHeight : 0, eh: el.offsetHeight, cr: { left: cr0.left, right: cr0.right } }; }
 const vw = swCache.vw;
 const w = side === "yes" ? swCache.yw : swCache.nw, h = side === "yes" ? swCache.yh : swCache.nh;
 const cx = (swCache.cr.left + swCache.cr.right) / 2 + dx; 
@@ -2391,7 +2407,15 @@ let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, drag = false, armed = false, armedSi
 let activeId = null, activeSrc = null; 
 const ys = el.querySelector(".stamp.yes"), ns = el.querySelector(".stamp.no");
 let appliedDx = 0;
-function snapSw(dxNow) { const b = el.getBoundingClientRect(); swCache = { vw: window.innerWidth || 390, yw: ys.offsetWidth, yh: ys.offsetHeight, nw: ns.offsetWidth, nh: ns.offsetHeight, eh: el.offsetHeight, cr: { left: b.left - (dxNow || 0), right: b.right - (dxNow || 0) } }; }
+// r76.5: 120/240Hz touchmove → rAF 1프레임 1회 dragTo · 드래그 중 신화 video pause
+let swRaf = 0, swPx = 0, swPy = 0, swPend = false, swVidPaused = false;
+const swVids = Array.from(el.querySelectorAll("video.skin-vid"));
+function swPauseVids() { swVidPaused = true; for (const v of swVids) { try { if (!v.paused) { v._r765p = true; v.pause(); } } catch (_) {} } }
+function swResumeVids() { swVidPaused = false; for (const v of swVids) { try { if (v._r765p) { v._r765p = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } catch (_) {} } }
+function swFlushDrag() { if (swRaf) { cancelAnimationFrame(swRaf); swRaf = 0; } if (swPend) { swPend = false; dragTo(swPx, swPy); } }
+function swQueueDrag(x, y) { swPx = x; swPy = y; swPend = true; if (!swRaf) swRaf = requestAnimationFrame(() => { swRaf = 0; if (swPend) { swPend = false; dragTo(swPx, swPy); } }); }
+function swCancelDrag() { if (swRaf) { cancelAnimationFrame(swRaf); swRaf = 0; } swPend = false; }
+function snapSw(dxNow) { const b = el.getBoundingClientRect(); swCache = { vw: swVw, yw: ys.offsetWidth, yh: ys.offsetHeight, nw: ns.offsetWidth, nh: ns.offsetHeight, eh: el.offsetHeight, cr: { left: b.left - (dxNow || 0), right: b.right - (dxNow || 0) } }; }
 const gy = document.getElementById("glowYes"), gn = document.getElementById("glowNo");
 const behind = document.querySelector("#stage .card.behind");
 const behind2 = document.querySelector("#stage .card.behind2");
@@ -2437,7 +2461,8 @@ node.classList.remove("drag-on", "drag-dim"); node.style.transition = "";
 
 function dragTo(x, y) {
 dx = x - sx; dy = y - sy;
-if (!swCache || swCache.vw !== (window.innerWidth || 390)) snapSw(appliedDx); // 리사이즈·회전 대비 1회 재측정
+if (!swVidPaused && (dx * dx + dy * dy) > 12) swPauseVids(); // r76.5: 실제로 움직였을 때만 신화 무빙 스킨 video pause(텍스처 복사 정지·탭은 그대로 재생)
+if (!swCache || swCache.vw !== swVw) snapSw(appliedDx); // r76.5: 리사이즈 감지(캐시 비교만 · 강제 레이아웃 0)
 el.style.transform = swipeDragTf(dx, dy);
 appliedDx = dx;
 const p = Math.min(1, Math.abs(dx) / SWIPE_TH);
@@ -2462,40 +2487,50 @@ gn.style.opacity = dx < 0 ? String(bleed) : "0";
 
 if (behind) {
 behind.style.transition = "none";
-behind.style.transform = `scale(${0.96 + p * 0.04}) translateY(${12 - p * 12}px)`; 
+behind.style.transform = `scale(${0.96 + p * 0.04}) translate3d(0, ${12 - p * 12}px, 0)`; 
 behind.style.opacity = String(0.58 + p * 0.42);
 }
 if (behind2) {
 behind2.style.transition = "none";
-behind2.style.transform = `scale(${0.91 + p * 0.045}) translateY(${24 - p * 12}px)`;
+behind2.style.transform = `scale(${0.91 + p * 0.045}) translate3d(0, ${24 - p * 12}px, 0)`;
 behind2.style.opacity = String(0.25 + p * 0.33);
 }
 }
 function springBack() {
+swCancelDrag();
+el.classList.remove("sw-dragging"); 
+if (el.parentElement) el.parentElement.classList.remove("sw-dragmode");
 el.style.transition = SWIPE_SPRING; el.style.transform = "";
 ys.style.opacity = "0"; ns.style.opacity = "0";
 ys.style.transform = ""; ns.style.transform = "";
 resetBehind();
 setCpFocus(null); 
-el.classList.remove("sw-dragging"); 
+swResumeVids(); // r76.5: 제자리로 돌아오면 신화 video 재생 재개
 }
 function begin(x, y, src, id) {
 if (document.getElementById("resultPop").classList.contains("on")) return;
 snapSw(0); appliedDx = 0; // r76.3: transform 쓰기 전 1회 캐시(드래그 중 강제 리플로우 0)
+swCancelDrag(); swPx = x; swPy = y; swPend = false;
 drag = true; activeSrc = src; activeId = id; sx = x; sy = y; dx = 0; dy = 0; t0 = Date.now();
 el.style.transition = "none"; el.classList.remove("spring-in");
 el.classList.add("sw-dragging"); 
+if (el.parentElement) el.parentElement.classList.add("sw-dragmode"); // r76.5: 드래그 중 뒷카드 애니메이션 정지
+swVidPaused = false;
 if (meta.sound !== false) ensureAudio();
 }
 const end = () => {
-if (!drag) return; drag = false; activeSrc = null; activeId = null;
+if (!drag) return;
+swFlushDrag(); // r76.5: rAF 대기 중 마지막 좌표 즉시 반영
+drag = false; activeSrc = null; activeId = null;
 gy.style.opacity = "0"; gn.style.opacity = "0";
 disarm();
 setCpFocus(null); 
 el.classList.remove("sw-dragging"); 
+if (el.parentElement) el.parentElement.classList.remove("sw-dragmode");
 const dt = Math.max(1, Date.now() - t0);
 const vx = dx / dt; 
 if (dy < -SWIPE_UP_TH && Math.abs(dx) < 60) {
+swResumeVids();
 el.style.transition = "transform 0.22s ease"; el.style.transform = "";
 ys.style.opacity = "0"; ns.style.opacity = "0";
 ys.style.transform = ""; ns.style.transform = "";
@@ -2516,7 +2551,7 @@ try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
 });
 el.addEventListener("pointermove", e => {
 if (!drag || activeSrc !== "pointer" || e.pointerId !== activeId) return;
-dragTo(e.clientX, e.clientY);
+swQueueDrag(e.clientX, e.clientY); // r76.5: rAF 코얼레싱
 });
 const pointerEnd = e => { if (drag && activeSrc === "pointer" && e.pointerId === activeId) end(); };
 el.addEventListener("pointerup", pointerEnd); el.addEventListener("pointercancel", pointerEnd);
@@ -2533,7 +2568,7 @@ el.addEventListener("touchmove", e => {
 if (!drag || activeSrc !== "touch") return;
 const t = swTouchById(e.touches, activeId); if (!t) return;
 if (e.cancelable) e.preventDefault(); 
-dragTo(t.clientX, t.clientY);
+swQueueDrag(t.clientX, t.clientY); // r76.5: rAF 코얼레싱
 }, { passive: false });
 el.addEventListener("touchend", e => {
 if (!drag || activeSrc !== "touch") return;
