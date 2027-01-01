@@ -4,6 +4,7 @@
 <!-- r77.1 applied (apply_r771.py): toast i18n 181 + global-packs loader + seukgwin UI -->
 <!-- r77.2 applied (apply_r772_i18n.py): deck/result/clear i18n 95 keys + copyDone report -->
 <!-- r77.3 applied (apply_r773.py): 피드 탭 대청소(오늘의 논쟁→검색+[필터]→칩→카드 · 접힘 필터 패널) + 칭호·나 정리(프로필 최상단 · 컴팩트 요약 스트립 · 1줄 아코디언) -->
+<!-- r77.4 applied (apply_r774.py): 꾸미기 초슬림 — 실시간 미리보기 1줄 접힘 · 핵심 3칩+[필터] · 선반 1줄 아코디언(첫 선반만 펼침) · 섹션 제목 복구 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
@@ -977,6 +978,64 @@ for (var i = 0; i < M.length; i++) if (!window[M[i][0]]) try { document.write('<
 .me-acc-b[hidden]{display:none}
 .me-acc-b .av-card{padding:12px 12px 6px}
 .me-acc-b .av-card .haptic-row{margin-top:8px}
+</style>
+<style id="r774ShopCss">/* r77.4: 꾸미기 초슬림 — 실시간 미리보기 1줄 접힘 · 핵심 3칩+[필터] 패널 · 선반 1줄 아코디언(첫 선반만 펼침) · 섹션 제목(1px) 복구 */
+#shopList{gap:7px}
+#shopList #shopLive{padding:0!important;gap:0!important;overflow:hidden;flex:0 0 auto;border-radius:16px!important}
+#shopList #shopLive .shop-live-head.sl-acc{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px!important;margin:0;padding:0 12px;border:0;border-radius:0;background:none;color:#e2e8f0;font-family:inherit;font-size:11.5px!important;font-weight:900;letter-spacing:-0.01em;line-height:1.25;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#shopList #shopLive.open .shop-live-head.sl-acc{min-height:38px!important}
+#shopList #shopLive .sl-l{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+#shopList #shopLive .sl-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 6px rgba(52,211,153,.85)}
+#shopList #shopLive .sl-t{flex:0 0 auto;color:#e2e8f0;font-size:11.5px;font-weight:900;white-space:nowrap}
+#shopList #shopLive .sl-eq{flex:0 1 auto;min-width:0;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.25;color:#c7d2fe;background:rgba(129,140,248,0.14);border:1px solid rgba(129,140,248,0.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopList #shopLive .sl-r{display:flex;align-items:center;gap:3px;flex:0 0 auto;color:#cbd5e1;font-size:10.5px;font-weight:900;white-space:nowrap}
+#shopList #shopLive .sl-chev{display:inline-flex;align-items:center;transition:transform .18s ease}
+#shopList #shopLive .sl-chev .ico{width:12px;height:12px}
+#shopList #shopLive.open .sl-chev{transform:rotate(180deg)}
+#shopList #shopLive.open .sl-r{color:#67e8f9}
+#shopList #shopLive .shop-live-body{display:flex;flex-direction:column;gap:6px;padding:0 8px 8px}
+#shopList #shopLive .shop-live-body[hidden]{display:none!important}
+#shopList #shopFilter{gap:5px!important;padding:0!important}
+#shopList #shopFilter>.sft{flex:0 0 auto!important;min-height:32px!important;padding:0 9px!important;font-size:10.5px!important;gap:3px}
+#shopList #shopFilter>.sft b{font-size:10px}
+#shopList #shopFilter .sfm-btn{color:#cbd5e1}
+#shopList #shopFilter .sfm-btn .ico{width:12px;height:12px}
+#shopList #shopFilter .sfm-btn.has{border-color:rgba(251,191,36,0.55);color:#fde68a;background:rgba(251,191,36,0.10)}
+#shopList #shopFilter .sfm-btn .sfm-n{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:#fbbf24;color:#141006;font-size:9px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#shopList #shopFilter .sfm-chev{display:inline-flex;align-items:center;transition:transform .18s ease}
+#shopList #shopFilter .sfm-chev .ico{width:11px;height:11px}
+#shopList #shopFilter .sfm-btn.open .sfm-chev{transform:rotate(180deg)}
+.shop-filter-more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 9px;border-radius:14px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07)}
+.shop-filter-more[hidden]{display:none!important}
+.shop-filter-more>.sft{flex:0 0 auto;min-height:32px;padding:0 10px;font-size:10.5px;gap:3px}
+.shop-filter-more>.sft b{font-size:10px}
+#shopList .sec-h.shop-sec.sec-sr{position:static!important;width:auto!important;height:auto!important;margin:1px 2px -1px!important;padding:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px;font-size:12px!important;letter-spacing:-0.01em}
+#shopList .sec-h.shop-sec.sec-sr .sec-t{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#e2e8f0}
+#shopList .sec-h.shop-sec.sec-sr .ico{width:14px;height:14px;color:#e2e8f0}
+#shopList .sec-h.shop-sec.sec-sr>span{font-size:10.5px!important;font-weight:700;color:#9aa5b8;white-space:nowrap}
+#shopList .shelf{gap:0}
+#shopList .shelf>.shelf-h.sh-acc{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;min-height:46px;margin:0;padding:0 12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);color:#e2e8f0;font-family:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#shopList .shelf>.shelf-h.sh-acc:active{transform:scale(0.992)}
+#shopList .shelf .sh-acc .sh-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font-size:10.5px;font-weight:800;white-space:nowrap}
+#shopList .shelf .sh-acc .sh-tog{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;color:#cbd5e1;white-space:nowrap}
+#shopList .shelf .sh-acc .sh-chev{display:inline-flex;align-items:center;transition:transform .18s ease}
+#shopList .shelf .sh-acc .sh-chev .ico{width:12px;height:12px}
+#shopList .shelf .sh-acc.open .sh-chev{transform:rotate(180deg)}
+#shopList .shelf .sh-acc.open .sh-tog{color:#67e8f9}
+#shopList .shelf>.shelf-h.sh-acc .shelf-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#shopList .shelf>.shelf-h.sh-acc .tier-chip{flex:0 0 auto}
+#shopList .shelf .shelf-rail[hidden]{display:none!important}
+#shopList .shelf.collapsed{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:0!important}
+#shopList .shelf.collapsed>.shelf-h.sh-acc{min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,0.09)!important}
+#shopList .shelf.collapsed[data-tier="basic"]>.shelf-h.sh-acc{border-color:rgba(148,163,184,.26)!important;background:rgba(148,163,184,.06)}
+#shopList .shelf.collapsed[data-tier="epic"]>.shelf-h.sh-acc{border-color:rgba(167,139,250,.36)!important;background:linear-gradient(180deg,rgba(56,189,248,.07),rgba(10,11,18,0) 70%),#0c0e16}
+#shopList .shelf.collapsed.hq-band>.shelf-h.sh-acc{border-color:rgba(212,197,169,.38)!important;background:linear-gradient(180deg,rgba(212,197,169,.09),rgba(10,11,18,0) 70%),#0c0c13;box-shadow:inset 0 1px 0 rgba(255,250,240,.06)}
+#shopList .shelf.collapsed.myth-band>.shelf-h.sh-acc{border-color:rgba(240,200,142,.52)!important;background:linear-gradient(180deg,rgba(246,212,142,.14) 0%,rgba(240,168,184,.07) 48%,rgba(10,11,18,0) 100%),#0d0b14;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#shopList .shelf.open>.shelf-h.sh-acc{min-height:26px;border:0;border-radius:0;background:none;box-shadow:none;padding:1px 3px 6px}
+#shopList .shelf.open[data-tier="basic"]>.shelf-h.sh-acc{border-bottom:1px solid rgba(148,163,184,.16)}
+#shopList .shelf.open[data-tier="epic"]>.shelf-h.sh-acc{border-bottom:1px solid rgba(56,189,248,.18)}
+#shopList .myth-band.open>.shelf-h.sh-acc,#shopList .hq-band.open>.shelf-h.sh-acc{min-height:26px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;padding:2px 3px 0!important}
+@media (max-width:359px){#shopList #shopFilter{gap:4px!important}#shopList #shopFilter>.sft{padding:0 7px!important;font-size:10px!important}#shopList .shelf>.shelf-h.sh-acc{gap:5px;padding:0 10px}#shopList .shelf>.shelf-h.sh-acc .tier-chip{display:none}#shopList .shelf>.shelf-h.sh-acc .shelf-t{font-size:11.5px}}
 </style>
 <script>
 (() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 12000, timeoutMs: 3000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
@@ -2027,6 +2086,8 @@ if (!catOf[t] || !SKIN_ID_SET.has(id) && t === "skins") return;
 try { haptic(8); } catch (_) {}
 shopCat = catOf[t] || "skins";
 if (!shopStatusPass(t, id, (shop[t] || []).includes(id))) shopStatus = "all"; 
+if (shopBuyOnly) shopBuyOnly = false; if (shopVault) shopVault = false; // r77.4: 대상 아이템이 숨겨지지 않게
+try { const dsh = (SHOP_SHELF_DEFS[shopCat] || []).find(sh => (sh.ids || []).indexOf(id) >= 0); shopOpenShelf = dsh ? (shopCat + "-" + dsh.key) : null; } catch (_) { shopOpenShelf = null; }
 showTab("shop");
 const go = () => {
 const tile = document.querySelector(`#shopList .sitem[data-sku="${t}:${id}"]`);
@@ -4175,10 +4236,11 @@ b.setAttribute("aria-selected", on ? "true" : "false");
 function jumpShopTo(key) {
 if (!SHOP_CAT_DEFS.some(x => x[0] === key)) return;
 const list = document.getElementById("shopList");
-if (shopBuyOnly) { shopBuyOnly = false; shopCat = key; shopNewKept.clear(); renderShop(); if (list) list.scrollTop = 0; return; } // r74.6: 살 수 있는 것만 → 카테고리 탭으로 복귀
-if (shopVault) { shopVault = false; shopCat = key; shopNewKept.clear(); renderShop(); if (list) list.scrollTop = 0; return; } 
+if (shopBuyOnly) { shopBuyOnly = false; shopCat = key; shopOpenShelf = null; shopNewKept.clear(); renderShop(); if (list) list.scrollTop = 0; return; } // r74.6: 살 수 있는 것만 → 카테고리 탭으로 복귀
+if (shopVault) { shopVault = false; shopCat = key; shopOpenShelf = null; shopNewKept.clear(); renderShop(); if (list) list.scrollTop = 0; return; } 
 if (shopCat === key) { if (list) list.scrollTo({ top: 0, behavior: "smooth" }); return; }
 shopCat = key;
+shopOpenShelf = null;
 shopNewKept.clear();
 renderShop();
 if (list) list.scrollTop = 0;
@@ -4188,6 +4250,21 @@ let shopCat = "skins";
 let shopVault = false; 
 let shopBuyOnly = false; // r74.6: 살 수 있는 것만 — 미보유 · 비매품 제외 · 가격 ≤ 보유 코인(세션 · 새 저장 키 0)
 let shopNewKept = new Set(); 
+let shopOpenShelf = null; // r77.4: 꾸미기 선반 1줄 아코디언 — 열린 선반 key(null=첫 선반 자동 · ""=모두 접힘 · 세션)
+let shopLiveOpen = false; // r77.4: 실시간 미리보기 펼침(기본 접힘 · 세션)
+let shopFilterMoreOpen = false; // r77.4: [필터] 세부 패널 펼침(기본 접힘 · 세션)
+function shopShelfSetOpen(key) {
+const list = document.getElementById("shopList"); if (!list) return;
+list.querySelectorAll(".shelf[data-shelf]").forEach(sh => {
+const on = !!key && sh.dataset.shelf === key;
+sh.classList.toggle("open", on); sh.classList.toggle("collapsed", !on);
+const h = sh.querySelector(".shelf-h.sh-acc"), rail = sh.querySelector(".shelf-rail");
+if (h) { h.classList.toggle("open", on); h.setAttribute("aria-expanded", on ? "true" : "false"); const tg = h.querySelector(".sh-tog"); if (tg) tg.textContent = on ? "접기" : "펼치기"; }
+if (rail) { if (on) rail.removeAttribute("hidden"); else rail.setAttribute("hidden", ""); }
+});
+shopOpenShelf = key || "";
+try { skinVidsSoon(); } catch (_) {}
+}
 
 const SHOP_NEW = SSEUK_ART.SHOP_NEW || { skins: [], avatars: [], frames: [], stamps: [] };
 const SHOP_FILTERS = [["all", "전체"], ["owned", "보유"], ["unowned", "미보유"], ["new", "NEW"]];
@@ -4502,7 +4579,11 @@ const skinCls = shop.eqSkin !== "default" ? `skin-${skinClassId(shop.eqSkin)}` :
 const cnt = shopFilterCounts();
 const pass = (t, id, own) => shopStatusPass(t, id, own);
 const newTag = (t, id) => shopNewLeft(t, id) ? `<span class="snew" aria-hidden="true">NEW</span>` : "";const newAttr = (t, id) => shopNewLeft(t, id) ? ` data-new="1"` : "";const ownedTotal = (shop.skins || []).length + (shop.avatars || []).length + (shop.frames || []).length + (shop.stamps || []).length; 
-const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="꾸미기 상태 필터" data-active="${shopStatus}">${SHOP_FILTERS.map(([k, lb]) => `<button class="sft${shopStatus === k && !shopVault && !shopBuyOnly ? " on" : ""}" data-shop-filter="${k}" type="button" role="tab" aria-selected="${shopStatus === k && !shopVault && !shopBuyOnly ? "true" : "false"}">${lb} <b>${cnt[k]}</b></button>`).join("")}<button class="sft svault${shopVault ? " on" : ""}" id="shopVaultBtn" type="button" aria-pressed="${shopVault}" aria-label="내 보관함 · 보유 ${ownedTotal}종만 보기">${ico("bag")}내 보관함 <b>${ownedTotal}</b></button><button class="sft sbuy${shopBuyOnly ? " on" : ""}" id="shopBuyBtn" type="button" aria-pressed="${shopBuyOnly}" aria-label="살 수 있는 것만 보기 · 지금 코인으로 구매 가능 ${cnt.buy}종">${ico("coin")}살 수 있는 것만 <b>${cnt.buy}</b></button></div>`; 
+const onMainF = (k) => shopStatus === k && !shopVault && !shopBuyOnly;
+const moreN = ((shopStatus === "unowned" || shopStatus === "new") ? 1 : 0) + (shopVault ? 1 : 0); // r77.4: [필터] 안 활성 개수
+const fchip = (k, lb) => `<button class="sft${onMainF(k) ? " on" : ""}" data-shop-filter="${k}" type="button" role="tab" aria-selected="${onMainF(k) ? "true" : "false"}">${lb} <b>${cnt[k]}</b></button>`;
+const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="꾸미기 상태 필터" data-active="${shopStatus}">${fchip("all", "전체")}${fchip("owned", "보유")}<button class="sft sbuy${shopBuyOnly ? " on" : ""}" id="shopBuyBtn" type="button" aria-pressed="${shopBuyOnly}" aria-label="살 수 있는 것만 보기 · 지금 코인으로 구매 가능 ${cnt.buy}종">${ico("coin")}살 수 있는 것 <b>${cnt.buy}</b></button><button class="sft sfm-btn${moreN ? " has" : ""}${shopFilterMoreOpen ? " open" : ""}" id="shopFilterMoreBtn" type="button" aria-expanded="${shopFilterMoreOpen ? "true" : "false"}" aria-controls="shopFilterMore" aria-label="세부 필터 · 미보유 ${cnt.unowned}종 · NEW ${cnt.new}종 · 내 보관함 ${ownedTotal}종">${ico("sliders")}필터${moreN ? ` <span class="sfm-n">${moreN}</span>` : ""}<span class="sfm-chev" aria-hidden="true">${ico("chevron-down")}</span></button></div><div class="shop-filter-more" id="shopFilterMore"${shopFilterMoreOpen ? "" : " hidden"}>${fchip("unowned", "미보유")}${fchip("new", "NEW")}<button class="sft svault${shopVault ? " on" : ""}" id="shopVaultBtn" type="button" aria-pressed="${shopVault}" aria-label="내 보관함 · 보유 ${ownedTotal}종만 보기">${ico("bag")}내 보관함 <b>${ownedTotal}</b></button></div>`; 
+
 const tabsHTML = `<div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리" data-active="${shopCat}" data-vault="${shopVault ? 1 : 0}">${SHOP_CAT_DEFS.map(([k, lb]) => `<button class="sjt${shopCat === k && !shopVault ? " on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${shopCat === k && !shopVault ? "true" : "false"}">${lb}</button>`).join("")}</div>`;
 const SHOW_SHOP_STICKY = false; // r76.2: 상점 중복 미니 프리뷰 스티키 바 숨김(복원 true)
 const stickyHTML = SHOW_SHOP_STICKY ? `<div class="shop-sticky" id="shopSticky" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}" aria-label="현재 장착 조합 미니 프리뷰"><span class="ss-av" aria-hidden="true"><span class="avatar av-${eqAvKey} ${frameCls(shop.eqFrame)}">${avatarSVG(eqAvKey)}</span></span><span class="ss-skin skin-${skinClassId(shop.eqSkin)}" style="background:${eqSkin.bg};border-color:${eqSkin.bd}" aria-hidden="true">${esc(eqSkin.lbl || "SKIN")}</span><canvas class="ss-stamp" data-seal="${esc(shop.eqStamp)}" width="120" height="60" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><span class="ss-tx"><b>${esc(eqSkin.name)}</b><span>${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqStamp.name)}</span></span></div>` : ""; 
@@ -4540,34 +4621,57 @@ const pool = shopCatPool();
 const defs = SHOP_SHELF_DEFS[shopCat] || [];
 let visTotal = 0;
 const shelfParts = [];
+// r77.4: 선반 1줄 아코디언 — 등급 낮은 순(기본 → 에픽 → 시그니처 → 신화)으로 정렬해 첫 선반만 펼침, 나머지는 펼치기 ▾ 헤더
+const TIER_ORDER = { basic: 0, epic: 1, sig: 2, mythic: 3 };
+const shTog = open => `<span class="sh-tog">${open ? "접기" : "펼치기"}</span><span class="sh-chev" aria-hidden="true">${ico("chevron-down")}</span>`;
+const pickOpen = keys => (shopOpenShelf === null) ? (keys[0] || "") : (shopOpenShelf && keys.indexOf(shopOpenShelf) >= 0 ? shopOpenShelf : (shopOpenShelf === "" ? "" : (keys[0] || "")));
+let openKey = "";
 if (shopVault) { 
+const vShops = [];
 SHOP_CAT_DEFS.forEach(([ck, lb, ci]) => {
 const tk = SHOP_CAT_TYPE[ck], tp = tk === "skins" ? SHOP_SKINS : tk === "avatars" ? SHOP_AVATARS : tk === "frames" ? SHOP_FRAMES : tk === "sfx" ? sfxPacks() : SHOP_STAMPS, own = shop[tk] || [];
 const items = tp.filter(x => own.indexOf(x.id) >= 0);
-if (!items.length) return;
-visTotal += items.length;
-shelfParts.push(`<div class="shelf" data-shelf="vault-${ck}" data-vault-cat="${ck}" data-count="${items.length}"><div class="shelf-h"><b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${ico(ci)}</span>${lb} 보유</b><span class="shelf-more">${items.length}종</span></div><div class="shelf-rail" role="group" aria-label="보관함 ${lb} ${items.length}종">${items.map(x => tileOf(ck, x)).join("")}</div></div>`);
+if (items.length) vShops.push({ ck, lb, ci, items, key: "vault-" + ck });
 });
-} else defs.forEach(sh => {
+openKey = pickOpen(vShops.map(v => v.key));
+vShops.forEach(({ ck, lb, ci, items, key }) => {
+visTotal += items.length;
+const open = key === openKey;
+shelfParts.push(`<div class="shelf ${open ? "open" : "collapsed"}" data-shelf="${key}" data-vault-cat="${ck}" data-count="${items.length}"><button class="shelf-h sh-acc${open ? " open" : ""}" type="button" data-shelf-toggle="${key}" aria-expanded="${open}" aria-controls="shb-${key}"><b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${ico(ci)}</span>${lb} 보유</b><span class="shelf-more sh-more"><span class="sh-c">${items.length}종</span>${shTog(open)}</span></button><div class="shelf-rail" id="shb-${key}" role="group" aria-label="보관함 ${lb} ${items.length}종"${open ? "" : " hidden"}>${items.map(x => tileOf(ck, x)).join("")}</div></div>`);
+});
+} else {
+const orderedDefs = defs.map((sh, i) => [sh, i]).sort((a, b) => (((TIER_ORDER[a[0].tier] != null ? TIER_ORDER[a[0].tier] : 9) - (TIER_ORDER[b[0].tier] != null ? TIER_ORDER[b[0].tier] : 9)) || (a[1] - b[1]))).map(x => x[0]);
+const visDefs = [];
+orderedDefs.forEach(sh => {
 const items = sh.ids.map(id => pool.find(x => x.id === id)).filter(Boolean);
 const vis = items.filter(x => pass(tKey, x.id, (shop[tKey] || []).includes(x.id)));
-if (!vis.length) return;
+if (vis.length) visDefs.push({ sh, vis, key: shopCat + "-" + sh.key });
+});
+openKey = pickOpen(visDefs.map(v => v.key));
+visDefs.forEach(({ sh, vis, key }) => {
 visTotal += vis.length;
 const band = sh.band || "";
 const shelfId = sh.id ? ` id="${sh.id}"` : "";
-const chip = `<span class="tier-chip ${TIER_CLS[sh.tier] || "t-basic"}">${TIER_LABEL[sh.tier] || "기본"}</span>`;const headInner = band
-? `<span class="${band === "myth" ? "myth-cr" : "hq-cr"}" aria-hidden="true">${tierIco(sh.tier)}</span><b class="shelf-t">${sh.name}</b>${chip}<span class="hq-sub shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`
-: `<b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${tierIco(sh.tier)}</span>${sh.name}</b>${chip}<span class="shelf-more">${vis.length}종 · <span class="arr" aria-hidden="true">→</span></span>`;shelfParts.push(`<div class="${band === "myth" ? "myth-band " : (band === "hq" ? "hq-band " : "")}shelf"${shelfId} data-shelf="${shopCat}-${sh.key}" data-tier="${sh.tier}" data-count="${vis.length}">
-<div class="${band === "myth" ? "myth-band-h " : (band === "hq" ? "hq-band-h " : "")}shelf-h">${headInner}</div>
-<div class="shelf-rail${band ? " hq-rail" : ""}" role="group" aria-label="${esc(sh.name)} ${vis.length}종 가로 목록">${vis.map(x => tileOf(shopCat, x)).join("")}</div>
-</div>`);});
+const open = key === openKey;
+const chip = `<span class="tier-chip ${TIER_CLS[sh.tier] || "t-basic"}">${TIER_LABEL[sh.tier] || "기본"}</span>`;
+const headInner = band
+? `<span class="${band === "myth" ? "myth-cr" : "hq-cr"}" aria-hidden="true">${tierIco(sh.tier)}</span><b class="shelf-t">${sh.name}</b>${chip}<span class="hq-sub shelf-more sh-more"><span class="sh-c">${vis.length}종</span>${shTog(open)}</span>`
+: `<b class="shelf-t"><span class="shelf-ico" aria-hidden="true">${tierIco(sh.tier)}</span>${sh.name}</b>${chip}<span class="shelf-more sh-more"><span class="sh-c">${vis.length}종</span>${shTog(open)}</span>`;
+shelfParts.push(`<div class="${band === "myth" ? "myth-band " : (band === "hq" ? "hq-band " : "")}shelf ${open ? "open" : "collapsed"}"${shelfId} data-shelf="${key}" data-tier="${sh.tier}" data-count="${vis.length}">
+<button class="${band === "myth" ? "myth-band-h " : (band === "hq" ? "hq-band-h " : "")}shelf-h sh-acc${open ? " open" : ""}" type="button" data-shelf-toggle="${key}" aria-expanded="${open}" aria-controls="shb-${key}">${headInner}</button>
+<div class="shelf-rail${band ? " hq-rail" : ""}" id="shb-${key}" role="group" aria-label="${esc(sh.name)} ${vis.length}종 가로 목록"${open ? "" : " hidden"}>${vis.map(x => tileOf(shopCat, x)).join("")}</div>
+</div>`);
+});
+}
+shopOpenShelf = openKey || "";
 const catDef = SHOP_CAT_DEFS.find(x => x[0] === shopCat) || SHOP_CAT_DEFS[0];
-const secHTML = `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico(catDef[2])}${catDef[1]}</b><span>${pool.length}종</span></div>`; 
+const secHTML = shopVault ? `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico("bag")}내 보관함</b><span>보유 ${ownedTotal}종</span></div>` : `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico(catDef[2])}${catDef[1]}</b><span>${pool.length}종 · 보유 ${cnt.owned} · 살 수 있는 것 ${cnt.buy}</span></div>`; 
 const shelvesHTML = shelfParts.join("\n      ");const emptyHTML = visTotal ? "" : `<div class="shop-empty" id="shopEmpty" role="status">${shopVault ? "아직 보관함이 비어 있어요 · 상점에서 마음에 드는 아이템을 골라 보세요" : shopEmptyNote()}</div>`;const bootWarn = SHOP_BOOT_FALLBACK ? `<div class="shop-empty" id="shopBootWarn" role="status">상점 데이터를 불러오지 못했어요 · 새로고침하면 다시 시도해요</div>` : ""; 
 el.innerHTML = `${stickyHTML}
 ${tabsHTML}
-<div class="shop-live" id="shopLive" data-lz-tile="1" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
-<div class="shop-live-head"><span>v2.0 풀세트 미리보기</span><span class="demo-tag">실시간</span></div>
+<div class="shop-live${shopLiveOpen ? " open" : ""}" id="shopLive" data-lz-tile="1" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
+<button class="shop-live-head sl-acc" id="shopLiveToggle" type="button" aria-expanded="${shopLiveOpen ? "true" : "false"}" aria-controls="shopLiveBody"><span class="sl-l"><span class="sl-dot" aria-hidden="true"></span><span class="sl-t">실시간 미리보기</span><span class="sl-eq">${esc(eqSkin.name)}</span></span><span class="sl-r"><span class="sl-tog">${shopLiveOpen ? "접기" : "펼치기"}</span><span class="sl-chev" aria-hidden="true">${ico("chevron-down")}</span></span></button>
+<div class="shop-live-body" id="shopLiveBody"${shopLiveOpen ? "" : " hidden"}>
 <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
 <article class="pvcard ${skinCls}" id="shopPvCard">
 ${skinVidHTML(shop.eqSkin, true)}
@@ -4577,6 +4681,7 @@ ${skinVidHTML(shop.eqSkin, true)}
 <div class="pv-foot"><span>참여 <b>128명</b><span class="demo-tag">예시</span></span><span>${ico("message")}2 · 위로 쓱 = 패스</span></div>
 </article>
 <button class="pv-stamp" id="shopPvStamp" type="button" aria-label="지금 장착한 조합으로 결과 도장 크게 보기">${stampWrapHTML(shop.eqStamp, "stamp-prev", 240, 120, eqStamp.name + " 도장 미리보기")}<div class="pv-stamp-txt"><b>${ico("image")}결과 도장 · ${esc(eqStamp.name)}</b><span class="pv-meta">${avatarSVG(eqAvKey)}<span class="pv-meta-t">${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqSkin.name)}</span></span><span class="pv-tap-hint">탭해서 크게 보기 ${ico("arrow-right")}</span></div></button>
+</div>
 </div>
 <div class="mvp-note">보유 <b>${fmtCoins(meta.coins)} 코인</b> · 꾸미기 <b>242종</b> — 카드스킨 <b>73종</b>(<b>신화 39종</b> · <b>시그니처 6종</b> · 에픽 22종 · 기본 6종) · 캐릭터 <b>48종</b>(<b>신화 16종</b> · <b>시그니처 6종</b>) · 테두리 <b>50종</b>(<b>신화 17종</b> · <b>시그니처 7종</b>) · 도장 <b>71종</b>. 업적 전용 신화 <b>3종</b>은 비매품(노력으로만 획득). 장착하면 투표 카드·결과 화면·피드·공유 도장에 바로 반영돼요.</div>
 ${filterHTML}
@@ -4588,11 +4693,14 @@ ${emptyHTML}`;el.querySelectorAll("canvas[data-seal]").forEach(cv => drawStampPr
 shopLazyBoot(); 
 el.querySelectorAll("[data-shop-jump]").forEach(b => b.onclick = () => jumpShopTo(b.dataset.shopJump)); 
 el.querySelectorAll("[data-shop-filter]").forEach(b => b.onclick = () => {if (shopStatus === b.dataset.shopFilter && !shopVault && !shopBuyOnly) return;shopStatus = b.dataset.shopFilter; shopVault = false; shopBuyOnly = false; 
-shopNewKept.clear(); 
-renderShop();el.scrollTop = 0;});const vaultBtn = document.getElementById("shopVaultBtn"); if (vaultBtn) vaultBtn.onclick = () => { shopBuyOnly = false; shopVault = !shopVault; renderShop(); el.scrollTop = 0; }; 
-const buyOnlyBtn = document.getElementById("shopBuyBtn"); if (buyOnlyBtn) buyOnlyBtn.onclick = () => { shopBuyOnly = !shopBuyOnly; if (shopBuyOnly) shopVault = false; renderShop(); el.scrollTop = 0; }; // r74.6: 살 수 있는 것만 1탭 토글
+shopOpenShelf = null; shopNewKept.clear(); 
+renderShop();el.scrollTop = 0;});const vaultBtn = document.getElementById("shopVaultBtn"); if (vaultBtn) vaultBtn.onclick = () => { shopBuyOnly = false; shopVault = !shopVault; shopOpenShelf = null; renderShop(); el.scrollTop = 0; }; 
+const buyOnlyBtn = document.getElementById("shopBuyBtn"); if (buyOnlyBtn) buyOnlyBtn.onclick = () => { shopBuyOnly = !shopBuyOnly; if (shopBuyOnly) shopVault = false; shopOpenShelf = null; renderShop(); el.scrollTop = 0; }; // r74.6: 살 수 있는 것만 1탭 토글
 el.querySelectorAll("[data-buybundle]").forEach(b => b.onclick = () => lockBtn(b, () => buyBundle(b.dataset.buybundle))); // r74.6: 신화 풀세트 번들 구매 · r76 0.3s 디바운스
 el.scrollTop = keepShopTop;el.querySelectorAll(".shelf[data-shelf]").forEach(sh => { const r = sh.querySelector(".shelf-rail"); if (r && keepRails[sh.dataset.shelf] != null) r.scrollLeft = keepRails[sh.dataset.shelf]; });if (!shopVault) setShopJump(shopCat); 
+const shopShelfHeads = el.querySelectorAll("[data-shelf-toggle]"); shopShelfHeads.forEach(b => b.onclick = () => { const sk = b.dataset.shelfToggle; shopShelfSetOpen(b.classList.contains("open") ? "" : sk); }); // r77.4: 선반 1줄 아코디언 펼침/접힘(하나만 열림)
+const liveBtn = document.getElementById("shopLiveToggle"); if (liveBtn) liveBtn.onclick = () => { shopLiveOpen = !shopLiveOpen; const box = document.getElementById("shopLive"), body = document.getElementById("shopLiveBody"); if (box) box.classList.toggle("open", shopLiveOpen); if (body) body.hidden = !shopLiveOpen; liveBtn.setAttribute("aria-expanded", shopLiveOpen ? "true" : "false"); const tg = liveBtn.querySelector(".sl-tog"); if (tg) tg.textContent = shopLiveOpen ? "접기" : "펼치기"; try { skinVidsSoon(); } catch (_) {} }; // r77.4: 실시간 미리보기 1줄 토글
+const moreBtn = document.getElementById("shopFilterMoreBtn"); if (moreBtn) moreBtn.onclick = () => { shopFilterMoreOpen = !shopFilterMoreOpen; const p = document.getElementById("shopFilterMore"); if (p) p.hidden = !shopFilterMoreOpen; moreBtn.classList.toggle("open", shopFilterMoreOpen); moreBtn.setAttribute("aria-expanded", shopFilterMoreOpen ? "true" : "false"); }; // r77.4: [필터] 세부 패널 토글
 const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => lockBtn(b, () => {const [t, id, p] = b.dataset.buy.split(":");return buyShopItem(t, id, p); }));el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {const [t, id] = b.dataset.eq.split(":");if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); meta.sfxPack = it ? it.pack : "default"; sv(LS_M, meta); } else shop[m[t]] = id;refreshShopEverywhere();toast(T("toast.equipped", `${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: itemOf(t, id) }));});
 el.querySelectorAll("[data-sfx-pv]").forEach(b => b.onclick = e => { e.stopPropagation(); sfxPvTap(b, b.dataset.sfxPv); });
 el.querySelectorAll("[data-ach-claim]").forEach(b => b.onclick = () => claimAchievement(b.dataset.achClaim)); 
@@ -7230,7 +7338,7 @@ const ds = { skins: ["default"], eqSkin: "default", avatars: ["smile"], eqAvatar
 const gs = ld(LS_S, {}); shop = Object.assign({}, ds, (gs && typeof gs === "object" && !Array.isArray(gs)) ? gs : {});
 ["skins", "avatars", "frames", "stamps"].forEach(k => { if (!Array.isArray(shop[k]) || !shop[k].length) shop[k] = ds[k].slice(); });
 combo = meta.streak || 0; bestCombo = 0; history = []; lastResult = null; currentCardId = null;
-passedOrder = []; holdMode = false; roomBestBonus = 0; hotTopic = meta.feedTopic; hotSort = meta.feedSort; titleFilter = "all"; meAcc = {}; feedPanelOpen = false;
+passedOrder = []; holdMode = false; roomBestBonus = 0; hotTopic = meta.feedTopic; hotSort = meta.feedSort; titleFilter = "all"; meAcc = {}; feedPanelOpen = false; shopOpenShelf = null; shopLiveOpen = false; shopFilterMoreOpen = false;
 _cardsCache = null;
 }
 function restoreBackupCode(raw) {
