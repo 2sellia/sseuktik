@@ -5,6 +5,7 @@
 <!-- r77.2 applied (apply_r772_i18n.py): deck/result/clear i18n 95 keys + copyDone report -->
 <!-- r77.3 applied (apply_r773.py): 피드 탭 대청소(오늘의 논쟁→검색+[필터]→칩→카드 · 접힘 필터 패널) + 칭호·나 정리(프로필 최상단 · 컴팩트 요약 스트립 · 1줄 아코디언) -->
 <!-- r77.4 applied (apply_r774.py): 꾸미기 초슬림 — 실시간 미리보기 1줄 접힘 · 핵심 3칩+[필터] · 선반 1줄 아코디언(첫 선반만 펼침) · 섹션 제목 복구 -->
+<!-- r77.5 applied (apply_r775.py): 신화·시그니처 선반 제목 글씨 가시성 핫픽스(r775MythTitleCss) -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <title>슥틱 · SSEUKTIK</title>
@@ -1036,6 +1037,13 @@ for (var i = 0; i < M.length; i++) if (!window[M[i][0]]) try { document.write('<
 #shopList .shelf.open[data-tier="epic"]>.shelf-h.sh-acc{border-bottom:1px solid rgba(56,189,248,.18)}
 #shopList .myth-band.open>.shelf-h.sh-acc,#shopList .hq-band.open>.shelf-h.sh-acc{min-height:26px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;padding:2px 3px 0!important}
 @media (max-width:359px){#shopList #shopFilter{gap:4px!important}#shopList #shopFilter>.sft{padding:0 7px!important;font-size:10px!important}#shopList .shelf>.shelf-h.sh-acc{gap:5px;padding:0 10px}#shopList .shelf>.shelf-h.sh-acc .tier-chip{display:none}#shopList .shelf>.shelf-h.sh-acc .shelf-t{font-size:11.5px}}
+</style>
+<style id="r775MythTitleCss">/* r77.5: 신화·시그니처 선반 제목 가시성 핫픽스 — text-clip 그라데이션 제거→밝은 단색 */
+#shopList .myth-band .shelf-h .shelf-t{background:none!important;-webkit-text-fill-color:#ffe8b6!important;color:#ffe8b6!important;opacity:1!important}
+#shopList .myth-band .shelf-h .shelf-more,#shopList .myth-band .shelf-h .sh-tog{color:#e2e8f0!important;-webkit-text-fill-color:#e2e8f0!important}
+#shopList .sitem-myth .sname{background:none!important;-webkit-text-fill-color:#ffe8b6!important;color:#ffe8b6!important}
+#shopList .hq-band .shelf-h .shelf-t{background:none!important;-webkit-text-fill-color:#f3ead8!important;color:#f3ead8!important;opacity:1!important}
+#shopList .hq-band .shelf-h .shelf-more,#shopList .hq-band .shelf-h .sh-tog{color:#e2e8f0!important;-webkit-text-fill-color:#e2e8f0!important}
 </style>
 <script>
 (() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 12000, timeoutMs: 3000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
