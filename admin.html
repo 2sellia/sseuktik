@@ -302,6 +302,78 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   }
+
+  /* ── r76 admin v2: 공지·점검 배너 · 금지어 오탐 제보 ── */
+  .v2tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15, 17, 28, .9); }
+  .v2tab { flex: 1 1 0; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .v2tab:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
+  .v2tab.on { color: #1a1408; background: linear-gradient(180deg, #f3d99e, #e6c27a); border-color: rgba(255, 230, 168, .6); }
+  #viewApp[data-v2="notice"] > *:not(.v2tabs):not(#v2Notice), #viewApp[data-v2="appeal"] > *:not(.v2tabs):not(#v2Appeal) { display: none !important; }
+  #viewApp[data-v2="reports"] .v2pane { display: none; }
+  #viewApp[data-v2="notice"] #v2Notice, #viewApp[data-v2="appeal"] #v2Appeal { display: block; }
+  .v2grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; align-items: start; }
+  @media (max-width: 820px) { .v2grid { grid-template-columns: 1fr; } }
+  .v2card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(170deg, rgba(22, 24, 38, .86), rgba(12, 13, 22, .92)); padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .v2ch { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .v2ch h2 { margin: 0; font-size: 15px; font-weight: 900; letter-spacing: -.02em; }
+  .v2ch span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .v2row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .v2row { grid-template-columns: 1fr; } }
+  .v2lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+  .v2seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; border: 1px solid var(--line); background: rgba(15, 17, 28, .9); flex-wrap: wrap; }
+  .v2seg button, .v2chips button { appearance: none; min-height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .v2seg button.on, .v2chips button.on { color: #1a1408; background: linear-gradient(180deg, #f3d99e, #e6c27a); }
+  .v2chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .v2chips button { border-color: var(--line-2); background: rgba(255, 255, 255, .03); color: var(--sub); }
+  .v2count { text-align: right; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .v2count.over { color: #ffc2cb; }
+  .v2pv { border: 1px solid var(--line); border-radius: 12px; background: #05050a; padding: 8px 10px; }
+  .v2pvh { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+  .v2bline { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; border: 1px solid var(--gold-line); background: var(--gold-bg); color: var(--gold-2); }
+  .v2bline.warn { border-color: rgba(251, 191, 36, .42); background: rgba(251, 191, 36, .1); color: #fde68a; }
+  .v2bline.critical { border-color: rgba(251, 113, 133, .5); background: rgba(251, 113, 133, .12); color: #ffd0d6; }
+  .v2bline.empty { border-style: dashed; border-color: var(--line-2); background: transparent; color: var(--muted); font-weight: 700; }
+  .v2bline .bd { flex: none; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 6px; background: rgba(0, 0, 0, .3); }
+  .v2bline .msg { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2err { margin: 0; font-size: 12px; font-weight: 800; color: #ffc2cb; }
+  .v2acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v2hint { font-size: 11px; color: var(--muted); }
+  .v2fbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .v2fbar .seg-btn { min-height: 32px; border-color: var(--line); }
+  .v2list { display: flex; flex-direction: column; gap: 8px; max-height: 62vh; overflow: auto; }
+  .v2item { border: 1px solid var(--line); border-radius: 13px; padding: 9px 11px; background: linear-gradient(170deg, rgba(20, 22, 36, .78), rgba(10, 11, 19, .92)); }
+  .v2item.st-active { border-left: 2px solid rgba(229, 200, 142, .66); }
+  .v2item.st-warn { border-left: 2px solid rgba(251, 191, 36, .7); }
+  .v2item.st-critical { border-left: 2px solid rgba(251, 113, 133, .75); }
+  .v2item.st-scheduled { border-left: 2px solid rgba(34, 211, 238, .6); }
+  .v2item.st-ended, .v2item.st-paused { border-left: 2px solid rgba(139, 147, 167, .4); opacity: .82; }
+  .v2item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .v2tag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 7px; border: 1px solid var(--line-2); color: var(--sub); background: rgba(255, 255, 255, .03); white-space: nowrap; }
+  .v2tag.gold { color: var(--gold-2); border-color: var(--gold-line); background: var(--gold-bg); }
+  .v2tag.warn { color: #fde68a; border-color: rgba(251, 191, 36, .42); background: rgba(251, 191, 36, .1); }
+  .v2tag.red { color: #ffc2cb; border-color: rgba(251, 113, 133, .4); background: rgba(251, 113, 133, .09); }
+  .v2tag.green { color: #9ef5d4; border-color: rgba(46, 229, 157, .32); background: rgba(46, 229, 157, .08); }
+  .v2tag.cyan { color: #a5f3fc; border-color: rgba(34, 211, 238, .34); background: rgba(34, 211, 238, .08); }
+  .v2tag.mute { color: var(--muted); }
+  .v2time { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .v2msg { font-size: 13px; font-weight: 800; color: #f1efe8; line-height: 1.45; overflow-wrap: anywhere; }
+  .v2foot { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .v2meta { display: flex; gap: 3px 11px; flex-wrap: wrap; font-size: 11px; color: var(--sub); flex: 1 1 auto; min-width: 0; }
+  .v2meta b { color: var(--muted); font-weight: 800; font-size: 10.5px; margin-right: 4px; }
+  .v2btns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .v2quote { margin: 6px 0 0; padding: 8px 11px; border-radius: 0 10px 10px 0; border-left: 2px solid rgba(34, 211, 238, .45); background: rgba(255, 255, 255, .035); font-size: 13px; font-weight: 700; color: #f1efe8; overflow-wrap: anywhere; line-height: 1.5; }
+  .v2note { margin-top: 10px; padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(34, 211, 238, .34); background: rgba(34, 211, 238, .05); font-size: 11.5px; color: #a5f3fc; }
+  .v2note code { font-family: var(--mono); font-size: 10.5px; }
+  .v2stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .v2stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .v2stat { padding: 10px 13px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(170deg, rgba(22, 24, 38, .86), rgba(12, 13, 22, .92)); min-width: 0; }
+  .v2stat .k { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .v2stat .v { font-size: 21px; font-weight: 900; line-height: 1.25; }
+  .v2stat.gold .v { color: var(--gold-2); } .v2stat.green .v { color: #9ef5d4; } .v2stat.red .v { color: #ffc2cb; } .v2stat.cyan .v { color: #a5f3fc; }
+  .v2actsrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .v2actsrow .input { height: 32px; font-size: 12px; flex: 1 1 180px; min-width: 120px; }
+  .v2empty { font-size: 12px; color: var(--muted); padding: 8px 0; }
+  .v2peek { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #05050a; }
 </style>
 </head>
 <body>
@@ -380,7 +452,12 @@
   </section>
 
   <!-- 3) 대시보드 -->
-  <section class="view" id="viewApp" aria-labelledby="dashTitle">
+  <section class="view" id="viewApp" data-v2="reports" aria-labelledby="dashTitle">
+    <nav class="v2tabs" id="adminTabs" role="tablist" aria-label="운영 도구">
+      <button class="v2tab on" type="button" role="tab" aria-selected="true" data-v2tab="reports">신고 처리</button>
+      <button class="v2tab" type="button" role="tab" aria-selected="false" data-v2tab="notice">공지·점검 배너</button>
+      <button class="v2tab" type="button" role="tab" aria-selected="false" data-v2tab="appeal">오탐 제보 <span id="apTabN">0</span></button>
+    </nav>
     <div class="dash-head">
       <div class="dash-title">
         <h1 id="dashTitle">신고 처리</h1>
@@ -443,6 +520,53 @@
         </div>
       </div>
     </details>
+
+    <!-- r76: 공지·점검 배너 (api_admin_list_notices · api_admin_publish_notice · api_admin_set_notice_active · api_admin_end_notice) -->
+    <div class="v2pane" id="v2Notice" data-pane="notice">
+      <div class="v2grid">
+        <div class="v2card">
+          <div class="v2ch"><h2>새 배너 발행</h2><span>api_admin_publish_notice()</span></div>
+          <div class="v2row">
+            <div><span class="v2lbl">종류</span><div class="v2seg" id="nfKind" role="group" aria-label="배너 종류"><button type="button" class="on" data-kind="notice">공지</button><button type="button" data-kind="maintenance">긴급 점검</button></div></div>
+            <div><span class="v2lbl">톤</span><div class="v2seg" id="nfSev" role="group" aria-label="배너 톤"><button type="button" class="on" data-sev="info">정보</button><button type="button" data-sev="warn">주의</button><button type="button" data-sev="critical">긴급</button></div></div>
+          </div>
+          <div><label class="v2lbl" for="nfMsg">1줄 문구 (줄바꿈 없이 · 최대 120자)</label><input class="input" id="nfMsg" type="text" maxlength="140" placeholder="예: 오늘 23시~23:30 서버 점검이 있어요" autocomplete="off" /><div class="v2count" id="nfCount">0 / 120</div></div>
+          <div class="v2row">
+            <div><span class="v2lbl">노출 기간</span><div class="v2chips" id="nfDur" role="group" aria-label="노출 기간"><button type="button" class="on" data-min="360">6시간</button><button type="button" data-min="60">1시간</button><button type="button" data-min="1440">24시간</button><button type="button" data-min="">직접 종료</button></div></div>
+            <div><span class="v2lbl">노출 시작</span><div class="v2chips" id="nfStart" role="group" aria-label="노출 시작"><button type="button" class="on" data-start="0">지금 바로</button><button type="button" data-start="10">10분 뒤</button><button type="button" data-start="60">1시간 뒤</button></div></div>
+          </div>
+          <div class="v2pv"><div class="v2pvh"><span>앱 상단 배너 미리보기</span><span>api_active_notices()</span></div><div class="v2bline empty" id="nfPreview"><span class="bd" id="nfPvBadge">공지</span><span class="msg" id="nfPvMsg">문구를 입력하면 앱 배너에 이렇게 보여요</span><span aria-hidden="true">×</span></div></div>
+          <p class="v2err" id="nfErr" role="alert" hidden></p>
+          <div class="v2acts"><button class="btn btn-gold" id="nfPublish" type="button">배너 발행</button><span class="v2hint">동시 노출 최대 3개 · app_notices</span></div>
+        </div>
+        <div class="v2card">
+          <div class="v2ch"><h2>발행된 배너</h2><span id="nfListCount">—</span></div>
+          <div class="v2fbar" id="nfFilter" role="group" aria-label="공지 상태 필터"><button type="button" class="seg-btn on" data-status="all" aria-pressed="true">전체</button><button type="button" class="seg-btn" data-status="active" aria-pressed="false">노출 중</button><button type="button" class="seg-btn" data-status="scheduled" aria-pressed="false">예약</button><button type="button" class="seg-btn" data-status="paused" aria-pressed="false">일시중지</button><button type="button" class="seg-btn" data-status="ended" aria-pressed="false">종료</button></div>
+          <div class="v2list" id="nfList"></div>
+        </div>
+      </div>
+      <div class="v2note">실제 배너는 앱이 <code>api_active_notices()</code> 로 읽어요 — <code>active = true</code> 이고 지금이 <code>starts_at ~ ends_at</code> 안일 때만 노출, 지난·예약·중지 배너는 RLS 에서도 안 보입니다.</div>
+    </div>
+
+    <!-- r76: 금지어 오탐 제보 (api_admin_list_filter_appeals · api_admin_resolve_filter_appeal) -->
+    <div class="v2pane" id="v2Appeal" data-pane="appeal">
+      <div class="v2stats">
+        <div class="v2stat gold"><span class="k">열림 (대기)</span><span class="v" id="apOpen">0</span></div>
+        <div class="v2stat green"><span class="k">오탐 인정</span><span class="v" id="apAcc">0</span></div>
+        <div class="v2stat red"><span class="k">기각</span><span class="v" id="apRej">0</span></div>
+        <div class="v2stat cyan"><span class="k">불러온 목록</span><span class="v" id="apAll">0</span></div>
+      </div>
+      <div class="v2fbar" id="apFilter" role="group" aria-label="오탐 제보 상태 필터">
+        <button type="button" class="seg-btn on" data-status="open" aria-pressed="true">열림</button>
+        <button type="button" class="seg-btn" data-status="accepted" aria-pressed="false">오탐 인정</button>
+        <button type="button" class="seg-btn" data-status="rejected" aria-pressed="false">기각</button>
+        <button type="button" class="seg-btn" data-status="all" aria-pressed="false">전체</button>
+        <button class="btn btn-ghost btn-sm" id="apRefresh" type="button">새로고침</button>
+        <span class="v2hint" id="apStamp"></span>
+      </div>
+      <div class="v2list" id="apList" style="margin-top:10px;"></div>
+      <div class="v2note">‘오탐 인정’은 큐에 기록만 해요(<code>status = 'accepted'</code>) — 실제 금지어·화이트리스트 수정은 운영자가 <code>content-filter.js</code> / <code>content_filter_v1.sql</code> 에 수동 반영합니다.</div>
+    </div>
   </section>
 </main>
 
@@ -1132,6 +1256,7 @@
   function enterApp() {
     hideBanner();
     showView("app");
+    if (typeof setV2Tab === "function") setV2Tab("reports");
     setRefreshBusy(true);
     loading = true; renderStamp(); renderList(); renderStats();
     return fetchReports().then(function (data) {
@@ -1148,6 +1273,214 @@
       if (String(e.message) === "SQL_NOT_APPLIED") bannerEl.classList.remove("info");
     });
   }
+
+
+  // ══════════════════════════════════════════════════════════════
+  // r76 admin v2 — 공지·점검 배너 · 금지어 오탐 제보 (실 RPC 연결 · 목업 0)
+  // ══════════════════════════════════════════════════════════════
+  var v2Tab = "reports", noticeStatus = "all", notices = [], noticeCounts = {}, noticeBusy = false;
+  var appealStatus = "open", appeals = [], appealCounts = {}, appealBusy = false;
+  var nfForm = { kind: "notice", severity: "info", durationMin: 360, startMin: 0 };
+  var STATE_LABEL = { active: "노출 중", scheduled: "예약", paused: "일시중지", ended: "종료됨" };
+  var KIND_LABEL = { notice: "공지", maintenance: "긴급 점검" };
+  var SEV_LABEL = { info: "정보", warn: "주의", critical: "긴급" };
+  var SURF_LABEL = { question: "질문", comment: "댓글", nick: "닉네임", etc: "기타" };
+  var v2ViewApp = $("#viewApp"), v2TabsEl = $("#adminTabs");
+
+  function v2SqlMsg(e) { return e && (String(e.message) === "SQL_NOT_APPLIED" || String(e.code) === "SQL_NOT_APPLIED" || String(e.message).indexOf("PGRST202") >= 0); }
+  function v2AuthGuard(e) {
+    if (isAdminRequired(e)) { showDenied(); return true; }
+    if (isAuthError(e)) { logout("로그인이 만료됐어요. 다시 로그인해 주세요."); return true; }
+    return false;
+  }
+  function setV2Tab(tab) {
+    v2Tab = (tab === "notice" || tab === "appeal") ? tab : "reports";
+    if (v2ViewApp) v2ViewApp.setAttribute("data-v2", v2Tab);
+    $$("#adminTabs .v2tab").forEach(function (b) {
+      var on = b.getAttribute("data-v2tab") === v2Tab;
+      b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (v2Tab === "notice") loadNoticesAdmin();
+    if (v2Tab === "appeal") loadAppealsAdmin();
+  }
+  if (v2TabsEl) v2TabsEl.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-v2tab]") : null;
+    if (b) setV2Tab(b.getAttribute("data-v2tab"));
+  });
+
+  // ── 01 공지·점검 배너 ──
+  function nfMsgVal() { var el = $("#nfMsg"); return el ? el.value.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim() : ""; }
+  function nfSync() {
+    var m = nfMsgVal(), c = $("#nfCount");
+    if (c) { c.textContent = m.length + " / 120"; c.classList.toggle("over", m.length > 120); }
+    var pm = $("#nfPvMsg"); if (pm) pm.textContent = m || "문구를 입력하면 앱 배너에 이렇게 보여요";
+    var pv = $("#nfPreview"); if (pv) pv.className = "v2bline" + (m ? " " + nfForm.severity : " empty");
+    var pb = $("#nfPvBadge"); if (pb) pb.textContent = KIND_LABEL[nfForm.kind] || "공지";
+  }
+  function nfRemain(n) {
+    if (n.state === "scheduled") return "시작 " + fmtKst(n.starts_at);
+    if (n.state === "ended") return "종료 " + (n.ends_at ? fmtKst(n.ends_at) : "수동");
+    if (!n.ends_at) return "수동 종료까지";
+    var ms = Date.parse(n.ends_at) - Date.now();
+    if (!(ms > 0)) return "곧 종료";
+    var h = Math.floor(ms / 3600000), mi = Math.floor((ms % 3600000) / 60000);
+    return (h > 0 ? h + "시간 " : "") + mi + "분 남음";
+  }
+  function renderNoticesAdmin() {
+    var host = $("#nfList"); if (!host) return;
+    if (!notices.length) { host.innerHTML = '<div class="v2empty">발행된 배너가 없어요.</div>'; return; }
+    var order = { active: 0, scheduled: 1, paused: 2, ended: 3 };
+    var list = notices.slice().sort(function (a, b) { var oa = order[a.state] == null ? 9 : order[a.state], ob = order[b.state] == null ? 9 : order[b.state]; return oa - ob; });
+    host.innerHTML = list.map(function (n) {
+      var sevCls = n.state === "active" ? n.severity : n.state;
+      var stTag = n.state === "active"
+        ? '<span class="v2tag ' + (n.severity === "critical" ? "red" : (n.severity === "warn" ? "warn" : "gold")) + '">' + (SEV_LABEL[n.severity] || n.severity) + " · 노출 중</span>"
+        : (n.state === "scheduled" ? '<span class="v2tag cyan">예약</span>' : (n.state === "paused" ? '<span class="v2tag mute">일시중지</span>' : '<span class="v2tag mute">종료됨</span>'));
+      var acts = "";
+      if (n.state === "active" || n.state === "scheduled") acts = '<button class="btn btn-sm" type="button" data-nact="pause" data-id="' + esc(n.notice_id) + '">일시중지</button><button class="btn btn-sm btn-danger" type="button" data-nact="end" data-id="' + esc(n.notice_id) + '">지금 종료</button>';
+      else if (n.state === "paused") acts = '<button class="btn btn-sm btn-yes" type="button" data-nact="resume" data-id="' + esc(n.notice_id) + '">재개</button><button class="btn btn-sm btn-danger" type="button" data-nact="end" data-id="' + esc(n.notice_id) + '">지금 종료</button>';
+      else acts = '<span class="v2hint">종료된 배너는 다시 켤 수 없어요 — 새로 발행해 주세요.</span>';
+      return '<article class="v2item st-' + esc(sevCls) + '" data-notice="' + esc(n.notice_id) + '" data-state="' + esc(n.state) + '">' +
+        '<div class="v2item-top"><span class="v2tag ' + (n.kind === "maintenance" ? "red" : "mute") + '">' + (KIND_LABEL[n.kind] || n.kind) + "</span>" + stTag +
+          '<span class="v2time">' + esc(nfRemain(n)) + "</span></div>" +
+        '<div class="v2msg">' + esc(n.message) + "</div>" +
+        '<div class="v2foot"><div class="v2meta"><span><b>기간</b>' + esc(fmtKst(n.starts_at)) + " ~ " + (n.ends_at ? esc(fmtKst(n.ends_at)) : "수동 종료") + "</span>" +
+          "<span><b>발행</b>" + esc(n.created_by_nick || "익명") + "</span></div>" +
+          '<div class="v2btns">' + acts + "</div></div></article>";
+    }).join("");
+  }
+  function loadNoticesAdmin() {
+    if (!sess) return Promise.resolve();
+    if (noticeBusy) return Promise.resolve();
+    noticeBusy = true;
+    var host = $("#nfList"); if (host && !notices.length) host.innerHTML = '<div class="v2empty">불러오는 중…</div>';
+    return rpc("api_admin_list_notices", { p_status: noticeStatus, p_limit: 50 }).then(function (data) {
+      noticeBusy = false; notices = (data && data.items) || []; noticeCounts = (data && data.counts) || {};
+      var lc = $("#nfListCount"); if (lc) lc.textContent = "총 " + notices.length + "건 · 노출 중 " + (noticeCounts.active || 0) + "건 · 예약 " + (noticeCounts.scheduled || 0) + " · 일시중지 " + (noticeCounts.paused || 0) + " · 종료 " + (noticeCounts.ended || 0);
+      renderNoticesAdmin();
+    }, function (e) {
+      noticeBusy = false;
+      if (v2AuthGuard(e)) return;
+      if (host) host.innerHTML = '<div class="v2empty">' + esc(v2SqlMsg(e) ? "admin_notices_v1.sql 이 아직 적용되지 않았어요 · Supabase SQL Editor에서 실행해 주세요." : friendlyError(e)) + "</div>";
+    });
+  }
+  if ($("#nfKind")) $("#nfKind").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-kind]"); if (!b) return; nfForm.kind = b.getAttribute("data-kind"); $$("#nfKind button").forEach(function (x) { x.classList.toggle("on", x === b); }); nfSync(); });
+  if ($("#nfSev")) $("#nfSev").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-sev]"); if (!b) return; nfForm.severity = b.getAttribute("data-sev"); $$("#nfSev button").forEach(function (x) { x.classList.toggle("on", x === b); }); nfSync(); });
+  if ($("#nfDur")) $("#nfDur").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-min]"); if (!b) return; nfForm.durationMin = b.getAttribute("data-min") === "" ? null : Number(b.getAttribute("data-min")); $$("#nfDur button").forEach(function (x) { x.classList.toggle("on", x === b); }); });
+  if ($("#nfStart")) $("#nfStart").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-start]"); if (!b) return; nfForm.startMin = Number(b.getAttribute("data-start")); $$("#nfStart button").forEach(function (x) { x.classList.toggle("on", x === b); }); });
+  if ($("#nfMsg")) $("#nfMsg").addEventListener("input", nfSync);
+  if ($("#nfFilter")) $("#nfFilter").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-status]"); if (!b) return; noticeStatus = b.getAttribute("data-status"); $$("#nfFilter .seg-btn").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); }); loadNoticesAdmin(); });
+  if ($("#nfPublish")) $("#nfPublish").addEventListener("click", function () {
+    var btn = $("#nfPublish"), err = $("#nfErr");
+    if (btn.disabled) return;
+    function bad(t) { if (err) { err.hidden = false; err.textContent = t; } toast(t); }
+    if (err) { err.hidden = true; err.textContent = ""; }
+    var msg = nfMsgVal();
+    if (!msg) { bad("문구를 입력해 주세요 (1~120자)"); return; }
+    if (msg.length > 120) { bad("문구는 120자까지 입력할 수 있어요"); return; }
+    if (["notice", "maintenance"].indexOf(nfForm.kind) < 0) { bad("배너 종류가 올바르지 않아요"); return; }
+    if (["info", "warn", "critical"].indexOf(nfForm.severity) < 0) { bad("배너 톤이 올바르지 않아요"); return; }
+    var args = { p_message: msg, p_kind: nfForm.kind, p_severity: nfForm.severity };
+    if (nfForm.startMin > 0) args.p_starts_at = new Date(Date.now() + nfForm.startMin * 60000).toISOString();
+    if (nfForm.durationMin != null) args.p_duration_minutes = nfForm.durationMin;
+    btn.disabled = true; btn.textContent = "발행 중…";
+    rpc("api_admin_publish_notice", args).then(function () {
+      toast("배너를 발행했어요"); var mi = $("#nfMsg"); if (mi) mi.value = ""; nfSync(); return loadNoticesAdmin();
+    }, function (e) {
+      if (v2AuthGuard(e)) return;
+      var m = String(e && e.message || "");
+      if (v2SqlMsg(e)) bad("admin_notices_v1.sql 이 아직 적용되지 않았어요");
+      else if (m.indexOf("NOTICE_LIMIT") >= 0) bad("동시 노출 최대 3개 — 먼저 하나를 중지/종료하세요");
+      else if (m.indexOf("INVALID_INPUT") >= 0) bad("입력값을 확인해 주세요 · " + m);
+      else bad(friendlyError(e));
+    }).then(function () { btn.disabled = false; btn.textContent = "배너 발행"; });
+  });
+  if ($("#nfList")) $("#nfList").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("button[data-nact]") : null;
+    if (!b || b.disabled) return;
+    var id = b.getAttribute("data-id"), act = b.getAttribute("data-nact");
+    b.disabled = true;
+    var call = act === "end" ? rpc("api_admin_end_notice", { p_notice_id: id }) : rpc("api_admin_set_notice_active", { p_notice_id: id, p_active: act === "resume" });
+    call.then(function () { toast(act === "pause" ? "일시중지했어요" : (act === "resume" ? "재개했어요" : "종료했어요")); return loadNoticesAdmin(); }, function (e) {
+      b.disabled = false; if (v2AuthGuard(e)) return;
+      var m = String(e && e.message || "");
+      if (v2SqlMsg(e)) toast("admin_notices_v1.sql 이 아직 적용되지 않았어요");
+      else if (m.indexOf("NOTICE_LIMIT") >= 0) toast("동시 노출 최대 3개 — 먼저 하나를 중지/종료하세요");
+      else if (m.indexOf("NOTICE_ENDED") >= 0) toast("이미 종료된 배너예요 — 새로 발행해 주세요");
+      else toast(friendlyError(e));
+    });
+  });
+
+  // ── 02 금지어 오탐 제보 ──
+  function renderAppealsAdmin() {
+    var host = $("#apList"); if (!host) return;
+    if (!appeals.length) { host.innerHTML = '<div class="v2empty">이 상태의 제보가 없어요.</div>'; return; }
+    host.innerHTML = appeals.map(function (a) {
+      var stTag = a.status === "open" ? '<span class="v2tag gold">열림</span>' : (a.status === "accepted" ? '<span class="v2tag green">오탐 인정</span>' : '<span class="v2tag red">기각</span>');
+      var rules = (a.rules || []).map(function (r) { return '<span class="v2tag cyan">' + esc(r) + "</span>"; }).join("");
+      var actions = a.status === "open"
+        ? '<div class="v2actsrow"><input class="input" type="text" maxlength="200" placeholder="관리자 메모 (선택 · 최대 200자)" data-note="' + esc(a.appeal_id) + '" /><button class="btn btn-sm btn-yes" type="button" data-res="accept" data-id="' + esc(a.appeal_id) + '">오탐 인정</button><button class="btn btn-sm btn-danger" type="button" data-res="reject" data-id="' + esc(a.appeal_id) + '">기각</button></div>'
+        : '<div class="v2actsrow"><span class="v2hint">처리 완료' + (a.admin_note ? " · 메모: " + esc(a.admin_note) : "") + "</span></div>";
+      return '<article class="v2item ' + (a.status === "open" ? "st-active" : "") + '" data-appeal="' + esc(a.appeal_id) + '" data-status="' + esc(a.status) + '">' +
+        '<div class="v2item-top">' + stTag +
+          '<span class="v2tag">' + esc(a.code || "미분류") + "</span>" + rules +
+          '<span class="v2tag mute">' + esc(SURF_LABEL[a.surface] || a.surface || "기타") + "</span>" +
+          '<span class="v2time">' + esc(a.author_nick || "익명") + " · " + esc(ago(a.created_at)) + "</span></div>" +
+        '<p class="v2quote">“' + esc(a.blocked_text) + "”</p>" +
+        '<div class="v2meta" style="margin-top:5px;"><span><b>유저 메모</b>' + esc(a.note || "—") + "</span></div>" + actions +
+      "</article>";
+    }).join("");
+  }
+  function loadAppealsAdmin() {
+    if (!sess) return Promise.resolve();
+    if (appealBusy) return Promise.resolve();
+    appealBusy = true;
+    var host = $("#apList"); if (host && !appeals.length) host.innerHTML = '<div class="v2empty">불러오는 중…</div>';
+    var st = $("#apStamp"); if (st) st.textContent = "불러오는 중…";
+    return rpc("api_admin_list_filter_appeals", { p_status: appealStatus, p_limit: 100 }).then(function (data) {
+      appealBusy = false; appeals = (data && data.items) || []; appealCounts = (data && data.counts) || {};
+      $("#apOpen").textContent = String(appealCounts.open || 0);
+      $("#apAcc").textContent = String(appealCounts.accepted || 0);
+      $("#apRej").textContent = String(appealCounts.rejected || 0);
+      $("#apAll").textContent = String((appealCounts.open || 0) + (appealCounts.accepted || 0) + (appealCounts.rejected || 0));
+      var tn = $("#apTabN"); if (tn) tn.textContent = String(appealCounts.open || 0);
+      if (st) st.textContent = "마지막 갱신 " + fmtClock(new Date());
+      renderAppealsAdmin();
+    }, function (e) {
+      appealBusy = false;
+      if (v2AuthGuard(e)) return;
+      if (st) st.textContent = "—";
+      if (host) host.innerHTML = '<div class="v2empty">' + esc(v2SqlMsg(e) ? "admin_notices_v1.sql 이 아직 적용되지 않았어요 · Supabase SQL Editor에서 실행해 주세요." : friendlyError(e)) + "</div>";
+    });
+  }
+  if ($("#apFilter")) $("#apFilter").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-status]"); if (!b) return;
+    appealStatus = b.getAttribute("data-status");
+    $$("#apFilter .seg-btn").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+    loadAppealsAdmin();
+  });
+  if ($("#apRefresh")) $("#apRefresh").addEventListener("click", function () { loadAppealsAdmin(); });
+  if ($("#apList")) $("#apList").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("button[data-res]") : null;
+    if (!b || b.disabled) return;
+    var id = b.getAttribute("data-id"), res = b.getAttribute("data-res");
+    var inp = $("#apList").querySelector('input[data-note="' + id + '"]');
+    var note = inp ? inp.value.trim() : "";
+    if (note.length > 200) { toast("관리자 메모는 200자까지 입력할 수 있어요"); return; }
+    var rowBtns = $("#apList").querySelectorAll('button[data-id="' + id + '"]');
+    for (var k = 0; k < rowBtns.length; k++) rowBtns[k].disabled = true;
+    rpc("api_admin_resolve_filter_appeal", { p_appeal_id: id, p_action: res, p_admin_note: note }).then(function () {
+      toast(res === "accept" ? "오탐으로 인정했어요" : "기각했어요"); return loadAppealsAdmin();
+    }, function (e) {
+      for (var k2 = 0; k2 < rowBtns.length; k2++) rowBtns[k2].disabled = false;
+      if (v2AuthGuard(e)) return;
+      var m = String(e && e.message || "");
+      if (v2SqlMsg(e)) toast("admin_notices_v1.sql 이 아직 적용되지 않았어요");
+      else if (m.indexOf("ALREADY_RESOLVED") >= 0) { toast("이미 처리된 제보예요 · 새로고침할게요"); loadAppealsAdmin(); }
+      else toast(friendlyError(e));
+    });
+  });
+  if (v2ViewApp) v2ViewApp.setAttribute("data-v2", "reports");
 
   // ── boot ──
   initSponsorSql();

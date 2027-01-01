@@ -1,4 +1,4 @@
-/* 슥틱 · SSEUKTIK — 초경량 PWA Service Worker (v1 · 2027-01-01 · r75 모듈 5종 프리캐시)
+/* 슥틱 · SSEUKTIK — 초경량 PWA Service Worker (v1 · 2027-01-01 · r76 모듈 6종 프리캐시 · embed.html 은 제외)
  *
  * [캐시 독성 0 원칙]
  *  1. GET 이외(POST/PUT/PATCH/DELETE)는 가로채지 않는다 → 브라우저 기본 네트워크 패스스루.
@@ -28,8 +28,9 @@ const PRECACHE = [
   './ux-packs.js',
   './quality-helpers.js',
   './bundle-safety.js',
-  /* r75: i18n-pack · viral-kit 프리캐시 */
+  /* r75: i18n-pack · viral-kit 프리캐시 · r76: r78 타격음 매니페스트 */
   './i18n-pack.js',
+  './sfx-packs-extra.js',
   './viral-kit.js'
 ];
 

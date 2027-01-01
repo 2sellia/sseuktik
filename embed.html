@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070c">
+<title>슥틱 — 예 아니면 아니오, 한 줄 투표</title>
+<!--
+  ════════════════════════════════════════════════════════════════════════
+  슥틱(SSEUKTIK) · 외부 임베드 카드 embed.html (r76 배포용 초안 · 2027-01-01)
+  ════════════════════════════════════════════════════════════════════════
+  · 단일 파일 · 외부 CDN/요청 0 (폰트·이미지·스크립트 전부 인라인/SVG/시스템 폰트)
+  · 팔레트: #07070c 딥 네이비 + #e5c88e 샴페인 골드 + #22d3ee 시안
+            (YES #34d399 · NO #fb7185 는 앱 결과 카드와 같은 의미색)
+  · URL 파라미터 (전부 선택 · textContent 로만 반영 → HTML 주입 불가 · R76_FINAL_LAUNCH_SPEC §1 계약)
+      q   = 질문 문구 (최대 120자로 절단). 없거나 ID 모양(UUID, 또는 embed=1 + [A-Za-z0-9_-])이면 예시 질문 표시
+      yes = YES 선택지 라벨 (최대 24자, 기본 "YES")
+      no  = NO 선택지 라벨 (최대 24자, 기본 "NO")
+      yp  = YES 득표율 0~100 정수 (없거나 숫자가 아니면 결과 영역을 숨기고 '결과 공개 전' 표시)
+    예) /embed.html?q=%EC%9B%94%EA%B8%89%EB%82%A0%2C%20%EB%82%98%EB%8A%94%20%EB%A8%BC%EC%A0%80%20%EC%A0%80%EC%B6%95%ED%95%A0%EA%B9%8C%3F&yes=%EB%A8%BC%EC%A0%80%20%EC%A0%80%EC%B6%95&no=%EC%9D%BC%EB%8B%A8%20%EC%A7%80%EB%A6%84&yp=64
+  · CTA "슥틱에서 직접 스와이프하기 →" → target="_blank" rel="noopener noreferrer"
+      질문 문구가 있으면 https://sseuktik.2sellia.workers.dev/?q=<질문> (r76 계약) — 앱의 parseFriendLink() 가
+      잘못된 ?q= 를 try/catch 로 null 처리하므로 오류 없이 메인 화면이 열린다. 예시 질문이면 쿼리 없이 앱 루트.
+  · ⚠️ 앱 본체의 ?q= 는 친구 1:1 비교 링크(base64) 예약어라 의미가 다르다.
+      이 페이지는 /embed.html 전용 파라미터로만 동작한다.
+
+  ── r76 배포 메모 (R76_FINAL_LAUNCH_SPEC.md §1 · sseuk-app/embed.html 로 올릴 때) ──
+  1) sseuk-app/_headers 의 /* 블록 '뒤'(파일 뒤쪽)에 아래 블록을 추가한다:
+       /embed.html
+         ! X-Frame-Options
+         ! Content-Security-Policy
+         Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'
+         Cache-Control: no-cache
+     · Cloudflare _headers 는 파일 순서대로 적용되고 `! 헤더명` 은 앞선 규칙이 넣은 값만 지운다.
+       → 반드시 /* 블록 뒤에 둘 것. (앞에 두면 DENY · frame-ancestors 'none' 이 남아 iframe 차단)
+     · X-Content-Type-Options · Referrer-Policy · Permissions-Policy 는 /* 에서 그대로 상속.
+  2) r76 계약: index.html 메인 IIFE 맨 앞에서 /?…embed=1 → embed.html?… 로 location.replace (viral-kit.js 무수정).
+     · 새 스니펫은 viral-kit.js buildEmbedUrl() 을 `${BASE}/embed.html?q=<질문>&yes=<YES>&no=<NO>&yp=<YES%>` 로 바꾸면
+       앱 '임베드 코드' 탭에서 복사한 iframe 이 질문·보기·득표율까지 그대로 보여 준다.
+  3) 이 파일은 외부 사이트 iframe 전용 — 앱 본체·미니앱 번들·sw.js PRECACHE 에 넣지 않는다.
+     localStorage·쿠키·서버 호출·외부 요청 0.
+  ════════════════════════════════════════════════════════════════════════
+-->
+<style>
+:root{
+  --bg:#07070c;
+  --card1:#1b2033;
+  --card2:#10131e;
+  --gold:#e5c88e;
+  --cyan:#22d3ee;
+  --yes:#34d399;
+  --no:#fb7185;
+  --text:#f2f4fb;
+  --muted:#8b93ad;
+  --line:rgba(229,200,142,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+[hidden]{display:none!important}
+
+.card{
+  position:relative;width:100%;max-width:420px;
+  padding:16px 18px 13px;border-radius:20px;
+  background:
+    radial-gradient(120% 70% at 100% 0%,rgba(34,211,238,.10),transparent 58%),
+    radial-gradient(90% 55% at 0% 100%,rgba(229,200,142,.10),transparent 60%),
+    linear-gradient(180deg,var(--card1),var(--card2));
+  border:1px solid var(--line);
+  box-shadow:0 18px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+  display:flex;flex-direction:column;gap:13px;
+  overflow:hidden;
+  animation:cardIn .42s cubic-bezier(.2,.9,.3,1) both;
+}
+.card::before{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(229,200,142,.75),transparent);
+  pointer-events:none;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+
+.top{display:flex;align-items:center;gap:8px}
+.mark{
+  width:28px;height:28px;border-radius:9px;flex:none;
+  border:1.5px solid rgba(229,200,142,.78);background:rgba(229,200,142,.06);
+  color:var(--gold);display:inline-flex;align-items:center;justify-content:center;
+}
+.brand{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+.tag{
+  margin-left:auto;font-size:11px;font-weight:800;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08);
+  padding:4px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;
+}
+
+.body{display:flex;flex-direction:column;gap:13px}
+.q{
+  margin:0;color:#fff;font-weight:800;letter-spacing:-.025em;
+  line-height:1.32;text-wrap:balance;
+}
+.card[data-len="0"] .q{font-size:clamp(24px,8.6vw,31px)}
+.card[data-len="1"] .q{font-size:clamp(20px,7vw,25px)}
+.card[data-len="2"]{gap:11px;padding:15px 16px 12px}
+.card[data-len="2"] .q{font-size:clamp(17px,5.6vw,21px);line-height:1.38}
+.card[data-len="2"] .body{gap:11px}
+.card[data-len="3"]{gap:9px;padding:13px 14px 10px;border-radius:18px}
+.card[data-len="3"] .body{gap:9px}
+.card[data-len="3"] .q{font-size:clamp(15px,4.7vw,18px);line-height:1.38;letter-spacing:-.015em}
+.card[data-len="3"] .opt{height:42px;font-size:13.5px}
+.card[data-len="3"][data-opt="1"] .opt{height:auto;min-height:42px;font-size:12px}
+.card[data-len="3"] .cta{height:48px;font-size:14px;border-radius:14px}
+.card[data-len="3"] .cap{font-size:11px}
+.card[data-len="3"] .foot{font-size:10px}
+
+.opts{display:flex;gap:8px}
+.opt{
+  flex:1;min-width:0;height:46px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+}
+.opt b{font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .ar{flex:none;font-weight:700;opacity:.9}
+/* 선택지 라벨이 길면(9자+) 작게 + 최대 2줄 허용 */
+.card[data-opt="1"] .opt{height:auto;min-height:46px;padding:6px 8px;font-size:12.5px;line-height:1.22}
+.card[data-opt="1"] .opt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.opt.no{color:var(--no);border:1.5px solid rgba(251,113,133,.55);background:linear-gradient(180deg,rgba(251,113,133,.12),rgba(251,113,133,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.opt.yes{color:var(--yes);border:1.5px solid rgba(52,211,153,.55);background:linear-gradient(180deg,rgba(52,211,153,.13),rgba(52,211,153,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+.res{display:flex;flex-direction:column;gap:6px}
+.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.07);display:flex;overflow:hidden}
+.seg{display:block;height:100%;width:0;transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.seg.no{background:linear-gradient(90deg,#9f1239,#fb7185)}
+.seg.yes{background:linear-gradient(90deg,#0f766e,#34d399)}
+.nums{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.nums .no{color:var(--no)}
+.nums .yes{color:var(--yes)}
+
+.pending{
+  margin:0;padding:11px 12px;border-radius:12px;
+  border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:12.5px;font-weight:700;text-align:center;
+}
+.cap{margin:0;font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:.01em}
+
+.cta{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:52px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(180deg,#f3ddb2,#e5c88e 48%,#c9a45f);
+  color:#1a1408;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(229,200,142,.20),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12);
+  transition:transform .12s ease,filter .16s ease,box-shadow .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.cta::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  animation:sheen 4.8s ease-in-out 1.4s infinite;pointer-events:none;
+}
+@keyframes sheen{0%{left:-60%}36%,100%{left:130%}}
+.cta:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 14px 30px rgba(229,200,142,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.cta:active{transform:translateY(1px) scale(.995);filter:brightness(.97)}
+.cta:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.cta .cta-a{
+  display:inline-flex;width:24px;height:24px;border-radius:50%;
+  align-items:center;justify-content:center;
+  background:rgba(26,20,8,.12);font-size:14px;line-height:1;
+  transition:transform .16s ease;
+}
+.cta:hover .cta-a{transform:translateX(3px)}
+
+.foot{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;
+}
+.foot i{width:3px;height:3px;border-radius:50%;background:rgba(139,147,173,.6)}
+
+@media (max-width:330px){
+  body{padding:8px}
+  .card{padding:14px 14px 12px;gap:11px}
+  .opt{height:42px;font-size:13.5px}
+  .cta{height:48px;font-size:14px}
+}
+@media (max-height:470px){
+  body{padding:8px}
+  .card{padding:14px 16px 11px;gap:10px}
+  .cta{height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="card" id="card" data-len="0" data-opt="0" aria-label="슥틱 투표 카드">
+  <header class="top">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h11"/><path d="M11 6l6 6-6 6"/></svg>
+    </span>
+    <span class="brand">SSEUKTIK</span>
+    <span class="tag">1초 투표</span>
+  </header>
+
+  <section class="body">
+    <h1 class="q" id="q">월급날, 나는 먼저 저축할까?</h1>
+    <div class="opts" aria-hidden="true">
+      <span class="opt no"><span class="ar">←</span><b id="noLbl">NO</b></span>
+      <span class="opt yes"><b id="yesLbl">YES</b><span class="ar">→</span></span>
+    </div>
+  </section>
+
+  <section class="res" id="res" aria-live="polite">
+    <div class="bar" id="bar" role="img" aria-label="투표 결과">
+      <span class="seg no" id="barNo"></span>
+      <span class="seg yes" id="barYes"></span>
+    </div>
+    <div class="nums">
+      <span class="no" id="numNo">NO 36%</span>
+      <span class="yes" id="numYes">YES 64%</span>
+    </div>
+  </section>
+  <p class="pending" id="pending" hidden>아직 결과가 공개되지 않았어요</p>
+  <p class="cap" id="cap">24시간 한 표 · 마감 후 결과 공개</p>
+
+  <a class="cta" id="cta" href="https://sseuktik.2sellia.workers.dev/" target="_blank" rel="noopener noreferrer">
+    <span>슥틱에서 직접 스와이프하기</span>
+    <span class="cta-a" aria-hidden="true">→</span>
+  </a>
+
+  <footer class="foot" aria-hidden="true"><span>SSEUKTIK</span><i></i><span>익명</span><i></i><span>무광고</span></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var APP_BASE = "https://sseuktik.2sellia.workers.dev/";
+  var DEMO_Q = "월급날, 나는 먼저 저축할까?";
+  var ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+  var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function byId(id) { return document.getElementById(id); }
+
+  function parseQuery(search) {
+    var out = {};
+    if (!search) return out;
+    var s = search.charAt(0) === "?" ? search.slice(1) : search;
+    if (!s) return out;
+    var parts = s.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i];
+      if (!kv) continue;
+      var eq = kv.indexOf("=");
+      var k = eq < 0 ? kv : kv.slice(0, eq);
+      var v = eq < 0 ? "" : kv.slice(eq + 1);
+      v = v.replace(/\+/g, " ");
+      try { v = decodeURIComponent(v); } catch (e) { /* 잘못된 % 인코딩은 원문 유지 */ }
+      out[k] = v;
+    }
+    return out;
+  }
+
+  // 표시 전용 정리: 태그 괄호·제어문자 제거, 공백 접기, 길이 제한 (DOM 반영은 textContent 로만)
+  function clean(v, max) {
+    if (typeof v !== "string") return "";
+    v = v.replace(/[<>]/g, " ");
+    v = v.replace(/[\u0000-\u001f\u007f-\u009f]/g, " ");
+    v = v.replace(/\s+/g, " ").trim();
+    if (v.length > max) v = v.slice(0, max).trim();
+    return v;
+  }
+
+  function parsePct(v) {
+    if (v === undefined || v === null) return null;
+    var t = String(v).replace(/%/g, "").trim();
+    if (!t) return null;
+    var n = Number(t);
+    if (!isFinite(n)) return null;
+    n = Math.round(n);
+    if (n < 0) n = 0;
+    if (n > 100) n = 100;
+    return n;
+  }
+
+  var p = parseQuery(window.location.search);
+
+  var q = clean(p.q, 120);
+  var idLike = !!q && (UUID_RE.test(q) || (Object.prototype.hasOwnProperty.call(p, "embed") && ID_RE.test(q)));
+  var hasRealQ = !!q && !idLike;
+  if (!hasRealQ) q = DEMO_Q;                       // ?q=<질문 id> · embed=1 리다이렉트 같은 ID성 값이면 예시 질문 표시
+  var yes = clean(p.yes, 24) || "YES";
+  var no = clean(p.no, 24) || "NO";
+  var yp = parsePct(p.yp);
+
+  var card = byId("card");
+  byId("q").textContent = q;
+  byId("yesLbl").textContent = yes;
+  byId("noLbl").textContent = no;
+  document.title = "슥틱 투표: " + q;
+  card.setAttribute("data-len", q.length <= 24 ? "0" : (q.length <= 48 ? "1" : (q.length <= 72 ? "2" : "3")));
+  card.setAttribute("data-opt", Math.max(yes.length, no.length) <= 8 ? "0" : "1");
+  byId("cta").setAttribute("href", hasRealQ ? APP_BASE + "?q=" + encodeURIComponent(q) : APP_BASE);
+
+  if (yp === null) {
+    byId("res").hidden = true;
+    byId("pending").hidden = false;
+    byId("cap").textContent = "24시간 한 표 · 마감 후 결과 공개";
+  } else {
+    var noPct = 100 - yp;
+    byId("res").hidden = false;
+    byId("pending").hidden = true;
+    byId("numNo").textContent = "NO " + noPct + "%";
+    byId("numYes").textContent = "YES " + yp + "%";
+    byId("bar").setAttribute("aria-label", "NO " + noPct + "%, YES " + yp + "%");
+    byId("cap").textContent = "24시간 한 표 · 마감 후 결과 공개";
+    var apply = function () {
+      var bn = byId("barNo"), by_ = byId("barYes");
+      bn.style.width = noPct + "%";
+      by_.style.width = yp + "%";
+      bn.style.display = noPct === 0 ? "none" : "block";
+      by_.style.display = yp === 0 ? "none" : "block";
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(apply); });
+    else apply();
+  }
+})();
+</script>
+</body>
+</html>

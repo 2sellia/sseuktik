@@ -79,7 +79,10 @@
     { id: "mythic_mv_02", name: "딥 오션 아비스 & 블루 노바", price: 980, mythic: true, accent: "56,189,248", scrim: 0.44, lbl: "MYTHIC", vid: "mv_02.mp4", poster: "mv_02.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(56,189,248,0.30) 0%, rgba(56,189,248,0.08) 48%, #08070b 100%)", bd: "rgba(56,189,248,0.62)", sw: "0 0 18px rgba(56,189,248,0.28), inset 0 0 14px rgba(56,189,248,0.12)" },
     { id: "mythic_mv_03", name: "아메티스트 스타라이트 프리즘", price: 950, mythic: true, accent: "192,132,252", scrim: 0.44, lbl: "MYTHIC", vid: "mv_03.mp4", poster: "mv_03.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(192,132,252,0.30) 0%, rgba(192,132,252,0.08) 48%, #08070b 100%)", bd: "rgba(192,132,252,0.62)", sw: "0 0 18px rgba(192,132,252,0.28), inset 0 0 14px rgba(192,132,252,0.12)" },
     { id: "mythic_mv_04", name: "에메랄드 바질리스크 & 골드 미스트", price: 980, mythic: true, accent: "52,211,153", scrim: 0.44, lbl: "MYTHIC", vid: "mv_04.mp4", poster: "mv_04.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(52,211,153,0.30) 0%, rgba(52,211,153,0.08) 48%, #08070b 100%)", bd: "rgba(52,211,153,0.62)", sw: "0 0 18px rgba(52,211,153,0.28), inset 0 0 14px rgba(52,211,153,0.12)" },
-    { id: "mythic_mv_05", name: "실버 발키리 & 프로스트 라이트닝", price: 1000, mythic: true, accent: "226,232,240", scrim: 0.44, lbl: "MYTHIC", vid: "mv_05.mp4", poster: "mv_05.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(226,232,240,0.30) 0%, rgba(226,232,240,0.08) 48%, #08070b 100%)", bd: "rgba(226,232,240,0.62)", sw: "0 0 18px rgba(226,232,240,0.28), inset 0 0 14px rgba(226,232,240,0.12)" }
+    { id: "mythic_mv_05", name: "실버 발키리 & 프로스트 라이트닝", price: 1000, mythic: true, accent: "226,232,240", scrim: 0.44, lbl: "MYTHIC", vid: "mv_05.mp4", poster: "mv_05.webp", bg: "radial-gradient(120% 90% at 50% 42%, rgba(226,232,240,0.30) 0%, rgba(226,232,240,0.08) 48%, #08070b 100%)", bd: "rgba(226,232,240,0.62)", sw: "0 0 18px rgba(226,232,240,0.28), inset 0 0 14px rgba(226,232,240,0.12)" },
+    // r76 r78: 시즌 한정 신화 카드스킨 2종 — skins/season_0N.webp · 판매기간 밖이면 상점 신규 판매만 숨김(보유자는 유지)
+    { id: "season_01_seollal", name: "설날 달빛 한옥 & 청사초롱 자개", price: 900, hq: true, mythic: true, season: "2027_seollal", on: "2027-01-24T00:00:00+09:00", off: "2027-02-10T00:00:00+09:00", accent: "236,204,136", scrim: 0.44, lbl: "SEASON", bg: "radial-gradient(120% 90% at 50% 42%, rgba(236,204,136,0.30) 0%, rgba(236,204,136,0.08) 48%, #08070b 100%)", bd: "rgba(236,204,136,0.62)", sw: "0 0 18px rgba(236,204,136,0.26), inset 0 0 14px rgba(236,204,136,0.12)" },
+    { id: "season_02_valentine", name: "발렌타인 로즈 초콜릿 벨벳", price: 900, hq: true, mythic: true, season: "2027_valentine", on: "2027-01-31T00:00:00+09:00", off: "2027-02-15T00:00:00+09:00", accent: "226,168,145", scrim: 0.44, lbl: "SEASON", bg: "radial-gradient(120% 90% at 50% 42%, rgba(226,168,145,0.30) 0%, rgba(226,168,145,0.08) 48%, #08070b 100%)", bd: "rgba(226,168,145,0.62)", sw: "0 0 18px rgba(226,168,145,0.26), inset 0 0 14px rgba(226,168,145,0.12)" }
   ];
   var ART = window.SSEUK_ART_DATA || {};
   var AVATAR_DEFS = ART.AVATAR_DEFS || {};
@@ -211,5 +214,13 @@
     // r73: 🏆 업적 전용 신화(비매품) 도장 — 내 질문 100표 달성 · price null · achOnly · 구매 100% 차단 · skins/ach_golden_eobo.webp
     { id: "ach_golden_eobo", name: "황금 어보 · 매화 낙관 실", price: null, lbl: "MYTHIC", img: true, cx: 511.5, cy: 443, r: 220, wf: 0.80, accent: "214,170,84", achOnly: true, achKey: "q_100", achReq: "내 질문 100표 달성" }
   ];
-  window.SSEUK_SHOP_DATA = Object.freeze({ SHOP_SKINS: SHOP_SKINS, SHOP_AVATARS: SHOP_AVATARS, SHOP_FRAMES: SHOP_FRAMES, SHOP_STAMPS: SHOP_STAMPS });
+  /* r76 r78: 자체 합성 타격음 팩 4종 + ALL 번들 — 저장은 meta.sfxPack(장착)·shop.sfx(보유), 새 localStorage 키 0 */
+  const SHOP_SFX = [
+    { id: "sfx_typewriter", pack: "typewriter", name: "타자기 타격음", price: 120, lbl: "SFX", blurb: "경쾌한 타건과 벨로 “쓱”의 손맛을 살리는 클래식 팩" },
+    { id: "sfx_droplet", pack: "droplet", name: "물방울 타격음", price: 140, lbl: "SFX", blurb: "맑은 물방울 블루프 — 조용하고 감성적인 팩" },
+    { id: "sfx_katana", pack: "katana", name: "검기 타격음", price: 180, lbl: "SFX", blurb: "칼날이 공기를 가르는 슈윙과 메탈릭 링 — 손맛 최강" },
+    { id: "sfx_arcade", pack: "arcade", name: "오락실 타격음", price: 140, lbl: "SFX", blurb: "코인 인서트와 파워업 런 — 레트로의 현대식 재해석" },
+    { id: "sfx_bundle_all", pack: "", bundle: true, name: "타격음 4팩 번들", price: 480, lbl: "BUNDLE", blurb: "4팩 전체 480코인(약 20% 할인) — 전부 갖고 스와이프마다 기분 전환" }
+  ];
+  window.SSEUK_SHOP_DATA = Object.freeze({ SHOP_SKINS: SHOP_SKINS, SHOP_AVATARS: SHOP_AVATARS, SHOP_FRAMES: SHOP_FRAMES, SHOP_STAMPS: SHOP_STAMPS, SHOP_SFX: SHOP_SFX });
 })();
