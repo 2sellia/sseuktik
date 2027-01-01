@@ -119,6 +119,12 @@
 #view-swipe #stage.sw-dragmode .card.behind .card-top::before,#view-swipe #stage.sw-dragmode .card.behind2 .card-top::before{filter:none!important}
 .glow-yes,.glow-no{will-change:opacity;transform:translateZ(0)}
 </style>
+<style id="r766Css">/* r76.6: 진짜 60fps 완결 — 뒤카드·결과팝업 애니 정지 · 결과팝업 blur만 제거(스킨 배경 그대로=룩 동일) · 헤더 아바타 무한 애니 8개 정지 · 비행 카드 정지 유지 */
+#view-swipe .card.behind,#view-swipe .card.behind *,#view-swipe .card.behind::before,#view-swipe .card.behind::after,#view-swipe .card.behind *::before,#view-swipe .card.behind *::after,#view-swipe .card.behind2,#view-swipe .card.behind2 *,#view-swipe .card.behind2::before,#view-swipe .card.behind2::after,#view-swipe .card.behind2 *::before,#view-swipe .card.behind2 *::after,#resultPop,#resultPop *,#resultPop::before,#resultPop::after,#resultPop *::before,#resultPop *::after{animation:none!important}
+.result-pop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#hdrAvatar,#hdrAvatar::before,#hdrAvatar .mav-orb,#hdrAvatar .mav-spk i,#hdrAvatar .av-img{animation:none!important}
+#view-swipe .card.sw-dragging.sw-flying{transition:transform .72s cubic-bezier(.22,.61,.36,1),opacity .62s ease!important}
+</style>
 <script>/* r74.2: app.css 비차단(렌더 차단 해제) — Critical CSS 먼저 페인트 후 전체 스타일 합류 */
 (function () { try { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "app.css"; l.id = "appCssLink"; document.head.appendChild(l); } catch (_) {} })();
 </script>
@@ -1298,14 +1304,10 @@ el.classList.remove("fire"); void el.offsetWidth; el.classList.add("fire");
 }
 function kick(side, cx, cy) {
 if (reducedMotion()) return;
-const root = document.getElementById("appRoot");
-root.classList.remove("kick-yes", "kick-no"); void root.offsetWidth;
-root.classList.add(side === "yes" ? "kick-yes" : "kick-no");
-clearTimeout(kick._t);
-kick._t = setTimeout(() => root.classList.remove("kick-yes", "kick-no"), 300);
+// r76.6: #appRoot 전체를 흔드는 kick(리플로우·전체 페인트) 생략 — 가벼운 speed-line만 축소 유지
 if (!document.body.animate) return;
 const col = side === "yes" ? "#34d399" : "#fb7185";
-const N = 10;
+const N = 4;
 for (let i = 0; i < N; i++) {
 const ln = document.createElement("div");
 ln.className = "speed-line";
@@ -1339,7 +1341,7 @@ const cx = cx0 != null ? cx0 : dc.cx;
 const cy = cy0 != null ? cy0 : dc.cy;
 const c = Math.max(1, comboN || 1);
 const legendBoost = c >= 20 && c % 20 === 0; 
-const n = 28 + Math.min(12, (c - 1) * 2) + (legendBoost ? 14 : 0); 
+const n = 12 + (legendBoost ? 6 : 0); // r76.6: 28~32개 → 12개 슬림(파티클 폭발 방지)
 const goldChance = legendBoost ? 0.6 : (c >= 8 ? 0.36 : (c >= 3 ? 0.24 : 0.14));
 const power = 1 + Math.min(0.4, (c - 1) * 0.04) + (legendBoost ? 0.12 : 0);
 const LEGEND_COLS = ["#22d3ee", "#a78bfa", "#34d399", "#fb7185", "#fbbf24"];
@@ -2146,7 +2148,7 @@ return el.offsetHeight / Math.max(1, lh);
 }
 function fitQuestionsIn(root) {
 if (!root || !root.querySelectorAll) return;
-const cards = root.querySelectorAll(".card .q-text"); 
+const cards = (root.classList && root.classList.contains("card")) ? root.querySelectorAll(".q-text") : root.querySelectorAll(".card .q-text"); // r76.6: 앞카드 1장만 실측(뒤 2장은 1차 q-fit으로 충분)
 if (!cards.length) return;
 const plan = [];
 cards.forEach(el => { const n = qFitNOf(el.textContent); qFitStep(el, n); plan.push(n); });
@@ -2267,6 +2269,7 @@ d.querySelector("#resetAllBtn").onclick = () => { votes = {}; history = []; comb
 let deckEnterPending = false; 
 function renderDeck() {
 const stage = document.getElementById("stage"), rp = document.getElementById("resultPop");
+stage.classList.remove("sw-dragmode"); // r76.6: 이전 비행 누수 안전 해제
 stage.querySelectorAll(".card, .empty").forEach(el => el.remove());
 renderBalBar(); 
 const holdList = holdCardsNow();
@@ -2319,7 +2322,7 @@ b.addEventListener("animationend", () => b.classList.remove("deck-enter"), { onc
 });
 }
 }
-fitQuestionsIn(stage); 
+fitQuestionsIn(stage.querySelector(".card:not(.behind):not(.behind2)") || stage); // r76.6: 뒤 카드 2장 실측 제거
 stage.querySelectorAll("[data-rep]").forEach(btn => {
 btn.addEventListener("pointerdown", e => e.stopPropagation());
 btn.onclick = e => { e.stopPropagation(); const c = getCard(btn.dataset.rep); openReport({ kind: "card", cardId: btn.dataset.rep, commentId: "", author: c ? c.author : "익명", author_key: c ? (c.author_key || "") : "" }); };
@@ -2525,11 +2528,12 @@ drag = false; activeSrc = null; activeId = null;
 gy.style.opacity = "0"; gn.style.opacity = "0";
 disarm();
 setCpFocus(null); 
-el.classList.remove("sw-dragging"); 
-if (el.parentElement) el.parentElement.classList.remove("sw-dragmode");
-const dt = Math.max(1, Date.now() - t0);
+// r76.6: sw-dragging/sw-dragmode 해제는 springBack·패스 경로로 이동 — 비행 720ms 동안 정지 유지
+const dt = Math.max(1, Date.now() - t0); 
 const vx = dx / dt; 
 if (dy < -SWIPE_UP_TH && Math.abs(dx) < 60) {
+el.classList.remove("sw-dragging"); 
+if (el.parentElement) el.parentElement.classList.remove("sw-dragmode");
 swResumeVids();
 el.style.transition = "transform 0.22s ease"; el.style.transform = "";
 ys.style.opacity = "0"; ns.style.opacity = "0";
@@ -2748,9 +2752,11 @@ if (combo >= 3) showComboBadge(combo, comboPay);
 if (isLegendStep || isGemStep) playMilestoneChime(isLegendStep ? "legend" : "gem");
 if (comboBonus) goldBurst(cx, cy, isEmperorStep, isLegendStep);
 if (el) {
+el.classList.add("sw-flying"); // r76.6: 비행 720ms 동안 카드·자손 애니 정지 유지(r766Css가 전환만 허용)
 el.style.transition = SWIPE_FLIGHT;
 const d = side === "yes" ? 1 : -1;
 el.style.transform = swipeFlightTf(d); el.style.opacity = "0";
+const _st = el.parentElement; if (_st) setTimeout(() => _st.classList.remove("sw-dragmode"), SWIPE_FLIGHT_MS + 60); // r76.6: 비행 종료 후 누수 방지
 }
 votes[card.id] = side; if (!card._server) history.push(card.id);
 const firstVote = !meta.cbVote && Object.keys(votes).length === 1; if (firstVote) meta.cbVote = true; 
@@ -3157,7 +3163,7 @@ rpBox.classList.add("on");
 try { syncSkinVideos(); } catch (_) {} // r76.3: 결과팝업 뒤 신화 무빙 video pause(블러 재계산 제거)
 spawnMythStampFinisher(); 
 placeToastAboveSnackbar(document.getElementById("qvUndoBar")); 
-rpSyncNoscroll(); 
+requestAnimationFrame(rpSyncNoscroll); // r76.6: 동기 Layout(83ms) → 다음 프레임으로
 if (newBest) spawnResultNewBestSpark(); 
 if (bonus10 && !allClearPay && !catClearPay) toast("오늘 미션 올클리어! · 보너스 +3 코인" + (missionUnlock ? " · [미션 클리어러] 칭호 해금" : "")); 
 if (bonus10 && !allClearPay && !catClearPay) appendMissionStreakToToast(); 
