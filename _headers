@@ -29,6 +29,12 @@
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'
   Cache-Control: no-cache
 
+/embed
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'
+  Cache-Control: no-cache
+
 # ---------------------------------------------------------------------
 # [CSP 설계 근거 — index.html / admin.html 실측 (2027-01-01 r74.2: PWA·필터·Critical CSS 반영,
 #  index.html 559,820 B / app.css 309,294 B / sha256 22490294… 기준)]

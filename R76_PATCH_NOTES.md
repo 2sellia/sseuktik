@@ -11,7 +11,7 @@
 | `app.css` | **344,574 B** | 예산 345,000 B · r76 블록 말미 추가 |
 | `index+app.css` | **923,374 B** | 예산 960,000 B · Critical CSS 60,033 B(<65,000, subset 유지) · `@keyframes` 65개 동일 |
 | `sw.js` | 7,184 B | PRECACHE 에 `sfx-packs-extra.js` 1줄 추가 · `embed.html` 미포함 |
-| `_headers` | 11,975 B | `/embed.html` 예외 블록 · `/sfx-packs-extra.js` no-cache · `/sfx-extra/*` immutable |
+| `_headers` | 12,236 B | `/embed.html` + `/embed`(Cloudflare `.html`→확장자 없는 307 최종 경로) 예외 블록 · `/sfx-packs-extra.js` no-cache · `/sfx-extra/*` immutable |
 | `shop-data.js` | 47,649 B | 시즌 스킨 2종 + `SHOP_SFX` 5종(4팩+번들) |
 | `admin.html` | 93,616 B | v2 탭 2개(공지·점검 배너 / 오탐 제보) 실연결 |
 | `embed.html` | 16,261 B | `sseuk-launch-kit/embed.html` 그대로 복사(단일 파일) |
@@ -20,7 +20,7 @@
 
 - `sseuk-launch-kit/embed.html` → `sseuk-app/embed.html` (16,261 B). 단일 파일 · 외부 스크립트 0 · 서버 호출 0 · `localStorage`/쿠키 0 · 전부 `textContent` 렌더.
 - `index.html` 메인 IIFE 맨 앞 1줄: `if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);` → r75 `viral-kit.js` 임베드 코드 주소(`/?q=…&embed=1`) 그대로 동작.
-- `_headers` `/*` 블록 **뒤에** `/embed.html` 블록: `! X-Frame-Options` · `! Content-Security-Policy` · `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'` · `Cache-Control: no-cache`. 루트의 `X-Frame-Options: DENY` · `frame-ancestors 'none'` · 나머지 CSP 는 그대로.
+- `_headers` `/*` 블록 **뒤에** `/embed.html` 블록(실제 Cloudflare 는 `.html`→`/embed` 307 후 최종 `/embed` 로 응답하므로 동일 예외 블록을 `/embed` 에도 추가): `! X-Frame-Options` · `! Content-Security-Policy` · `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'` · `Cache-Control: no-cache`. 루트의 `X-Frame-Options: DENY` · `frame-ancestors 'none'` · 나머지 CSP 는 그대로.
 - `sw.js` PRECACHE · 미니앱/스토어 앱 번들에서 **제외**. `index.html` S6 마케팅 링크 목록에 `embed.html` 미추가.
 - 검증: 다른 출처(`localhost` 페이지 → `127.0.0.1/embed.html`) iframe 로드 · CTA `https://sseuktik.2sellia.workers.dev/?q=…` `target="_blank" rel="noopener"` · `?q=<img onerror>`·`yes` 주입 0(img 0·주입 스크립트 0·부모 `__xss` undefined) · `?q=hello&embed=1` → `embed.html?q=hello&embed=1` 리다이렉트.
 
