@@ -134,7 +134,7 @@
   const SHOP_STAMPS = [
     { id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" },
     { id: "circle", name: "인감 원형", price: 10, lbl: "CIRCLE" },
-    { id: "gold", name: "골드 엠블럼", price: 50, lbl: "BASIC"  },
+    { id: "gold", name: "골드 엠블럼", price: 50, lbl: "GOLD"  },
     { id: "crown", name: "크라운 쉴드", price: 50, lbl: "CROWN" },
     { id: "hex", name: "헥사곤 씰", price: 10, lbl: "HEX" },
     { id: "burst", name: "스타버스트", price: 50, lbl: "BURST" },
@@ -185,7 +185,7 @@
     { id: "hq_st_m2_17", name: "로열 아이보리 라벤더 왁스", price: 250, lbl: "SIGNATURE", img: true, cx: 508.3, cy: 508.5, r: 222.0, wf: 0.82, accent: "170,155,195" },
     // r59 신화 귀족 문장 도장 3종 (skins/mythic_st_0N.webp · 180~220 코인)
     { id: "mythic_st_01", name: "그랜드 플뢰르드리스 왁스 실", price: 700, lbl: "MYTHIC", img: true, cx: 501, cy: 631, r: 199.8, wf: 0.80, accent: "240,206,132" },
-    { id: "mythic_st_02", name: "아르모리얼 크라운 실드 실", price: 700, lbl: "MYTHIC", img: true, cx: 529, cy: 533, r: 136.0, wf: 0.80, accent: "226,196,140" },
+    { id: "mythic_st_02", name: "아르모리얼 크라운 실드 실", price: 700, lbl: "MYTHIC", img: true, cx: 529, cy: 533, r: 180.0, wf: 0.80, accent: "226,196,140" },
     { id: "mythic_st_03", name: "임페리얼 루비 문장 왁스 실", price: 700, lbl: "MYTHIC", img: true, cx: 511.7, cy: 525.7, r: 254.3, wf: 0.80, accent: "235,112,122" },
     // r64 신화 귀족 문장 도장 +7종 (skins/m2_st_0N.webp · 160~180 코인 · r61 회전 후광+충격파 피니셔 동일 적용)
     { id: "mythic_st_m2_01", name: "임페리얼 세라프 윙 실", price: 700, lbl: "MYTHIC", img: true, cx: 511.5, cy: 556.0, r: 234.0, wf: 0.80, accent: "158,197,255", file: "m2_st_01.webp" },
