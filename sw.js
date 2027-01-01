@@ -11,14 +11,16 @@
  *  5. 캐시 저장은 status 200 · type 'basic' · Range 아님 인 GET 응답의 복사본만.
  *  6. 오프라인 폴백용 캐시는 'sseuk-sw-*' 한 곳 + 최대 80개, 셸 파일은 정리 대상에서 보존.
  */
+/* r77.7: CACHE v3 · 프리캐시 './' + docKey '/' 정규화 + redirected 응답 저장 차단 + networkFirst 10s 레이스 */
 'use strict';
 
-const CACHE = 'sseuk-sw-v2';
+const CACHE = 'sseuk-sw-v3'; /* r77.7: v2→v3 (activate 가 구 캐시 삭제) */
 const MAX_ENTRIES = 80;
+const NET_TIMEOUT_MS = 10000; /* r77.7: network-first 레이스 타임아웃(느린 망 10초 무한 대기 차단) */
 
 /* install 때 미리 받아 두는 최소 셸(오프라인 첫 부팅 보장용). 실패해도 설치는 진행. */
 const PRECACHE = [
-  './index.html',
+  './', /* r77.7: './index.html' 은 307 → '/' 리다이렉트라 redirected 응답이 캐시에 들어갔음 — 루트 '/' 를 직접 프리캐시 */
   './manifest.webmanifest',
   /* r77.2: 공식 앱 아이콘 #4 적용 — 캐시 버스트 ?v=icon4 */
   './icon-180.png?v=icon4',
@@ -52,7 +54,7 @@ const NEVER_CACHE_PATHS = [
 ];
 
 /* 캐시 정리 시 보존할 핵심 셸 */
-const KEEP_PATTERN = /\/(index|admin)\.html$|\/manifest\.webmanifest$|\/icon-(180|192|512)\.png$/;
+const KEEP_PATTERN = /\/(index|admin)\.html$|\/$|\/manifest\.webmanifest$|\/icon-(180|192|512)\.png$/; /* r77.7: 루트 '/' 셸 보존 */
 
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
@@ -108,7 +110,8 @@ function isHtmlRequest(req, url) {
    install 프리캐시('./index.html')와 같은 칸을 쓴다. */
 function docKey(url) {
   var p = url.pathname;
-  if (p.charAt(p.length - 1) === '/') p += 'index.html';
+  /* r77.7: '/index.html' → '/' 로 정규화해 install 프리캐시('./' = '/')와 같은 칸을 쓴다. */
+  if (p.slice(-11) === '/index.html') p = p.slice(0, -10) || '/';
   return new Request(url.origin + p);
 }
 
@@ -135,7 +138,7 @@ async function matchFallback(cache, req, url, isDoc) {
     var hit = await cache.match(docKey(url));
     if (hit) return hit;
     try {
-      var shell = new URL('./index.html', self.registration.scope).href;
+      var shell = new URL('./', self.registration.scope).href; /* r77.7 */
       hit = await cache.match(new Request(shell));
       if (hit) return hit;
     } catch (e) { /* ignore */ }
@@ -148,10 +151,15 @@ async function matchFallback(cache, req, url, isDoc) {
 
 async function networkFirst(req, url, isDoc) {
   var cache = await caches.open(CACHE);
+  var fetchP = fetch(req);
   try {
-    /* fetch(req) 기본값 = 브라우저 HTTP 캐시 정책을 따름. 서버가 no-cache(hash/ETag)면 최신본. */
-    var res = await fetch(req);
-    if (res && res.status === 200 && res.type === 'basic') {
+    /* r77.7: 네트워크가 NET_TIMEOUT_MS 넘게 매달리면 캐시 폴백과 경쟁시킨다. */
+    var res = await Promise.race([
+      fetchP,
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error('NET_TIMEOUT')); }, NET_TIMEOUT_MS); })
+    ]);
+    /* r77.7: 307 리다이렉트를 따라 받은 redirected 응답은 문서 캐시에 넣지 않는다(오프라인 새로고침 ERR_FAILED 방지). */
+    if (res && res.status === 200 && res.type === 'basic' && !res.redirected) {
       try {
         var key = isDoc ? docKey(url) : assetKey(url);
         await cache.put(key, res.clone());
@@ -160,8 +168,18 @@ async function networkFirst(req, url, isDoc) {
     }
     return res;
   } catch (err) {
+    if (err && err.message === 'NET_TIMEOUT') {
+      /* 늦게라도 네트워크가 오면 캐시를 갱신해 둔다(응답은 캐시/네트워크 중 먼저 온 쪽). */
+      fetchP.then(function (late) {
+        if (late && late.status === 200 && late.type === 'basic' && !late.redirected) {
+          var k2 = isDoc ? docKey(url) : assetKey(url);
+          return cache.put(k2, late.clone());
+        }
+      }).catch(function () {});
+    }
     var hit = await matchFallback(cache, req, url, isDoc);
     if (hit) return hit;
+    if (err && err.message === 'NET_TIMEOUT') { try { return await fetchP; } catch (e2) {} }
     return new Response('', { status: 503, statusText: 'Offline' });
   }
 }
