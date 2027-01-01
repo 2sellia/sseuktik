@@ -9419,7 +9419,7 @@ const cb = document.getElementById("coinSheetCloseBtn"); if (cb) cb.onclick = cl
 const csh = document.getElementById("coinSheet"); if (csh) csh.addEventListener("click", e => { if (e.target === csh) closeCoinSheet(); });
 const pic = document.getElementById("pImgCap"); if (pic) pic.addEventListener("input", () => { try { postMetaUpdate(); renderPostPreview(); } catch (_) {} });
 } catch (_) {}
-try { window.__sseukR779 = Object.assign(window.__sseukR779 || {}, { paintNotiBadge, renderNotiBadge, openCoinSheet, closeCoinSheet, r779PostSync, r779PostOk, postMetaUpdate, get failN() { return Number(Server.failN) || 0; }, get notices() { try { return buildNotices(); } catch (_) { return []; } } }); } catch (_) {}
+try { window.__sseukR779 = Object.defineProperties(window.__sseukR779 || {}, Object.getOwnPropertyDescriptors({ paintNotiBadge, renderNotiBadge, openCoinSheet, closeCoinSheet, r779PostSync, r779PostOk, postMetaUpdate, get failN() { return Number(Server.failN) || 0; }, get notices() { try { return buildNotices(); } catch (_) { return []; } } })); } catch (_) {}
 }
 r49Boot(); 
 r75Boot(); 
