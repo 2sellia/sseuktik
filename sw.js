@@ -20,8 +20,9 @@ const MAX_ENTRIES = 80;
 const PRECACHE = [
   './index.html',
   './manifest.webmanifest',
-  './icon-180.png',
-  './icon-192.png',
+  /* r77.2: 공식 앱 아이콘 #4 적용 — 캐시 버스트 ?v=icon4 */
+  './icon-180.png?v=icon4',
+  './icon-192.png?v=icon4',
   /* r76.3: admin.html · icon-512.png(165KB) 프리캐시 제거 — 첫 방문 중복 다운로드 절감 */
   /* r74.6: 3대 모듈 프리캐시(ux-packs · quality-helpers · bundle-safety) */
   './ux-packs.js',
