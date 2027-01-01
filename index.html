@@ -2219,7 +2219,7 @@ return `<div class="dd-card" id="dailyDebate" data-id="${esc(d.id)}" data-date="
 
 // ---- r74.6 ⑥: 상점 — 살 수 있는 것만 · 신화 풀세트 번들 · 숫자 축약 ----
 function shopItemOf(t, id) { return ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}); }
-function shopBuyable(t, id, own) { if (t === "sfx" && id === "sfx_bundle_all" && sfxAllOwned()) return false; return !own && !isAchievementOnly(t, id) && (Number(shopItemOf(t, id).price) || 0) <= (Number(meta.coins) || 0); } // r74.6: 지금 코인으로 살 수 있는 것만
+function shopBuyable(t, id, own) { if (t === "sfx" && id.indexOf("sfx_bundle_") === 0 && sfxBundleOwned(shopItemOf(t, id))) return false; return !own && !isAchievementOnly(t, id) && (Number(shopItemOf(t, id).price) || 0) <= (Number(meta.coins) || 0); } // r74.6: 지금 코인으로 살 수 있는 것만
 const BUNDLE_KIND = { skin: "skins", avatar: "avatars", frame: "frames", stamp: "stamps" };
 const SHOW_MYTH_BUNDLES = false; // r76.2: 신화 풀세트 번들 임시 숨김(복원 true · DOM 보존 · hidden)
 function bundleHTML() {
@@ -4118,7 +4118,7 @@ chars: [{ key: "basic", name: "기본 · 데일리", ico: "smile", tier: "basic"
 frames: [{ key: "basic", name: "기본 · 클래식", ico: "circle", tier: "basic", ids: ["default"] }],
 stamps: [{ key: "basic", name: "기본 · 라인", ico: "stamp", tier: "basic", ids: ["rect"] }]
 };
-try { const ms = (SHOP_SHELF_DEFS.skins || []).find(x => x.key === "mythic" && x.tier === "mythic"); if (ms && ms.ids) { ["season_02_valentine", "season_01_seollal"].forEach(id => { if (SHOP_SKINS.some(x => x.id === id) && ms.ids.indexOf(id) < 0) ms.ids.unshift(id); }); } if (!SHOP_SHELF_DEFS.sfx) SHOP_SHELF_DEFS.sfx = [{ key: "packs", name: "타격음 팩 4종 + ALL 번들", ico: "volume", tier: "epic", ids: SHOP_SFX.map(x => x.id) }]; } catch (_) {}
+try { const ms = (SHOP_SHELF_DEFS.skins || []).find(x => x.key === "mythic" && x.tier === "mythic"); if (ms && ms.ids) { ["season_02_valentine", "season_01_seollal"].forEach(id => { if (SHOP_SKINS.some(x => x.id === id) && ms.ids.indexOf(id) < 0) ms.ids.unshift(id); }); } if (!SHOP_SHELF_DEFS.sfx) SHOP_SHELF_DEFS.sfx = (function () { var catOf = function (x) { if (x.bundle) return "bundle"; var p = SSEUK_SFXP && SSEUK_SFXP.PACKS && SSEUK_SFXP.PACKS[x.pack]; return (p && p.category) || "classic"; }; var idsOf = function (c) { return SHOP_SFX.filter(function (x) { return catOf(x) === c; }).map(function (x) { return x.id; }); }; var mk = function (k, nm) { var ids = idsOf(k); return ids.length ? [{ key: k, name: nm + " " + ids.length + "종", ico: "volume", tier: "epic", ids: ids }] : []; }; return mk("modern", "모던 · MODERN").concat(mk("oriental", "동양풍 · ORIENTAL"), mk("classic", "클래식 · ORIGINAL"), mk("bundle", "번들 · BUNDLE")); })(); } catch (_) {}
 const TIER_LABEL = { basic: "기본", epic: "에픽", sig: "시그니처", mythic: "신화" };
 const TIER_CLS = { basic: "t-basic", epic: "t-epic", sig: "t-sig", mythic: "t-myth" };
 const ITEM_TIER = { skins: {}, avatars: {}, frames: {}, stamps: {}, sfx: {} };
@@ -4318,6 +4318,9 @@ const shopIsNew = (t, id) => (SHOP_NEW[t] || []).includes(id);
 const shopNewLeft = (t, id) => shopIsNew(t, id) && !shop[t].includes(id);
 const seasonOnSale = s => { const now = Server.mode === "server" ? Server.serverNow() : Date.now(); return now >= Date.parse(s.on) && now < Date.parse(s.off); }; 
 const sfxPacks = () => SHOP_SFX.filter(x => !x.bundle);
+const sfxIdOfPack = p => "sfx_" + p; // r76.14: 번들 구성 팩(pack id) → 상점 sku(sfx_*)
+const sfxBundlePacks = it => (it && Array.isArray(it.packs) && it.packs.length) ? it.packs.slice() : ((it && it.bundle) ? sfxPacks().map(x => x.pack) : []); // r76.14: 번들별 구성 팩 목록
+const sfxBundleOwned = it => { const ps = sfxBundlePacks(it); return ps.length > 0 && ps.every(p => (shop.sfx || []).includes(sfxIdOfPack(p))); }; // r76.14: 번들 단위 보유 판정
 const sfxAllOwned = () => sfxPacks().every(x => (shop.sfx || []).includes(x.id));
 function shopCatPool() {
 if (shopCat === "chars") return SHOP_AVATARS;
@@ -4342,17 +4345,21 @@ if (shopStatus === "unowned") return "모든 아이템을 보유하고 있어요
 if (shopStatus === "new") return "새로 추가된 아이템이 없어요";
 return "";
 }
-// r76.11: 타격음 상점 1탭 미리듣기 — 팩=YES·NO·STAMP 3음 순차(길이 실측 ms 간격) · 번들=4팩 대표음(stamp) 릴레이 · 다른 버튼 탭 시 이전 재생 즉시 중단 · 무음 설정이면 안내 + 1회 체험 재생(설정은 그대로)
-const SFX_PV_PACKS = sfxPacks().map(x => x.pack);
-const SFX_PV_TXT = { on: "■ 정지", off: "▶ 들어보기", all: "▶ 4종 릴레이", load: "… 준비 중", err: "타격음을 불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요", mute: "무음 설정이에요 · 미리듣기는 이번 한 번만 소리를 켜서 들려드려요" };
+// r76.11 r76.14: 타격음 상점 1탭 미리듣기 — 팩=YES·NO·STAMP 3음 순차(길이 실측 ms 간격) · 번들=구성 팩 대표음(stamp) 릴레이 · 다른 버튼 탭 시 이전 재생 즉시 중단 · 무음 설정이면 안내 + 1회 체험 재생(설정은 그대로)
+const SFX_PV_PACKS = (SSEUK_SFXP && Array.isArray(SSEUK_SFXP.PACK_IDS) && SSEUK_SFXP.PACK_IDS.length) ? SSEUK_SFXP.PACK_IDS.slice() : sfxPacks().map(x => x.pack); // r76.14: 매니페스트 15팩 자동 편입(신규 11종 포함)
+const SFX_PV_TXT = { on: "■ 정지", off: "▶ 들어보기", load: "… 준비 중", err: "타격음을 불러오지 못했어요 · 잠시 뒤 다시 시도해 주세요", mute: "무음 설정이에요 · 미리듣기는 이번 한 번만 소리를 켜서 들려드려요" };
 const sfxPv = { key: "", t: [], n: 0, btn: null };
 function sfxPvMuted() { return meta.sound === false || sfxVolume() <= 0; }
-function sfxPvBtn(key, name) { const all = key === "all"; return `<button class="fbtn sfxpv" data-sfx-pv="${key}" type="button" aria-pressed="false" aria-label="${esc(name)} ${all ? "4종 대표음 릴레이" : "3종"} 미리듣기">${all ? SFX_PV_TXT.all : SFX_PV_TXT.off}</button>`; }
+function sfxPvBundle(key) { return SHOP_SFX.find(x => x.bundle && x.id === key) || null; } // r76.14: 번들 타일은 번들 id 로 미리듣기
+function sfxPvPacksOf(key) { if (key === "all") return SFX_PV_PACKS; const b = sfxPvBundle(key); return b ? sfxBundlePacks(b) : [key]; }
+function sfxPvRelayTxt(key) { return "▶ " + sfxPvPacksOf(key).length + "종 릴레이"; }
+function sfxPvRestTxt(key) { return (key === "all" || sfxPvBundle(key)) ? sfxPvRelayTxt(key) : SFX_PV_TXT.off; }
+function sfxPvBtn(key, name) { const isB = key === "all" || !!sfxPvBundle(key); return `<button class="fbtn sfxpv" data-sfx-pv="${key}" type="button" aria-pressed="false" aria-label="${esc(name)} ${isB ? sfxPvPacksOf(key).length + "종 대표음 릴레이" : "3종"} 미리듣기">${isB ? sfxPvRelayTxt(key) : SFX_PV_TXT.off}</button>`; }
 function sfxPvPaint(txt, on) { const b = sfxPv.btn; if (!b) return; b.textContent = txt; b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
 function sfxPvStop() {
 sfxPv.n++; sfxPv.t.forEach(clearTimeout); sfxPv.t = [];
 if (SSEUK_SFXP && SSEUK_SFXP.stop) SSEUK_SFXP.stop();
-if (sfxPv.btn) sfxPvPaint(sfxPv.key === "all" ? SFX_PV_TXT.all : SFX_PV_TXT.off, false);
+if (sfxPv.btn) sfxPvPaint(sfxPvRestTxt(sfxPv.key), false);
 sfxPv.key = ""; sfxPv.btn = null;
 }
 function sfxPvHit(n, muted, p, k) {
@@ -4365,7 +4372,7 @@ function sfxPvTap(btn, key) {
 if (sfxPv.key === key && sfxPv.btn === btn) { sfxPvStop(); return; } // 같은 버튼 재탭 = 정지
 sfxPvStop(); // 다른 팩·번들 탭 = 이전 재생 즉시 중단
 try { haptic(8); } catch (_) {}
-const packs = key === "all" ? SFX_PV_PACKS : [key];
+const packs = sfxPvPacksOf(key);
 if (!SSEUK_SFXP || !SSEUK_SFXP.play || !packs.length || !packs.every(p => SSEUK_SFXP.has(p))) { toast(SFX_PV_TXT.err); return; }
 const muted = sfxPvMuted(), n = ++sfxPv.n;
 sfxPv.key = key; sfxPv.btn = btn; sfxPv.t = [];
@@ -4387,6 +4394,7 @@ const last = list[list.length - 1];
 sfxPv.t.push(setTimeout(() => { if (n === sfxPv.n) sfxPvStop(); }, last[2] + last[3] + 140));
 }, () => { if (n === sfxPv.n) { sfxPvStop(); toast(SFX_PV_TXT.err); } });
 }
+
 function renderShop() {
 sfxPvStop();
 const el = document.getElementById("shopList");
@@ -4395,7 +4403,7 @@ const keepRails = {};
 el.querySelectorAll(".shelf[data-shelf]").forEach(sh => { const r = sh.querySelector(".shelf-rail"); if (r) keepRails[sh.dataset.shelf] = r.scrollLeft; });
 
 const buyBtn = (t, id, p, own, eq) => {
-if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id) || {}; if (it.bundle) return sfxAllOwned() ? `<span class="sprice equipped">${ico("check")}전부 보유</span>` : `<button class="fbtn gold" data-buy="sfx:${id}:${p}" type="button">${fmtCoins(p)} 코인 구매</button>`; return shop.sfx.includes(id) ? (meta.sfxPack === it.pack ? `<span class="sprice equipped">${ico("check")}장착 중</span>` : `<button class="fbtn equip" data-eq="sfx:${id}" type="button">장착</button>`) : `<button class="fbtn gold" data-buy="sfx:${id}:${p}" type="button">${fmtCoins(p)} 코인 구매</button>`; }
+if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id) || {}; if (it.bundle) return sfxBundleOwned(it) ? `<span class="sprice equipped">${ico("check")}전부 보유</span>` : `<button class="fbtn gold" data-buy="sfx:${id}:${p}" type="button">${fmtCoins(p)} 코인 구매</button>`; return shop.sfx.includes(id) ? (meta.sfxPack === it.pack ? `<span class="sprice equipped">${ico("check")}장착 중</span>` : `<button class="fbtn equip" data-eq="sfx:${id}" type="button">장착</button>`) : `<button class="fbtn gold" data-buy="sfx:${id}:${p}" type="button">${fmtCoins(p)} 코인 구매</button>`; }
 if (isAchievementOnly(t, id)) {
 const d = achDefOf(t, id), pr = achProgressOf(d.key), met = pr.cur >= pr.goal;
 if (eq) return `<span class="sprice equipped">${ico("check")}장착 중</span>`;if (own) return `<button class="fbtn equip" data-eq="${t}:${id}" type="button">장착하기</button>`;if (met) return `<button class="fbtn gold ach-claim" data-ach-claim="${t}:${id}" type="button">획득</button>`;return `<button class="fbtn ach-lock" data-ach-lock="${t}:${id}" type="button" aria-disabled="true">${ico("lock")}${d.req}</button>`;}
@@ -4438,7 +4446,7 @@ const tr = tierOf("stamps", st.id), eq = shop.eqStamp === st.id;
 return `<div class="sitem ${artCls(tr)}${eq ? "eq" : ""}" data-sku="stamps:${st.id}" data-tier="${tr}"${newAttr("stamps", st.id)} data-lz-tile="1">${newTag("stamps", st.id)}${tierTag(tr)}${achBadge("stamps", st.id)}${stampWrapHTML(st.id, "stamp-prev", 240, 120, st.name + " 도장 미리보기")}<div class="sname">${esc(st.name)}</div>${buyBtn("stamps", st.id, st.price, shop.stamps.includes(st.id), eq)}${achProg("stamps", st.id)}</div>`;
 };
 const sfxTile = x => {
-const eq = !x.bundle && meta.sfxPack === x.pack; return `<div class="sitem${eq ? " eq" : ""}" data-sku="sfx:${x.id}" data-tier="${tierOf("sfx", x.id)}">${tierTag(tierOf("sfx", x.id))}<div class="sprev" style="font-size:12px;font-weight:900;letter-spacing:.04em;">${esc(x.lbl)}</div><div class="sname">${esc(x.name)}</div>${sfxPvBtn(x.bundle ? "all" : x.pack, x.name)}${buyBtn("sfx", x.id, x.price, shop.sfx.includes(x.id), eq)}</div>`;
+const eq = !x.bundle && meta.sfxPack === x.pack; return `<div class="sitem${eq ? " eq" : ""}" data-sku="sfx:${x.id}" data-tier="${tierOf("sfx", x.id)}">${tierTag(tierOf("sfx", x.id))}<div class="sprev" style="font-size:12px;font-weight:900;letter-spacing:.04em;">${esc(x.lbl)}</div><div class="sname">${esc(x.name)}</div>${sfxPvBtn(x.bundle ? x.id : x.pack, x.name)}${buyBtn("sfx", x.id, x.price, shop.sfx.includes(x.id), eq)}</div>`;
 };
 const tileOf = (cat, x) => cat === "skins" ? skinTile(x) : (cat === "chars" ? avTile(x) : (cat === "frames" ? frTile(x) : (cat === "sfx" ? sfxTile(x) : stTile(x))));
 
@@ -6146,8 +6154,9 @@ inv.forEach(it => {
 const ref = walletSplitItem(it && it.item_id);
 if (!ref) return; 
 const own = shop[ref.t];
-if (!Array.isArray(own) || own.includes(ref.id)) return;
-own.push(ref.id); dirtyShop = true;
+if (!Array.isArray(own)) return;
+const addIds = (ref.t === "sfx") ? (function () { const bi = SHOP_SFX.find(x => x.id === ref.id && x.bundle); return bi ? sfxBundlePacks(bi).map(sfxIdOfPack) : [ref.id]; })() : [ref.id]; // r76.14: 서버 보유 번들(sfx:sfx_bundle_*)은 구성 팩으로 풀어 복원
+addIds.forEach(aid => { if (!own.includes(aid)) { own.push(aid); dirtyShop = true; } });
 });
 walletSrvCoins = srvCoins;
 if (dirtyMeta) sv(LS_M, meta);
@@ -6221,7 +6230,7 @@ _dbO=1;try{const t=kstDateKey();for(const ck of q.slice()){const i=ck.indexOf(":
 // r76.9-coin-fix-v1 end
 
 function grantShopItem(t, id) {
-if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); if (!it) return; const ids = it.bundle ? sfxPacks().map(x => x.id) : [id]; ids.forEach(x => { if (!shop.sfx.includes(x)) shop.sfx.push(x); }); const cur = sfxPacks().find(x => shop.sfx.includes(x.id)); if (cur && (!meta.sfxPack || !shop.sfx.includes("sfx_" + meta.sfxPack))) meta.sfxPack = cur.pack; sv(LS_M, meta); saveShop(); refreshShopEverywhere(); return; }
+if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); if (!it) return; const ids = it.bundle ? sfxBundlePacks(it).map(sfxIdOfPack) : [id]; ids.forEach(x => { if (!shop.sfx.includes(x)) shop.sfx.push(x); }); const cur = sfxPacks().find(x => shop.sfx.includes(x.id)); if (cur && (!meta.sfxPack || !shop.sfx.includes("sfx_" + meta.sfxPack))) meta.sfxPack = cur.pack; sv(LS_M, meta); saveShop(); refreshShopEverywhere(); return; }
 if (!Array.isArray(shop[t])) return;
 if (!shop[t].includes(id)) shop[t].push(id);
 shop[WALLET_SHOP_EQ[t]] = id;
@@ -6235,7 +6244,7 @@ const price = Math.max(0, Math.floor(Number(pRaw) || 0));
 if ((!WALLET_SHOP_EQ[t] && t !== "sfx") || !Array.isArray(shop[t])) return;
 if (isAchievementOnly(t, id)) { achLockToast(t + ":" + id); return; } 
 const name = shopItemNameOf(t, id);
-if (t === "sfx" && id === "sfx_bundle_all" && sfxAllOwned()) { toast("이미 전부 보유한 번들이에요"); return; }
+if (t === "sfx" && id.indexOf("sfx_bundle_") === 0 && sfxBundleOwned(shopItemOf(t, id))) { toast("이미 보유한 번들이에요"); return; }
 if (shop[t].includes(id)) { toast("이미 보유한 아이템이에요"); return; }
 if (price <= 0) { grantShopItem(t, id); toast(`${name} 적용 완료 · 투표 카드에도 바로 반영됐어요`); return; } 
 if (Server.isOn()) {
