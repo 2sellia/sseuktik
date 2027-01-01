@@ -13,17 +13,16 @@
  */
 'use strict';
 
-const CACHE = 'sseuk-sw-v1';
+const CACHE = 'sseuk-sw-v2';
 const MAX_ENTRIES = 80;
 
 /* install 때 미리 받아 두는 최소 셸(오프라인 첫 부팅 보장용). 실패해도 설치는 진행. */
 const PRECACHE = [
   './index.html',
-  './admin.html',
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png',
+  /* r76.3: admin.html · icon-512.png(165KB) 프리캐시 제거 — 첫 방문 중복 다운로드 절감 */
   /* r74.6: 3대 모듈 프리캐시(ux-packs · quality-helpers · bundle-safety) */
   './ux-packs.js',
   './quality-helpers.js',
@@ -58,7 +57,7 @@ self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     var cache = await caches.open(CACHE);
     await Promise.all(PRECACHE.map(function (u) {
-      return cache.add(new Request(u, { cache: 'reload' })).catch(function () { /* 개별 실패 무시 */ });
+      return cache.add(u).catch(function () { /* 개별 실패 무시 */ }); /* r76.3: HTTP 캐시 재사용(첫 방문 중복 다운로드 제거) */
     }));
   })());
 });
