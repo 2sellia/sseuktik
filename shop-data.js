@@ -216,11 +216,11 @@
   ];
   /* r76 r78: 자체 합성 타격음 팩 4종 + ALL 번들 — 저장은 meta.sfxPack(장착)·shop.sfx(보유), 새 localStorage 키 0 */
   const SHOP_SFX = [
-    { id: "sfx_typewriter", pack: "typewriter", name: "타자기 타격음", price: 120, lbl: "SFX", blurb: "경쾌한 타건과 벨로 “쓱”의 손맛을 살리는 클래식 팩" },
-    { id: "sfx_droplet", pack: "droplet", name: "물방울 타격음", price: 140, lbl: "SFX", blurb: "맑은 물방울 블루프 — 조용하고 감성적인 팩" },
-    { id: "sfx_katana", pack: "katana", name: "검기 타격음", price: 180, lbl: "SFX", blurb: "칼날이 공기를 가르는 슈윙과 메탈릭 링 — 손맛 최강" },
-    { id: "sfx_arcade", pack: "arcade", name: "오락실 타격음", price: 140, lbl: "SFX", blurb: "코인 인서트와 파워업 런 — 레트로의 현대식 재해석" },
-    { id: "sfx_bundle_all", pack: "", bundle: true, name: "타격음 4팩 번들", price: 480, lbl: "BUNDLE", blurb: "4팩 전체 480코인(약 20% 할인) — 전부 갖고 스와이프마다 기분 전환" }
+    { id: "sfx_typewriter", pack: "typewriter", name: "타자기 타격음", price: 100, lbl: "SFX", blurb: "경쾌한 타건과 벨로 “쓱”의 손맛을 살리는 클래식 팩" },
+    { id: "sfx_droplet", pack: "droplet", name: "물방울 타격음", price: 100, lbl: "SFX", blurb: "맑은 물방울 블루프 — 조용하고 감성적인 팩" },
+    { id: "sfx_katana", pack: "katana", name: "검기 타격음", price: 100, lbl: "SFX", blurb: "칼날이 공기를 가르는 슈윙과 메탈릭 링 — 손맛 최강" },
+    { id: "sfx_arcade", pack: "arcade", name: "오락실 타격음", price: 100, lbl: "SFX", blurb: "코인 인서트와 파워업 런 — 레트로의 현대식 재해석" },
+    { id: "sfx_bundle_all", pack: "", bundle: true, name: "타격음 4팩 번들", price: 320, lbl: "BUNDLE", blurb: "4팩 전체 320코인(20% 할인) — 전부 갖고 스와이프마다 기분 전환" }
   ];
   window.SSEUK_SHOP_DATA = Object.freeze({ SHOP_SKINS: SHOP_SKINS, SHOP_AVATARS: SHOP_AVATARS, SHOP_FRAMES: SHOP_FRAMES, SHOP_STAMPS: SHOP_STAMPS, SHOP_SFX: SHOP_SFX });
 })();

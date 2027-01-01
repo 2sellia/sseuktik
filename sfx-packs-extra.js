@@ -25,30 +25,30 @@
 
   // ── 팩 정의 ──────────────────────────────────────────────────────────────────
   //    파일 실측: bytes · ms(길이 ms) · hz(스펙트럼 음색 중심) · desc(효과 설명) · 출처 `_gen/sfx_meta.json`
-  //    coins · lbl 은 r78 상점 카탈로그 초안값(r73 경제 밸런스 기준 · 확정은 카탈로그 몫)
+  //    coins · lbl 은 r76.1 확정 정가(4팩 전부 100코인 통일 · 번들 320코인은 shop-data.js)
   var DEFS = [
-    { id: "typewriter", label: "타자기 타격음", short: "타자기", coins: 120, lbl: "SFX",
+    { id: "typewriter", label: "타자기 타격음", short: "타자기", coins: 100, lbl: "SFX",
       blurb: "경쾌한 타건과 벨로 “쓱”의 손맛을 살리는 클래식 팩",
       sounds: {
         yes:   [6896, 520, 3807, "경쾌한 두 번 타건 + 타자기 벨 톤"],
         no:    [5329, 380, 1516, "묵직한 단타 + 둔탁한 플래튼 쿵"],
         stamp: [9717, 740, 3919, "캐리지 리턴 래칫 7틱 + 확정 벨"]
       } },
-    { id: "droplet", label: "물방울 타격음", short: "물방울", coins: 140, lbl: "SFX",
+    { id: "droplet", label: "물방울 타격음", short: "물방울", coins: 100, lbl: "SFX",
       blurb: "맑은 물방울 블루프 — 조용하고 감성적인 팩",
       sounds: {
         yes:   [7523, 560, 1543, "상승 블루프 2연타 (520→1180 · 780→1650 Hz)"],
         no:    [5955, 440, 496, "하강 블루프 2연타 + 낮은 플롭"],
         stamp: [10658, 820, 2026, "큰 물방울 + 연쇄 버블 6개 + 잔물결"]
       } },
-    { id: "katana", label: "검기 타격음", short: "검기", coins: 180, lbl: "SFX",
+    { id: "katana", label: "검기 타격음", short: "검기", coins: 100, lbl: "SFX",
       blurb: "칼날이 공기를 가르는 슈윙과 메탈릭 링 — 손맛 최강",
       sounds: {
         yes:   [7523, 560, 4661, "고음 베기 whoosh + 맑은 칼날 링"],
         no:    [6896, 500, 1694, "저음 둔중 베기 + 낮은 울림"],
         stamp: [10344, 800, 4950, "십자 연속 베기(상승→하강) + 이중 칼날 링"]
       } },
-    { id: "arcade", label: "오락실 타격음", short: "오락실", coins: 140, lbl: "SFX",
+    { id: "arcade", label: "오락실 타격음", short: "오락실", coins: 100, lbl: "SFX",
       blurb: "코인 인서트와 파워업 런 — 레트로의 현대식 재해석",
       sounds: {
         yes:   [7523, 560, 4421, "E 메이저 상승 4음 아르페지오 (FM 글라스)"],
