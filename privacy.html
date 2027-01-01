@@ -4,11 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07070c" />
+<meta name="description" content="슥틱(SSEUKTIK) 개인정보처리방침 v1.2 · 시행일 2027-01-01" />
 <title>개인정보처리방침 · 슥틱 SSEUKTIK</title>
 <style>
   :root {
-    --bg: #070b14; --panel: #0f182c; --line: rgba(230, 194, 122, 0.24); --line-soft: rgba(148, 163, 184, 0.18);
-    --text: #f5f3ed; --sub: #d7ddea; --muted: #9aa7bd; --gold: #e6c27a; --yes: #2ee59d;
+    --bg: #07070c; --panel: #101017; --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.13);
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #9d988a; --gold: #e5c88e; --gold-soft: #f5e6c4; --yes: #5fd4a8;
     --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -17,13 +19,13 @@
     min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.62;
     -webkit-font-smoothing: antialiased; word-break: keep-all;
     background:
-      radial-gradient(620px 420px at 92% -4%, rgba(46, 229, 157, 0.09), transparent 62%),
-      radial-gradient(560px 400px at -6% 104%, rgba(230, 194, 122, 0.11), transparent 60%),
-      linear-gradient(165deg, #0b1222 0%, #070b14 65%);
+      radial-gradient(620px 420px at 92% -4%, rgba(229, 200, 142, 0.08), transparent 62%),
+      radial-gradient(560px 400px at -6% 104%, rgba(229, 200, 142, 0.07), transparent 60%),
+      var(--bg);
     background-attachment: fixed;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 18px calc(40px + env(safe-area-inset-bottom)); }
-  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 16px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px calc(40px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 14px; }
   .brand { display: flex; align-items: baseline; gap: 7px; }
   .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
   .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
@@ -32,10 +34,38 @@
   nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
   nav a.on { color: var(--gold); font-weight: 900; }
   h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
-  .meta { margin: 0 2px 16px; font-size: 12px; color: var(--muted); }
+  .meta { margin: 0 2px 14px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ver { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(229, 200, 142, 0.14); border: 1px solid rgba(229, 200, 142, 0.4); color: var(--gold-soft); font-weight: 900; font-size: 11px; letter-spacing: 0.02em; }
+
+  /* 1장 요약 박스 */
+  .summary {
+    margin: 0 0 12px; padding: 14px 14px 12px; border-radius: 20px;
+    background: linear-gradient(168deg, #12121c 0%, #07070c 72%);
+    border: 1px solid rgba(229, 200, 142, 0.34);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(229, 200, 142, 0.12);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 7px; border-bottom: 1px solid rgba(229, 200, 142, 0.16); }
+  .sum-title { font-size: 11.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); }
+  .sum-ver { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .sum-row { display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: start; padding: 3px 2px; }
+  .sum-row b { font-size: 12px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.5; padding-top: 1px; }
+  .sum-row span { font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #dcd8cc; }
+  .sum-row.no b { color: #f2a3ae; }
+  .sum-row.keep b { color: #7fd9bb; }
+  .sum-row.del b { color: var(--gold); }
+
+  .changelog {
+    margin: 0 0 14px; padding: 9px 12px; border-radius: 13px;
+    background: rgba(229, 200, 142, 0.06); border: 1px solid rgba(229, 200, 142, 0.18);
+    font-size: 11.5px; line-height: 1.55; color: var(--muted);
+  }
+  .changelog b { color: var(--gold); font-weight: 900; margin-right: 5px; }
+  .changelog span { display: block; margin-top: 2px; color: #cfc9b8; font-weight: 600; }
+
   .card {
-    background: linear-gradient(160deg, rgba(23, 37, 68, 0.86), rgba(13, 21, 39, 0.94));
-    border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 16px;
+    background: linear-gradient(160deg, rgba(24, 24, 35, 0.88), rgba(10, 10, 16, 0.95));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px 16px;
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
     display: flex; flex-direction: column; gap: 14px;
   }
@@ -43,15 +73,26 @@
   section p { margin: 0; font-size: 13.5px; color: var(--sub); }
   section p + p { margin-top: 6px; }
   section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding: 1px 5px; border-radius: 6px; background: rgba(229, 200, 142, 0.12); color: var(--gold-soft); }
   .note { font-size: 12px; color: var(--muted); }
   .highlight {
-    border: 1px dashed rgba(230, 194, 122, 0.42); background: rgba(230, 194, 122, 0.07);
-    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe6a8; line-height: 1.55;
+    border: 1px dashed rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.07);
+    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe9bd; line-height: 1.55;
   }
   footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
   footer a { color: var(--muted); }
-  .ph { color: #ffe6a8; font-weight: 800; }
+  .ph { color: #ffe9bd; font-weight: 800; }
   .ai-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.55; color: var(--muted); }
+
+  @media (max-width: 360px) {
+    .wrap { padding-left: 13px; padding-right: 13px; }
+    h1 { font-size: 22px; }
+    .sum-row { grid-template-columns: 1fr; gap: 1px; padding: 4px 2px; }
+    .sum-row b { font-size: 11.5px; padding-top: 0; }
+    .sum-row span { font-size: 12px; }
+    .card { padding: 16px 13px 14px; }
+    section p, section ul { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -66,7 +107,16 @@
   </header>
 
   <h1>개인정보처리방침</h1>
-  <p class="meta">시행일 2026-12-30 · 버전 1.1 · 슥틱(SSEUKTIK)</p>
+  <p class="meta"><span class="ver">버전 v1.2</span><span> · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</span></p>
+
+  <section class="summary" aria-label="개인정보 처리 한눈에 요약">
+    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.2 · 2027-01-01</span></div>
+    <div class="sum-row no"><b>수집 안 하는 것</b><span>이름 · 이메일 · 전화번호 · 주소 · 위치 · 연락처 · 광고ID (회원가입·로그인 없음 · 광고 SDK 0건 · 추적 0건)</span></div>
+    <div class="sum-row keep"><b>저장하는 것</b><span>익명 세션 식별자 · 질문 · 투표 · 한 줄 생각 · 신고·차단 · 나이대(선택) · 슥틱코인·꾸미기 아이템 — 서버 모드에서만 저장</span></div>
+    <div class="sum-row del"><b>즉시 삭제</b><span>앱의 <b>내 계정·데이터 완전 삭제</b>(DELETE 입력) · 내 기기 관리에서 숨김·차단·초기화 · 질문·댓글은 30일 뒤 자동 삭제</span></div>
+  </section>
+
+  <p class="changelog"><b>변경 내역</b><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준·앱 내 계정/데이터 완전 삭제 안내·AI 제작 고지·대표 주소(workers.dev) 반영</span></p>
 
   <div class="card">
     <div class="highlight">
@@ -122,8 +172,10 @@
     <section>
       <h2>5. 보유 기간과 파기 방법</h2>
       <p>서버에 저장된 질문과 댓글은 작성 후 <b>30일</b>이 지나면 관련 투표·댓글·신고·집계와 함께 삭제돼요. 신고 기록은 처리 후 <b>90일</b> 보관 뒤 삭제하고, 요청 한도 카운터는 1~2분 뒤 사라져요.</p>
+      <p><b>앱 안에서 계정·데이터 완전 삭제:</b> 앱의 <b>내 계정·데이터 완전 삭제</b>에서 <code>DELETE</code>를 입력하고 확인하면, 서버의 익명 계정과 연결된 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기 아이템·선물 코드 등)가 삭제돼요. 질문·댓글은 작성자 연결을 끊어(익명화) 누구의 글인지 알 수 없게 정리하고, 슥틱코인 원장은 법정 보존을 위해 개인 연결만 끊어요. 삭제 뒤에는 새 익명 계정으로 다시 시작해요.</p>
       <p>기기 안 기록은 아래 방법으로 언제든 바로 지울 수 있어요.</p>
       <ul>
+        <li>앱 안의 <b>내 계정·데이터 완전 삭제</b>(서버 계정·데이터까지 한 번에)</li>
         <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제)</li>
         <li>브라우저·앱의 사이트 데이터 삭제 또는 앱 삭제</li>
         <li>서버에 올린 질문·댓글의 삭제를 원하면 문의 이메일로 요청해 주세요(익명 세션이라 기기 안 세션 정보로 확인해요).</li>
@@ -143,7 +195,7 @@
 
     <section>
       <h2>8. 광고 · 분석 도구</h2>
-      <p>없음. <b>완전 무광고</b> 앱이며 광고·추적·분석 SDK를 사용하지 않아요.</p>
+      <p>없음. <b>완전 무광고</b> 앱이며 광고·추적·분석 SDK를 사용하지 않아요(광고 SDK 0건 · 추적 0건).</p>
     </section>
 
     <section>
@@ -153,7 +205,7 @@
 
     <section>
       <h2>10. 이용자의 권리</h2>
-      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화하거나 백업 코드로 내보내고 복원할 수 있어요. 서버에 저장된 정보의 열람·정정·삭제는 문의 이메일로 요청할 수 있고, 질문·댓글은 30일 뒤 자동으로 삭제돼요.</p>
+      <p>기기 안 기록은 앱에서 직접 숨김·차단·초기화하거나 백업 코드로 내보내고 복원할 수 있어요. 서버에 저장된 정보의 열람·정정·삭제는 앱의 <b>내 계정·데이터 완전 삭제</b> 또는 문의 이메일로 요청할 수 있고, 질문·댓글은 30일 뒤 자동으로 삭제돼요.</p>
     </section>
 
     <section>
@@ -163,19 +215,20 @@
 
     <section>
       <h2>12. 개인정보처리방침의 변경</h2>
-      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
+      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. <b>2027-01-01 버전 1.2</b>에서 만 14세 이상 이용 기준, 앱 내 계정·데이터 완전 삭제, AI 제작 고지, 대표 주소(<a href="https://sseuktik.2sellia.workers.dev/">https://sseuktik.2sellia.workers.dev/</a>)를 반영했어요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
     </section>
 
     <section>
       <h2>13. 문의처</h2>
       <p>운영자 이메일: <span class="ph">2sellia@naver.com</span></p>
+      <p>대표 주소: <a href="https://sseuktik.2sellia.workers.dev/">https://sseuktik.2sellia.workers.dev/</a></p>
     </section>
 
-    <p class="ai-note">일부 기본 질문·꾸미기 아트워크·배경음악은 생성형 AI를 활용해 제작했어요.</p>
+    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요.</p>
   </div>
 
   <footer>
-    <span>슥틱 · SSEUKTIK · 시행일 2026-12-30</span>
+    <span>슥틱 · SSEUKTIK · 버전 v1.2 · 시행일 2027-01-01</span>
     <span><a href="terms.html">이용약관·운영정책</a> · <a href="./">앱으로 돌아가기</a></span>
   </footer>
 </div>

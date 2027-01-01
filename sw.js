@@ -1,4 +1,4 @@
-/* 슥틱 · SSEUKTIK — 초경량 PWA Service Worker (v1 · 2027-01-01)
+/* 슥틱 · SSEUKTIK — 초경량 PWA Service Worker (v1 · 2027-01-01 · r74.6 모듈 3종 프리캐시)
  *
  * [캐시 독성 0 원칙]
  *  1. GET 이외(POST/PUT/PATCH/DELETE)는 가로채지 않는다 → 브라우저 기본 네트워크 패스스루.
@@ -23,7 +23,11 @@ const PRECACHE = [
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  /* r74.6: 3대 모듈 프리캐시(ux-packs · quality-helpers · bundle-safety) */
+  './ux-packs.js',
+  './quality-helpers.js',
+  './bundle-safety.js'
 ];
 
 /* 절대 캐시하지 않는 호스트(방어용 이중 잠금 — 보통은 교차 출처라 먼저 걸러진다) */
