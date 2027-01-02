@@ -14,7 +14,7 @@
 /* r77.7: CACHE v3 · 프리캐시 './' + docKey '/' 정규화 + redirected 응답 저장 차단 + networkFirst 10s 레이스 */
 'use strict';
 
-const CACHE = 'sseuk-sw-v3'; /* r77.7: v2→v3 (activate 가 구 캐시 삭제) */
+const CACHE = 'sseuk-sw-v4'; /* r80.0: v3→v4 (i18n-data-overlay.js 프리캐시 추가 · activate 가 구 캐시 삭제) */
 const MAX_ENTRIES = 80;
 const NET_TIMEOUT_MS = 10000; /* r77.7: network-first 레이스 타임아웃(느린 망 10초 무한 대기 차단) */
 
@@ -32,6 +32,7 @@ const PRECACHE = [
   './bundle-safety.js',
   /* r75: i18n-pack · viral-kit 프리캐시 · r76: r78 타격음 매니페스트 */
   './i18n-pack.js',
+  './i18n-data-overlay.js', /* r80.0: EN/JA 데이터 팩 695 문자열 브리지 */
   './sfx-packs-extra.js',
   './viral-kit.js'
 ];

@@ -229,8 +229,11 @@
     var box = document.createElement("div");
     box.className = "bgm-sfx-row cute-fx-row";
     box.id = "cuteFxRow";
-    box.innerHTML = '<span class="bgm-sfx-t"><b>큐트 스킨 이펙트</b><span>큐트 스킨 위에 반짝임·장식이 떠올라요</span></span>' +
-      '<button class="bgm-sw" id="cuteFxToggle" type="button" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="큐트 스킨 이펙트 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button>';
+    /* r80.0 i18n applied: 큐트 스킨 이펙트 토글 문구 en/ja (i18n-pack r800.0126/0127/0129) */
+    var _cl = (String(document.documentElement.lang || "").toLowerCase().indexOf("en") === 0) ? "en" : ((String(document.documentElement.lang || "").toLowerCase().indexOf("ja") === 0) ? "ja" : "ko");
+    var _ct = function (k, ko) { try { if (_cl !== "ko" && window.SSEUK_I18N) { var s = window.SSEUK_I18N.t(k, _cl); if (s && s !== k) return s; } } catch (e) {} return ko; };
+    box.innerHTML = '<span class="bgm-sfx-t"><b data-i18n="r800.0126" data-ko="큐트 스킨 이펙트">' + _ct("r800.0126", "큐트 스킨 이펙트") + '</b><span data-i18n="r800.0127" data-ko="큐트 스킨 위에 반짝임·장식이 떠올라요">' + _ct("r800.0127", "큐트 스킨 위에 반짝임·장식이 떠올라요") + '</span></span>' +
+      '<button class="bgm-sw" id="cuteFxToggle" type="button" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + _ct("r800.0129", "큐트 스킨 이펙트 켜기/끄기") + '" data-i18n-aria="r800.0129" data-ko-aria="큐트 스킨 이펙트 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button>';
     row.parentNode.insertBefore(box, row.nextSibling);
     var btn = box.querySelector("#cuteFxToggle");
     if (btn) btn.addEventListener("click", function () { setOn(!on); });
