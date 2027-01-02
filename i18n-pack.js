@@ -1,5 +1,5 @@
 /*!
- * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.4.0
+ * 슥틱(SSEUKTIK) — 글로벌 한·영·일 i18n 사전 팩 (i18n-pack.js) v1.5.0
  * ================================================================
  * index.html 보다 먼저 동기 로드하는 클래식 스크립트(외부 요청 0 · 외부 의존 0).
  * 브라우저에서는 window.SSEUK_I18N, Node 에서는 module.exports 로 노출된다.
@@ -30,7 +30,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  var VERSION = "1.4.0";
+  var VERSION = "1.5.0";
   var DEFAULT_LANG = "ko";
   var LANGS = ["ko", "en", "ja"];
   var LANG_NAMES = { ko: "한국어", en: "English", ja: "日本語" };
@@ -148,7 +148,6 @@
     "post.catLabel": { ko: "카테고리", en: "Category", ja: "カテゴリ" },
     "post.roomLabel": { ko: "올릴 방 (나이대)", en: "Room to post in (age group)", ja: "投稿する部屋（年代）" },
     "post.allAges": { ko: "전 연령", en: "All ages", ja: "全年齢" },
-    "post.boost": { ko: "최상단 부스트 (5코인 · 1순위 노출)", en: "Top boost (5 coins · pinned to the top)", ja: "最上部ブースト（5コイン・一番上に表示）" },
     "post.photoLabel": { ko: "사진 1장 첨부 (선택 · JPG/PNG/WebP/GIF 2MB 이하)", en: "Attach one photo (optional · JPG/PNG/WebP/GIF up to 2MB)", ja: "写真1枚を添付（任意・JPG/PNG/WebP/GIF 2MB以下）" },
     "post.photoCap": { ko: "사진 캡션 (선택 · 최대 40자)", en: "Photo caption (optional · up to 40 characters)", ja: "写真キャプション（任意・最大40文字）" },
     "post.previewLabel": { ko: "올리기 미리보기", en: "Post preview", ja: "投稿プレビュー" },
@@ -171,7 +170,6 @@
     "toast.writeQuestion": { ko: "질문을 적어 주세요", en: "Please write a question", ja: "質問を入力してください" },
     "toast.questionDeleted": { ko: "질문을 삭제했어요", en: "Question deleted", ja: "質問を削除したよ" },
     "toast.coinShort": { ko: "코인이 부족해요", en: "Not enough coins", ja: "コインが足りないよ" },
-    "toast.coinNeed5": { ko: "5 코인이 필요해요", en: "5 coins needed", ja: "5コイン必要だよ" },
     "toast.coinShortDetail": { ko: "코인이 부족해요 · 필요 {need}", en: "Not enough coins · need {need}", ja: "コインが足りないよ・必要 {need}" },
     "toast.coinShortNeedHave": { ko: "코인이 부족해요 · 필요 {need} / 보유 {have}", en: "Not enough coins · need {need} / you have {have}", ja: "コイン不足・必要 {need} / 所持 {have}" },
     "toast.alreadyOwned": { ko: "이미 보유한 아이템이에요", en: "You already own this item", ja: "もう持ってるアイテムだよ" },
@@ -200,7 +198,7 @@
 
     /* ── 8) 온보딩 (운영정책 동의 게이트 · 첫 글/댓글 전 1회) ── */
     "onboarding.title": { ko: "운영정책 동의", en: "Community policy consent", ja: "運営ポリシーへの同意" },
-    "onboarding.lead": { ko: "글·댓글을 처음 쓰기 전에 한 번만 확인해요.", en: "One quick check before you post or comment for the first time.", ja: "投稿やコメントを初めて書く前に、一度だけ確認します。" },
+    "onboarding.lead": { ko: "첫 투표·글·댓글 전에 한 번만 확인해요. 만 14세 이상만 이용할 수 있어요.", en: "One quick check before your first vote, post, or comment. Only ages 14 and up can use the app.", ja: "初めての投票・投稿・コメントの前に一度だけ確認します。14歳以上の方のみご利用いただけます。" },
     "onboarding.rule1": { ko: "욕설·비방, 성적·불쾌한 내용, 개인정보, 광고·도배, 선거·정치 글은 금지돼요.", en: "Swearing, harassment, sexual or offensive content, personal info, ads or spam, and election or political posts are not allowed.", ja: "暴言・誹謗、性的・不快な内容、個人情報、広告・スパム、選挙・政治の投稿は禁止です。" },
     "onboarding.rule2": { ko: "신고하면 목록에서 바로 숨겨지고, 서버에 올라온 글은 서버로도 접수돼요. 작성자 차단도 할 수 있어요.", en: "Reported posts are hidden right away, and posts on the server are also reported there. You can block the author too.", ja: "通報すると一覧からすぐ非表示になり、サーバー上の投稿はサーバーにも通報されます。投稿者のブロックもできます。" },
     "onboarding.rule3": { ko: "슥틱코인은 무료 적립·앱 안 전용이라 현금 환전·양도·상품권 구매는 안 돼요.", en: "SSEUKTIK Coins are free rewards for in-app use only, and can't be cashed out, transferred, or used for gift cards.", ja: "SSEUKTIKコインは無料で貯まるアプリ内専用のもので、現金化・譲渡・商品券の購入はできません。" },
@@ -208,7 +206,7 @@
     "onboarding.fine": { ko: "버튼을 누르면 만 14세 이상이며 운영정책·이용약관·개인정보처리방침에 동의하는 것으로 봐요.", en: "By tapping the button, you confirm you are 14 or older and agree to the Community Policy, Terms of Service, and Privacy Policy.", ja: "ボタンを押すと、14歳以上であり、運営ポリシー・利用規約・プライバシーポリシーに同意したものとみなされます。" },
     "onboarding.agree": { ko: "동의하고 계속", en: "Agree and continue", ja: "同意して続ける" },
     "onboarding.decline": { ko: "동의하지 않음", en: "Don't agree", ja: "同意しない" },
-    "onboarding.declineToast": { ko: "동의하지 않으면 글·댓글을 쓸 수 없어요", en: "You can't post or comment without agreeing", ja: "同意しないと投稿やコメントはできません" },
+    "onboarding.declineToast": { ko: "동의하지 않으면 투표·글·댓글을 쓸 수 없어요", en: "You can't vote, post, or comment without agreeing", ja: "同意しないと投票・投稿・コメントはできません" },
 
     /* ── 9) 키보드 단축키 도움말 ──────────────────────────── */
     "help.title": { ko: "키보드 단축키", en: "Keyboard shortcuts", ja: "キーボードショートカット" },
@@ -628,6 +626,171 @@
     "me.sumNoVote": { ko: "아직 투표 전", en: "No votes yet", ja: "まだ投票なし" },
     "me.sumDay": { ko: "D+{d}일", en: "Day {d}", ja: "{d}日目" },
 
+    /* ──────────────────────────────────────────────────────────
+     * r79.0 (v1.5.0) — 누락 키 22 + 하드코딩 UI 키 130개 (생성: apply_i18n_v15.py)
+     * ────────────────────────────────────────────────────────── */
+    /* r79.0 — r78.0 / r77.9 가 T() 로 감쌌으나 v1.4.0 팩에 없던 키 22개 (EN·JA 한국어 폴백 해소) */
+    "r779.among": { ko: "참여자 중", en: "voters chose", ja: "参加者のうち" },
+    "r779.splitTitle": { ko: "나이대별 결과 · 참여자 중 YES 비율", en: "By age · share of YES among voters", ja: "年代別の結果・参加者のうちYESの割合" },
+    "r779.amongYes": { ko: "참여자 중 YES", en: "voters answered YES", ja: "参加者のうちYES" },
+    "r779.ageCap": { ko: "나이대별 · 각 나이대 참여자 중 YES 비율", en: "By age · share of YES among voters in each age group", ja: "年代別・各年代の参加者のうちYESの割合" },
+    "r779.voteForResult": { ko: "투표 후 결과 공개", en: "Results after you vote", ja: "投票後に結果を公開" },
+    "r779.needAll": { ko: "질문과 NO·YES 라벨을 모두 적어 주세요", en: "Please fill in the question and both NO and YES labels", ja: "質問とNO・YESラベルをすべて入力してください" },
+    "post.duplicate": { ko: "이미 올린 질문이에요 · 최근 질문과 같거나 비슷해요", en: "You already posted this · it's the same as or similar to a recent question", ja: "すでに投稿した質問です・最近の質問と同じかよく似ています" },
+    "r779.offlineQuiet": { ko: "서버 연결이 잠시 불안정해요 · 이 기기에 저장하며 조용히 다시 연결할게요", en: "Server connection is a little unstable · saving on this device and reconnecting quietly", ja: "サーバー接続が一時的に不安定です・この端末に保存しながら静かに再接続します" },
+    "toast.boostSoon": { ko: "서버 전체 부스트는 준비 중이에요", en: "Boost for all users is coming soon", ja: "サーバー全体のブーストは準備中です" },
+    "toast.longPressSave": { ko: "이미지를 길게 눌러 저장해 주세요", en: "Press and hold the image to save it", ja: "画像を長押しして保存してください" },
+    "post.cooldown": { ko: "연속 작성은 {n}초 뒤에 다시 올릴 수 있어요 · 남은 {n}초", en: "You can post again in {n} seconds · {n}s left", ja: "{n}秒後にまた投稿できます・残り{n}秒" },
+    "r779.countLoading": { ko: "집계 불러오는 중…", en: "Loading the tally…", ja: "集計を読み込み中…" },
+    "r779.countZero": { ko: "첫 투표를 기다리는 중", en: "Waiting for the first vote", ja: "最初の投票を待っています" },
+    "r779.countLow": { ko: "의견 모으는 중 ({n}표)", en: "Gathering opinions ({n} votes)", ja: "意見を募集中（{n}票）" },
+    "r779.ageLock": { ko: "10표부터 나이대별 갈림표가 공개돼요", en: "The age breakdown opens from 10 votes", ja: "10票から年代別の割合が公開されます" },
+    "r779.syncFail": { ko: "서버에 아직 저장 안 됐어요", en: "Not saved to the server yet", ja: "まだサーバーに保存されていません" },
+    "r779.syncMore": { ko: "외 {n}건", en: "+{n} more", ja: "ほか{n}件" },
+    "r779.syncRetry": { ko: "다시 보내기", en: "Send again", ja: "再送する" },
+    "r779.syncUndo": { ko: "되돌리기", en: "Undo", ja: "元に戻す" },
+    "r779.syncSending": { ko: "보내는 중…", en: "Sending…", ja: "送信中…" },
+    "r779.syncOk": { ko: "서버에 저장했어요", en: "Saved to the server", ja: "サーバーに保存しました" },
+    "r779.syncUndone": { ko: "되돌렸어요 · 서버에 저장되지 않아 취소했어요", en: "Reverted · cancelled before it was saved to the server", ja: "取り消しました・サーバーに保存されていないためキャンセルしました" },
+
+    /* hdr — 헤더 버튼 title·aria (정적 HTML, data-i18n-title/aria 로 연결) */
+    "hdr.meOpen": { ko: "내 칭호·나 열기", en: "Open Titles & Me", ja: "称号・マイページを開く" },
+    "hdr.policy": { ko: "약관·정책·내 기기 관리", en: "Terms · policies · device data", ja: "規約・ポリシー・端末の管理" },
+    "hdr.sfxToggle": { ko: "효과음 켜기/끄기", en: "Turn sound effects on or off", ja: "効果音のオン・オフ" },
+    "hdr.coinInfo": { ko: "슥틱코인 안내", en: "About SSEUKTIK Coin", ja: "SSEUKTIKコインの案内" },
+    "hdr.coinAria": { ko: "슥틱코인 안내 · 보유 코인 보기", en: "About SSEUKTIK Coin · view your balance", ja: "SSEUKTIKコインの案内・所持コインを見る" },
+    "hdr.saved": { ko: "표 저장 완료", en: "Votes saved", ja: "投票を保存しました" },
+
+    /* hdr.badge — 서버 상태 배지 4상태 × (long·short·aria) + 사유 꼬리 + 사유 6문장(r780ErrReason) */
+    "hdr.badge.local.long": { ko: "로컬 모드", en: "Local mode", ja: "ローカルモード" },
+    "hdr.badge.local.short": { ko: "로컬", en: "Local", ja: "ローカル" },
+    "hdr.badge.local.aria": { ko: "로컬 저장 모드 · 이 기기에만 임시 저장", en: "Local mode · saved on this device only", ja: "ローカル保存モード・この端末にのみ一時保存" },
+    "hdr.badge.connecting.long": { ko: "연결 중", en: "Connecting", ja: "接続中" },
+    "hdr.badge.connecting.short": { ko: "연결", en: "Link", ja: "接続" },
+    "hdr.badge.connecting.aria": { ko: "서버 연결 중", en: "Connecting to the server", ja: "サーバーに接続中" },
+    "hdr.badge.server.long": { ko: "서버 연결", en: "Server link", ja: "サーバー接続" },
+    "hdr.badge.server.short": { ko: "서버", en: "Server", ja: "サーバー" },
+    "hdr.badge.server.aria": { ko: "서버 연결됨", en: "Connected to the server", ja: "サーバーに接続済み" },
+    "hdr.badge.offline.long": { ko: "오프라인", en: "Offline", ja: "オフライン" },
+    "hdr.badge.offline.short": { ko: "오프", en: "Off", ja: "オフ" },
+    "hdr.badge.offline.aria": { ko: "서버 연결 안 됨 · 로컬 임시 저장 중", en: "Not connected · saving locally for now", ja: "サーバー未接続・ローカルに一時保存中" },
+    "hdr.reason": { ko: "사유: {r}", en: "reason: {r}", ja: "理由：{r}" },
+    "hdr.err.captcha": { ko: "보안 확인을 기다리는 중이에요", en: "Waiting for the security check", ja: "セキュリティ確認を待っています" },
+    "hdr.err.auth": { ko: "서버 인증을 준비하고 있어요", en: "Preparing server sign-in", ja: "サーバー認証を準備しています" },
+    "hdr.err.busy": { ko: "서버가 잠시 바빠요", en: "The server is busy for a moment", ja: "サーバーが一時的に混み合っています" },
+    "hdr.err.http4": { ko: "서버가 요청을 잠시 받지 않아요", en: "The server can't take requests right now", ja: "サーバーが一時的にリクエストを受け付けていません" },
+    "hdr.err.network": { ko: "네트워크 연결을 확인해 주세요", en: "Please check your network connection", ja: "ネットワーク接続を確認してください" },
+    "hdr.err.other": { ko: "연결이 잠시 끊겼어요", en: "The connection dropped for a moment", ja: "接続が一時的に切れました" },
+
+    /* onboarding — 동의 모달 링크 줄(r78.0 하드코딩) */
+    "onboarding.linkTail": { ko: "에서 전문을 볼 수 있어요", en: "· full text at the links", ja: "の全文はこちらで確認できます" },
+    "onboarding.linkNote": { ko: "이용약관·개인정보처리방침에서 전문을 볼 수 있어요", en: "Read the full text in the Terms of Service and Privacy Policy", ja: "利用規約・プライバシーポリシーの全文はこちらで確認できます" },
+
+    /* lobby — 로비(오늘의 5문제 바·주제별 입장·거의 다 왔어요·밸런스 카드·궁합 초대·하단 링크) */
+    "lobby.daily5Short": { ko: "오늘의 5문제", en: "Today's 5 questions", ja: "今日の5問" },
+    "lobby.daily10Short": { ko: "오늘의 10문제", en: "Today's 10 questions", ja: "今日の10問" },
+    "lobby.done": { ko: "완료", en: "Done", ja: "完了" },
+    "lobby.coinReward": { ko: "+{n} 코인", en: "+{n} coins", ja: "+{n}コイン" },
+    "lobby.streakAria": { ko: "오늘의 10문제 연속 {n}일 올클리어", en: "10 of today's questions cleared {n} days in a row", ja: "今日の10問を{n}日連続でクリア" },
+    "lobby.topicGridTitle": { ko: "주제별 바로 입장", en: "Jump into a topic", ja: "トピックへすぐ移動" },
+    "lobby.topicCount": { ko: "{n}개 주제", en: "{n} topics", ja: "{n}トピック" },
+    "lobby.rewardDone": { ko: "보상 완료", en: "Reward claimed", ja: "報酬受取済み" },
+    "lobby.topicAriaCleared": { ko: "{cat} 완주", en: "{cat} cleared", ja: "{cat}クリア" },
+    "lobby.topicAriaLeft": { ko: "{cat} {n}장 남음", en: "{cat} · {n} left", ja: "{cat} 残り{n}枚" },
+    "lobby.almost": { ko: "거의 다 왔어요 · {cat} {n}장 남음", en: "Almost there · {cat}, {n} left", ja: "あと少し・{cat} 残り{n}枚" },
+    "lobby.almostMore": { ko: "외 {n}", en: "+{n} more", ja: "ほか{n}" },
+    "lobby.almostAria": { ko: "거의 다 왔어요 · {cat} {n}장 남음 · {cat} 방 바로 입장", en: "Almost there · {cat}, {n} left · jump into the {cat} room", ja: "あと少し・{cat} 残り{n}枚・{cat}の部屋へすぐ移動" },
+    "lobby.almostAriaMore": { ko: "거의 다 왔어요 · {cat} {n}장 남음 외 {extra}개 주제 더 · {cat} 방 바로 입장", en: "Almost there · {cat}, {n} left · plus {extra} more topics · jump into the {cat} room", ja: "あと少し・{cat} 残り{n}枚 ほか{extra}トピック・{cat}の部屋へすぐ移動" },
+    "lobby.matchSub": { ko: "내 선택 5개로 링크 만들기 · 일치율 카드 공유", en: "Make a link from 5 of my picks · share a match card", ja: "自分の選択5つでリンクを作成・一致率カードをシェア" },
+    "lobby.matchAria": { ko: "친구와 가치관 궁합 테스트 · 궁합 테스트 링크 만들기", en: "Values match test with a friend · create a match link", ja: "友達との価値観マッチテスト・マッチテストのリンクを作成" },
+    "lobby.localNote": { ko: "로컬 임시 저장 · 이 기기에만 남아요 · 브라우저 데이터를 지우면 사라져요 · 무광고", en: "Saved locally · stays on this device only · gone if you clear browser data · ad-free", ja: "ローカルに一時保存・この端末にのみ保存・ブラウザデータを消すと削除・広告なし" },
+    "lobby.serverNote": { ko: "서버에 익명으로 저장돼요 · 코인·보유 아이템은 서버 지갑에도 기록 · 무광고", en: "Saved anonymously to the server · coins and items are also kept in your server wallet · ad-free", ja: "サーバーに匿名で保存・コインと所持アイテムはサーバー財布にも記録・広告なし" },
+    "lobby.balTitle": { ko: "밸런스 100", en: "Balance 100", ja: "バランス100" },
+    "lobby.balDesc": { ko: "소개팅 · 커플 · 찐친 · 극한 4팩 100문항", en: "4 packs, 100 questions · dating, couples, besties, extreme", ja: "お見合い・カップル・親友・極限の4パック100問" },
+    "lobby.balAll": { ko: "전체", en: "All", ja: "すべて" },
+    "lobby.balBlind": { ko: "소개팅", en: "Dating", ja: "お見合い" },
+    "lobby.balCouple": { ko: "커플", en: "Couples", ja: "カップル" },
+    "lobby.balFriends": { ko: "찐친", en: "Besties", ja: "親友" },
+    "lobby.balExtreme": { ko: "극한", en: "Extreme", ja: "極限" },
+    "lobby.balEnter": { ko: "밸런스 방 들어가기", en: "Enter the Balance room", ja: "バランスの部屋に入る" },
+    "lobby.balPass": { ko: "1폰 돌리기", en: "Pass one phone around", ja: "1台で回す" },
+
+    /* me — 칭호·나 상단(서브탭·닉네임·주사위) + 배심원 등급 이름·진행률 aria */
+    "me.subSummary": { ko: "요약·칭호", en: "Summary · titles", ja: "サマリー・称号" },
+    "me.subMyQ": { ko: "내 질문", en: "My questions", ja: "自分の質問" },
+    "me.subAria": { ko: "내 기록 보기", en: "View my record", ja: "自分の記録を見る" },
+    "me.anonNick": { ko: "나 (익명)", en: "Me (anonymous)", ja: "私（匿名）" },
+    "me.dice": { ko: "주사위", en: "Dice", ja: "サイコロ" },
+    "me.diceTitle": { ko: "닉네임 주사위 · 랜덤 닉네임 다시 뽑기", en: "Nickname dice · roll a new random nickname", ja: "ニックネームサイコロ・ランダムなニックネームを引き直す" },
+    "me.diceAria": { ko: "닉네임 주사위로 다시 뽑기", en: "Roll the nickname dice again", ja: "ニックネームサイコロで引き直す" },
+    "me.colbarAria": { ko: "수집 도감률 {p}%", en: "Collection {p}%", ja: "図鑑コンプ率 {p}%" },
+    "me.titleProgAria": { ko: "칭호 해금 진행률 {p}%", en: "Title unlock progress {p}%", ja: "称号解放の進捗 {p}%" },
+    "me.tier.bronze": { ko: "브론즈", en: "Bronze", ja: "ブロンズ" },
+    "me.tier.silver": { ko: "실버", en: "Silver", ja: "シルバー" },
+    "me.tier.gold": { ko: "골드", en: "Gold", ja: "ゴールド" },
+    "me.tier.platinum": { ko: "플래티넘", en: "Platinum", ja: "プラチナ" },
+    "me.tier.diamond": { ko: "다이아", en: "Diamond", ja: "ダイヤ" },
+    "me.juryAria": { ko: "배심원 등급 {tier} · 진행률 {p}%", en: "Jury tier {tier} · {p}% progress", ja: "陪審員ランク {tier}・進捗 {p}%" },
+    "me.juryNext": { ko: "{tier}까지 {n}표 남음 · 현재 {v}표", en: "{n} votes to {tier} · {v} votes now", ja: "{tier}まで残り{n}票・現在{v}票" },
+    "me.juryTop": { ko: "최고 등급 다이아 달성 · {v}표", en: "Top tier reached: Diamond · {v} votes", ja: "最高ランクのダイヤに到達・{v}票" },
+
+    /* notify — 알림 센터 빈 상태 · 배지 aria */
+    "notify.empty": { ko: "아직 알림이 없어요 · 질문을 올리거나 방을 완주하면 여기에 쌓여요", en: "No notifications yet · they'll show up here when you post a question or clear a room", ja: "まだ通知はありません・質問を投稿したり部屋をクリアするとここに貯まります" },
+    "notify.ariaUnread": { ko: "알림 센터 · 안 읽은 알림 {n}개", en: "Notifications · {n} unread", ja: "通知センター・未読{n}件" },
+
+    /* post — 작성 폼 개인정보 경고 · 부스트 라벨 2종(200코인 r78.0) */
+    "post.privacyWarn": { ko: "전화번호·SNS·계좌 등 개인정보는 쓰지 마세요 · 개인정보가 담긴 글은 숨김될 수 있어요", en: "Don't share personal info like phone numbers, social handles, or bank accounts · posts with personal info may be hidden", ja: "電話番号・SNS・口座などの個人情報は書かないでください・個人情報を含む投稿は非表示になることがあります" },
+    "post.boostNote": { ko: "최상단 부스트 (선택 · 200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)", en: "Top boost (optional · 200 coins · shown first on this device · server-wide exposure is coming soon)", ja: "最上部ブースト（任意・200コイン・この端末で先に表示・サーバー全体の露出は準備中）" },
+    "post.boostSoonNote": { ko: "최상단 부스트 (준비 중 · 서버 연결 중에는 쓸 수 없어요)", en: "Top boost (coming soon · unavailable while connected to the server)", ja: "最上部ブースト（準備中・サーバー接続中は使えません）" },
+    "post.quickLabel": { ko: "1초 예시", en: "1-second examples", ja: "1秒サンプル" },
+    "post.quickAria": { ko: "1초 예시 칩 · 탭하면 질문 초안 완성", en: "1-second example chips · tap to fill in a draft question", ja: "1秒サンプルチップ・タップで質問の下書きが完成" },
+    "post.previewQ": { ko: "내 질문이 이 카드로 피드에 올라가요", en: "Your question will show on this card in the feed", ja: "あなたの質問がこのカードでフィードに載ります" },
+    "post.meTag": { ko: "이 카드로 올라가요", en: "Posts as this card", ja: "このカードで投稿されます" },
+    "post.previewFoot": { ko: "친구들 피드 · 투표 덱에 이렇게 보여요", en: "This is how it looks in friends' feeds and the vote deck", ja: "友達のフィード・投票デッキではこのように表示されます" },
+
+    /* shop — 꾸미기 탭 상단(카테고리 탭·필터 칩·미리보기 접기·개수 줄). 아이템 이름·선반 이름은 데이터 팩(범위 밖) */
+    "shop.tab.sfx": { ko: "타격음", en: "Hit sounds", ja: "ヒット音" },
+    "shop.filter.buy": { ko: "살 수 있는 것", en: "Can buy now", ja: "購入できるもの" },
+    "shop.filter.buyAria": { ko: "살 수 있는 것만 보기 · 지금 코인으로 구매 가능 {n}종", en: "Show only what I can buy · {n} items you can buy with your coins now", ja: "購入できるものだけ表示・今のコインで購入可能{n}種" },
+    "shop.filter.moreAria": { ko: "세부 필터 · 미보유 {unowned}종 · NEW {n}종 · 내 보관함 {vault}종", en: "More filters · not owned {unowned} · NEW {n} · my collection {vault}", ja: "詳細フィルター・未所持{unowned}種・NEW {n}種・マイコレクション{vault}種" },
+    "shop.preview": { ko: "실시간 미리보기", en: "Live preview", ja: "リアルタイムプレビュー" },
+    "shop.countLine": { ko: "{total}종 · 보유 {owned} · 살 수 있는 것 {buy}", en: "{total} items · owned {owned} · can buy {buy}", ja: "{total}種・所持 {owned}・購入可 {buy}" },
+    "shop.expand": { ko: "펼치기", en: "Expand", ja: "開く" },
+    "shop.collapse": { ko: "접기", en: "Collapse", ja: "閉じる" },
+
+    /* feed — 피드 상단(오늘의 1줄 논쟁·필터 칩·빠른 투표 aria·더 보기) */
+    "feed.debateTag": { ko: "오늘의 1줄 논쟁", en: "Today's one-line debate", ja: "今日のひとこと討論" },
+    "feed.debateUntil": { ko: "다음 논쟁까지 {t}", en: "Next debate in {t}", ja: "次の討論まで {t}" },
+    "feed.debateNew": { ko: "새 논쟁 도착!", en: "A new debate is here!", ja: "新しい討論が到着！" },
+    "feed.chipMine": { ko: "내가 투표한", en: "I voted", ja: "自分が投票済み" },
+    "feed.chipClose": { ko: "박빙", en: "Too close", ja: "接戦" },
+    "feed.chipClosed": { ko: "마감됨", en: "Closed", ja: "締切済み" },
+    "feed.searchAria": { ko: "피드 검색", en: "Search the feed", ja: "フィードを検索" },
+    "feed.filterChipsAria": { ko: "피드 필터", en: "Feed filters", ja: "フィードのフィルター" },
+    "feed.quickGroup": { ko: "빠른 투표", en: "Quick vote", ja: "クイック投票" },
+    "feed.quickAria": { ko: "{label} 바로 투표", en: "Vote {label} now", ja: "{label}にすぐ投票" },
+    "feed.quickTitle": { ko: "빠르게 투표 · {label}", en: "Quick vote · {label}", ja: "クイック投票・{label}" },
+    "feed.moreBtn": { ko: "더 보기 {n}장", en: "Show {n} more", ja: "さらに{n}枚見る" },
+    "feed.moreLeft": { ko: "· {n}장 남음", en: "· {n} left", ja: "・残り{n}枚" },
+    "feed.moreAria": { ko: "더보기 · 도장·신고·차단", en: "More · stamp, report, block", ja: "その他・スタンプ・通報・ブロック" },
+    "feed.catJump": { ko: "{cat} 방 바로 입장", en: "Jump into the {cat} room", ja: "{cat}の部屋へすぐ移動" },
+
+    /* more — 계정 삭제 오프라인 안내(r78.0) · 앱 내 문서 버전 메타(v1.5) */
+    "more.acctHintOffline": { ko: "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요", en: "You're offline · you can delete your account once connected to the server · to delete now, email 2sellia@naver.com", ja: "オフラインモードです・サーバーに接続するとアカウント削除ができます・今すぐ削除するには 2sellia@naver.com までご連絡ください" },
+    "more.acctHintServer": { ko: "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요", en: "Deletes everything linked to your anonymous server account in one go", ja: "サーバーの匿名アカウントに紐づくデータまでまとめて削除します" },
+    "more.acctToastOffline": { ko: "오프라인 모드에서는 계정 삭제를 할 수 없어요 · 2sellia@naver.com 으로 삭제를 요청해 주세요", en: "You can't delete your account offline · email 2sellia@naver.com to request deletion", ja: "オフラインモードではアカウントを削除できません・2sellia@naver.com まで削除をご依頼ください" },
+    "more.docMeta": { ko: "버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)", en: "Version v1.5 · effective 2027-01-09 (posted 2027-01-02) · SSEUKTIK", ja: "バージョン v1.5・施行日 2027-01-09（公告日 2027-01-02）・SSEUKTIK" },
+
+    /* r790 — r79.0 UI·신뢰 패치의 새 문구 (예시 샘플 안내 · 나이대 선택 안 함 · 오늘의 미니 버튼 aria) */
+    "r790.exampleSampleServer": { ko: "예시 질문 샘플 · 참여 수·%는 예시 값이에요", en: "Example question sample · voter counts and % are sample values", ja: "例の質問サンプル・参加者数と％は例の値です" },
+    "r790.ageNone": { ko: "선택 안 함", en: "Not selected", ja: "未選択" },
+    "r790.ageNoneToast": { ko: "나이대: 선택 안 함", en: "Age group: not selected", ja: "年代：未選択" },
+    "r790.ageNoneResult": { ko: "내 나이: 선택 안 함", en: "My age: not selected", ja: "私の年代：未選択" },
+    "r790.ageNoneCanvas": { ko: "나이대 선택 안 함", en: "Age group not selected", ja: "年代未選択" },
+    "r790.dailyAriaDone": { ko: "오늘 미션 올클리어 · 눌러서 이어서 투표하기", en: "Today's mission complete · tap to keep voting", ja: "今日のミッション達成・タップして投票を続ける" },
+    "r790.dailyAria10": { ko: "오늘의 10문제 {n}/10 · 눌러서 이어서 투표하기", en: "Today's 10 questions {n}/10 · tap to keep voting", ja: "今日の10問 {n}/10・タップして投票を続ける" },
+    "r790.dailyAria5": { ko: "오늘의 5문제 {n}/5 · 눌러서 이어서 투표하기", en: "Today's 5 questions {n}/5 · tap to keep voting", ja: "今日の5問 {n}/5・タップして投票を続ける" },
+
   };
 
   /* ──────────────────────────────────────────────────────────
@@ -638,7 +801,8 @@
     "help", "shop", "collection", "settings", "bgm", "terms", "backup",
     "offline", "error", "match", "clear", "comment", "report", "notify",
     "share", "friend", "more", "final", "combo", "closed", "feed",
-    "age", "cat", "me"
+    "age", "cat", "me",
+    "r779", "hdr", "r790"
   ];
 
   var KEY_LIST = Object.keys(MESSAGES);
