@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07070c" />
+<meta name="description" content="슥틱(SSEUKTIK) 이용약관·운영정책 v1.4 · 공고일 2027-01-02 · 시행일 2027-01-09 · 한국어 정본 + English Summary + 日本語要約" />
+<title>이용약관·운영정책 · 슥틱 SSEUKTIK</title>
+<style>
+  :root {
+    --bg: #07070c; --panel: #101017; --line: rgba(229, 200, 142, 0.26); --line-soft: rgba(229, 200, 142, 0.13);
+    --text: #f6f3ea; --sub: #dbd7ca; --muted: #a39e90; --gold: #e5c88e; --gold-soft: #f5e6c4; --yes: #5fd4a8; --rose: #f2a3ae;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: var(--font); line-height: 1.62;
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
+    background:
+      radial-gradient(620px 420px at 92% -4%, rgba(229, 200, 142, 0.08), transparent 62%),
+      radial-gradient(560px 400px at -6% 104%, rgba(229, 200, 142, 0.07), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  :lang(en), :lang(ja) { word-break: normal; overflow-wrap: break-word; }
+  :lang(ja) { line-break: strict; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px calc(40px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 2px 14px; }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand-k { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+  .brand-e { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+  nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+  a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  nav a { color: var(--muted); text-decoration: none; padding: 4px 0; white-space: nowrap; }
+  nav a.on { color: var(--gold); font-weight: 900; }
+  h1 { margin: 4px 2px 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
+  .meta { margin: 0 2px 14px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .ver { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(229, 200, 142, 0.14); border: 1px solid rgba(229, 200, 142, 0.4); color: var(--gold-soft); font-weight: 900; font-size: 11px; letter-spacing: 0.02em; }
+
+  /* 1장 요약 박스 */
+  .summary {
+    margin: 0 0 12px; padding: 14px 14px 12px; border-radius: 20px;
+    background: linear-gradient(168deg, #12121c 0%, #07070c 72%);
+    border: 1px solid rgba(229, 200, 142, 0.34);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(229, 200, 142, 0.12);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 7px; border-bottom: 1px solid rgba(229, 200, 142, 0.16); }
+  .sum-title { font-size: 11.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); }
+  .sum-ver { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .sum-row { display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: start; padding: 3px 2px; }
+  .sum-row b { font-size: 12px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.5; padding-top: 1px; }
+  .sum-row span { font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #dcd8cc; }
+  .sum-row.no b { color: #f2a3ae; }
+  .sum-row.keep b { color: #7fd9bb; }
+  .sum-row.del b { color: var(--gold); }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .jump a {
+    display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(229, 200, 142, 0.3); background: rgba(229, 200, 142, 0.07);
+    color: var(--gold-soft); font-size: 11.5px; font-weight: 800; text-decoration: none;
+  }
+  .jump a.on { background: rgba(229, 200, 142, 0.2); border-color: rgba(229, 200, 142, 0.6); }
+
+  .changelog {
+    margin: 0 0 14px; padding: 9px 12px; border-radius: 13px;
+    background: rgba(229, 200, 142, 0.06); border: 1px solid rgba(229, 200, 142, 0.18);
+    font-size: 11.5px; line-height: 1.55; color: var(--muted);
+  }
+  .changelog b { color: var(--gold); font-weight: 900; margin-right: 5px; }
+  .changelog span { display: block; margin-top: 2px; color: #cfc9b8; font-weight: 600; }
+
+  .card {
+    background: linear-gradient(160deg, rgba(24, 24, 35, 0.88), rgba(10, 10, 16, 0.95));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px 16px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card + .card { margin-top: 12px; }
+  section h2 { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; scroll-margin-top: 12px; }
+  section p { margin: 0; font-size: 13.5px; color: var(--sub); }
+  section p + p { margin-top: 6px; }
+  section ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); display: flex; flex-direction: column; gap: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding: 1px 5px; border-radius: 6px; background: rgba(229, 200, 142, 0.12); color: var(--gold-soft); }
+  .note { font-size: 12px; color: var(--muted); }
+  .highlight {
+    border: 1px dashed rgba(229, 200, 142, 0.42); background: rgba(229, 200, 142, 0.07);
+    border-radius: 14px; padding: 11px 13px; font-size: 13px; font-weight: 700; color: #ffe9bd; line-height: 1.55;
+  }
+  h2.part { margin: 22px 2px 8px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+  h2.part small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+  .lead-quote { margin: 0 0 8px; padding: 10px 12px; border-left: 3px solid rgba(229, 200, 142, 0.55); background: rgba(229, 200, 142, 0.06); border-radius: 0 12px 12px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .en, .ja { font-size: 13.5px; color: var(--sub); }
+  .ja { font-size: 13px; }
+  footer { margin-top: 18px; padding: 14px 2px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .ph { color: #ffe9bd; font-weight: 800; }
+  .ai-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.55; color: var(--muted); }
+
+  @media (max-width: 360px) {
+    .wrap { padding-left: 13px; padding-right: 13px; }
+    h1 { font-size: 22px; }
+    nav { font-size: 12px; gap: 4px 10px; }
+    .sum-row { grid-template-columns: 1fr; gap: 1px; padding: 4px 2px; }
+    .sum-row b { font-size: 11.5px; padding-top: 0; }
+    .sum-row span { font-size: 12px; }
+    .card { padding: 16px 13px 14px; }
+    section p, section ul { font-size: 13px; }
+  }
+</style>
+<style id="archBannerCss">.arch-banner{max-width:760px;margin:10px auto 0;padding:10px 14px;border:1px solid rgba(229,200,142,.5);border-radius:12px;background:rgba(229,200,142,.10);color:#f6f3ea;font-size:12.5px;line-height:1.55;font-weight:600}.arch-banner b{color:#f5e6c4}.arch-banner a{color:#e5c88e;text-decoration:underline;text-underline-offset:3px}.prev-ver{margin:0 2px 12px;font-size:12px;color:#a39e90}.prev-ver a{color:#e5c88e;text-decoration:underline;text-underline-offset:3px;font-weight:700}</style>
+</head>
+<body>
+<div class="arch-banner" role="note" id="archBanner">이전 버전 · 이 문서는 <b>이용약관 v1.4</b> 원문이에요. 2027-01-02 공고(시행 예정일 2027-01-09)로 게시되었다가 같은 날 공고된 <b>v1.5</b>로 대체되었어요. 이 문서는 기록 보관용이며, 현행은 <a href="terms.html">이용약관 v1.5 (시행 2027-01-09)</a>입니다.</div>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="brand-k">슥틱</span><span class="brand-e">SSEUKTIK</span></div>
+    <nav aria-label="문서 이동">
+      <a href="./">앱 열기</a>
+      <a class="on" href="terms.html" aria-current="page">이용약관·운영정책</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="account-deletion.html">계정·데이터 삭제</a>
+    </nav>
+  </header>
+
+  <h1>이용약관 및 운영정책</h1>
+  <p class="meta"><span class="ver">버전 v1.4</span><span> · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</span></p>
+
+  <section class="summary" aria-label="이용약관 한눈에 요약">
+    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.4 · 시행 2027-01-09</span></div>
+    <div class="sum-row no"><b>수집 안 하는 것</b><span>이름 · 이메일 · 전화번호 · 주소 · 위치 · 연락처 · 광고ID (회원가입·로그인 없음 · 광고 SDK 0건 · 추적 0건)</span></div>
+    <div class="sum-row keep"><b>저장하는 것</b><span>익명 세션 식별자 · 질문 · 투표 · 한 줄 생각 · 신고·차단 · 나이대(선택) · 슥틱코인 — 서버 모드에서만 저장</span></div>
+    <div class="sum-row del"><b>즉시 삭제</b><span>앱의 <b>내 계정·데이터 완전 삭제</b>(DELETE 입력) · 내 기기 관리에서 숨김·차단·초기화 · 질문·댓글은 30일 뒤 자동 삭제</span></div>
+  </section>
+
+  <div class="jump" aria-label="바로가기">
+    <a class="on" href="#ko">한국어 정본</a>
+    <a href="#art1">이용약관</a>
+    <a href="#policy1">운영정책</a>
+    <a href="#en">English Summary</a>
+    <a href="#ja">日本語要約</a>
+  </div>
+
+  <p class="changelog"><b>변경 내역</b><span>v1.4 (2027-01-02): 공정거래위원회 표준약관 수준으로 약관 개정 절차·책임·관할 보완 — 일반 개정 적용일 7일 전·이용자에게 불리하거나 중대한 변경 30일 전 사전 공지와 별도 안내, 동의하지 않을 경우 이용 중단·계정 및 데이터 완전 삭제(해지)권 명시, 서비스 종료 시 최소 30일 전 공지 및 종료 전 백업 안내 · 책임 제한에 운영자의 고의·중대한 과실 예외(약관규제법 제7조) · 민사소송법상 법정관할법원 관할 명시(전속관할 강제 없음) · 기본 질문 440장 반영 · 유료 기능(인장(SEAL) 등) 도입 시 전자상거래법 제17조 7일 청약철회·미사용분 환불·과오납 환불·미성년자 결제 취소권 사전 명시</span><span>v1.3 (2027-01-01): 글로벌 출시용 영문·일문 핵심 요약 병기 · 계정·데이터 완전 삭제 경로 명확화 · 신고 3회 자동 임시 숨김 기준 명문화 · 생성형 AI 제작 고지 명확화 · 광고·결제 없음 및 슥틱코인(무료 적립 전용) 조항 정리</span><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준 · 앱 내 계정/데이터 완전 삭제 안내 · AI 제작 고지 · 대표 주소(workers.dev) 반영</span></p>
+
+  <h2 class="part" id="ko">제1부 · 이용약관 <small>이용약관 및 운영정책 v1.4</small></h2>
+  <div class="card">
+    <section id="art1">
+      <h2>제1조 (목적)</h2>
+      <p>이 약관은 슥틱(SSEUKTIK)(이하 "서비스")의 이용 조건과 절차, 이용자와 운영자의 권리·의무를 정해요.</p>
+    </section>
+
+    <section id="art2">
+      <h2>제2조 (서비스 내용)</h2>
+      <p>슥틱은 YES/NO 질문에 스와이프로 투표하고, 한 줄 생각(댓글)을 남기며, 결과 도장을 만들어 공유하는 체험형 커뮤니티 앱이에요. 별도 회원가입·로그인 없이 <b>익명 세션</b>으로 동작해요. 서버에 연결되면(서버 모드) 질문·투표·댓글·신고·차단 기록이 서버에 저장되고 다른 이용자와 함께 집계돼요. 연결되지 않으면 이 기기에서만 동작하는 체험 모드로 실행되며, 이때 보이는 예시 데이터의 참여 수·비율은 실제 참여가 아니에요. 서비스는 한국어·영어·일본어 등 언어를 선택할 수 있고, 언어에 따라 현지 질문이 제공될 수 있어요.</p>
+    </section>
+
+    <section id="art3">
+      <h2>제3조 (슥틱코인)</h2>
+      <ul>
+        <li>슥틱코인은 투표·연속 콤보·오늘의 5문제 등으로만 <b>무료 적립</b>돼요. 구매·충전 수단은 없어요.</li>
+        <li>앱 안의 꾸미기 아이템과 부스트에만 쓸 수 있어요.</li>
+        <li><b>현금 환전·출금·양도·제3자 상품권·쿠폰 구매는 할 수 없어요.</b></li>
+        <li>슥틱코인·보유 아이템은 서버 연결 시 <b>서버 지갑</b>에도 기록되고, 오프라인일 때는 이 기기에 임시 저장돼요. 기기 데이터를 지우거나 서비스가 종료되면 사라질 수 있으며, 앱의 <b>내 기록 백업 · 복원</b> 코드로 옮길 수 있어요.</li>
+        <li>확률형 뽑기·베팅·현금성 보상 등 사행성 요소는 없어요.</li>
+      </ul>
+    </section>
+
+    <section id="art4">
+      <h2>제4조 (이용자의 콘텐츠와 책임)</h2>
+      <p>이용자가 올린 질문·댓글·사진의 권리와 책임은 작성자에게 있어요. 서버에 올린 질문·댓글은 다른 이용자에게 공개될 수 있고, 운영정책을 어긴 콘텐츠는 숨김·삭제될 수 있으며, 타인의 권리를 침해한 경우 작성자가 책임져요.</p>
+    </section>
+
+    <section id="art5">
+      <h2>제5조 (이용 연령)</h2>
+      <p><b>만 14세 미만은 서비스를 이용할 수 없어요.</b> 만 14세 이상인 이용자만 사용해 주세요. 만 14세 미만 이용자의 개인정보는 처리하지 않아요.</p>
+    </section>
+
+    <section id="art6">
+      <h2>제6조 (서비스의 변경·중단·약관 개정)</h2>
+      <p>기능과 화면은 더 나은 서비스를 위해 바뀔 수 있어요. 서버에 저장된 질문·댓글은 작성 후 30일이 지나면 삭제되고, 신고 기록은 처리 후 90일 보관 뒤 삭제돼요. 이메일·전화 로그인 같은 계정 기능이나 새로운 개인정보 처리 항목을 도입할 때는 이 약관과 개인정보처리방침을 먼저 개정해 알려요.</p>
+      <p><b>약관 개정 안내:</b> 이 약관을 개정할 때에는 적용일 <b>7일 전</b>까지 앱 안 공지와 이 페이지로 미리 알려요. 다만 이용자에게 <b>불리하거나 중대한 변경</b>(유료 기능 도입, 새로운 개인정보 처리 항목 추가, 이용 제한 기준 강화 등)은 적용일 <b>30일 전</b>까지 미리 알리고 앱 안 별도 안내로 다시 알려요.</p>
+      <p><b>동의하지 않을 권리:</b> 개정 약관에 동의하지 않을 경우 그 변경이 적용되기 전에 <b>서비스 이용을 중단</b>하고 <b>계정 및 데이터를 완전히 삭제(해지)</b>할 수 있어요. 앱의 <b>내 계정·데이터 완전 삭제</b>(<code>DELETE</code> 입력) 또는 운영자 이메일로 요청하면 되고, 절차는 <a href="account-deletion.html">계정·데이터 삭제 안내</a>와 <a href="privacy.html#sec5">개인정보처리방침</a>에 있어요. 적용일 이후에도 서비스를 계속 이용하면 개정 약관에 동의한 것으로 봐요.</p>
+      <p><b>서비스 종료:</b> 서비스를 종료할 때에는 최소 <b>30일 전</b>까지 앱 안 공지와 이 페이지로 미리 알리고, 종료 전에 보유 슥틱코인·꾸미기 아이템·기록을 앱의 <b>내 기록 백업 · 복원</b> 코드로 내보내 보관할 수 있도록 안내해요.</p>
+    </section>
+
+    <section id="art7">
+      <h2>제7조 (책임의 제한)</h2>
+      <p>슥틱은 네트워크 상태에 따라 서버 모드 또는 기기 체험 모드로 동작해요. 기기 데이터 삭제·브라우저 초기화·기기 시각 변경, 네트워크 장애 등으로 기록이 사라지거나 마감 시각이 달라질 수 있어요. 서버 질문·댓글은 보관 기간이 지나면 삭제될 수 있어요. <b>다만, 운영자의 고의 또는 중대한 과실로 인하여 이용자에게 발생한 손해는 예외로 해요.</b></p>
+    </section>
+
+    <section id="art8">
+      <h2>제8조 (준거법·관할·언어 및 문의)</h2>
+      <p>이 약관은 대한민국 법률에 따라 해석돼요. 이 약관의 <b>한국어본을 정본</b>으로 하며, 영문·일문 요약은 이해를 돕기 위한 참고본이에요. 이용자의 거주 국가 법령이 강행적으로 적용되는 경우에는 그 법령이 우선해요. 운영자는 전속관할을 따로 정하지 않으며, <b>분쟁이 발생할 경우 민사소송법상의 법정관할법원을 관할법원으로 해요.</b> 문의: 운영자 이메일 <a class="ph" href="mailto:2sellia@naver.com">2sellia@naver.com</a></p>
+      <p>대표 주소: <a href="https://sseuktik.2sellia.workers.dev/">https://sseuktik.2sellia.workers.dev/</a></p>
+    </section>
+  </div>
+
+  <h2 class="part" id="policy1">제2부 · 운영정책 (커뮤니티 가이드) <small>이용약관 및 운영정책 v1.4</small></h2>
+  <div class="card">
+    <div class="highlight">
+      슥틱은 욕설·비방·성적·개인정보·광고를 허용하지 않는 <b>무관용</b> 정책을 따라요. 어긋난 글은 숨김·삭제되고 이용이 제한될 수 있어요.
+    </div>
+
+    <section id="policy1-1">
+      <h2>1. 금지 행위</h2>
+      <ul>
+        <li>욕설·비방·혐오 표현, 성적·불쾌한 내용</li>
+        <li>전화번호·주민번호·주소·계좌 등 개인정보 올리기</li>
+        <li>광고·도배, 선거·정치 관련 글, 사기·불법 정보</li>
+      </ul>
+    </section>
+
+    <section id="policy2">
+      <h2>2. 신고와 숨김 처리</h2>
+      <p>질문 카드·댓글의 신고 버튼을 누르고 사유(<b>욕설·비방 / 성적·불쾌 / 광고·도배 / 개인정보</b>)를 고르면 <b>이 기기에서</b> 바로 숨겨져요. 서버 모드에서는 신고가 서버 신고 큐로 함께 접수돼요.</p>
+      <p>운영자는 접수된 신고를 <b>24시간 안에</b> 검토해 삭제·이용 제한 조치를 하고, <b>서로 다른 이용자 3명</b>이 신고한 질문·댓글은 서버가 자동으로 <b>임시 숨김</b> 처리해요. 같은 사람이 여러 번 신고해도 1명으로 세고, 운영자가 복구한 뒤에는 새 신고 1건으로 곧바로 다시 숨겨지지 않아요. 체험 모드(오프라인)에서는 기기 안 숨김 처리만 돼요.</p>
+    </section>
+
+    <section id="policy3">
+      <h2>3. 작성자 차단</h2>
+      <p>댓글·피드에서 차단을 누르거나 신고 시트의 "이 작성자 차단"을 누르면 해당 익명 닉네임의 글·댓글이 내 기기에서 보이지 않아요. 서버 모드에서는 차단 목록이 서버에도 저장돼 내 피드·댓글에서 그 작성자의 글이 빠져요. 차단 목록은 앱의 <b>약관·정책 &gt; 내 기기 관리</b>에서 언제든 해제할 수 있어요.</p>
+    </section>
+
+    <section id="policy4">
+      <h2>4. 이용 제한</h2>
+      <p>위반 내용과 횟수에 따라 경고 → 숨김 → 이용 제한 순으로 조치해요. 중대한 위반은 즉시 이용을 제한할 수 있어요. 잘못 제한됐다고 생각되면 운영자 이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a>으로 다시 검토를 요청할 수 있어요.</p>
+    </section>
+
+    <section id="policy5">
+      <h2>5. 콘텐츠 필터</h2>
+      <p>글 본문·부제·양쪽 라벨·댓글·사진 캡션·사진 파일명에 금지어 필터를 적용해요. 서버 모드에서는 앱과 서버 양쪽에서 같은 금지어 규칙을 확인해요. 사진은 JPG·PNG·WebP·GIF, 2MB 이하만 올릴 수 있고, 서버 모드의 사진 첨부는 아직 지원하지 않아요.</p>
+      <p><b>오탐 제보:</b> 금지어 필터에 걸려 글이 막혔는데 잘못 걸렸다고 생각되면 질문 작성·댓글·질문 수정 화면에 나타나는 <b>오탐 제보</b> 버튼으로 알려 주세요. 서버 모드에서 하루 5건까지 제보할 수 있고, 같은 내용은 한 번만 접수되며, 확인 후 필터를 조정해요.</p>
+    </section>
+
+    <section id="policy6">
+      <h2>6. 내 질문의 24시간 마감</h2>
+      <p>내가 올린 질문은 올린 시점부터 <b>24시간 동안 진행</b>되고(서버 모드에서는 서버 시각 기준), 그동안은 현재 YES/NO 비율(%)만 공개돼요. 24시간이 지나면 자동으로 <b>마감됨</b> 상태가 되어 투표가 막히고, 그때 최종 비율·투표 수·나이대별 갈림표 같은 <b>마감 결과</b>가 공개돼요. (기본 질문 440장은 기간 제한 없는 샘플이라 마감되지 않아요.)</p>
+    </section>
+
+    <section id="policy7">
+      <h2>7. 연령 및 문의</h2>
+      <p>만 14세 미만은 이용할 수 없어요. 문의·신고: 운영자 이메일 <a class="ph" href="mailto:2sellia@naver.com">2sellia@naver.com</a></p>
+    </section>
+
+    <section id="policy8">
+      <h2>8. 계정·데이터 완전 삭제</h2>
+      <p>앱의 <b>내 계정·데이터 완전 삭제</b>에서 <code>DELETE</code>를 입력하고 확인하면 서버의 익명 계정과 연결된 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기 아이템·선물 코드 등)가 삭제되고, 질문·댓글은 작성자 연결만 끊어 익명화해요. 슥틱코인 원장은 법정 보존을 위해 개인 연결만 해제한 뒤 익명 인증 계정을 영구 삭제해요. 삭제 뒤에는 새 익명 계정으로 다시 시작하면 돼요. 이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> 또는 웹 안내(<a href="account-deletion.html">/account-deletion.html</a>)로도 요청할 수 있어요. 자세한 내용은 <a href="privacy.html#sec5">개인정보처리방침 제5항</a>·<a href="privacy.html#sec10">제10항</a>에 있어요.</p>
+    </section>
+
+    <section id="policy9">
+      <h2>9. 광고 및 결제</h2>
+      <p>슥틱은 <b>광고가 없어요.</b> 출시 시점에는 <b>무료 전용</b>이고 인앱결제가 없으며, 슥틱코인은 무료 적립 전용이라 구매·충전·현금 환전·양도할 수 없어요.</p>
+      <p>향후 <b>유료 기능(인장(SEAL) 등)</b>을 도입하는 경우에는 약관·개인정보처리방침을 사전에 개정해 알리고, 결제 전 화면에서 아래 원칙을 분명히 안내해요.</p>
+      <ul>
+        <li><b>7일 청약철회·미사용분 환불:</b> 전자상거래법 제17조에 따라 결제한 날부터 7일 안에 청약철회와 미사용분 환불을 요청할 수 있어요. 사용을 시작하면 청약철회가 제한되는 디지털 콘텐츠는 결제 전에 그 사실을 명확히 고지하고 동의를 확인한 뒤 결제해요.</li>
+        <li><b>과오납 환불:</b> 중복 결제·금액 오류 등 잘못 결제된 금액은 환불해요.</li>
+        <li><b>미성년자 결제 취소:</b> 미성년자가 법정대리인의 동의 없이 결제한 경우 본인 또는 법정대리인이 그 결제를 취소할 수 있어요.</li>
+        <li><b>부당한 환불 제한 없음:</b> "어떤 경우에도 환불할 수 없다"는 식의 부당한 조항을 두지 않아요.</li>
+      </ul>
+      <p class="note">스토어 결제 정책이 함께 적용되며, 유료 기능 도입 전에는 이 약관을 개정해 미리 알려요.</p>
+    </section>
+
+    <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요. 실시간 생성형 AI 기능은 없어요 — 질문·댓글을 AI가 생성·요약·응답하지 않고, AI 챗봇·이미지 생성·음성 생성 기능이 없어요.</p>
+  </div>
+
+  <h2 class="part" id="en">English Summary <small>Terms of Service &amp; Community Policy v1.4</small></h2>
+  <div class="card">
+    <section class="en" lang="en">
+      <p class="lead-quote">Convenience summary only. The Korean text is authoritative; mandatory consumer laws of your country still apply.</p>
+      <ul>
+        <li><b>Service</b> — SSEUKTIK is an anonymous YES/NO swipe voting community app. Vote by swiping left (NO), right (YES), or up (pass); leave a one-line comment; share a result stamp or a friend link. No sign-up or login — an anonymous session is created automatically. In offline/demo mode the app runs on-device only and sample numbers are examples, not real participation. Features and screens may change for improvement. You can choose Korean, English, Japanese, and other languages, and local questions may be provided by language.</li>
+        <li><b>SSEUKTIK Coins</b> — Free in-app points earned only through voting, streaks, and daily missions. <b>No purchase or top-up exists at launch.</b> No cash-out, withdrawal, transfer, gift cards, or coupons. Usable only for in-app cosmetics and boosts. No gambling-style random draws, betting, or cash rewards. Server-mode balances are also recorded in a server wallet; offline progress is cached on the device. Coins/items may be lost if you clear device data or the service ends; use the in-app backup code (<code>SSEUK1:</code>) to move your history.</li>
+        <li><b>Your content</b> — Rights and responsibility for questions, comments, and photos belong to the author. Content posted to the server may be visible to other users and may be hidden or removed if it breaks the policy. You are responsible for infringing others' rights.</li>
+        <li><b>Age</b> — <b>14 and older only.</b> The service is not available to children under 14.</li>
+        <li><b>Changes · notices · termination</b> — Server questions/comments are deleted after <b>30 days</b>; report records after <b>90 days</b>. We amend these Terms and the Privacy Policy in advance before adding account features or new data types. When we amend these Terms, we give notice in the app and on this page at least <b>7 days</b> before the effective date. For changes that are <b>unfavorable or material</b> to you (for example paid features, new types of personal data, or stricter enforcement), we give at least <b>30 days'</b> advance notice together with a separate in-app notice. If you do not agree to an amendment, you may stop using the service and <b>delete your account and all data</b> before it takes effect (in-app <b>"Delete account &amp; data"</b> → type <code>DELETE</code>, or email <b>2sellia@naver.com</b>). Continuing to use the service on or after the effective date means you accept the amended Terms. If we end the service, we announce it at least <b>30 days</b> in advance and guide you to back up your coins, items, and history with the in-app backup code (<code>SSEUK1:</code>) before the service closes.</li>
+        <li><b>Liability</b> — The app runs in server mode or on-device demo mode depending on the network. Records may be lost or closing times may differ due to device storage clearing, browser resets, device clock changes, or network failures. <b>However, this limitation does not apply to damage caused by the operator's willful misconduct or gross negligence.</b></li>
+        <li><b>Community Policy (zero tolerance)</b> — <b>Prohibited:</b> abuse or hate, sexual/offensive content, personal information (phone numbers, addresses, bank accounts, etc.), ads/spam, political or election content, fraud or illegal content.</li>
+        <li><b>Reporting</b> — choose one of 4 reasons (<b>Abuse / Sexual or offensive / Spam or ads / Personal information</b>) → hidden from your own feed immediately and filed to the server report queue. When <b>3 different users</b> report the same question or comment (repeat reports by one user count once), the server <b>automatically hides it temporarily</b>; after the operator restores an item, one new report does not immediately hide it again. The operator reviews reports <b>within 24 hours</b>.</li>
+        <li><b>Enforcement &amp; blocking</b> — warning → hide → restriction. Serious violations may be restricted immediately. If you believe a restriction was applied incorrectly, you may request a review at <b>2sellia@naver.com</b>. "Block this author" hides that author's posts/comments on your device and stores the block on the server. Undo anytime in <b>약관·정책 &gt; 내 기기 관리</b>.</li>
+        <li><b>Filters</b> — banned words, contact info, promo links, and election keywords are checked on both app and server. Photos: JPG/PNG/WebP/GIF up to 2MB; server photo upload is not supported yet. If a post is blocked by the word filter but you believe it is a false positive, tap <b>Report false positive (오탐 제보)</b> on the post, comment, or edit screen (server mode, up to 5 reports per day; the same text is recorded once); we review reports and adjust the filter.</li>
+        <li><b>24-hour closing</b> — your questions run for 24 hours (server time in server mode); only the current YES/NO percentage is public meanwhile. After 24 hours the question closes and final percentage, vote count, and age-band split are shown. The 440 default questions are period-free samples.</li>
+        <li><b>Account &amp; data deletion</b> — in-app <b>"Delete account &amp; data"</b> → type <code>DELETE</code> → confirm: deletes the anonymous profile, age band, votes, reports, blocks, owned cosmetics, and gift codes; anonymizes your questions/comments (author link removed); unlinks the coin ledger for legal retention; permanently deletes the auth account. Then you start with a fresh anonymous account. You may also request deletion via <b>2sellia@naver.com</b> or the web guide (<b>/account-deletion.html</b>).</li>
+        <li><b>Language · law · jurisdiction · contact</b> — Korean text is authoritative; this English summary is for convenience. Mandatory laws of your country prevail where applicable. We do not impose an exclusive forum; <b>if a dispute arises, the court with jurisdiction under the Korean Civil Procedure Act is the competent court</b>. Contact: <b>2sellia@naver.com</b> · https://sseuktik.2sellia.workers.dev/</li>
+        <li><b>Ads &amp; payments</b> — No ads. The service is <b>free-only at launch</b> and has no in-app purchases; coins are free-only and cannot be purchased, cashed out, or transferred. If we introduce <b>paid features (such as SEAL stamps)</b> later, we will first amend these Terms and the Privacy Policy and tell you on screen before payment, applying these principles: (1) a <b>7-day right of withdrawal and a refund for any unused portion</b> under Article 17 of the Korean E-Commerce Act — for digital content whose withdrawal is restricted once use begins, we clearly notify you of that fact and confirm your consent before payment; (2) <b>refund of duplicate or erroneous payments</b>; (3) a minor's right to <b>cancel a payment made without a legal guardian's consent</b>; and (4) no unfair terms such as "no refunds under any circumstances". The app stores' payment policies also apply.</li>
+        <li><b>Generative AI notice</b> — Some decorative artwork and background music were created with generative AI. Static assets only; no real-time AI features.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2 class="part" id="ja">日本語要約 <small>利用規約・コミュニティポリシー v1.4</small></h2>
+  <div class="card">
+    <section class="ja" lang="ja">
+      <p class="lead-quote">この要約は参考です。韓国語本文が正本であり、お住まいの国の必須の法令は引き続き適用されます。</p>
+      <ul>
+        <li><b>サービス</b> — スックティックは、左スワイプ=NO・右スワイプ=YES・上スワイプ=パスで答える匿名YES/NO投票コミュニティアプリです。ひとことコメント、結果スタンプ、友達リンクの共有ができます。会員登録・ログインはなく、自動で匿名セッションが発行されます。オフラインの体験モードでは端末内だけで動作し、表示される人数・割合は実際の参加ではありません。機能や画面は改善のため変わることがあります。韓国語・英語・日本語などの言語を選択でき、言語に応じて現地の質問が提供される場合があります。</li>
+        <li><b>スックティックコイン</b> — 投票・連続ログイン・デイリーミッションでのみ<b>無料で貯まる</b>アプリ内ポイントです。<b>リリース時点で購入・チャージ手段はありません。</b>現金への交換・出金・譲渡・商品券/クーポンへの交換はできません。着せ替えアイテムとブーストにのみ使えます。確率型の抽選・ベッティング・現金報酬などの射幸性はありません。サーバーモードではサーバー財布にも記録され、オフライン時は端末に一時保存されます。端末データの削除やサービス終了で消える場合があります。アプリのバックアップコード（<code>SSEUK1:</code>）で移行できます。</li>
+        <li><b>投稿内容</b> — 質問・コメント・写真の権利と責任は投稿者にあります。サーバーに投稿した質問・コメントは他の利用者に公開される場合があり、ポリシー違反は非表示・削除されます。第三者の権利を侵害した場合、投稿者が責任を負います。</li>
+        <li><b>年齢</b> — <b>14歳以上のみ利用できます。</b>14歳未満は利用できません。</li>
+        <li><b>変更・通知・終了</b> — サーバーの質問・コメントは投稿から<b>30日</b>で削除、通報記録は処理後<b>90日</b>で削除されます。アカウント機能や新しい個人情報の取り扱いを導入する場合は、規約と個人情報処理方針を先に改定してお知らせします。規約を改定するときは、適用日の<b>7日前</b>までにアプリ内のお知らせとこのページで事前にお知らせします。ただし、利用者にとって<b>不利益または重大な変更</b>（有料機能の導入、新しい個人情報の項目の追加、利用制限基準の強化など）は、適用日の<b>30日前</b>までにお知らせし、アプリ内でも別途ご案内します。改定に同意されない場合は、適用前にサービス利用を中止し、<b>アカウント・データを完全に削除（解約）</b>できます（アプリの「アカウント・データの完全削除」→ <code>DELETE</code> 入力、または <b>2sellia@naver.com</b> へのメール）。適用日以降も利用を続けると、改定後の規約に同意したものとみなします。サービスを終了するときは、最低<b>30日前</b>にアプリ内とこのページでお知らせし、終了前にコイン・アイテム・記録をバックアップコード（<code>SSEUK1:</code>）で保存できるようご案内します。</li>
+        <li><b>責任</b> — ネットワーク状況によりサーバーモードまたは端末内の体験モードで動作します。端末データ削除・ブラウザ初期化・端末の時計変更・通信障害などにより記録が消えたり締切時刻が変わったりする場合があります。<b>ただし、運営者の故意または重大な過失により利用者に生じた損害については、この限りではありません。</b></li>
+        <li><b>コミュニティポリシー（無寛容）</b> — <b>禁止行為：</b>暴言・誹謗中傷・ヘイト、性的・不快な内容、個人情報（電話番号・住所・口座など）の投稿、広告・連投、選挙・政治関連の投稿、詐欺・違法情報。</li>
+        <li><b>通報</b> — 4つの理由（<b>暴言・誹謗 / 性的・不快 / 広告・連投 / 個人情報</b>）から選ぶと、自分の画面ですぐ非表示になり、サーバーの通報キューにも届きます。<b>別の3人</b>が同じ質問・コメントを通報すると（同じ人の複数回は1人と数える）、サーバーが自動で<b>一時非表示</b>にします。運営が復元した後は、新しい通報1件でただちに再非表示になることはありません。運営は通報を<b>24時間以内</b>に確認します。</li>
+        <li><b>措置・ブロック</b> — 警告 → 非表示 → 利用制限。重大な違反は直ちに利用制限することがあります。誤って制限されたと思う場合は、<b>2sellia@naver.com</b> へ再審査を請求できます。「この投稿者をブロック」で、その投稿者の質問・コメントが端末で見えなくなり、サーバーにも保存されます。<b>약관·정책 &gt; 내 기기 관리（規約・ポリシー &gt; 端末管理）</b>でいつでも解除できます。</li>
+        <li><b>フィルター</b> — 禁止語・連絡先・宣伝URL・選挙キーワードをアプリとサーバーの両方で確認します。写真はJPG/PNG/WebP/GIF・2MB以下のみ。サーバーモードの写真添付は未対応です。禁止語フィルターで投稿が止められたが誤検知だと思う場合は、質問・コメント・編集画面に表示される<b>「오탐 제보（誤検知の報告）」</b>ボタンからお知らせください。サーバーモードで1日5件まで報告でき、同じ内容は1回のみ受け付けます。確認後、フィルターを調整します。</li>
+        <li><b>24時間の締切</b> — 自分が投稿した質問は24時間（サーバーモードはサーバー時刻基準）進行し、その間は現在のYES/NOの％だけが公開されます。24時間後に締め切られ、最終の％・投票数・年代別の分かれ方が公開されます。初期の質問440問は期間制限のないサンプルです。</li>
+        <li><b>アカウント・データの完全削除</b> — アプリの<b>「アカウント・データの完全削除」</b>で <code>DELETE</code> と入力して確認すると、匿名プロフィール・年代・投票・通報・ブロック・所持アイテム・ギフトコードを削除し、質問・コメントは投稿者との紐付けを外して匿名化、コイン台帳は法令保存のため個人との紐付けのみ解除し、認証アカウントを完全に削除します。削除後は新しい匿名アカウントで始まります。<b>2sellia@naver.com</b> またはWeb案内（<b>/account-deletion.html</b>）でも請求できます。</li>
+        <li><b>言語・準拠法・管轄・お問い合わせ</b> — 韓国語本文が正本で、この日本語要約は参考です。お住まいの国の強行法規が適用される場合はその法令が優先します。専属管轄は強制せず、<b>紛争が生じた場合は韓国民事訴訟法上の法定管轄裁判所を管轄裁判所とします</b>。お問い合わせ：<b>2sellia@naver.com</b> ・ https://sseuktik.2sellia.workers.dev/</li>
+        <li><b>広告・決済</b> — 広告はありません。リリース時点では<b>無料のみ</b>で、アプリ内課金もありません。コインは無料獲得専用で、購入・換金・譲渡はできません。今後、<b>有料機能（印（SEAL）など）</b>を導入する場合は、規約・個人情報処理方針を事前に改定し、決済前に画面で次の原則をお知らせします。(1) 韓国電子商取引法第17条による<b>7日間の契約撤回と未使用分の返金</b>（使用を開始すると撤回が制限されるデジタルコンテンツは、決済前にその旨を明確に告知し同意を確認）、(2) <b>二重決済・誤決済の返金</b>、(3) 未成年者が法定代理人の同意なく決済した場合の<b>取消権</b>、(4) 「いかなる場合も返金不可」といった不当な条項は置きません。各ストアの決済ポリシーも適用されます。</li>
+        <li><b>生成AIの表示</b> — 着せ替えアートの一部とBGMは生成AIで制作しました。静的素材のみで、リアルタイムのAI機能はありません。</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>슥틱 · SSEUKTIK · 버전 v1.4 · 시행일 2027-01-09 (공고일 2027-01-02)</span>
+    <span><a href="privacy.html">개인정보처리방침</a> · <a href="account-deletion.html">계정·데이터 삭제</a> · <a href="./">앱으로 돌아가기</a></span>
+  </footer>
+</div>
+</body>
+</html>

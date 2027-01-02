@@ -13,6 +13,7 @@
 <!-- r77.7 applied (apply_r777.py): Turnstile 12s/10s + 빈 토큰 가입 차단 · Supabase 8s·병렬 부팅·지수 백오프 · SW v3 -->
 <!-- r77.9 [P1] applied (apply_r779_p1.py): 공유 경량 1장 뷰(?q=·?match=) · 인앱 저장/복사 폴백 · 15초 쿨다운·중복 방지 · 5장 완주 공유 넛지 -->
 <!-- r78.0 applied (apply_r780_core.py): ?q=시드ID 경량 뷰 · 만 14세+약관 동의 게이트(동의 전 서버 쓰기 0) · 부스트 200코인 통일(서버 전체 노출 준비 중) · 10표 미만 바/나이대 숨김 · 오류코드 숨김 · 코인12 깜빡임 완화 · 피드 40장 점진 렌더 · 더보기 접힘 · 오늘의 5문제 단일 목표 · 소리/진동 기본 꺼짐 · 토스트 위치 · 법무 v1.5 리전 -->
+<!-- r79.0 applied (apply_r790_ui.py): 선택지 탭 투표(스와이프와 동일 동의 게이트) · 예시 결과 '실제' 0 · 오늘의 5문제 버튼 진입 · 나이대 기본 선택 안 함(자동 서버 저장 제거) · 공유 뷰 Turnstile 숨김 · 부스트 UI 숨김 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" /><!-- r77.9: 확대 차단 해제(user-scalable=no·maximum-scale=1 제거) -->
 <title>슥틱 · SSEUKTIK</title>
@@ -619,14 +620,14 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <span class="srv-badge pend" id="srvBadge" data-r779="connecting" role="status" aria-label="서버 연결 중"><span class="sb-long">연결 중</span><span class="sb-short">연결</span></span>
 </div>
 <div class="hdr-right">
-<button class="hdr-me" id="btnMeMini" type="button" title="칭호·나" aria-label="내 칭호·나 열기"><span class="avatar hdr-av av-smile" id="hdrAvatar"></span></button>
-<button class="icon-btn" id="btnPolicy" type="button" title="약관·정책·내 기기 관리" aria-label="약관·정책·내 기기 관리"><span class="ic" data-ico="file-text"></span></button>
-<button class="icon-btn" id="btnSound" type="button" title="효과음" aria-label="효과음 켜기/끄기"><span class="ic" data-ico="volume"></span></button>
-<button class="icon-btn" id="btnNoti" type="button" title="알림 센터" aria-label="알림 센터"><span class="ic" data-ico="bell"></span><span class="noti-badge" id="notiBadge">0</span></button>
-<button class="pill" id="coinPill" type="button" title="슥틱코인 안내" aria-haspopup="dialog" aria-label="슥틱코인 안내 · 보유 코인 보기"><span class="ic" data-ico="coin"></span><span id="coinCnt">…</span></button>
+<button class="hdr-me" id="btnMeMini" type="button" title="칭호·나" aria-label="내 칭호·나 열기" data-i18n-title="settings.title" data-i18n-aria="hdr.meOpen"><span class="avatar hdr-av av-smile" id="hdrAvatar"></span></button>
+<button class="icon-btn" id="btnPolicy" type="button" title="약관·정책·내 기기 관리" aria-label="약관·정책·내 기기 관리" data-i18n-title="hdr.policy" data-i18n-aria="hdr.policy"><span class="ic" data-ico="file-text"></span></button>
+<button class="icon-btn" id="btnSound" type="button" title="효과음" aria-label="효과음 켜기/끄기" data-i18n-title="settings.sfx" data-i18n-aria="hdr.sfxToggle"><span class="ic" data-ico="volume"></span></button>
+<button class="icon-btn" id="btnNoti" type="button" title="알림 센터" aria-label="알림 센터" data-i18n-title="notify.title" data-i18n-aria="notify.title"><span class="ic" data-ico="bell"></span><span class="noti-badge" id="notiBadge">0</span></button>
+<button class="pill" id="coinPill" type="button" title="슥틱코인 안내" aria-haspopup="dialog" aria-label="슥틱코인 안내 · 보유 코인 보기" data-i18n-title="hdr.coinInfo" data-i18n-aria="hdr.coinAria"><span class="ic" data-ico="coin"></span><span id="coinCnt">…</span></button>
 </div>
 </header>
-<span class="saved-dot" id="savedDot" role="status" aria-label="표 저장 완료" title="표 저장 완료"></span>
+<span class="saved-dot" id="savedDot" role="status" aria-label="표 저장 완료" title="표 저장 완료" data-i18n-aria="hdr.saved" data-i18n-title="hdr.saved"></span>
 <div class="celeb" id="celebBar" role="status" aria-live="polite"></div>
 
 <section class="view on" id="view-lobby">
@@ -754,50 +755,50 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="postModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t">3초 질문 올리기</h2><button class="icon-btn" id="closePost" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
-<div class="fld"><label>한 줄 질문 · 생각 (최대 90자)<span class="pcnt" id="postCount" data-len="0" data-max="90">0 / 90</span></label><textarea class="ta" id="pText" maxlength="90" placeholder="예) 소개팅 첫 만남에 30만 원짜리 신발 신어도 됨?"></textarea></div>
-<div class="fld"><label>부연 설명 (선택)<span class="pcnt" id="postSubCount" data-len="0" data-max="110">0 / 110</span></label><input class="inp" id="pSub" maxlength="110" placeholder="상황 한 줄 더 적으면 투표율이 올라가요" /></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="post.title">3초 질문 올리기</h2><button class="icon-btn" id="closePost" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
+<div class="fld"><label><span data-i18n="post.qLabel">한 줄 질문 · 생각 (최대 90자)</span><span class="pcnt" id="postCount" data-len="0" data-max="90">0 / 90</span></label><textarea class="ta" id="pText" maxlength="90" placeholder="예) 소개팅 첫 만남에 30만 원짜리 신발 신어도 됨?" data-i18n-ph="post.qPlaceholder"></textarea></div>
+<div class="fld"><label><span data-i18n="post.subLabel">부연 설명 (선택)</span><span class="pcnt" id="postSubCount" data-len="0" data-max="110">0 / 110</span></label><input class="inp" id="pSub" maxlength="110" placeholder="상황 한 줄 더 적으면 투표율이 올라가요" data-i18n-ph="post.subPlaceholder" /></div>
 <div class="row2">
-<div class="fld"><label>NO 라벨<span class="pcnt" id="postNoCount" data-len="2" data-max="8">2 / 8</span></label><input class="inp" id="pNo" maxlength="8" value="NO" /></div>
-<div class="fld"><label>YES 라벨<span class="pcnt" id="postYesCount" data-len="3" data-max="8">3 / 8</span></label><input class="inp" id="pYes" maxlength="8" value="YES" /></div>
+<div class="fld"><label><span data-i18n="post.noLabel">NO 라벨</span><span class="pcnt" id="postNoCount" data-len="2" data-max="8">2 / 8</span></label><input class="inp" id="pNo" maxlength="8" value="NO" /></div>
+<div class="fld"><label><span data-i18n="post.yesLabel">YES 라벨</span><span class="pcnt" id="postYesCount" data-len="3" data-max="8">3 / 8</span></label><input class="inp" id="pYes" maxlength="8" value="YES" /></div>
 </div>
 <div class="row2">
 <div class="fld">
-<label>카테고리</label>
+<label data-i18n="post.catLabel">카테고리</label>
 <select class="inp" id="pCat"><option value="소비">소비</option><option value="카톡/연애">연애</option><option value="직장">직장</option><option value="인간관계">인간관계</option><option value="일상">일상</option></select>
 </div>
 <div class="fld">
-<label>올릴 방 (나이대)</label>
+<label data-i18n="post.roomLabel">올릴 방 (나이대)</label>
 <select class="inp" id="pAge"><option value="전체">전 연령</option><option value="10대">10대 방</option><option value="20대">20대 방</option><option value="30대">30대 방</option><option value="40대+">40대+ 방</option></select>
 </div>
 </div>
-<div class="qc-row" id="postQuickChips" role="group" aria-label="1초 예시 칩 · 탭하면 질문 초안 완성" hidden></div>
+<div class="qc-row" id="postQuickChips" role="group" aria-label="1초 예시 칩 · 탭하면 질문 초안 완성" data-i18n-aria="post.quickAria" hidden></div>
 <div class="qc-sug" id="postSug" aria-live="polite" hidden></div>
 <p class="phint" id="postHint" role="alert" hidden></p>
-<p class="r779-priv" id="postPrivacyWarn"><span class="ic" data-ico="help"></span>전화번호·SNS·계좌 등 개인정보는 쓰지 마세요 · 개인정보가 담긴 글은 숨김될 수 있어요</p>
+<p class="r779-priv" id="postPrivacyWarn"><span class="ic" data-ico="help"></span><span data-i18n="post.privacyWarn">전화번호·SNS·계좌 등 개인정보는 쓰지 마세요 · 개인정보가 담긴 글은 숨김될 수 있어요</span></p>
 <button class="btn-sub ap-btn" id="postAppealBtn" type="button" hidden>잘못 숨겨졌어요</button>
 <div class="fld">
-<label class="photo-pick" for="pImg"><span class="ic" data-ico="camera"></span>사진 1장 첨부 (선택 · JPG/PNG/WebP/GIF 2MB 이하)</label>
+<label class="photo-pick" for="pImg"><span class="ic" data-ico="camera"></span><span data-i18n="post.photoLabel">사진 1장 첨부 (선택 · JPG/PNG/WebP/GIF 2MB 이하)</span></label>
 <input type="file" id="pImg" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
 <img id="pImgPrev" class="photo-prev" alt="미리보기" />
 </div>
 <div class="fld" id="imgCapFld" style="display:none;">
-<label>사진 캡션 (선택 · 최대 40자)<span class="pcnt" id="postImgCapCount" data-len="0" data-max="40">0 / 40</span></label>
+<label><span data-i18n="post.photoCap">사진 캡션 (선택 · 최대 40자)</span><span class="pcnt" id="postImgCapCount" data-len="0" data-max="40">0 / 40</span></label>
 <input class="inp" id="pImgCap" maxlength="40" placeholder="사진 설명 한 줄" />
 </div>
-<div class="post-me" id="postMePreview" aria-label="올리기 미리보기"></div>
+<div class="post-me" id="postMePreview" aria-label="올리기 미리보기" data-i18n-aria="post.previewLabel"></div>
 <div class="boost-toggle r779-boost-late">
-<span id="pBoostLbl"><span class="ic" data-ico="zap"></span> <b>최상단 부스트</b> (선택 · 200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</span>
+<span id="pBoostLbl"><span class="ic" data-ico="zap"></span> <span data-i18n="post.boostNote">최상단 부스트 (선택 · 200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</span></span>
 <input type="checkbox" id="pBoost" style="width:19px;height:19px;accent-color:#22d3ee;" />
 </div>
-<button class="btn-main" id="btnSubmitPost" type="button" style="width:100%;">내 칭호·스킨으로 올리기</button>
+<button class="btn-main" id="btnSubmitPost" type="button" style="width:100%;" data-i18n="post.submit">내 칭호·스킨으로 올리기</button>
 </div>
 </div>
 
 <div class="backdrop" id="cmModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" data-i18n="comment.title">한줄 생각 · 댓글</h2><button class="icon-btn" id="closeCm" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="comment.title">한줄 생각 · 댓글</h2><button class="icon-btn" id="closeCm" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="q-sub" id="cmQ" style="color:var(--text);font-weight:800;"></p>
 <div class="cm-list" id="cmList"></div>
 <div class="cm-form">
@@ -811,7 +812,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="shareModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span><span data-i18n="share.title">결과 도장 카드</span></h2><button class="icon-btn" id="closeShare" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span><span data-i18n="share.title">결과 도장 카드</span></h2><button class="icon-btn" id="closeShare" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="sh-prev-note" id="sharePrevNote" hidden>상점 미리보기 · 지금 장착한 캐릭터·스킨·테두리·도장으로 만든 예시 도장이에요</p>
 <canvas id="shareCanvas" width="720" height="720"></canvas>
 <p class="sh-hook" id="shareHook" hidden></p>
@@ -831,7 +832,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="consentModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" data-i18n="onboarding.title">운영정책 동의</h2><button class="icon-btn" id="closeConsent" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="onboarding.title">운영정책 동의</h2><button class="icon-btn" id="closeConsent" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="q-sub" style="color:var(--text);font-weight:800;margin:0;" data-i18n="onboarding.lead">첫 투표·글·댓글 전에 한 번만 확인해요. 만 14세 이상만 이용할 수 있어요.</p>
 <ul class="consent-list">
 <li data-i18n="onboarding.rule1">욕설·비방, 성적·불쾌한 내용, 개인정보, 광고·도배, 선거·정치 글은 금지돼요.</li>
@@ -840,7 +841,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <li data-i18n-rich="onboarding.rule4">이 앱은 <b>만 14세 미만은 이용할 수 없어요.</b></li>
 </ul>
 <p class="consent-fine" data-i18n="onboarding.fine">버튼을 누르면 만 14세 이상이며 운영정책·이용약관·개인정보처리방침에 동의하는 것으로 봐요.</p>
-<p class="r780-consent-links" id="r780ConsentLinks"><a href="https://sseuktik.2sellia.workers.dev/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="https://sseuktik.2sellia.workers.dev/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에서 전문을 볼 수 있어요</p>
+<p class="r780-consent-links" id="r780ConsentLinks"><a href="https://sseuktik.2sellia.workers.dev/terms.html" target="_blank" rel="noopener" data-i18n="terms.tab.terms">이용약관</a>·<a href="https://sseuktik.2sellia.workers.dev/privacy.html" target="_blank" rel="noopener" data-i18n="terms.tab.privacy">개인정보처리방침</a><span data-i18n="onboarding.linkTail">에서 전문을 볼 수 있어요</span></p>
 <button class="btn-main" id="consentAgree" type="button" data-i18n="onboarding.agree">동의하고 계속</button>
 <button class="btn-sub" id="consentDecline" type="button" data-i18n="onboarding.decline">동의하지 않음</button>
 </div>
@@ -849,7 +850,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="reportModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" data-i18n="report.title">신고 · 숨기기</h2><button class="icon-btn" id="closeReport" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="report.title">신고 · 숨기기</h2><button class="icon-btn" id="closeReport" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="rep-note" id="repNote">서버에 올라온 질문·댓글 신고는 <b>서버로 접수</b>되고, 목록에서도 바로 숨겨져요 · 서로 다른 3명이 신고하면 자동으로 숨겨져요.</p>
 <p class="rep-who" id="repWho"></p>
 <div class="fld"><label data-i18n="report.reasonLabel">신고 사유 (하나만 고르기)</label>
@@ -868,7 +869,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="notiModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="bell"></span><span data-i18n="notify.title">알림 센터</span></h2><button class="icon-btn" id="closeNoti" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="bell"></span><span data-i18n="notify.title">알림 센터</span></h2><button class="icon-btn" id="closeNoti" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="noti-list" id="notiBody"></div>
 <button class="btn-sub" id="notiReadAll" type="button" data-i18n="notify.readAll">모두 읽음</button>
 </div>
@@ -877,7 +878,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="friendLinkModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="send"></span>친구에게 물어보기</h2><button class="icon-btn" id="closeFriendLink" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="send"></span>친구에게 물어보기</h2><button class="icon-btn" id="closeFriendLink" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="fl-box">
 <p id="flWho">친구가 이 링크를 열면 질문 1장이 떠요 · 질문과 내 선택이 링크에 담겨 왕복해요</p>
 <input class="fl-input" id="flInput" type="text" readonly aria-label="친구에게 보낼 링크" value="" />
@@ -892,7 +893,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="matchCreateModal">
 <div class="sheet mc-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="heart"></span>궁합 테스트 링크 만들기</h2><button class="icon-btn" id="mcClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="heart"></span>궁합 테스트 링크 만들기</h2><button class="icon-btn" id="mcClose" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="mc-body" id="mcBody"></div>
 </div>
 </div>
@@ -900,7 +901,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="matchPngModal">
 <div class="sheet mc-sheet mt-png-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span>궁합 결과 카드</h2><button class="icon-btn" id="mtPngClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="image"></span>궁합 결과 카드</h2><button class="icon-btn" id="mtPngClose" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="mc-lead">1080×1350 세로형 결과 카드예요 · 저장이 안 되면 이미지를 길게 눌러 저장해 주세요</p>
 <img class="mt-png-img" id="mtPngImg" alt="궁합 결과 카드 미리보기" />
 <a class="btn-main mt-png-dl" id="mtPngDownload" download="sseuktik-match.png" href="#">이미지 저장 (PNG)</a>
@@ -912,7 +913,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="backupRestoreModal">
 <div class="sheet backup-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="replay"></span><span data-i18n="backup.title">내 기록 복원</span></h2><button class="icon-btn" id="closeBackupRestore" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="replay"></span><span data-i18n="backup.title">내 기록 복원</span></h2><button class="icon-btn" id="closeBackupRestore" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="bk-help" data-i18n="backup.help">백업 코드를 붙여넣고 복원하기를 누르면 이 기기의 슥틱 기록이 그대로 되살아나요.</p>
 <textarea class="ta bk-ta" id="bkCodeInput" placeholder="SSEUK1:..." aria-label="백업 코드 붙여넣기" spellcheck="false" autocomplete="off"></textarea>
 <p class="bk-err" id="bkRestoreMsg" role="alert" hidden></p>
@@ -923,7 +924,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="backupCodeModal">
 <div class="sheet backup-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="copy"></span><span data-i18n="backup.codeTitle">백업 코드</span></h2><button class="icon-btn" id="closeBackupCode" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="copy"></span><span data-i18n="backup.codeTitle">백업 코드</span></h2><button class="icon-btn" id="closeBackupCode" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="bk-help" data-i18n="backup.copyBlocked">클립보드 복사가 막혀 있어요 · 아래 코드를 길게 눌러 전체 선택 후 복사해 주세요.</p>
 <textarea class="ta bk-ta" id="bkCodeOut" readonly aria-label="백업 코드" spellcheck="false"></textarea>
 <button class="btn-sub" id="bkCodeCloseBtn" type="button">닫기</button>
@@ -933,7 +934,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="bgmSheet">
 <div class="sheet bgm-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="music"></span>배경 음악 · BGM</h2><button class="icon-btn" id="closeBgm" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="music"></span>배경 음악 · BGM</h2><button class="icon-btn" id="closeBgm" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="bgm-top">
 <div class="bgm-now"><b id="bgmNowName">카페 무드</b><span id="bgmNowMood">잔잔·감성</span></div>
 <button class="bgm-sw" id="bgmSheetToggle" data-bgm-toggle type="button" role="switch" aria-checked="false" aria-label="배경 음악 켜기/끄기"><span class="bgm-track"><span class="bgm-knob"></span></span></button>
@@ -961,7 +962,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="fmoreModal">
 <div class="sheet fmore-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" data-i18n="more.title">더보기</h2><button class="icon-btn" id="closeFmore" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="more.title">더보기</h2><button class="icon-btn" id="closeFmore" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="fmore-q" id="fmoreQ"></p>
 <div class="fmore-acts" id="fmoreActs"></div>
 </div>
@@ -971,7 +972,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="wrappedModal">
 <div class="sheet wrap-sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="sparkles"></span>100장 돌파 Wrapped</h2><button class="icon-btn" id="closeWrapped" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t"><span class="ic" data-ico="sparkles"></span>100장 돌파 Wrapped</h2><button class="icon-btn" id="closeWrapped" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="wrap-body" id="wrappedBody"></div>
 <button class="btn-main" id="wrapShareBtn" type="button">결산 문구 복사</button>
 <button class="btn-sub" id="wrapCloseBtn" type="button">닫기</button>
@@ -979,7 +980,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 </div>
 
 <div class="qcn" id="qClosedNotice" role="status" aria-live="polite">
-<div class="qcn-top"><span class="qcn-tag"><span class="ic" data-ico="bell"></span>내 질문 마감</span><button class="icon-btn qcn-x" id="qcnClose" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="qcn-top"><span class="qcn-tag"><span class="ic" data-ico="bell"></span>내 질문 마감</span><button class="icon-btn qcn-x" id="qcnClose" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="qcn-title" id="qcnTitle"></div>
 <div class="qcn-q" id="qcnQ"></div>
 <button class="btn-main qcn-go" id="qcnGo" type="button">결과 보기</button>
@@ -988,7 +989,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="policyModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" data-i18n="terms.tabsLabel">약관 · 정책</h2><button class="icon-btn" id="closePolicy" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" data-i18n="terms.tabsLabel">약관 · 정책</h2><button class="icon-btn" id="closePolicy" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="polsum" id="polSum" aria-label="개인정보 처리 3줄 요약" data-i18n-aria="terms.summaryLabel">
 <div class="psr no"><b data-i18n="terms.noCollect">수집 안 하는 것</b><span data-i18n="terms.noCollectList">이름 · 이메일 · 전화번호 · 위치 · 광고ID</span></div>
 <div class="psr keep"><b data-i18n="terms.keep">저장하는 것</b><span data-i18n="terms.keepList">투표 · 질문 · 한 줄 생각 · 익명 세션 식별자</span></div>
@@ -1008,7 +1009,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="finalModal">
 <div class="sheet">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="finalTitle"><span class="ic" data-ico="bar-chart"></span>마감 결과</h2><button class="icon-btn" id="closeFinal" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="finalTitle"><span class="ic" data-ico="bar-chart"></span>마감 결과</h2><button class="icon-btn" id="closeFinal" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="final-body" id="finalBody"></div>
 <button class="btn-sub" id="finalCloseBtn" type="button">닫기</button>
 </div>
@@ -1017,7 +1018,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="comboInfoSheet" aria-hidden="true">
 <div class="sheet combo-info-sheet" role="dialog" aria-modal="true" aria-labelledby="comboSheetTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="comboSheetTitle"><span class="ic" data-ico="flame"></span>콤보 보너스 안내</h2><button class="icon-btn" id="closeComboInfo" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="comboSheetTitle"><span class="ic" data-ico="flame"></span>콤보 보너스 안내</h2><button class="icon-btn" id="closeComboInfo" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="combo-body" id="comboInfoBody"></div>
 <button class="btn-sub" id="comboInfoCloseBtn" type="button">닫기</button>
 </div>
@@ -1026,7 +1027,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="coinSheet" aria-hidden="true">
 <div class="sheet coin-info-sheet" role="dialog" aria-modal="true" aria-labelledby="coinSheetTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="coinSheetTitle"><span class="ic" data-ico="coin"></span>슥틱코인 안내</h2><button class="icon-btn" id="closeCoinSheet" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="coinSheetTitle"><span class="ic" data-ico="coin"></span>슥틱코인 안내</h2><button class="icon-btn" id="closeCoinSheet" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="cs-body" id="coinSheetBody">
 <div class="cs-bal"><span class="cs-bal-l">지금 내 코인</span><b id="coinSheetBal">0</b><span class="cs-bal-u">코인</span></div>
 <div class="cs-sec"><h3>이렇게 모아요 (무료 적립)</h3><ul>
@@ -1035,7 +1036,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <li>연속 콤보 보너스 <b>5연속마다</b> · 4방 올클리어·전 주제 마스터 <b>+5 코인</b></li>
 </ul></div>
 <div class="cs-sec"><h3>이렇게 써요</h3><ul>
-<li>질문 <b>최상단 부스트</b> (200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</li>
+<li class="r790-boost-hide">질문 <b>최상단 부스트</b> (200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</li>
 <li><b>꾸미기</b> — 카드 스킨 · 캐릭터 · 테두리 · 도장 · 효과음</li>
 </ul></div>
 <div class="cs-sec cs-notice"><h3>꼭 알아두세요</h3><ul>
@@ -1051,7 +1052,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="acctDelModal" aria-hidden="true">
 <div class="sheet ad-sheet" role="dialog" aria-modal="true" aria-labelledby="adTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="adTitle"><span class="ic" data-ico="trash"></span>내 계정·데이터 완전 삭제</h2><button class="icon-btn" id="closeAcctDel" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="adTitle"><span class="ic" data-ico="trash"></span>내 계정·데이터 완전 삭제</h2><button class="icon-btn" id="closeAcctDel" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="ad-body" id="acctDelBody">
 <p class="ad-lead">서버의 <b>익명 계정</b>과 연결된 데이터가 삭제되고 <b>새 익명 계정</b>으로 다시 시작해요. <b>되돌릴 수 없어요.</b></p>
 <ul class="ad-list">
@@ -1073,7 +1074,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="qEditModal" aria-hidden="true">
 <div class="sheet qe-sheet" role="dialog" aria-modal="true" aria-labelledby="qeTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="qeTitle"><span class="ic" data-ico="pen"></span>내 질문 수정</h2><button class="icon-btn" id="closeQEdit" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="qeTitle"><span class="ic" data-ico="pen"></span>내 질문 수정</h2><button class="icon-btn" id="closeQEdit" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="qe-lead">아직 <b>아무도 투표하지 않은 질문</b>만 고칠 수 있어요 · 1표라도 모이면 잠겨요</p>
 <div class="fld"><label>한 줄 질문 <span class="pcnt" id="qeCount" data-max="90">0 / 90</span></label><textarea class="ta" id="qeBody" maxlength="90"></textarea></div>
 <div class="fld"><label>부연 설명 (선택)</label><input class="inp" id="qeSub" maxlength="110" /></div>
@@ -1088,7 +1089,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="qDelModal" aria-hidden="true">
 <div class="sheet qd-sheet" role="dialog" aria-modal="true" aria-labelledby="qdTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="qdTitle"><span class="ic" data-ico="trash"></span>질문 삭제</h2><button class="icon-btn" id="closeQDel" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="qdTitle"><span class="ic" data-ico="trash"></span>질문 삭제</h2><button class="icon-btn" id="closeQDel" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <p class="qd-lead" id="qdLead"></p>
 <div class="row2"><button class="btn-sub" id="qdCancel" type="button">취소</button><button class="btn-main danger" id="qdGo" type="button">삭제</button></div>
 </div>
@@ -1097,7 +1098,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="passModal" aria-hidden="true">
 <div class="sheet pass-sheet" role="dialog" aria-modal="true" aria-labelledby="passTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="passTitle"><span class="ic" data-ico="users"></span>1폰 돌리기</h2><button class="icon-btn" id="closePass" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="passTitle"><span class="ic" data-ico="users"></span>1폰 돌리기</h2><button class="icon-btn" id="closePass" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="pass-view" id="passSetup">
 <p class="pass-lead">폰 한 대를 돌려가며 <b>밸런스 100</b>에 답해요 · 결과는 저장되지 않아요</p>
 <div class="pass-lbl">팩</div><div class="pass-row" id="passPacks"></div>
@@ -1142,7 +1143,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="backdrop" id="viralModal" aria-hidden="true">
 <div class="sheet viral-sheet" role="dialog" aria-modal="true" aria-labelledby="viralTitle">
 <div class="grab"></div>
-<div class="sh-head"><h2 class="sh-t" id="viralTitle"><span class="ic" data-ico="share"></span>공유 키트</h2><button class="icon-btn" id="closeViral" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
+<div class="sh-head"><h2 class="sh-t" id="viralTitle"><span class="ic" data-ico="share"></span>공유 키트</h2><button class="icon-btn" id="closeViral" type="button" aria-label="닫기" data-i18n-aria="help.close"><span class="ic" data-ico="x"></span></button></div>
 <div class="vtabs" role="tablist" aria-label="공유 키트 종류">
 <button class="vtab on" data-vt="qr" type="button" role="tab" aria-selected="true">QR 코드</button>
 <button class="vtab" data-vt="embed" type="button" role="tab" aria-selected="false">임베드 코드</button>
@@ -1544,6 +1545,16 @@ html[data-theme="light"] .cs-sec ul{color:#4e5968!important}
 @media (prefers-reduced-motion: reduce){.r780-rp-more-btn,.r780-share-more-btn{transition:none}}
 html[data-theme="light"] .r780-rp-more-btn,html[data-theme="light"] .r780-share-more-btn,html[data-theme="light"] .r780-feed-more{color:#4e5968!important}
 </style>
+<style id="r790UiCss">/* r79.0 UI·신뢰 — 선택지 탭 투표 버튼 · 오늘의 5문제 버튼 · 부스트 UI 숨김 · 공유 뷰 Turnstile 숨김 */
+#view-swipe .card .choice-preview button.cp{font-family:inherit;line-height:1.2;cursor:pointer}
+#view-swipe .card .choice-preview button.cp:active{transform:scale(.97)}
+button.daily-mini{width:100%;text-align:left;font-family:inherit;font-weight:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+.r790-dm-go{margin-left:2px;display:inline-flex;align-items:center;flex:0 0 auto;opacity:.7}
+.r790-dm-go .ico{width:13px;height:13px}
+.r790-agechips{flex-wrap:wrap}
+.boost-toggle,[data-mq-boost],.mq-note,.mq-boost-tag,li.r790-boost-hide{display:none!important}
+html[data-lite] #cfTurnstileWidget,html[data-lite] iframe[src*="challenges.cloudflare.com"],html[data-lite] .cf-turnstile{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+</style>
 <script>
 (() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 25000, timeoutMs: 8000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
 ? { ok: false, code: "BANNED_WORD", message: "욕설·비방·개인정보·선거 금지어가 있어요" }: { ok: true, code: "OK", message: "" };}const SSEUK_ART = window.SSEUK_ART_DATA || {}, SSEUK_SHOP = window.SSEUK_SHOP_DATA || {}, SSEUK_SFX = window.SSEUK_SFX_PACK || {};const UXP = window.SSEUK_UX_PACKS || null, QH = window.SSEUK_QUALITY || null, EXT = window.SSEUK_EXT || null;const I18N = window.SSEUK_I18N || null, VIRAL = window.SSEUK_VIRAL || null; const SSEUK_SFXP = window.SSEUK_SFX_PACKS || null, SHOP_SFX = SSEUK_SHOP.SHOP_SFX || []; 
@@ -1638,7 +1649,7 @@ return `<span class="cat-badge" data-neon="${tm.neon}">${catIcon(cat)}<span>${es
 function catJumpBadge(cat) {
 const tm = CAT_TOPIC[cat];
 if (!tm) return esc(catLabel(cat) || "");
-return `<button type="button" class="cat-badge cat-jump" data-catjump="${esc(cat)}" data-neon="${tm.neon}" aria-label="${esc(catLabel(cat))} 방 바로 입장" title="${esc(catLabel(cat))} 방 바로 입장">${catIcon(cat)}<span>${esc(catLabel(cat))}</span><span class="cj-arw" aria-hidden="true">${ico("chevron-right")}</span></button>`;}const CAT_TOPIC = {"소비": { neon: "lime", desc: "가성비 · 지름신 · 지갑" },
+return `<button type="button" class="cat-badge cat-jump" data-catjump="${esc(cat)}" data-neon="${tm.neon}" aria-label="${esc(T("feed.catJump", `${catLabel(cat)} 방 바로 입장`, { cat: catLabelT(cat) }))}" title="${esc(T("feed.catJump", `${catLabel(cat)} 방 바로 입장`, { cat: catLabelT(cat) }))}">${catIcon(cat)}<span>${esc(catLabel(cat))}</span><span class="cj-arw" aria-hidden="true">${ico("chevron-right")}</span></button>`;}const CAT_TOPIC = {"소비": { neon: "lime", desc: "가성비 · 지름신 · 지갑" },
 "카톡/연애": { neon: "orchid", desc: "썸 · 고백 · 밀당" },
 "직장": { neon: "blue", desc: "퇴사 · 상사 · 워라밸" },
 "인간관계": { neon: "orange", desc: "친구 · 축의금 · 모임" },
@@ -1696,7 +1707,8 @@ let migrated = false;
 userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
 if (migrated) sv(LS_P, userPosts);
 }
-let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+if (["10대", "20대", "30대", "40대+"].indexOf(meta.myAge) < 0) meta.myAge = ""; /* r79.0 r790AgeNorm: 나이대 기본 = 선택 안 함(기존 저장값 20대·30대 등은 그대로 보존) */
 if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1; 
 meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
 if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
@@ -2784,7 +2796,7 @@ function renderQuickChips() {
 const host = document.getElementById("postQuickChips"); if (!host || !UXP) return;
 const cat = (document.getElementById("pCat") || {}).value || "소비";
 const chips = UXP.quickChipsFor(cat) || [];
-host.innerHTML = chips.length ? `<span class="qc-lbl">${ico("zap")}1초 예시</span>` + chips.map(ch => `<button type="button" class="qc-chip" data-qc="${esc(ch.id)}" data-q="${esc(ch.text)}" data-yes="${esc(ch.yesLbl)}" data-no="${esc(ch.noLbl)}">${esc(ch.text)}</button>`).join("") : "";
+host.innerHTML = chips.length ? `<span class="qc-lbl">${ico("zap")}${esc(T("post.quickLabel", "1초 예시"))}</span>` + chips.map(ch => `<button type="button" class="qc-chip" data-qc="${esc(ch.id)}" data-q="${esc(ch.text)}" data-yes="${esc(ch.yesLbl)}" data-no="${esc(ch.noLbl)}">${esc(ch.text)}</button>`).join("") : "";
 host.hidden = !chips.length;
 host.querySelectorAll(".qc-chip").forEach(b => b.onclick = () => {
 document.getElementById("pText").value = b.dataset.q;
@@ -2870,7 +2882,7 @@ return `<div class="mood-bar" id="moodBar" role="group" aria-label="지금 기�
 function dailyDebateHTML() {
 if (!UXP || !UXP.dailyDebate) return "";
 const now = new Date(), d = UXP.dailyDebate.forDate(now), cd = UXP.dailyDebate.countdown(now);
-return `<div class="dd-card" id="dailyDebate" data-id="${esc(d.id)}" data-date="${esc(d.dateKey)}" data-cat="${esc(d.cat)}" role="group" aria-label="오늘의 1줄 논쟁"><div class="dd-top"><span class="dd-tag">${ico("flame")}오늘의 1줄 논쟁</span><span class="dd-timer" id="ddTimer">${cd.ms > 0 ? "다음 논쟁까지 " + cd.text : "새 논쟁 도착!"}</span></div><p class="dd-text">${esc(d.text)}</p><div class="dd-sides"><span class="dd-no">← ${esc(d.noLbl)}</span><span class="dd-yes">${esc(d.yesLbl)} →</span></div></div>`;
+return `<div class="dd-card" id="dailyDebate" data-id="${esc(d.id)}" data-date="${esc(d.dateKey)}" data-cat="${esc(d.cat)}" role="group" aria-label="${esc(T("feed.debateTag", "오늘의 1줄 논쟁"))}"><div class="dd-top"><span class="dd-tag">${ico("flame")}${esc(T("feed.debateTag", "오늘의 1줄 논쟁"))}</span><span class="dd-timer" id="ddTimer">${cd.ms > 0 ? esc(T("feed.debateUntil", `다음 논쟁까지 ${cd.text}`, { t: cd.text })) : esc(T("feed.debateNew", "새 논쟁 도착!"))}</span></div><p class="dd-text">${esc(d.text)}</p><div class="dd-sides"><span class="dd-no">← ${esc(d.noLbl)}</span><span class="dd-yes">${esc(d.yesLbl)} →</span></div></div>`;
 }
 
 // ---- r74.6 ⑥: 상점 — 살 수 있는 것만 · 신화 풀세트 번들 · 숫자 축약 ----
@@ -2922,25 +2934,25 @@ const d5 = Math.min(5, meta.dailyDone || 0), d10 = Math.min(10, meta.dailyDone |
 const dailyStage1 = !!meta.dailyClaimed || d5 >= 5;
 const dailyStage3 = !!meta.daily10Claimed || d10 >= 10;
 const pips5 = Array.from({ length: 5 }, (_, i) => `<i class="daily-pip ${i < d5 ? "on" : ""}"></i>`).join("");const pips10 = Array.from({ length: 10 }, (_, i) => `<i class="daily-pip ${i < d10 ? "on" : ""}"></i>`).join("");const streakN = Math.max(0, Math.floor(meta.missionStreak || 0)); 
-const streakBadge = streakN >= 1 ? `<span class="daily-streak" id="dailyStreakBadge" data-streak="${streakN}" aria-label="오늘의 10문제 연속 ${streakN}일 올클리어">${ico("flame")}<span class="ds-n">연속 ${streakN}일</span></span>` : "";const dailyHTML = dailyStage3
-? `<div class="daily-mini done" id="dailyMini" data-done="1" data-stage="3" data-count="${d10}" data-streak="${streakN}">
-<span>오늘 미션 <b>올클리어!</b></span>
+const streakBadge = streakN >= 1 ? `<span class="daily-streak" id="dailyStreakBadge" data-streak="${streakN}" aria-label="${esc(T("lobby.streakAria", `오늘의 10문제 연속 ${streakN}일 올클리어`, { n: streakN }))}">${ico("flame")}<span class="ds-n">${esc(T("lobby.dailyStreak", `연속 ${streakN}일`, { n: streakN }))}</span></span>` : "";const dailyHTML = dailyStage3
+? `<button type="button" class="daily-mini done" id="dailyMini" data-done="1" data-stage="3" data-count="${d10}" data-streak="${streakN}" aria-label="${esc(T("r790.dailyAriaDone", "오늘 미션 올클리어 · 눌러서 이어서 투표하기"))}">
+<span>${esc(T("lobby.dailyMissionAll", "오늘 미션 올클리어!"))}</span>
 ${streakBadge || `<span class="daily-pips d10" aria-hidden="true">${pips10}</span>`}<div class="daily-track"><div class="daily-fill" style="width:100%"></div></div>
-<span class="daily-done-txt">${ico("check")}완료</span>
-</div>`
+<span class="daily-done-txt">${ico("check")}${esc(T("lobby.done", "완료"))}</span><span class="r790-dm-go" aria-hidden="true">${ico("arrow-right")}</span>
+</button>`
 : dailyStage1
-? `<div class="daily-mini" id="dailyMini" data-done="0" data-stage="2" data-count="${d10}" data-streak="${streakN}">
-<span>오늘의 10문제 <b>${d10}/10</b></span>
+? `<button type="button" class="daily-mini" id="dailyMini" data-done="0" data-stage="2" data-count="${d10}" data-streak="${streakN}" aria-label="${esc(T("r790.dailyAria10", `오늘의 10문제 ${d10}/10 · 눌러서 이어서 투표하기`, { n: d10 }))}">
+<span>${esc(T("lobby.daily10Short", "오늘의 10문제"))} <b>${d10}/10</b></span>
 <div class="daily-track"><div class="daily-fill" style="width:${d10 * 10}%"></div></div>
-<span class="daily-rew">+3 코인</span>
-${streakBadge}
-</div>`
-: `<div class="daily-mini" id="dailyMini" data-done="0" data-stage="1" data-count="${d5}" data-streak="${streakN}">
-<span>오늘의 5문제 <b>${d5}/5</b></span>
+<span class="daily-rew">${esc(T("lobby.coinReward", "+3 코인", { n: 3 }))}</span>
+${streakBadge}<span class="r790-dm-go" aria-hidden="true">${ico("arrow-right")}</span>
+</button>`
+: `<button type="button" class="daily-mini" id="dailyMini" data-done="0" data-stage="1" data-count="${d5}" data-streak="${streakN}" aria-label="${esc(T("r790.dailyAria5", `오늘의 5문제 ${d5}/5 · 눌러서 이어서 투표하기`, { n: d5 }))}">
+<span>${esc(T("lobby.daily5Short", "오늘의 5문제"))} <b>${d5}/5</b></span>
 <div class="daily-track"><div class="daily-fill" style="width:${d5 * 20}%"></div></div>
-<span class="daily-rew">+5 코인</span>
-${streakBadge}
-</div>`;let catSoon = null, catSoonExtra = 0;if (!catAll) {const soonAll = [];CATS.slice(1).forEach((c, ci) => {const sc = getScopeCards("전체", c);const dn = sc.filter(x => !!votes[x.id]).length;const left = sc.length - dn;if (sc.length > 0 && dn >= sc.length - 4 && left > 0) soonAll.push({ c, left, ci, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } });});soonAll.sort((a, b) => a.left - b.left || a.ci - b.ci); 
+<span class="daily-rew">${esc(T("lobby.coinReward", "+5 코인", { n: 5 }))}</span>
+${streakBadge}<span class="r790-dm-go" aria-hidden="true">${ico("arrow-right")}</span>
+</button>`;let catSoon = null, catSoonExtra = 0;if (!catAll) {const soonAll = [];CATS.slice(1).forEach((c, ci) => {const sc = getScopeCards("전체", c);const dn = sc.filter(x => !!votes[x.id]).length;const left = sc.length - dn;if (sc.length > 0 && dn >= sc.length - 4 && left > 0) soonAll.push({ c, left, ci, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } });});soonAll.sort((a, b) => a.left - b.left || a.ci - b.ci); 
 if (soonAll.length) {let si = 0;if (soonAll.length >= 2 && soonLastCat) { const li = soonAll.findIndex(x => x.c === soonLastCat); if (li >= 0) si = (li + 1) % soonAll.length; }catSoon = soonAll[si]; catSoonExtra = soonAll.length - 1;}}const sbNow = new Date(), sbP = UXP ? UXP.seasonBanners.pick(sbNow) : null, sbB = sbP || (UXP ? UXP.seasonBanners.fallback : null), sbTxt = sbB ? UXP.seasonBanners.format(sbB, sbNow) : ""; 
 const seasonHTML = sbB ? `<div class="sb-banner" id="seasonBanner" data-season="${esc(sbB.id)}" style="--sb-accent:${sbB.accent}" role="note"><span class="sb-ico" aria-hidden="true">${ico(sbB.icon)}</span><span class="sb-tx"><b>${esc(sbTxt)}</b><span>${esc(sbB.sub || "")}</span></span></div>` : "";document.getElementById("lobbyBody").innerHTML = `
 ${seasonHTML}${dailyHTML}
@@ -2958,37 +2970,38 @@ return `
 <div class="room-desc">${esc(roomDescT(r))}</div>
 </div>
 </div>
-${cleared ? `<span class="room-cnt room-stamp">${ico("check")}완주</span>` : `<span class="room-cnt">${n}장 ${ico("arrow-right")}</span>`}
+${cleared ? `<span class="room-cnt room-stamp">${ico("check")}${esc(T("lobby.cleared", "완주"))}</span>` : `<span class="room-cnt">${esc(T("lobby.roomProgress", `${n}장`, { n }))} ${ico("arrow-right")}</span>`}
 </button>
 `;}).join("")}
 </div>
-<div class="sec-h" style="margin-top:4px;">주제별 바로 입장 <span>5개 주제</span></div>
-<div class="cat-clear ${catAll ? "complete" : ""}" id="catClearTracker" data-done="${catDone}" data-total="${catSt.length}" data-claimed="${catClaimed ? "1" : "0"}" aria-label="주제 완주 ${catDone}/${catSt.length}">
-<span class="cc-lbl">주제 완주 <b>${catDone}/${catSt.length}</b></span>
+<div class="sec-h" style="margin-top:4px;">${esc(T("lobby.topicGridTitle", "주제별 바로 입장"))} <span>${esc(T("lobby.topicCount", "5개 주제", { n: 5 }))}</span></div>
+<div class="cat-clear ${catAll ? "complete" : ""}" id="catClearTracker" data-done="${catDone}" data-total="${catSt.length}" data-claimed="${catClaimed ? "1" : "0"}" aria-label="${esc(T("lobby.topicClearTracker", `주제 완주 ${catDone}/${catSt.length}`, { done: catDone, total: catSt.length }))}">
+<span class="cc-lbl">${esc(T("lobby.topicClearTracker", `주제 완주 ${catDone}/${catSt.length}`, { done: catDone, total: catSt.length }))}</span>
 <div class="cc-track"><div class="cc-fill" style="width:${Math.round((catDone / catSt.length) * 100)}%"></div></div>
-<span class="cc-rew" id="catRew">${catClaimed ? "보상 완료" : "+5 코인"}</span>
+<span class="cc-rew" id="catRew">${catClaimed ? esc(T("lobby.rewardDone", "보상 완료")) : esc(T("lobby.coinReward", "+5 코인", { n: 5 }))}</span>
 <span class="cc-dots" aria-hidden="true">${catSt.map(x => `<i class="cc-dot ${x.cleared ? "done" : ""}" data-cat-clear="${esc(x.c)}">${x.cleared ? ico("check") : ""}</i>`).join("")}</span>
 </div>
-${catSoon ? `<button class="cat-soon-hint" id="catSoonHint" data-soonjump="${esc(catSoon.c)}" data-neon="${catSoon.tm.neon}" data-left="${catSoon.left}" data-soon-extra="${catSoonExtra}" type="button" aria-label="거의 다 왔어요 · ${esc(catLabel(catSoon.c))} ${catSoon.left}장 남음${catSoonExtra > 0 ? ` 외 ${catSoonExtra}개 주제 더` : ""} · ${esc(catLabel(catSoon.c))} 방 바로 입장"><span class="csh-ico" aria-hidden="true">${catIcon(catSoon.c)}</span><span class="csh-txt">거의 다 왔어요 · <b>${esc(catLabel(catSoon.c))}</b> <b class="csh-left">${catSoon.left}장 남음</b></span>${catSoonExtra > 0 ? ` <span class="csh-more" data-more="${catSoonExtra}">외 ${catSoonExtra}</span>` : ""}<span class="csh-arw" aria-hidden="true">${ico("arrow-right")}</span></button>` : ""}<div class="cat-lobby-grid" id="catLobbyGrid" role="group" aria-label="주제별 바로 입장">
+${catSoon ? `<button class="cat-soon-hint" id="catSoonHint" data-soonjump="${esc(catSoon.c)}" data-neon="${catSoon.tm.neon}" data-left="${catSoon.left}" data-soon-extra="${catSoonExtra}" type="button" aria-label="${esc(catSoonExtra > 0 ? T("lobby.almostAriaMore", `거의 다 왔어요 · ${catLabel(catSoon.c)} ${catSoon.left}장 남음 외 ${catSoonExtra}개 주제 더 · ${catLabel(catSoon.c)} 방 바로 입장`, { cat: catLabelT(catSoon.c), n: catSoon.left, extra: catSoonExtra }) : T("lobby.almostAria", `거의 다 왔어요 · ${catLabel(catSoon.c)} ${catSoon.left}장 남음 · ${catLabel(catSoon.c)} 방 바로 입장`, { cat: catLabelT(catSoon.c), n: catSoon.left }))}"><span class="csh-ico" aria-hidden="true">${catIcon(catSoon.c)}</span><span class="csh-txt">${esc(T("lobby.almost", `거의 다 왔어요 · ${catLabel(catSoon.c)} ${catSoon.left}장 남음`, { cat: catLabelT(catSoon.c), n: catSoon.left }))}</span>${catSoonExtra > 0 ? ` <span class="csh-more" data-more="${catSoonExtra}">${esc(T("lobby.almostMore", `외 ${catSoonExtra}`, { n: catSoonExtra }))}</span>` : ""}<span class="csh-arw" aria-hidden="true">${ico("arrow-right")}</span></button>` : ""}<div class="cat-lobby-grid" id="catLobbyGrid" role="group" aria-label="${esc(T("lobby.topicGridTitle", "주제별 바로 입장"))}">
 ${CATS.slice(1).map((c, ci) => {const scopedCards = getScopeCards("전체", c);const scoped = scopedCards.length;const n = getQueue("전체", c).length;const cleared = scoped > 0 && n === 0;const doneN = scopedCards.filter(x => !!votes[x.id]).length; 
 const progPct = scoped ? Math.round((doneN / scoped) * 100) : 0;const soon = !cleared && scoped > 0 && doneN >= scoped - 4 && doneN < scoped; 
-const tm = CAT_TOPIC[c] || { neon: "cyan", desc: "" };return `<button class="topic-card${ci === 4 ? " wide" : ""}${cleared ? " cleared" : ""}${soon ? " is-soon" : ""}" data-catroom="${c}" data-neon="${tm.neon}" data-cleared="${cleared ? "1" : "0"}" data-soon="${soon ? "1" : "0"}" type="button" aria-label="${esc(catLabel(c))}${cleared ? " 완주" : ` ${n}장 남음`}">
-<span class="topic-top"><span class="topic-ico" aria-hidden="true">${catIcon(c)}</span>${cleared ? `<span class="topic-cnt topic-stamp">${ico("check")}완주</span>` : `<span class="topic-cnt">${n}장 ${ico("arrow-right")}</span>`}</span>
+const tm = CAT_TOPIC[c] || { neon: "cyan", desc: "" };return `<button class="topic-card${ci === 4 ? " wide" : ""}${cleared ? " cleared" : ""}${soon ? " is-soon" : ""}" data-catroom="${c}" data-neon="${tm.neon}" data-cleared="${cleared ? "1" : "0"}" data-soon="${soon ? "1" : "0"}" type="button" aria-label="${cleared ? esc(T("lobby.topicAriaCleared", `${catLabel(c)} 완주`, { cat: catLabelT(c) })) : esc(T("lobby.topicAriaLeft", `${catLabel(c)} ${n}장 남음`, { cat: catLabelT(c), n }))}">
+<span class="topic-top"><span class="topic-ico" aria-hidden="true">${catIcon(c)}</span>${cleared ? `<span class="topic-cnt topic-stamp">${ico("check")}${esc(T("lobby.cleared", "완주"))}</span>` : `<span class="topic-cnt">${esc(T("lobby.roomProgress", `${n}장`, { n }))} ${ico("arrow-right")}</span>`}</span>
 <span class="topic-txt"><span class="topic-name">${esc(topicNameT(c))}</span><span class="topic-desc">${esc(topicDescT(c, tm.desc))}</span></span><span class="topic-prog" data-done="${doneN}" data-total="${scoped}" data-pct="${progPct}"><span class="topic-prog-track" aria-hidden="true"><span class="topic-prog-fill" style="width:${progPct}%"></span></span><span class="topic-prog-txt">${doneN}/${scoped}</span></span>
 </button>`;}).join("")}
 </div>
 ${balRoomCardHTML()}
-<button class="match-invite" id="lobbyMatchBtn" data-match-create="1" type="button" aria-label="친구와 가치관 궁합 테스트 · 궁합 테스트 링크 만들기"><span class="mi-ico" aria-hidden="true">${ico("heart")}</span><span class="mi-tx"><b>친구와 가치관 궁합 테스트</b><span>내 선택 5개로 링크 만들기 · 일치율 카드 공유</span></span><span class="mi-arw" aria-hidden="true">${ico("arrow-right")}</span></button>
+<button class="match-invite" id="lobbyMatchBtn" data-match-create="1" type="button" aria-label="${esc(T("lobby.matchAria", "친구와 가치관 궁합 테스트 · 궁합 테스트 링크 만들기"))}"><span class="mi-ico" aria-hidden="true">${ico("heart")}</span><span class="mi-tx"><b>${esc(T("me.match", "친구와 가치관 궁합 테스트"))}</b><span>${esc(T("lobby.matchSub", "내 선택 5개로 링크 만들기 · 일치율 카드 공유"))}</span></span><span class="mi-arw" aria-hidden="true">${ico("arrow-right")}</span></button>
 <div class="lobby-foot">
 <div class="lobby-foot-row">
-<button class="lf-link" data-doc-open="terms" type="button">이용약관</button><span class="lf-dot">·</span>
-<button class="lf-link" data-doc-open="privacy" type="button">개인정보처리방침</button><span class="lf-dot">·</span>
-<button class="lf-link" data-doc-open="policy" type="button">운영정책</button>
+<button class="lf-link" data-doc-open="terms" type="button">${esc(T("terms.tab.terms", "이용약관"))}</button><span class="lf-dot">·</span>
+<button class="lf-link" data-doc-open="privacy" type="button">${esc(T("terms.tab.privacy", "개인정보처리방침"))}</button><span class="lf-dot">·</span>
+<button class="lf-link" data-doc-open="policy" type="button">${esc(T("terms.tab.policy", "운영정책"))}</button>
 </div>
-<div class="lf-note">${Server.mode === "server" ? "서버에 익명으로 저장돼요 · 코인·보유 아이템은 서버 지갑에도 기록 · 무광고" : "로컬 임시 저장 · 이 기기에만 남아요 · 브라우저 데이터를 지우면 사라져요 · 무광고"}</div>
+<div class="lf-note">${Server.mode === "server" ? esc(T("lobby.serverNote", "서버에 익명으로 저장돼요 · 코인·보유 아이템은 서버 지갑에도 기록 · 무광고")) : esc(T("lobby.localNote", "로컬 임시 저장 · 이 기기에만 남아요 · 브라우저 데이터를 지우면 사라져요 · 무광고"))}</div>
 </div>
 `;document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => enterRoom(b.dataset.room, "전체"));document.querySelectorAll("[data-catroom]").forEach(b => b.onclick = () => enterRoom("전체", b.dataset.catroom));document.querySelectorAll("[data-soonjump]").forEach(b => b.onclick = () => { soonLastCat = b.dataset.soonjump; enterRoom("전체", b.dataset.soonjump); }); 
 document.querySelectorAll("[data-doc-open]").forEach(b => b.onclick = () => openPolicy(b.dataset.docOpen));document.querySelectorAll("[data-match-create]").forEach(b => b.onclick = openMatchCreate); 
+{ const _dm = document.getElementById("dailyMini"); if (_dm) _dm.onclick = () => { let _r = activeRoom || "전체", _c = activeCat || "전체"; try { if (!getQueue(_r, _c).length) { _r = "전체"; _c = "전체"; } } catch (_) {} enterRoom(_r, _c); }; } /* r79.0: 오늘의 5문제 바 → 활성 덱(없으면 전체 핫방) 바로 진입 */
 bindBalRoomCard(); 
 }
 
@@ -3091,8 +3104,8 @@ ${c.img ? `<img class="card-img" src="${c.img}" alt="${esc(T("deck.photoAlt", "�
 ${c.img && c.imgCap ? `<p class="img-cap">${esc(c.imgCap)}</p>` : ""}<p class="q-text${qFitClsOf(c.q)}" data-qfit="${qFitNOf(c.q)}">${esc(c.q)}</p><!-- r74.3: 글자 수 기반 1차 축소(renderDeck 실측으로 추가 조절) -->
 ${c.sub ? `<p class="q-sub">${esc(c.sub)}</p>` : ""}
 <div class="choice-preview">
-<div class="cp no">← ${esc(c.noLbl || "NO")}</div>
-<div class="cp yes">${esc(c.yesLbl || "YES")} →</div>
+<button class="cp no" type="button" data-r790-side="no">← ${esc(c.noLbl || "NO")}</button>
+<button class="cp yes" type="button" data-r790-side="yes">${esc(c.yesLbl || "YES")} →</button>
 </div>
 </div>
 <div class="card-foot">
@@ -3234,6 +3247,7 @@ btn.onclick = e => { e.stopPropagation(); openShopSku(btn.dataset.skjump); };
 });
 const top = stage.querySelector(".card:not(.behind):not(.behind2)");
 if (top) {
+top.querySelectorAll(".choice-preview [data-r790-side]").forEach(btn => { btn.addEventListener("pointerdown", e => e.stopPropagation()); btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); commitVote(slice[0], btn.dataset.r790Side, top); }); }); /* r79.0: 카드 선택지 탭 = 스와이프와 같은 commitVote(첫 투표 만 14세+약관 동의 게이트 포함) */
 if (!reducedMotion()) {
 top.classList.add("spring-in");
 const clearSpring = () => top.classList.remove("spring-in");
@@ -3962,7 +3976,8 @@ badge.className = "rp-badge live";
 badge.innerHTML = ico("clock") + T("deck.finalAfterClose", "진행 중 · 마감 후 최종 결과 공개");
 } else {
 badge.className = "rp-badge " + (minority ? "minority" : (myPct >= 50 ? "win" : "rare"));
-badge.textContent = minority ? T("deck.minority", `소수파 ${myPct}%`, { pct: myPct }) : card.resolved ? (card.resolved === side ? T("deck.resolvedHit", "실제 결과 적중") : T("deck.resolvedMiss", "아쉬운 빗나감")) : (myPct >= 50 ? T("deck.majorityHitPct", `다수파 적중 ${myPct}%`, { pct: myPct }) : T("deck.conviction", `소신파 ${myPct}%`, { pct: myPct }));
+const realResolved = !!(card._server && card.resolved); /* r79.0: '실제 결과'는 서버 마감 질문만 — 예시 카드는 resolved여도 실제 결과로 표시하지 않음 */
+badge.textContent = minority ? T("deck.minority", `소수파 ${myPct}%`, { pct: myPct }) : realResolved ? (card.resolved === side ? T("deck.resolvedHit", "실제 결과 적중") : T("deck.resolvedMiss", "아쉬운 빗나감")) : (myPct >= 50 ? T("deck.majorityHitPct", `다수파 적중 ${myPct}%`, { pct: myPct }) : T("deck.conviction", `소신파 ${myPct}%`, { pct: myPct }));
 }
 const vsb = document.getElementById("rpVsBadge"); 
 if (vsb) { vsb.style.display = closeVs ? "inline-flex" : "none"; vsb.innerHTML = closeVs ? ico("zap") + T("deck.closeVs", "50:50 초박빙 VS") : ""; }
@@ -3971,7 +3986,7 @@ const rpDl = document.getElementById("rpDemoLine");
 if (rpDl) {
 const dlMsg = card._server
 ? (isClosedPost(card) ? T("deck.demoServerClosed", "서버 집계 기준 · 24시간 마감된 질문의 최종 결과예요") : T("deck.liveNote", "서버 실시간 집계예요 · 24시간 마감 후 최종 결과가 공개돼요"))
-: (Server.mode === "server" ? T("deck.demoSampleServer", "예시 질문 샘플 · 참여 수·%는 실제 투표가 아닌 샘플이에요") : T("deck.demoLocal", "로컬 임시 저장 모드 · 참여 수·%는 예시 값이에요"));
+: (Server.mode === "server" ? T("r790.exampleSampleServer", "예시 질문 샘플 · 참여 수·%는 예시 값이에요") : T("deck.demoLocal", "로컬 임시 저장 모드 · 참여 수·%는 예시 값이에요")); /* r79.0: 예시 결과 문구에 '실제' 표현 0건 */
 rpDl.innerHTML = ico("bar-chart") + " " + dlMsg;
 }
 const nb = document.getElementById("rpNoBar"), yb = document.getElementById("rpYesBar");
@@ -4013,7 +4028,7 @@ oppEl.style.display = "";
 }
 document.getElementById("rpSplit").innerHTML = liveView
 ? `<div class="split-title"><span>${ico("users")}${esc(T("deck.splitTitleShort", "나이대별 갈림표"))}</span><span>${esc(T("deck.revealLater", "마감 후 공개"))}</span></div><div class="live-lock">${ico("lock")}${esc(T("deck.liveLock", "24시간이 지나면 최종 결과와 나이대별 갈림표가 공개돼요"))} · <span data-ttl-id="${esc(card.id)}">${esc(leftTxt(card))}</span></div>`
-: `<div class="split-title"><span>${ico("users")}${esc(T("r779.splitTitle", "나이대별 결과 · 참여자 중 YES 비율"))}</span><span>${esc(T("deck.myAge", `내 나이: ${meta.myAge}`, { age: ageLabelT(meta.myAge) }))}</span></div>` +
+: `<div class="split-title"><span>${ico("users")}${esc(T("r779.splitTitle", "나이대별 결과 · 참여자 중 YES 비율"))}</span><span>${esc(meta.myAge ? T("deck.myAge", `내 나이: ${meta.myAge}`, { age: ageLabelT(meta.myAge) }) : T("r790.ageNoneResult", "내 나이: 선택 안 함"))}</span></div>` +
 Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--cobalt-deep);font-weight:900;" : ""}">${esc(ageLabelT(k))} ${esc(T("r779.amongYes", "참여자 중 YES"))}${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--cobalt-deep)" : "var(--yes-ink)"};">${v}%</span></div>`).join("");const shareBtnEl = document.getElementById("rpShareImgBtn");if (shareBtnEl) shareBtnEl.style.display = liveView ? "none" : "";const cb = document.getElementById("rpComboBadge");if (cb) {cb.style.display = comboPay ? "inline-block" : "none";cb.className = "rp-badge combobonus" + (comboTier === "legend" ? " legend" : (comboTier === "gem" ? " gem" : ""));cb.textContent = comboTier === "legend" ? T("deck.comboLegendPay", `전설 콤보 +${comboPay} 코인`, { n: comboPay }) : (comboTier === "gem" ? T("deck.comboGemPay", `젬 콤보 +${comboPay} 코인`, { n: comboPay }) : T("deck.comboBonusPay", `콤보 보너스 +${comboPay} 코인`, { n: comboPay }));void cb.offsetWidth;if (comboPay) cb.classList.add("pop");}
 const nbb = document.getElementById("rpNewBestBadge"); 
 if (nbb) {
@@ -4531,10 +4546,10 @@ const statLine = (liveOwn || srvLive)
 : (liveOwn || srvLive)
 ? `<div class="pstat lock">${ico("lock")}현재 비율(%)만 공개 · 나이대별 갈림표는 24시간 마감 후 공개돼요</div>`
 : `<div class="fage-cap">${esc(T("r779.ageCap", "나이대별 · 각 나이대 참여자 중 YES 비율"))}</div><div class="fage">${["10대", "20대", "30대", "40대+"].map(k => { const v = Math.max(0, Math.min(100, Number(sp[k]) || 0)); const me = k === meta.myAge; return `<div class="fage-i ${me ? "me" : ""}" data-age="${k}"><div class="fage-t"><span>${k}${me ? "★" : ""}</span><b>${v}%</b></div><div class="fage-bar"><div class="fage-fill" style="width:${v}%"></div></div></div>`; }).join("")}</div>`;const finalBtn = closed ? `<button class="fbtn gold" data-final="${esc(c.id)}" type="button">${ico("bar-chart")}마감 결과</button>` : "";const shareBtn = (liveOwn || srvLive) ? "" : "1"; 
-const fmoreBtn = (shareBtn || !minePost) ? `<button class="fbtn fmore-btn" data-fmore="${esc(c.id)}" type="button" title="더보기 · 도장·신고·차단" aria-label="더보기 · 도장·신고·차단" aria-haspopup="dialog">⋯</button>` : ""; 
+const fmoreBtn = (shareBtn || !minePost) ? `<button class="fbtn fmore-btn" data-fmore="${esc(c.id)}" type="button" title="${esc(T("feed.moreAria", "더보기 · 도장·신고·차단"))}" aria-label="${esc(T("feed.moreAria", "더보기 · 도장·신고·차단"))}" aria-haspopup="dialog">⋯</button>` : ""; 
 const cardCls = `fcard ${skinCls} ${minePost ? "mine" : ""} ${closed ? "isclosed" : ""} ${liveOwn ? "islive" : ""} ${sharable ? "tap-share" : ""} ${my ? "is-voted" : "is-unvoted"}${sponsorBrandCls(c)}`; 
 const tapAttr = sharable ? ` data-sharecard="${esc(c.id)}" title="카드를 누르면 결과 도장이 열려요"` : "";const pickRow = my ? `<div class="fpickrow"><span class="fpick ${my}">${my === "yes" ? "✓" : "✕"} ${esc(my === "yes" ? yesLbl : noLbl)} · 내 픽</span>${sharable ? `<span class="ftap">${ico("pointer")}카드 탭 → 결과 도장</span>` : ""}</div>` : "";
-const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="빠른 투표"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(noLbl)}" aria-label="${esc(noLbl)} 바로 투표">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="빠르게 투표 · ${esc(yesLbl)}" aria-label="${esc(yesLbl)} 바로 투표"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(feedSkin)}">
+const quickRow = (!my && !minePost) ? `<div class="qv-row" role="group" aria-label="${esc(T("feed.quickGroup", "빠른 투표"))}"><button class="qv-btn no" data-qv="no" data-qid="${esc(c.id)}" type="button" title="${esc(T("feed.quickTitle", `빠르게 투표 · ${noLbl}`, { label: noLbl }))}" aria-label="${esc(T("feed.quickAria", `${noLbl} 바로 투표`, { label: noLbl }))}">${ico("arrow-left")}<span class="qv-lbl">${esc(noLbl)}</span></button><button class="qv-btn yes" data-qv="yes" data-qid="${esc(c.id)}" type="button" title="${esc(T("feed.quickTitle", `빠르게 투표 · ${yesLbl}`, { label: yesLbl }))}" aria-label="${esc(T("feed.quickAria", `${yesLbl} 바로 투표`, { label: yesLbl }))}"><span class="qv-lbl">${esc(yesLbl)}</span>${ico("arrow-right")}</button></div>` : "";return `<div class="${cardCls}" data-fid="${esc(c.id)}"${tapAttr} data-skin="${esc(feedSkin)}">
 ${skinVidHTML(feedSkin, true)}
 <div class="fhead"><span class="fwho"><span class="avatar f-av av-${avKey} ${avFr}">${avatarSVG(avKey)}</span><b>${esc(c.author)}</b>${whoTitle ? ` <span class="utitle">${esc(whoTitle)}</span>` : ""}</span><span class="fmeta">${catJumpBadge(c.cat)}<span class="fmeta-t">${headRight}</span></span></div>
 ${sponsorLineHTML(c, "feed")}${skBadge ? `<div class="sk-line">${skBadge}</div>` : ""}
@@ -4591,7 +4606,7 @@ return `<div class="feed-notice${feedNoticeOpen ? " open" : ""}" id="feedNotice"
 <span class="fn-chev" aria-hidden="true">${ico("chevron-down")}</span>
 </button>
 <div class="fn-more" id="feedNoticeMore"${feedNoticeOpen ? "" : " hidden"}>
-<p><span class="fn-mi" aria-hidden="true">${ico("ban")}</span><span><b>완전 무광고</b> · 팝업 없이 부스트·꾸미기·칭호로만 운영돼요.</span></p>
+<p><span class="fn-mi" aria-hidden="true">${ico("ban")}</span><span><b>완전 무광고</b> · 팝업 없이 꾸미기·칭호로만 운영돼요.</span></p>
 <p><span class="fn-mi" aria-hidden="true">${ico("bar-chart")}</span><span>${full}</span></p>
 </div>
 </div>`;}
@@ -4615,10 +4630,10 @@ const mineN = cards.filter(c => votes[c.id]).length;
 const closeN = cards.filter(isClose).length;
 const closedN = cards.filter(isClosedPost).length; 
 const chips = [
-{ id: "all", label: "전체", n: cards.length },
-{ id: "mine", label: "내가 투표한", n: mineN },
-{ id: "close", label: "박빙", n: closeN },
-{ id: "closed", label: "마감됨", n: closedN }
+{ id: "all", label: T("cat.all", "전체"), n: cards.length },
+{ id: "mine", label: T("feed.chipMine", "내가 투표한"), n: mineN },
+{ id: "close", label: T("feed.chipClose", "박빙"), n: closeN },
+{ id: "closed", label: T("feed.chipClosed", "마감됨"), n: closedN }
 ];
 const shownAll = hotShown(cards); const shown = shownAll.slice(0, r780FeedLimit); /* r78.0: 40장 점진 렌더 */
 const kw = hotSearch.trim();
@@ -4629,12 +4644,12 @@ el.innerHTML = `${dailyDebateHTML()}
 <div class="feed-search-row">
 <div class="hsearch" role="search">
 <span class="hsearch-ico" aria-hidden="true">${ico("search")}</span>
-<input class="hsearch-inp" id="hotSearch" type="text" maxlength="30" placeholder="${esc(T("feed.searchPlaceholder", "질문 · 작성자 · 제목 검색"))}" value="${esc(hotSearch)}" aria-label="피드 검색" autocomplete="off" />
+<input class="hsearch-inp" id="hotSearch" type="text" maxlength="30" placeholder="${esc(T("feed.searchPlaceholder", "질문 · 작성자 · 제목 검색"))}" value="${esc(hotSearch)}" aria-label="${esc(T("feed.searchAria", "피드 검색"))}" autocomplete="off" />
 <button class="hsearch-x" id="hotClear" type="button" aria-label="검색어 지우기" style="display:${kw ? "inline-flex" : "none"};">${ico("x")}</button>
 </div>
 <button class="feed-filter-btn${feedPanelOpen ? " on" : ""}${fActive ? " has" : ""}" id="feedFilterBtn" type="button" aria-expanded="${feedPanelOpen ? "true" : "false"}" aria-controls="feedFilterPanel" aria-label="${esc(T("feed.filterAria", "피드 필터 열기/닫기"))}"><span class="ffb-ico" aria-hidden="true">${ico("sliders")}</span><span class="ffb-t">${esc(T("feed.filter", "필터"))}</span>${fActive ? `<b class="ffb-n" id="feedFilterBadge" aria-label="${esc(T("feed.filterActiveAria", "적용 중인 필터"))} ${fActive}">${fActive}</b>` : ""}<span class="ffb-chev" aria-hidden="true">${ico("chevron-down")}</span></button>
 </div>
-<div class="hot-chips feed-quick" role="tablist" aria-label="피드 필터">
+<div class="hot-chips feed-quick" role="tablist" aria-label="${esc(T("feed.filterChipsAria", "피드 필터"))}">
 ${chips.map((ch, ci) => `<button class="hchip ${hotFilter === ch.id ? "on" : ""}" data-hf="${ch.id}" type="button" aria-pressed="${hotFilter === ch.id}">${ch.label} <b>${ch.n}</b></button>` + (ci === 0 ? `<button class="hchip${hotUnvotedOnly ? " on" : ""}" id="hotUnvotedOnly" type="button" aria-pressed="${hotUnvotedOnly}">${esc(T("feed.unvotedOnly", "미투표만 보기"))} <b>${cards.filter(c => !votes[c.id]).length}</b></button>` : "")).join("")}
 </div>
 <div class="feed-panel" id="feedFilterPanel"${feedPanelOpen ? "" : " hidden"}>
@@ -4733,14 +4748,14 @@ const qv = (document.getElementById("pText") || {}).value || "";
 const noV = ((document.getElementById("pNo") || {}).value || "").trim() || "NO";
 const yesV = ((document.getElementById("pYes") || {}).value || "").trim() || "YES";
 const ageV = (document.getElementById("pAge") || {}).value || "전체";
-const ageTxt = ageV === "전체" ? "전 연령" : ageV;
-const qShow = qv.trim() || "내 질문이 이 카드로 피드에 올라가요";
+const ageTxt = ageV === "전체" ? T("post.allAges", "전 연령") : ageLabelT(ageV);
+const qShow = qv.trim() || T("post.previewQ", "내 질문이 이 카드로 피드에 올라가요");
 const badge = skinBadgeMarkup(skinId, false);
-el.innerHTML = `${skinVidHTML(skinId, true)}<div class="pm-top"><div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="pm-who"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(ageTxt)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">이 카드로 올라가요</span></div>
+el.innerHTML = `${skinVidHTML(skinId, true)}<div class="pm-top"><div class="avatar av-${pk} ${frameCls(shop.eqFrame)}">${avatarSVG(pk)}</div><div class="pm-who"><div class="aname-row"><span class="aname">${esc(T("me.anonNick", "나 (익명)"))}</span><span class="utitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(ageTxt)} · ${esc(eqSkin.name)} · ${esc(eqFrame.name)}</div></div><span class="post-me-tag">${esc(T("post.meTag", "이 카드로 올라가요"))}</span></div>
 ${badge ? `<div class="sk-line">${badge}</div>` : ""}
 <p class="pm-q">${esc(qShow)}</p>
 <div class="pm-choice"><div class="cp no">← ${esc(noV)}</div><div class="cp yes">${esc(yesV)} →</div></div>
-<div class="pm-foot"><span>${ico("users")}친구들 피드 · 투표 덱에 이렇게 보여요</span></div>`;skinVidsSoon();}
+<div class="pm-foot"><span>${ico("users")}${esc(T("post.previewFoot", "친구들 피드 · 투표 덱에 이렇게 보여요"))}</span></div>`;skinVidsSoon();}
 
 function drawStampPreview(cv, style) {
 const ctx = cv.getContext("2d");
@@ -4981,7 +4996,7 @@ const st = getStats(), vn = st.votedN, topPct = vn && st.topCatN ? Math.round((s
 const ownTxt = T("me.sumOwned", `수집 도감 ${total}종 중 ${owned}종`, { t: total, o: owned });
 const topicTxt = vn ? T("me.sumTopic", `${catLabel(st.topCat)} 과몰입러 ${topPct}%`, { cat: catLabel(st.topCat), p: topPct }) : T("me.sumNoVote", "아직 투표 전");
 const dayTxt = T("me.sumDay", `D+${joinDaysN()}일`, { d: joinDaysN() });
-return `<div class="me-strip" id="meStrip" data-owned="${owned}" data-total="${total}" data-pct="${pct}" role="group" aria-label="${esc(ownTxt + " · " + topicTxt + " · " + dayTxt)}"><div class="ms-row1"><span class="ms-i" aria-hidden="true">${ico("bag")}</span><span class="ms-tx"><b>${esc(ownTxt)}</b><span class="ms-dot" aria-hidden="true">·</span><span>${esc(topicTxt)}</span><span class="ms-dot" aria-hidden="true">·</span><span>${esc(dayTxt)}</span></span></div><div class="colbar-track" role="img" aria-label="수집 도감률 ${pct}%"><div class="colbar-fill" id="colBarFill" style="width:${pct}%"></div></div></div>`;
+return `<div class="me-strip" id="meStrip" data-owned="${owned}" data-total="${total}" data-pct="${pct}" role="group" aria-label="${esc(ownTxt + " · " + topicTxt + " · " + dayTxt)}"><div class="ms-row1"><span class="ms-i" aria-hidden="true">${ico("bag")}</span><span class="ms-tx"><b>${esc(ownTxt)}</b><span class="ms-dot" aria-hidden="true">·</span><span>${esc(topicTxt)}</span><span class="ms-dot" aria-hidden="true">·</span><span>${esc(dayTxt)}</span></span></div><div class="colbar-track" role="img" aria-label="${esc(T("me.colbarAria", `수집 도감률 ${pct}%`, { p: pct }))}"><div class="colbar-fill" id="colBarFill" style="width:${pct}%"></div></div></div>`;
 }
 function meSummaryHTML() { 
 let qVotes = 0; try { myQuestionsList().forEach(({ card }) => { const c = getCounts(card); qVotes += Math.max(0, (Number(c.yes) || 0) + (Number(c.no) || 0)); }); } catch (_) {}const qTxt = qVotes > 0 ? `내 질문에 총 <b>${fmtNum(qVotes)}명</b>이 답했어요!` : "아직 올린 질문이 없어요 · 첫 질문을 올려 보세요";return `<div class="mesum me-extra" id="meSummary"><div class="ms-row" id="msQvotes"><span class="ms-ic" aria-hidden="true">${ico("message")}</span><span>${qTxt}</span></div><div class="ms-row" id="msTenure"><span class="ms-ic" aria-hidden="true">${ico("calendar")}</span><span>가입 <b>D+${joinDaysN()}일</b> · 최고 연속 <b>${bestAttendStreak()}일</b></span></div></div>`;}
@@ -5116,9 +5131,9 @@ const newTag = (t, id) => shopNewLeft(t, id) ? `<span class="snew" aria-hidden="
 const onMainF = (k) => shopStatus === k && !shopVault && !shopBuyOnly;
 const moreN = ((shopStatus === "unowned" || shopStatus === "new") ? 1 : 0) + (shopVault ? 1 : 0); // r77.4: [필터] 안 활성 개수
 const fchip = (k, lb) => `<button class="sft${onMainF(k) ? " on" : ""}" data-shop-filter="${k}" type="button" role="tab" aria-selected="${onMainF(k) ? "true" : "false"}">${lb} <b>${cnt[k]}</b></button>`;
-const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="꾸미기 상태 필터" data-active="${shopStatus}">${fchip("all", "전체")}${fchip("owned", "보유")}<button class="sft sbuy${shopBuyOnly ? " on" : ""}" id="shopBuyBtn" type="button" aria-pressed="${shopBuyOnly}" aria-label="살 수 있는 것만 보기 · 지금 코인으로 구매 가능 ${cnt.buy}종">${ico("coin")}살 수 있는 것 <b>${cnt.buy}</b></button><button class="sft sfm-btn${moreN ? " has" : ""}${shopFilterMoreOpen ? " open" : ""}" id="shopFilterMoreBtn" type="button" aria-expanded="${shopFilterMoreOpen ? "true" : "false"}" aria-controls="shopFilterMore" aria-label="세부 필터 · 미보유 ${cnt.unowned}종 · NEW ${cnt.new}종 · 내 보관함 ${ownedTotal}종">${ico("sliders")}필터${moreN ? ` <span class="sfm-n">${moreN}</span>` : ""}<span class="sfm-chev" aria-hidden="true">${ico("chevron-down")}</span></button></div><div class="shop-filter-more" id="shopFilterMore"${shopFilterMoreOpen ? "" : " hidden"}>${fchip("unowned", "미보유")}${fchip("new", "NEW")}<button class="sft svault${shopVault ? " on" : ""}" id="shopVaultBtn" type="button" aria-pressed="${shopVault}" aria-label="내 보관함 · 보유 ${ownedTotal}종만 보기">${ico("bag")}내 보관함 <b>${ownedTotal}</b></button></div>`; 
+const filterHTML = `<div class="shop-filter" id="shopFilter" role="tablist" aria-label="${esc(T("shop.filterLabel", "꾸미기 상태 필터"))}" data-active="${shopStatus}">${fchip("all", T("shop.filter.all", "전체"))}${fchip("owned", T("shop.filter.owned", "보유"))}<button class="sft sbuy${shopBuyOnly ? " on" : ""}" id="shopBuyBtn" type="button" aria-pressed="${shopBuyOnly}" aria-label="${esc(T("shop.filter.buyAria", `살 수 있는 것만 보기 · 지금 코인으로 구매 가능 ${cnt.buy}종`, { n: cnt.buy }))}">${ico("coin")}${esc(T("shop.filter.buy", "살 수 있는 것"))} <b>${cnt.buy}</b></button><button class="sft sfm-btn${moreN ? " has" : ""}${shopFilterMoreOpen ? " open" : ""}" id="shopFilterMoreBtn" type="button" aria-expanded="${shopFilterMoreOpen ? "true" : "false"}" aria-controls="shopFilterMore" aria-label="${esc(T("shop.filter.moreAria", `세부 필터 · 미보유 ${cnt.unowned}종 · NEW ${cnt.new}종 · 내 보관함 ${ownedTotal}종`, { unowned: cnt.unowned, n: cnt.new, vault: ownedTotal }))}">${ico("sliders")}${esc(T("feed.filter", "필터"))}${moreN ? ` <span class="sfm-n">${moreN}</span>` : ""}<span class="sfm-chev" aria-hidden="true">${ico("chevron-down")}</span></button></div><div class="shop-filter-more" id="shopFilterMore"${shopFilterMoreOpen ? "" : " hidden"}>${fchip("unowned", "미보유")}${fchip("new", "NEW")}<button class="sft svault${shopVault ? " on" : ""}" id="shopVaultBtn" type="button" aria-pressed="${shopVault}" aria-label="내 보관함 · 보유 ${ownedTotal}종만 보기">${ico("bag")}내 보관함 <b>${ownedTotal}</b></button></div>`; 
 
-const tabsHTML = `<div class="shop-jump" id="shopJump" role="tablist" aria-label="꾸미기 카테고리" data-active="${shopCat}" data-vault="${shopVault ? 1 : 0}">${SHOP_CAT_DEFS.map(([k, lb]) => `<button class="sjt${shopCat === k && !shopVault ? " on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${shopCat === k && !shopVault ? "true" : "false"}">${lb}</button>`).join("")}</div>`;
+const tabsHTML = `<div class="shop-jump" id="shopJump" role="tablist" aria-label="${esc(T("shop.catLabel", "꾸미기 카테고리"))}" data-active="${shopCat}" data-vault="${shopVault ? 1 : 0}">${SHOP_CAT_DEFS.map(([k, lb]) => `<button class="sjt${shopCat === k && !shopVault ? " on" : ""}" data-shop-jump="${k}" type="button" role="tab" aria-selected="${shopCat === k && !shopVault ? "true" : "false"}">${esc(T("shop.tab." + k, lb))}</button>`).join("")}</div>`;
 const SHOW_SHOP_STICKY = false; // r76.2: 상점 중복 미니 프리뷰 스티키 바 숨김(복원 true)
 const stickyHTML = SHOW_SHOP_STICKY ? `<div class="shop-sticky" id="shopSticky" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}" aria-label="현재 장착 조합 미니 프리뷰"><span class="ss-av" aria-hidden="true"><span class="avatar av-${eqAvKey} ${frameCls(shop.eqFrame)}">${avatarSVG(eqAvKey)}</span></span><span class="ss-skin skin-${skinClassId(shop.eqSkin)}" style="background:${eqSkin.bg};border-color:${eqSkin.bd}" aria-hidden="true">${esc(eqSkin.lbl || "SKIN")}</span><canvas class="ss-stamp" data-seal="${esc(shop.eqStamp)}" width="120" height="60" aria-label="${esc(eqStamp.name)} 도장 미리보기"></canvas><span class="ss-tx"><b>${esc(eqSkin.name)}</b><span>${esc(eqAv.name)} · ${esc(eqFrame.name)} · ${esc(eqStamp.name)}</span></span></div>` : ""; 
 
@@ -5199,17 +5214,17 @@ shelfParts.push(`<div class="${band === "myth" ? "myth-band " : (band === "hq" ?
 }
 shopOpenShelf = openKey || "";
 const catDef = SHOP_CAT_DEFS.find(x => x[0] === shopCat) || SHOP_CAT_DEFS[0];
-const secHTML = shopVault ? `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico("bag")}내 보관함</b><span>보유 ${ownedTotal}종</span></div>` : `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico(catDef[2])}${catDef[1]}</b><span>${pool.length}종 · 보유 ${cnt.owned} · 살 수 있는 것 ${cnt.buy}</span></div>`; 
+const secHTML = shopVault ? `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico("bag")}내 보관함</b><span>보유 ${ownedTotal}종</span></div>` : `<div class="sec-h shop-sec sec-sr" id="${SHOP_CAT_SEC[shopCat]}" data-shop-sec="${shopCat}"><b class="sec-t">${ico(catDef[2])}${catDef[1]}</b><span>${esc(T("shop.countLine", `${pool.length}종 · 보유 ${cnt.owned} · 살 수 있는 것 ${cnt.buy}`, { total: pool.length, owned: cnt.owned, buy: cnt.buy }))}</span></div>`; 
 const shelvesHTML = shelfParts.join("\n      ");const emptyHTML = visTotal ? "" : `<div class="shop-empty" id="shopEmpty" role="status">${shopVault ? "아직 보관함이 비어 있어요 · 상점에서 마음에 드는 아이템을 골라 보세요" : shopEmptyNote()}</div>`;const bootWarn = SHOP_BOOT_FALLBACK ? `<div class="shop-empty" id="shopBootWarn" role="status">상점 데이터를 불러오지 못했어요 · 새로고침하면 다시 시도해요</div>` : ""; 
 el.innerHTML = `${stickyHTML}
 ${tabsHTML}
 <div class="shop-live${shopLiveOpen ? " open" : ""}" id="shopLive" data-lz-tile="1" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" data-stamp="${esc(shop.eqStamp)}">
-<button class="shop-live-head sl-acc" id="shopLiveToggle" type="button" aria-expanded="${shopLiveOpen ? "true" : "false"}" aria-controls="shopLiveBody"><span class="sl-l"><span class="sl-dot" aria-hidden="true"></span><span class="sl-t">실시간 미리보기</span><span class="sl-eq">${esc(eqSkin.name)}</span></span><span class="sl-r"><span class="sl-tog">${shopLiveOpen ? "접기" : "펼치기"}</span><span class="sl-chev" aria-hidden="true">${ico("chevron-down")}</span></span></button>
+<button class="shop-live-head sl-acc" id="shopLiveToggle" type="button" aria-expanded="${shopLiveOpen ? "true" : "false"}" aria-controls="shopLiveBody"><span class="sl-l"><span class="sl-dot" aria-hidden="true"></span><span class="sl-t">${esc(T("shop.preview", "실시간 미리보기"))}</span><span class="sl-eq">${esc(eqSkin.name)}</span></span><span class="sl-r"><span class="sl-tog">${shopLiveOpen ? esc(T("shop.collapse", "접기")) : esc(T("shop.expand", "펼치기"))}</span><span class="sl-chev" aria-hidden="true">${ico("chevron-down")}</span></span></button>
 <div class="shop-live-body" id="shopLiveBody"${shopLiveOpen ? "" : " hidden"}>
 <div class="shop-live-sub">내 질문 카드 · 투표 카드 · 결과 화면에 이렇게 적용돼요</div>
 <article class="pvcard ${skinCls}" id="shopPvCard">
 ${skinVidHTML(shop.eqSkin, true)}
-<div class="pv-top"><div class="pv-author"><div class="avatar av-${eqAvKey} ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${avatarSVG(eqAvKey)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">나 (익명)</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge)} · ${esc(eqSkin.name)}</div></div></div></div>
+<div class="pv-top"><div class="pv-author"><div class="avatar av-${eqAvKey} ${frameCls(shop.eqFrame)}" id="shopPvAvatar">${avatarSVG(eqAvKey)}</div><div style="min-width:0;"><div class="aname-row"><span class="aname">${esc(T("me.anonNick", "나 (익명)"))}</span><span class="utitle" id="shopPvTitle">${esc(meta.myTitle)}</span></div><div class="atime">${esc(meta.myAge || T("r790.ageNone", "선택 안 함"))} · ${esc(eqSkin.name)}</div></div></div></div>
 <p class="pv-q">이 질문, 남들은 YES라고 할까 NO라고 할까?</p>
 <div class="choice-preview"><div class="cp no">← NO</div><div class="cp yes">YES →</div></div>
 <div class="pv-foot"><span>참여 <b>128명</b><span class="demo-tag">예시</span></span><span>${ico("message")}2 · 위로 쓱 = 패스</span></div>
@@ -5233,7 +5248,7 @@ const buyOnlyBtn = document.getElementById("shopBuyBtn"); if (buyOnlyBtn) buyOnl
 el.querySelectorAll("[data-buybundle]").forEach(b => b.onclick = () => lockBtn(b, () => buyBundle(b.dataset.buybundle))); // r74.6: 신화 풀세트 번들 구매 · r76 0.3s 디바운스
 el.scrollTop = keepShopTop;el.querySelectorAll(".shelf[data-shelf]").forEach(sh => { const r = sh.querySelector(".shelf-rail"); if (r && keepRails[sh.dataset.shelf] != null) r.scrollLeft = keepRails[sh.dataset.shelf]; });if (!shopVault) setShopJump(shopCat); 
 const shopShelfHeads = el.querySelectorAll("[data-shelf-toggle]"); shopShelfHeads.forEach(b => b.onclick = () => { const sk = b.dataset.shelfToggle; shopShelfSetOpen(b.classList.contains("open") ? "" : sk); }); // r77.4: 선반 1줄 아코디언 펼침/접힘(하나만 열림)
-const liveBtn = document.getElementById("shopLiveToggle"); if (liveBtn) liveBtn.onclick = () => { shopLiveOpen = !shopLiveOpen; const box = document.getElementById("shopLive"), body = document.getElementById("shopLiveBody"); if (box) box.classList.toggle("open", shopLiveOpen); if (body) body.hidden = !shopLiveOpen; liveBtn.setAttribute("aria-expanded", shopLiveOpen ? "true" : "false"); const tg = liveBtn.querySelector(".sl-tog"); if (tg) tg.textContent = shopLiveOpen ? "접기" : "펼치기"; try { skinVidsSoon(); } catch (_) {} }; // r77.4: 실시간 미리보기 1줄 토글
+const liveBtn = document.getElementById("shopLiveToggle"); if (liveBtn) liveBtn.onclick = () => { shopLiveOpen = !shopLiveOpen; const box = document.getElementById("shopLive"), body = document.getElementById("shopLiveBody"); if (box) box.classList.toggle("open", shopLiveOpen); if (body) body.hidden = !shopLiveOpen; liveBtn.setAttribute("aria-expanded", shopLiveOpen ? "true" : "false"); const tg = liveBtn.querySelector(".sl-tog"); if (tg) tg.textContent = shopLiveOpen ? T("shop.collapse", "접기") : T("shop.expand", "펼치기"); try { skinVidsSoon(); } catch (_) {} }; // r77.4: 실시간 미리보기 1줄 토글
 const moreBtn = document.getElementById("shopFilterMoreBtn"); if (moreBtn) moreBtn.onclick = () => { shopFilterMoreOpen = !shopFilterMoreOpen; const p = document.getElementById("shopFilterMore"); if (p) p.hidden = !shopFilterMoreOpen; moreBtn.classList.toggle("open", shopFilterMoreOpen); moreBtn.setAttribute("aria-expanded", shopFilterMoreOpen ? "true" : "false"); }; // r77.4: [필터] 세부 패널 토글
 const m = { skins: "eqSkin", avatars: "eqAvatar", frames: "eqFrame", stamps: "eqStamp" };const itemOf = (t, id) => ((t === "skins" ? SHOP_SKINS : t === "avatars" ? SHOP_AVATARS : t === "frames" ? SHOP_FRAMES : t === "sfx" ? SHOP_SFX : SHOP_STAMPS).find(x => x.id === id) || {}).name || id;el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => lockBtn(b, () => {const [t, id, p] = b.dataset.buy.split(":");return buyShopItem(t, id, p); }));el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => {const [t, id] = b.dataset.eq.split(":");if (t === "sfx") { const it = SHOP_SFX.find(x => x.id === id); meta.sfxPack = it ? it.pack : "default"; sv(LS_M, meta); } else shop[m[t]] = id;refreshShopEverywhere();toast(T("toast.equipped", `${itemOf(t, id)} 적용 완료 · 투표 카드에도 바로 반영됐어요`, { name: itemOf(t, id) }));});
 el.querySelectorAll("[data-sfx-pv]").forEach(b => b.onclick = e => { e.stopPropagation(); sfxPvTap(b, b.dataset.sfxPv); });
@@ -5247,7 +5262,7 @@ function openShopStampPreview() {
 try { haptic(8); } catch (_) {}
 const sample = {
 id: "__shop_preview__", q: "이 질문, 남들은 YES라고 할까 NO라고 할까?", sub: "",
-author: "나 (익명)", age: meta.myAge, cat: "일상", noLbl: "NO", yesLbl: "YES",
+author: "나 (익명)", age: meta.myAge || T("r790.ageNone", "선택 안 함"), cat: "일상", noLbl: "NO", yesLbl: "YES",
 split: { "10대": 70, "20대": 62, "30대": 57, "40대+": 48 }
 };
 openShareModal({ card: sample, side: "yes", yesPct: 62, noPct: 38, total: 128, preview: true });
@@ -5275,10 +5290,10 @@ const achSkus = Object.keys(ACH_ONLY_DEFS || {});
 const achOwnN = achSkus.filter(sku => { const ix = sku.indexOf(":"), tk = sku.slice(0, ix), tid = sku.slice(ix + 1); return ((shop[tk] || []).includes(tid)) || (shop[WALLET_SHOP_EQ[tk]] === tid); }).length;
 const hbGotN = (Array.isArray(meta.hbGot) ? meta.hbGot : []).length;
 const titleSum = esc(T("me.titlesPct", `해금 ${st.unlocked}/${st.titleTotal} · ${titlePct}%`, { n: st.unlocked, t: st.titleTotal, p: titlePct }));
-const statSum = esc(T("me.statSum", `투표 ${st.votes} · ${jt.tier.name}`, { v: st.votes, tier: jt.tier.name }));
+const statSum = esc(T("me.statSum", `투표 ${st.votes} · ${jt.tier.name}`, { v: st.votes, tier: T("me.tier." + jt.tier.id, jt.tier.name) }));
 const achSum = esc(T("me.achSum", `업적 ${achOwnN}/${achSkus.length} · 히든 ${hbGotN}/${HIDDEN_BADGES.length}`, { a: achOwnN, b: achSkus.length, h: hbGotN, t: HIDDEN_BADGES.length }));
 const setSum = esc(T("me.setSum", `볼륨 ${volPct}% · 진동 ${hapticOn ? "켜짐" : "꺼짐"}`, { v: volPct, s: hapticOn ? T("me.setOn", "켜짐") : T("me.setOff", "꺼짐") }));
-const meProfileHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b id="meNick">${esc(meta.nick || "나 (익명)")}</b><button class="nick-roll" id="nickRoll" type="button" title="닉네임 주사위 · 랜덤 닉네임 다시 뽑기" aria-label="닉네임 주사위로 다시 뽑기">${ico("replay")}<span>주사위</span></button><span class="utitle">${esc(meta.myTitle)}</span></div><div style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+"].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a}</button>`).join("")}</div></div></div>`;
+const meProfileHTML = `<div class="fcard mine profile-card ${skinClsOf(shop.eqSkin)}" id="meProfileCard" data-skin="${esc(shop.eqSkin)}" data-avatar="${esc(shop.eqAvatar)}" data-frame="${esc(shop.eqFrame)}" style="flex-direction:row;align-items:center;gap:12px;"><div class="avatar av-${normAvatarKey(shop.eqAvatar)} ${frameCls(shop.eqFrame)}" id="meProfileAvatar" style="width:48px;height:48px;font-size:24px;">${avatarSVG(shop.eqAvatar)}</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b id="meNick">${esc(meta.nick || T("me.anonNick", "나 (익명)"))}</b><button class="nick-roll" id="nickRoll" type="button" title="${esc(T("me.diceTitle", "닉네임 주사위 · 랜덤 닉네임 다시 뽑기"))}" aria-label="${esc(T("me.diceAria", "닉네임 주사위로 다시 뽑기"))}">${ico("replay")}<span>${esc(T("me.dice", "주사위"))}</span></button><span class="utitle">${esc(meta.myTitle)}</span></div><div class="r790-agechips" style="display:flex;gap:4px;margin-top:6px;">${["10대","20대","30대","40대+",""].map(a => `<button class="chip ${meta.myAge === a ? "on" : ""}" data-myage="${a}" type="button" style="min-width:44px;min-height:40px;font-size:11px;padding:0 6px;">${a ? esc(ageLabelT(a)) : esc(T("r790.ageNone", "선택 안 함"))}</button>`).join("")}</div></div></div>`;
 const meStatsHTML = `<div class="stats-grid"><div class="sbox"><div class="snum">${st.votes}</div><div class="slbl">투표</div></div><div class="sbox"><div class="snum">${st.coins}</div><div class="slbl">코인</div></div><div class="sbox"><div class="snum">${st.hits}</div><div class="slbl">적중</div></div><div class="sbox"><div class="snum">${st.cms}</div><div class="slbl">댓글</div></div></div>`;
 const meDashHTML = `<div class="me-dash" id="meDash" data-yespct="${st.yesPct}" data-topcat="${esc(st.topCat)}" data-majpct="${st.majPct}" data-unlocked="${st.unlocked}" data-totaltitles="${st.titleTotal}" data-combo="${st.bestCombo}">
 <div class="dash-head"><span>${ico("bar-chart")}내 성향 대시보드</span><span>해금 칭호 <b id="dashTitles">${st.unlocked}/${st.titleTotal}</b></span></div>
@@ -5296,10 +5311,10 @@ const meJuryHTML = `<div class="jury-card" id="juryCard" data-tier="${jt.tier.id
 <div class="jury-hero" data-hero-tier="${jt.tier.id}">
 <div class="jury-emblem" aria-hidden="true"><span class="je-ico">${ico(jt.tier.icon)}</span></div>
 <div class="jury-hero-main">
-<div class="jury-head"><span>${ico("scale")}배심원 등급</span><span class="jury-badge" id="juryBadge">${tierMark(jt.tier.id)}${jt.tier.name}</span></div>
-<div class="jury-grade-row"><b class="jury-grade" id="juryGrade">${esc(jt.tier.name)}</b><span class="jury-count" id="juryCount"><b>${st.votes}</b>표${jt.next ? ` / 다음 등급 <b>${jt.next.min}</b>표` : " · 최고 등급"}</span></div>
-<div class="jury-bar" role="img" aria-label="배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
-<div class="jury-next" id="juryNext">${jt.next ? `<b>${jt.next.name}</b>까지 <b>${jt.remain}표</b> 남음 · 현재 ${st.votes}표` : `최고 등급 다이아 달성 · ${st.votes}표`}</div>
+<div class="jury-head"><span>${ico("scale")}배심원 등급</span><span class="jury-badge" id="juryBadge">${tierMark(jt.tier.id)}${esc(T("me.tier." + jt.tier.id, jt.tier.name))}</span></div>
+<div class="jury-grade-row"><b class="jury-grade" id="juryGrade">${esc(T("me.tier." + jt.tier.id, jt.tier.name))}</b><span class="jury-count" id="juryCount"><b>${st.votes}</b>표${jt.next ? ` / 다음 등급 <b>${jt.next.min}</b>표` : " · 최고 등급"}</span></div>
+<div class="jury-bar" role="img" aria-label="${esc(T("me.juryAria", `배심원 등급 ${jt.tier.name} · 진행률 ${jt.pct}%`, { tier: T("me.tier." + jt.tier.id, jt.tier.name), p: jt.pct }))}"><div class="jury-fill" id="juryFill" style="width:${jt.pct}%"></div></div>
+<div class="jury-next" id="juryNext">${jt.next ? esc(T("me.juryNext", `${jt.next.name}까지 ${jt.remain}표 남음 · 현재 ${st.votes}표`, { tier: T("me.tier." + jt.next.id, jt.next.name), n: jt.remain, v: st.votes })) : esc(T("me.juryTop", `최고 등급 다이아 달성 · ${st.votes}표`, { v: st.votes }))}</div>
 </div>
 </div>
 ${(() => { const jb = jt.next || jt.tier; return `<div class="jury-benefit" id="juryBenefit" data-benefit-tier="${jb.id}"><span class="jb-k">${jt.next ? "다음 등급 혜택" : "최고 등급 혜택"}</span><span class="jb-v">${tierMark(jb.id)}${esc(jb.name)} ${jb.min}+ → ${esc(jb.benefit)}</span></div>`; })()}<div class="jury-road" aria-label="배심원 등급 로드맵">
@@ -5370,7 +5385,7 @@ const meBugHTML = `<div class="backup-card bug-card" id="bugCard" aria-label="�
 <button class="btn-sub" id="bugCopyBtn" type="button">${ico("copy")}내용 복사</button>
 </div>
 </div>`;
-const meTitleProg = `<div class="title-prog-row me-acc-prog" id="titleProgress" data-unlocked="${st.unlocked}" data-total="${st.titleTotal}" aria-label="칭호 해금 진행률 ${titlePct}%">
+const meTitleProg = `<div class="title-prog-row me-acc-prog" id="titleProgress" data-unlocked="${st.unlocked}" data-total="${st.titleTotal}" aria-label="${esc(T("me.titleProgAria", `칭호 해금 진행률 ${titlePct}%`, { p: titlePct }))}">
 <div class="title-prog-track"><div class="title-prog-fill" id="titleProgFill" style="width:${titlePct}%"></div></div>
 </div>`;
 const meTitlesBody = `<div class="hot-chips title-filters" role="tablist" aria-label="칭호 필터">
@@ -5391,7 +5406,7 @@ if (nickRoll) nickRoll.onclick = () => {const nn = EXT ? EXT.generateRandomNickn
 const matchCreateBtn = document.getElementById("matchCreateBtn"); if (matchCreateBtn) matchCreateBtn.onclick = openMatchCreate; 
 const bgmCardToggle = document.getElementById("bgmCardToggle"); if (bgmCardToggle) bgmCardToggle.onclick = () => bgmSetOn(meta.bgmOn !== true);
 const bgmOpenBtn = document.getElementById("bgmOpenBtn"); if (bgmOpenBtn) bgmOpenBtn.onclick = openBgmSheet;
-el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge })); syncAgeBandToServer(meta.myAge); });
+el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage || ""; sv(LS_M, meta); renderMe(); toast(meta.myAge ? T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge }) : T("r790.ageNoneToast", "나이대: 선택 안 함")); syncAgeBandToServer(meta.myAge); });
 el.querySelectorAll("[data-tfilter]").forEach(b => b.onclick = () => { titleFilter = b.dataset.tfilter; renderMe(); });
 el.querySelectorAll("[data-meacc]").forEach(b => b.onclick = () => { const id = b.dataset.meacc; if (!meAcc) meAcc = {}; meAcc[id] = !meAcc[id]; renderMe(); }); // r77.3: 1줄 아코디언 펼침/접힘
 el.querySelectorAll("[data-theme-set]").forEach(b => b.onclick = () => applyThemePref(b.dataset.themeSet)); // r77.6: 다크/라이트 1탭 토글
@@ -6053,7 +6068,7 @@ rrPath(ctx, sx, sy, sw, sh, 18); ctx.fill(); ctx.stroke();
 ctx.textAlign = "left"; ctx.fillStyle = "#9aa5b8"; ctx.font = `800 13px ${CV_FONT}`;
 ctx.fillText("나이대별 · 참여자 중 YES %", sx + 16, sy + 26);
 ctx.textAlign = "right"; ctx.fillStyle = "#22d3ee"; ctx.font = `800 12px ${CV_FONT}`;
-ctx.fillText(`내 나이 ${meta.myAge} ★`, sx + sw - 16, sy + 26);
+ctx.fillText(meta.myAge ? `내 나이 ${meta.myAge} ★` : T("r790.ageNoneCanvas", "나이대 선택 안 함"), sx + sw - 16, sy + 26);
 const ages = ["10대", "20대", "30대", "40대+"];
 const colW = (sw - 32) / 4;
 const baseY = sy + sh - 29, barMaxH = 62, bw3 = 44;
@@ -6176,7 +6191,7 @@ if (r779PostCdT) { clearInterval(r779PostCdT); r779PostCdT = 0; }
 meta.r779PostAt = Date.now(); sv(LS_M, meta); /* r77.9: 쿨다운 기준 시각은 동의·검증을 통과한 뒤에만 기록 */
 postLockUntil = nowT + 800; const plb = document.getElementById("btnSubmitPost"); if (plb) { plb.dataset.lock = "1"; plb.setAttribute("aria-disabled", "true"); clearTimeout(postLockT); postLockT = setTimeout(() => { plb.dataset.lock = "0"; plb.removeAttribute("aria-disabled"); }, 800); } // r74.6: 0.8초 중복 제출 방지 잠금
 if (Server.mode === "server") { maybeServerSubmitPost(); return; } 
-const wantBoost = document.getElementById("pBoost").checked;
+const wantBoost = document.getElementById("pBoost").checked && !r790BoostOff(); /* r79.0: 부스트 UI 숨김 가드 — 서버 전체 노출 구현 전까지 표시·차감 차단 */
 if (wantBoost && meta.coins < BOOST_COST) { toast(T("toast.coinShortCount", `코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`, { short: BOOST_COST - meta.coins, need: BOOST_COST, have: meta.coins })); return; }
 if (wantBoost) { meta.coins -= BOOST_COST; sv(LS_M, meta); }
 const age = document.getElementById("pAge").value;
@@ -6245,7 +6260,7 @@ document.getElementById("consentAgree").onclick = () => {
 consent = { ok: true, age14: true, v: 1, at: new Date().toISOString() };
 sv(LS_CONSENT, consent);
 consentModal.classList.remove("on");
-try { if (Server.configured() && Server.mode !== "server") { if (Server._reTimer) clearTimeout(Server._reTimer); serverInit(); } } catch (_) {} /* r78.0 r780ConsentKickServer: 동의 후에만 서버 연결 */
+try { if (Server.configured() && Server.mode !== "server" && !r779Lite()) { if (Server._reTimer) clearTimeout(Server._reTimer); serverInit(); } } catch (_) {} /* r78.0 r780ConsentKickServer: 동의 후에만 서버 연결 · r79.0: 공유 1장 뷰에선 서버 불필요 시 시작 안 함 */
 const fn = pendingConsentAction; pendingConsentAction = null;
 if (fn) fn();
 };
@@ -6350,7 +6365,7 @@ if (document.getElementById("view-me").classList.contains("on") && meSub === "my
 
 
 function docTermsHTML() {
-return `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
+return `<p class="doc-meta">${esc(T("more.docMeta", "버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)"))}</p>
 <h3>1. 서비스</h3><p>슥틱(SSEUKTIK)은 YES/NO 질문에 투표하고 한 줄 생각(댓글)을 남기는 커뮤니티 앱이에요. 회원가입·로그인 없이 <b>익명 세션</b>으로 동작하고, 질문·댓글·투표·신고·차단·나이대 기록은 서버(Supabase)에 저장돼요. 서버에 연결되지 않으면 이 기기에서만 동작하는 <b>로컬 저장 모드</b>로 실행돼요.</p>
 <h3>2. 슥틱코인</h3><ul>
 <li>투표·연속 콤보·오늘의 5문제로 <b>무료 적립</b>만 돼요. 구매·충전은 없어요.</li>
@@ -6368,7 +6383,7 @@ function docPrivacyHTML() {
 const srvDoc = Server.mode === "server";
 return (srvDoc
 ? `<p class="doc-meta" id="prvServerNote">서버 모드 운영 중 · 익명 세션 식별자와 작성한 질문·댓글·투표·나이대(선택)·신고·차단 기록이 아일랜드(eu-west-1)의 Supabase 서버에 저장돼요 · 질문·댓글 보유 30일(신고 90일) · 문의 ${esc(CONTACT_EMAIL)}</p>`
-: `<p class="doc-meta" id="prvServerNote">로컬 저장 모드 · 서버에 연결되지 않아 어떤 데이터도 기기 밖으로 나가지 않아요 · 문의 ${esc(CONTACT_EMAIL)}</p>`) + `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
+: `<p class="doc-meta" id="prvServerNote">로컬 저장 모드 · 서버에 연결되지 않아 어떤 데이터도 기기 밖으로 나가지 않아요 · 문의 ${esc(CONTACT_EMAIL)}</p>`) + `<p class="doc-meta">${esc(T("more.docMeta", "버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)"))}</p>
 <h3>1. 수집 항목 — 개인정보 없음</h3><p>이름·이메일·전화번호·주소·위치·광고ID는 수집하지 않아요. 계정·비밀번호 없이 <b>익명 세션 식별자(임의 UUID)</b>와 익명 프로필(무작위 작성자 키·닉네임)만 써요.</p>
 <h3>2. 서버 저장(서버 연결 시)</h3><ul>
 <li>내가 올린 질문(본문·부제·라벨·카테고리·방·칭호·아바타·작성 시각)과 투표 기록</li>
@@ -6388,7 +6403,7 @@ return (srvDoc
 <h3>8. 문의</h3><p>운영자 이메일: <b>${CONTACT_EMAIL}</b></p>
 <a class="doc-full" href="${FULL_PAGE.privacy}" target="_blank" rel="noopener">개인정보처리방침 전체 보기 ↗</a>`;}
 function docPolicyHTML() {
-return `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
+return `<p class="doc-meta">${esc(T("more.docMeta", "버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)"))}</p>
 <h3>1. 금지 행위</h3><ul>
 <li>욕설·비방·혐오, 성적·불쾌한 내용</li>
 <li>전화번호·주민번호·주소 등 개인정보 올리기</li>
@@ -6416,7 +6431,7 @@ const blockedRows = blkNames.length
 <h3>${ico("trash")}내 계정·데이터 완전 삭제</h3>
 <p class="manage-note">서버의 익명 계정과 내 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기·선물 코드)를 삭제해요. 질문·댓글은 작성자 연결만 끊어(익명화) 남기고, 슥틱코인 원장은 법정 보존을 위해 개인 연결만 끊어요. <b>되돌릴 수 없어요.</b></p>
 <button class="btn-main danger" id="btnAcctDelete" type="button" disabled>내 계정·데이터 완전 삭제</button>
-<p class="manage-hint" id="acctDelHint">오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요</p>
+<p class="manage-hint" id="acctDelHint">${esc(T("more.acctHintOffline", "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요"))}</p>
 </div>
 <h3>${ico("file-text")}문서</h3><p>이용약관·개인정보처리방침 전문은 위 탭에서 볼 수 있어요.</p>`;}
 function renderDoc(tab) {
@@ -6433,8 +6448,8 @@ const srv = Server.mode === "server";
 acctBtn.disabled = !srv;
 acctBtn.dataset.srv = srv ? "1" : "0";
 const h = body.querySelector("#acctDelHint");
-if (h) { if (srv) { h.textContent = "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요"; } else { h.innerHTML = "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 <a href=\"mailto:2sellia@naver.com\">2sellia@naver.com</a> 으로 요청해 주세요"; } h.dataset.srv = srv ? "1" : "0"; }
-acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast("오프라인 모드에서는 계정 삭제를 할 수 없어요 · 2sellia@naver.com 으로 삭제를 요청해 주세요"); };
+if (h) { if (srv) { h.textContent = T("more.acctHintServer", "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요"); } else { h.innerHTML = esc(T("more.acctHintOffline", "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요")).replace("2sellia@naver.com", '<a href="mailto:2sellia@naver.com">2sellia@naver.com</a>'); } h.dataset.srv = srv ? "1" : "0"; }
+acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast(T("more.acctToastOffline", "오프라인 모드에서는 계정 삭제를 할 수 없어요 · 2sellia@naver.com 으로 삭제를 요청해 주세요")); };
 const wb = body.querySelector("#btnLocalWipe");
 if (wb) wb.onclick = () => onLocalWipeTap(wb);
 }
@@ -6486,7 +6501,7 @@ ${my ? `<div class="mychoice ${my}">${ico(my === "yes" ? "check" : "x")}<span>�
 <div class="clear-stat"><b>${cnt.yes + cnt.no}</b><span>총 투표 수</span></div>
 <div class="clear-stat"><b>${my ? (my === maj ? "적중" : "소신파") : "–"}</b><span>다수파 기준</span></div>
 </div>
-<div class="split-box r779split"><div class="split-title"><span>${ico("users")}나이대별 결과 · 참여자 중 YES 비율</span><span>내 나이: ${meta.myAge}</span></div>
+<div class="split-box r779split"><div class="split-title"><span>${ico("users")}나이대별 결과 · 참여자 중 YES 비율</span><span>${meta.myAge ? `내 나이: ${meta.myAge}` : T("r790.ageNoneResult", "내 나이: 선택 안 함")}</span></div>
 ${Object.entries(sp).map(([k, v]) => `<div class="split-row"><span style="${k === meta.myAge ? "color:var(--cobalt-deep);font-weight:900;" : ""}">${k} 참여자 중 YES${k === meta.myAge ? "★" : ""}</span><div class="split-bar"><div class="split-fill ${k === meta.myAge ? "me" : ""}" style="width:${v}%"></div></div><span style="text-align:right;color:${k === meta.myAge ? "var(--cobalt-deep)" : "var(--yes-ink)"};">${v}%</span></div>`).join("")}</div>
 <div class="demo-line">${ico("bar-chart")}${card._server ? "서버 집계 기준 · 24시간 뒤 자동 마감됐어요" : "로컬 임시 저장 질문 · <b>기기 시각 기준</b>으로 24시간 자동 마감됐어요"}</div>
 <button class="btn-sub" id="finalAskBtn" type="button">${ico("send")}친구에게 물어보기</button>`;document.getElementById("finalModal").classList.add("on");const fab = document.getElementById("finalAskBtn"); if (fab) fab.onclick = () => openFriendLinkFor(card.id);}
@@ -6700,6 +6715,7 @@ return _tsReady;
 }
 async function getTurnstileToken() {
 try {
+if (r779Lite()) return ""; /* r79.0: 공유 1장 뷰에선 보안 확인(Turnstile) 위젯을 만들지 않음 */
 if (!TURNSTILE_SITE_KEY) return "";
 const ready = await turnstileReady();
 if (!ready || !window.turnstile || typeof window.turnstile.render !== "function") return "";
@@ -7061,10 +7077,10 @@ toast(T("toast.equipped", `${name} 적용 완료 · 투표 카드에도 바로 �
 function paintSrvBadge() {
 const el = document.getElementById("srvBadge"); if (!el) return;
 const set = (cls, longT, shortT, aria) => { el.className = "srv-badge " + cls; el.innerHTML = '<span class="sb-long">' + longT + '</span><span class="sb-short">' + shortT + '</span>'; el.setAttribute("aria-label", aria); el.setAttribute("title", aria); };
-if (!Server.configured()) { set("local", "로컬 모드", "로컬", "로컬 저장 모드 · 이 기기에만 임시 저장"); return; }
-if (Server.mode === "server") set("on", "서버 연결", "서버", "서버 연결됨");
-else if (Server.mode === "offline") set("off", "오프라인", "오프", "서버 연결 안 됨 · 로컬 임시 저장 중" + (Server.lastErr ? " · 사유: " + r780ErrReason(Server.lastErr) : "")); /* r77.7 · r78.0 오류 코드 숨김 */
-else set("local", "연결 중", "연결", "서버 연결 중");
+if (!Server.configured()) { set("local", T("hdr.badge.local.long", "로컬 모드"), T("hdr.badge.local.short", "로컬"), T("hdr.badge.local.aria", "로컬 저장 모드 · 이 기기에만 임시 저장")); return; }
+if (Server.mode === "server") set("on", T("hdr.badge.server.long", "서버 연결"), T("hdr.badge.server.short", "서버"), T("hdr.badge.server.aria", "서버 연결됨"));
+else if (Server.mode === "offline") set("off", T("hdr.badge.offline.long", "오프라인"), T("hdr.badge.offline.short", "오프"), T("hdr.badge.offline.aria", "서버 연결 안 됨 · 로컬 임시 저장 중") + (Server.lastErr ? " · " + T("hdr.reason", "사유: {r}", { r: r780ErrReason(Server.lastErr) }) : "")); /* r77.7 · r78.0 오류 코드 숨김 */
+else set("local", T("hdr.badge.connecting.long", "연결 중"), T("hdr.badge.connecting.short", "연결"), T("hdr.badge.connecting.aria", "서버 연결 중"));
 }
 
 async function serverInit() {
@@ -7080,10 +7096,7 @@ Server.mode = "server";
 await Promise.all([ Server.refreshFeed(), syncWalletFromServer() ]); r780CoinsReady = true; try { updateHeader(); } catch (_) {} /* r78.0 */
 paintSrvBadge(); Server.applyServerUi();
 flushPendingCoinClaims();
-if (Server.me && !Server.me.age_band) {
-const _ab = ageBandForServer(meta.myAge);
-if (_ab) syncAgeBandToServer(_ab);
-}
+/* r79.0: 나이대 자동 서버 저장 제거 — 사용자가 칩으로 고를 때만 api_set_age_band 전송(미선택은 null) */
 if (!Server._poll) Server._poll = setInterval(serverPoll, SSEUK_SERVER.pollMs);
 Server.flushOutbox();
 refreshViews();
@@ -7206,7 +7219,7 @@ return { closed, yes: cnt.yes, no: cnt.no, total: tot, pct: tot ? Math.round((cn
 }
 function meSubTabsHTML() {
 const n = myQuestionsList().length;
-return `<div class="hot-chips me-subs" id="meSubs" role="tablist" aria-label="내 기록 보기"><button class="hchip ${meSub === "summary" ? "on" : ""}" data-mesub="summary" type="button" role="tab" aria-selected="${meSub === "summary"}">요약·칭호</button><button class="hchip ${meSub === "myq" ? "on" : ""}" data-mesub="myq" type="button" role="tab" aria-selected="${meSub === "myq"}">내 질문 <b>${n}</b></button></div>`;
+return `<div class="hot-chips me-subs" id="meSubs" role="tablist" aria-label="${esc(T("me.subAria", "내 기록 보기"))}"><button class="hchip ${meSub === "summary" ? "on" : ""}" data-mesub="summary" type="button" role="tab" aria-selected="${meSub === "summary"}">${esc(T("me.subSummary", "요약·칭호"))}</button><button class="hchip ${meSub === "myq" ? "on" : ""}" data-mesub="myq" type="button" role="tab" aria-selected="${meSub === "myq"}">${esc(T("me.subMyQ", "내 질문"))} <b>${n}</b></button></div>`;
 }
 function bindMeSubTabs(root) {
 if (!root) return;
@@ -7248,7 +7261,7 @@ return `<button class="fbtn mq-edit" data-mq-edit="${esc(card.id)}" type="button
 </div>
 <div class="mq-list" id="mqList">${cardsHTML}</div>`;bindMeSubTabs(el);el.querySelectorAll("[data-mq-final]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.mqFinal); if (c) openFinal(c); });el.querySelectorAll("[data-mq-ask]").forEach(b => b.onclick = () => openFriendLinkFor(b.dataset.mqAsk));el.querySelectorAll("[data-mq-boost]").forEach(b => b.onclick = () => boostQuestion(b.dataset.mqBoost));el.querySelectorAll("[data-mq-edit]").forEach(b => b.onclick = () => { if (b.disabled) return; openQEdit(b.dataset.mqEdit); }); 
 el.querySelectorAll("[data-mq-del]").forEach(b => b.onclick = () => { if (b.disabled) return; const c0 = getCard(b.dataset.mqDel); if (c0 && c0._server) openQDel(b.dataset.mqDel); else deleteMyQuestion(b.dataset.mqDel); }); 
-el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage; sv(LS_M, meta); renderMe(); toast(T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge })); syncAgeBandToServer(meta.myAge); });
+el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge = b.dataset.myage || ""; sv(LS_M, meta); renderMe(); toast(meta.myAge ? T("toast.ageSet", `내 나이대: ${meta.myAge}`, { age: meta.myAge }) : T("r790.ageNoneToast", "나이대: 선택 안 함")); syncAgeBandToServer(meta.myAge); });
 }
 function boostQuestion(id) {
 const c = getCard(id); if (!c) return;
@@ -7352,9 +7365,9 @@ showTab("lobby");
 }
 function friendChoose(side) {
 if (!Friend.data || Friend.mySide) return;
-Friend.mySide = side === "yes" ? "yes" : "no";
-try { haptic(18); } catch (_) {}
-renderFriend();
+const _r790do = () => { Friend.mySide = side === "yes" ? "yes" : "no"; try { haptic(18); } catch (_) {} renderFriend(); };
+if (!r780ConsentOk()) { try { const _cm = document.getElementById("consentModal"); if (_cm) _cm.dataset.r780For = "friend"; } catch (_) {} if (!requireConsent(_r790do)) return; } /* r79.0: 공유 1장 뷰도 첫 선택 전 만 14세+약관 동의 */
+_r790do();
 }
 function attachFriendSwipe(el) {
 if (!el) return;
@@ -7919,8 +7932,9 @@ userCms = ld(LS_C, {}); if (!userCms || typeof userCms !== "object" || Array.isA
 consent = ld(LS_CONSENT, null);
 hiddenIds = ld(LS_HIDE, null); if (!Array.isArray(hiddenIds)) hiddenIds = ld(LS_H, []); if (!Array.isArray(hiddenIds)) hiddenIds = [];
 blockedAuthors = ld(LS_BLOCK, []); if (!Array.isArray(blockedAuthors)) blockedAuthors = [];
-const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0, attendDays: [], r73BonusClaimed: [] };
+const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0, attendDays: [], r73BonusClaimed: [] };
 const gm = ld(LS_M, {}); meta = Object.assign({}, dm, (gm && typeof gm === "object" && !Array.isArray(gm)) ? gm : {});
+if (["10대", "20대", "30대", "40대+"].indexOf(meta.myAge) < 0) meta.myAge = ""; /* r79.0 r790AgeNorm2 */
 if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1;
 meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
 if (meta.bgmOn !== true) meta.bgmOn = false;
@@ -8165,7 +8179,7 @@ const b = document.getElementById("notiBadge"); if (!b) return;
 const un = (Array.isArray(list) ? list : []).filter(n => !Noti.read.includes(n.id)).length;
 b.textContent = un > 9 ? "9+" : String(un);
 b.classList.toggle("on", un > 0);
-const btn = b.parentElement; if (btn) btn.setAttribute("aria-label", un > 0 ? `알림 센터 · 안 읽은 알림 ${un}개` : "알림 센터");
+const btn = b.parentElement; if (btn) btn.setAttribute("aria-label", un > 0 ? T("notify.ariaUnread", `알림 센터 · 안 읽은 알림 ${un}개`, { n: un }) : T("notify.title", "알림 센터"));
 }
 function renderNotiBadge() { // r77.9: 배지 숫자 = 알림 센터 목록의 실제 unread 수(0이면 숨김)
 let list = []; try { list = buildNotices(); } catch (_) { list = []; }
@@ -8176,7 +8190,7 @@ function openNoti() {
 const body = document.getElementById("notiBody"); if (!body) return;
 const list = buildNotices();
 try { paintNotiBadge(list); } catch (_) {} // r77.9: 연 목록과 배지 숫자 100% 일치
-body.innerHTML = list.length ? list.map(n => `<button class="noti-item ${Noti.read.includes(n.id) ? "" : "unread"}" data-nid="${esc(n.id)}" type="button"><span class="noti-ic">${ico(n.icon)}</span><span class="noti-tx"><b class="noti-tt">${esc(n.title)}</b><span class="noti-sub">${esc(n.sub || "")}</span></span></button>`).join("") : `<div class="noti-empty">아직 알림이 없어요 · 질문을 올리거나 방을 완주하면 여기에 쌓여요</div>`;
+body.innerHTML = list.length ? list.map(n => `<button class="noti-item ${Noti.read.includes(n.id) ? "" : "unread"}" data-nid="${esc(n.id)}" type="button"><span class="noti-ic">${ico(n.icon)}</span><span class="noti-tx"><b class="noti-tt">${esc(n.title)}</b><span class="noti-sub">${esc(n.sub || "")}</span></span></button>`).join("") : `<div class="noti-empty">${esc(T("notify.empty", "아직 알림이 없어요 · 질문을 올리거나 방을 완주하면 여기에 쌓여요"))}</div>`;
 document.getElementById("notiModal").classList.add("on");
 const items = document.querySelectorAll("#notiBody [data-nid]");
 items.forEach(b => b.onclick = () => {
@@ -8238,6 +8252,7 @@ try { var lv = document.getElementById("view-lobby"), lb = document.getElementBy
 }
 function r779LiteExit() {
 try { r779LiteOff(); } catch (_) {}
+try { r790AfterLiteExit(); } catch (_) {} /* r79.0: 공유 뷰 → 전체 덱 진입 시(동의 후)에만 서버 연결 시작 */
 try { Friend.data = null; Friend.mySide = null; } catch (_) {}
 try { Match.active = false; } catch (_) {}
 try { window.history.replaceState(null, "", location.href.split("?")[0]); } catch (_) {}
@@ -8455,12 +8470,12 @@ function r780CoinsPending() {
 }
 function r780ErrReason(msg) {
   var m = String(msg || "");
-  if (/CAPTCHA|TURNSTILE/i.test(m)) return "보안 확인을 기다리는 중이에요";
-  if (/AUTH_|anonymous_provider/i.test(m)) return "서버 인증을 준비하고 있어요";
-  if (/HTTP_5|PGRST|does not exist|42501|permission/i.test(m)) return "서버가 잠시 바빠요";
-  if (/HTTP_4/i.test(m)) return "서버가 요청을 잠시 받지 않아요";
-  if (/abort|timeout|fetch|network|Failed|ERR_/i.test(m)) return "네트워크 연결을 확인해 주세요";
-  return "연결이 잠시 끊겼어요";
+  if (/CAPTCHA|TURNSTILE/i.test(m)) return T("hdr.err.captcha", "보안 확인을 기다리는 중이에요");
+  if (/AUTH_|anonymous_provider/i.test(m)) return T("hdr.err.auth", "서버 인증을 준비하고 있어요");
+  if (/HTTP_5|PGRST|does not exist|42501|permission/i.test(m)) return T("hdr.err.busy", "서버가 잠시 바빠요");
+  if (/HTTP_4/i.test(m)) return T("hdr.err.http4", "서버가 요청을 잠시 받지 않아요");
+  if (/abort|timeout|fetch|network|Failed|ERR_/i.test(m)) return T("hdr.err.network", "네트워크 연결을 확인해 주세요");
+  return T("hdr.err.other", "연결이 잠시 끊겼어요");
 }
 function r780BoostUiSync() {
   try {
@@ -8469,7 +8484,7 @@ function r780BoostUiSync() {
     var lbl = document.getElementById("pBoostLbl");
     if (lbl && _r780BoostLblHTML === null) _r780BoostLblHTML = lbl.innerHTML;
     cb.disabled = !!srv; if (srv) cb.checked = false;
-    if (lbl && _r780BoostLblHTML !== null) lbl.innerHTML = srv ? '<span class="ic" data-ico="zap"></span> <b>최상단 부스트</b> (준비 중 · 서버 연결 중에는 쓸 수 없어요)' : _r780BoostLblHTML;
+    if (lbl && _r780BoostLblHTML !== null) lbl.innerHTML = srv ? '<span class="ic" data-ico="zap"></span> ' + esc(T("post.boostSoonNote", "최상단 부스트 (준비 중 · 서버 연결 중에는 쓸 수 없어요)")) : _r780BoostLblHTML;
     var wrap = cb.closest ? cb.closest(".boost-toggle") : null;
     if (wrap) wrap.classList.toggle("r780-boost-soon", !!srv);
   } catch (_) {}
@@ -8484,7 +8499,7 @@ function r780FeedMoreSync(box, listAll) {
       if (have >= listAll.length) return;
       var b = document.createElement("button");
       b.className = "btn-sub r780-feed-more"; b.id = "feedMoreBtn"; b.type = "button";
-      b.innerHTML = "더 보기 " + r780FeedPage + "장 <span class=\"r780-fm-left\">· " + (listAll.length - have) + "장 남음</span>";
+      b.innerHTML = esc(T("feed.moreBtn", `더 보기 ${r780FeedPage}장`, { n: r780FeedPage })) + " <span class=\"r780-fm-left\">" + esc(T("feed.moreLeft", `· ${listAll.length - have}장 남음`, { n: listAll.length - have })) + "</span>";
       b.onclick = function () {
         var start = box.querySelectorAll(".fcard").length;
         var next = listAll.slice(start, start + r780FeedPage);
@@ -8507,6 +8522,19 @@ function r780FeedMoreSync(box, listAll) {
   } catch (_) {}
 })();
 try { window.__sseukR780 = { consentOk: r780ConsentOk, seedForQ: r780SeedCardForQ, errReason: r780ErrReason, coinsPending: r780CoinsPending, feedLimit: function () { return r780FeedLimit; } }; } catch (_) {}
+/* ══════════════════════════════════════════════════════════════════════════
+   r79.0 UI·신뢰 헬퍼 (부스트 표시 가드 · 공유 뷰를 벗어난 뒤에만 서버 연결 시작)
+   ══════════════════════════════════════════════════════════════════════════ */
+function r790BoostOff() { return true; } /* r79.0: 서버 전체 노출 구현 전 — 부스트 구매 UI 숨김(표시·차감 가드, 로직 보존) */
+function r790AfterLiteExit() {
+  try {
+    if (typeof Server !== "undefined" && Server.configured() && Server.mode !== "server" && r780ConsentOk() && !r779Lite()) {
+      if (Server._reTimer) clearTimeout(Server._reTimer);
+      serverInit();
+    }
+  } catch (_) {}
+}
+try { window.__sseukR790 = { boostOff: r790BoostOff, afterLiteExit: r790AfterLiteExit }; } catch (_) {}
 function r49Boot() {
 notiLoad();
 paintSrvBadge();
@@ -8541,7 +8569,7 @@ renderNotiBadge();
 bgmBoot(); 
 hqAssetBoot(); 
 window.addEventListener("scroll", skinVidsSoon, { passive: true, capture: true }); 
-if (Server.configured() && r780ConsentOk()) serverInit(); /* r78.0: 동의 전 서버 쓰기(익명 프로필·api_vote) 0건 */
+if (Server.configured() && r780ConsentOk() && !r779Lite()) serverInit(); /* r78.0: 동의 전 서버 쓰기(익명 프로필·api_vote) 0건 · r79.0: 공유 1장 뷰 첫 화면엔 Turnstile/보안 확인 미노출(서버 필요 시만) */
 loadSeedCards(); 
 let matchRaw = null; try { matchRaw = new URLSearchParams(location.search).get("match"); } catch (_) {}
 if (matchRaw != null) { 
@@ -8597,7 +8625,7 @@ applyThemeDOM(themePref());
 setInterval(() => {
 const t = document.getElementById("ddTimer"); if (!t || !UXP) return;
 const now = new Date(), cd = UXP.dailyDebate.countdown(now), card = document.getElementById("dailyDebate");
-t.textContent = cd.ms > 0 ? "다음 논쟁까지 " + cd.text : "새 논쟁 도착!";
+t.textContent = cd.ms > 0 ? T("feed.debateUntil", `다음 논쟁까지 ${cd.text}`, { t: cd.text }) : T("feed.debateNew", "새 논쟁 도착!");
 if (card && cd.ms <= 0) { const cur = UXP.dailyDebate.forDate(now); if (cur.dateKey !== card.dataset.date && document.getElementById("view-hot").classList.contains("on")) renderHot(); }
 }, 1000);
 
@@ -8684,7 +8712,7 @@ if (BALANCE_READY) { balPack = meta.balPack || "all"; balSpice = Number(meta.bal
 }
 setTimeout(() => { try { balLoad(); } catch (_) {} }, 0); 
 function balRoomCardHTML() {
-const chip = (id, lb) => `<button class="bal-chip${balPack === id ? " on" : ""}" data-bp="${id}" type="button" aria-pressed="${balPack === id}">${esc(lb)}</button>`;return `<section class="bal-card" id="balRoomCard" ${BALANCE_READY ? "" : "hidden"}>\n      <div class="bal-card-head"><span class="bal-card-ic">${ico("scale")}</span><div><b>밸런스 100</b><span>소개팅 · 커플 · 찐친 · 극한 4팩 100문항</span></div></div>\n      <div class="bal-packs" id="balPackChips">${["all", "blind_date", "couple", "friends", "extreme"].map((id, i) => chip(id, ["전체", "소개팅", "커플", "찐친", "극한"][i])).join("")}</div>\n      <div class="bal-acts"><button class="btn-main" id="balEnterBtn" type="button">밸런스 방 들어가기</button><button class="btn-sub" id="balPassBtn" type="button">${ico("users")}1폰 돌리기</button></div>\n    </section>`;}
+const chip = (id, lb) => `<button class="bal-chip${balPack === id ? " on" : ""}" data-bp="${id}" type="button" aria-pressed="${balPack === id}">${esc(lb)}</button>`;return `<section class="bal-card" id="balRoomCard" ${BALANCE_READY ? "" : "hidden"}>\n      <div class="bal-card-head"><span class="bal-card-ic">${ico("scale")}</span><div><b>${esc(T("lobby.balTitle", "밸런스 100"))}</b><span>${esc(T("lobby.balDesc", "소개팅 · 커플 · 찐친 · 극한 4팩 100문항"))}</span></div></div>\n      <div class="bal-packs" id="balPackChips">${["all", "blind_date", "couple", "friends", "extreme"].map((id, i) => chip(id, [T("lobby.balAll", "전체"), T("lobby.balBlind", "소개팅"), T("lobby.balCouple", "커플"), T("lobby.balFriends", "찐친"), T("lobby.balExtreme", "극한")][i])).join("")}</div>\n      <div class="bal-acts"><button class="btn-main" id="balEnterBtn" type="button">${esc(T("lobby.balEnter", "밸런스 방 들어가기"))}</button><button class="btn-sub" id="balPassBtn" type="button">${ico("users")}${esc(T("lobby.balPass", "1폰 돌리기"))}</button></div>\n    </section>`;}
 function bindBalRoomCard() {
 const enter = document.getElementById("balEnterBtn"); if (enter) enter.onclick = () => enterRoom("밸런스", "전체");
 document.querySelectorAll("#balPackChips [data-bp]").forEach(b => b.onclick = () => { balPack = b.dataset.bp; meta.balPack = balPack; sv(LS_M, meta); enterRoom("밸런스", "전체"); });
@@ -8695,7 +8723,7 @@ const bar = document.getElementById("balBar"); if (!bar) return;
 const on = activeRoom === "밸런스" && BALANCE_READY;
 bar.hidden = !on; if (!on) return;
 bar.dataset.pack = balPack; bar.dataset.spice = String(balSpice);
-document.getElementById("balPacks").innerHTML = BAL_PACKS.map(p => `<button class="bal-chip${balPack === p.id ? " on" : ""}" data-bp="${p.id}" type="button" aria-pressed="${balPack === p.id}">${ico(p.ico)}${esc(p.label)}</button>`).join("") + `<button class="bal-chip bal-pass-top" id="balPassTop" type="button">${ico("users")}1폰 돌리기</button>`;
+document.getElementById("balPacks").innerHTML = BAL_PACKS.map(p => `<button class="bal-chip${balPack === p.id ? " on" : ""}" data-bp="${p.id}" type="button" aria-pressed="${balPack === p.id}">${ico(p.ico)}${esc(p.label)}</button>`).join("") + `<button class="bal-chip bal-pass-top" id="balPassTop" type="button">${ico("users")}${esc(T("lobby.balPass", "1폰 돌리기"))}</button>`;
 document.getElementById("balSpiceRow").innerHTML = `<span class="bal-lbl">매운맛</span>` + BAL_SPICE.map(s => `<button class="bal-chip sp${s.id === balSpice ? " on" : ""}" data-bs="${s.id}" type="button" aria-pressed="${balSpice === s.id}">${esc(s.label)}</button>`).join("");
 document.querySelectorAll("#balBar [data-bp]").forEach(b => b.onclick = () => { balPack = b.dataset.bp; meta.balPack = balPack; sv(LS_M, meta); enterRoom("밸런스", "전체"); });
 document.querySelectorAll("#balBar [data-bs]").forEach(b => b.onclick = () => { balSpice = Number(b.dataset.bs) || 0; meta.balSpice = balSpice; sv(LS_M, meta); enterRoom("밸런스", "전체"); });
@@ -9273,7 +9301,7 @@ function r779CountText(s) {
   if (!s) return "";
   if (s.state === "loading") return T("r779.countLoading", "집계 불러오는 중…");
   if (s.state === "zero") return T("r779.countZero", "첫 투표를 기다리는 중");
-  if (s.state === "low") return T("r779.countLow", "의견 모으는 중 (" + (Number(s.total) || 0) + "표)");
+  if (s.state === "low") return T("r779.countLow", "의견 모으는 중 (" + (Number(s.total) || 0) + "표)", { n: Number(s.total) || 0 });
   return "";
 }
 function r779FeedSample(c) {
@@ -9347,11 +9375,11 @@ paintSrvBadge = function r779PaintSrvBadge() {
   var st = r779BadgeState();
   var def = R779.BADGE[st] || R779.BADGE.connecting;
   var cls = "srv-badge " + def.cls;
-  var aria = def.aria + ((st === "offline" && Server.lastErr) ? " · 사유: " + r780ErrReason(Server.lastErr) : ""); /* r78.0: 오류 코드 숨김 */
+  var aria = T("hdr.badge." + st + ".aria", def.aria) + ((st === "offline" && Server.lastErr) ? " · " + T("hdr.reason", "사유: {r}", { r: r780ErrReason(Server.lastErr) }) : ""); /* r78.0: 오류 코드 숨김 */
   if (el.dataset.r779 !== st || el.className !== cls) {
     el.className = cls;
     el.dataset.r779 = st;
-    el.innerHTML = '<span class="sb-long">' + def.long + '</span><span class="sb-short">' + def.short + '</span>';
+    el.innerHTML = '<span class="sb-long">' + esc(T("hdr.badge." + st + ".long", def.long)) + '</span><span class="sb-short">' + esc(T("hdr.badge." + st + ".short", def.short)) + '</span>';
   }
   if (el.getAttribute("aria-label") !== aria) { el.setAttribute("aria-label", aria); el.setAttribute("title", aria); }
 };
@@ -9385,7 +9413,7 @@ function r779RenderSyncBar() {
   if (!list.length) { bar.classList.remove("on"); bar.setAttribute("aria-hidden", "true"); bar.dataset.count = "0"; return; }
   bar.classList.add("on"); bar.setAttribute("aria-hidden", "false"); bar.dataset.count = String(list.length);
   var tx = document.getElementById("r779SyncTx");
-  if (tx) tx.innerHTML = '<b>' + esc(T("r779.syncFail", "서버에 아직 저장 안 됐어요")) + '</b>' + (list.length > 1 ? ' <span class="r779-sync-n">' + esc(T("r779.syncMore", "외 " + (list.length - 1) + "건")) + '</span>' : "");
+  if (tx) tx.innerHTML = '<b>' + esc(T("r779.syncFail", "서버에 아직 저장 안 됐어요")) + '</b>' + (list.length > 1 ? ' <span class="r779-sync-n">' + esc(T("r779.syncMore", "외 " + (list.length - 1) + "건", { n: list.length - 1 })) + '</span>' : "");
   var rb = document.getElementById("r779SyncRetry");
   if (rb && !rb.dataset.busy) rb.textContent = T("r779.syncRetry", "다시 보내기");
   var ub = document.getElementById("r779SyncUndo");
