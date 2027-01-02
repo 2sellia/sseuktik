@@ -8659,7 +8659,7 @@ const R75_VER = "r75";
 function detectLang() { try { const n = String(navigator.language || "").toLowerCase(); if (n.indexOf("ja") === 0) return "ja"; if (n.indexOf("en") === 0) return "en"; } catch (_) {} return "ko"; }
 function computeLang() { if (!I18N) return "ko"; return meta.lang ? I18N.normalizeLang(meta.lang) : detectLang(); }
 let lang = computeLang();
-const T = (key, ko, vars) => { if (!I18N || lang === "ko" || !key) return ko; const s = I18N.t(key, lang, vars); return (s && s !== key) ? s : ko; };
+const T = (key, ko, vars) => { const fill = (s) => (vars && typeof vars === "object" && typeof s === "string") ? s.replace(/\{([A-Za-z0-9_]+)\}/g, (m, n) => (Object.prototype.hasOwnProperty.call(vars, n) && vars[n] !== undefined && vars[n] !== null) ? String(vars[n]) : m) : s; if (!I18N || lang === "ko" || !key) return fill(ko); const s = I18N.t(key, lang, vars); return (s && s !== key) ? s : fill(ko); }; /* r80.1: ko·!I18N·키미존재 폴백에서도 vars 치환(hdr.reason {r}) */
 const DT = (ko) => { try { if (lang !== "ko" && typeof window.SSEUK_R800_T === "function") { const s = window.SSEUK_R800_T(ko); return (typeof s === "string" && s) ? s : ko; } } catch (_) {} return ko; };
 function applyI18n() {
 try { document.documentElement.lang = lang; } catch (_) {}
