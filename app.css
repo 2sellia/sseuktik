@@ -172,3 +172,6 @@
 @media (prefers-reduced-motion:reduce){.ntc-dot{box-shadow:none}}
 @supports(padding:max(0px)){.sheet{padding-bottom:max(14px,env(safe-area-inset-bottom))}}
 .sfxpv{min-height:34px;padding:0 10px;font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfxpv.on{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.14);color:#67e8f9}
+
+/*r80.1 JA chip*/
+html[lang="ja"] .sjt{flex:auto;padding:0 2px;font-size:11px;letter-spacing:-.02em;gap:2px}

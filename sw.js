@@ -14,7 +14,7 @@
 /* r77.7: CACHE v3 · 프리캐시 './' + docKey '/' 정규화 + redirected 응답 저장 차단 + networkFirst 10s 레이스 */
 'use strict';
 
-const CACHE = 'sseuk-sw-v4'; /* r80.0: v3→v4 (i18n-data-overlay.js 프리캐시 추가 · activate 가 구 캐시 삭제) */
+const CACHE = 'sseuk-sw-v5'; /* r80.1: v4→v5 (새 app.css·index.html 캐시 무효화 · activate 가 구 캐시 삭제) */
 const MAX_ENTRIES = 80;
 const NET_TIMEOUT_MS = 10000; /* r77.7: network-first 레이스 타임아웃(느린 망 10초 무한 대기 차단) */
 
