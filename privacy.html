@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#07070c" />
-<meta name="description" content="슥틱(SSEUKTIK) 개인정보처리방침 v1.3 · 시행일 2027-01-01 · 한국어 정본 + English Summary + 日本語要約" />
+<meta name="description" content="슥틱(SSEUKTIK) 개인정보처리방침 v1.5 · 공고일 2027-01-02 · 시행일 2027-01-09 · 한국어 정본 + English Summary + 日本語要約" />
 <title>개인정보처리방침 · 슥틱 SSEUKTIK</title>
 <style>
   :root {
@@ -100,6 +100,8 @@
   h2.part { margin: 22px 2px 8px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
   h2.part small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
   h3.sub { margin: 12px 0 4px; font-size: 12.5px; font-weight: 900; color: var(--gold-soft); letter-spacing: 0.01em; }
+  .draft { border: 1px dashed rgba(242, 163, 174, 0.55); background: rgba(242, 163, 174, 0.08); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: #ffd3d9; line-height: 1.55; }
+  .needchk { display: inline-block; padding: 0 6px; border-radius: 6px; border: 1px dashed rgba(229, 200, 142, 0.60); background: rgba(229, 200, 142, 0.12); color: #ffe9bd; font-weight: 800; font-size: 11.5px; }
   .lead-quote { margin: 0 0 8px; padding: 10px 12px; border-left: 3px solid rgba(229, 200, 142, 0.55); background: rgba(229, 200, 142, 0.06); border-radius: 0 12px 12px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
   .en, .ja { font-size: 13.5px; color: var(--sub); }
   .ja { font-size: 13px; }
@@ -136,13 +138,13 @@
   </header>
 
   <h1 id="ko">개인정보처리방침</h1>
-  <p class="meta"><span class="ver">버전 v1.3</span><span> · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</span></p>
+  <p class="meta"><span class="ver">버전 v1.5</span><span> · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</span></p>
 
   <section class="summary" aria-label="개인정보 처리 한눈에 요약">
-    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.3 · 2027-01-01</span></div>
+    <div class="sum-head"><span class="sum-title">한눈에 요약</span><span class="sum-ver">v1.5 · 시행 2027-01-09</span></div>
     <div class="sum-row no"><b>수집 안 하는 것</b><span>이름 · 이메일 · 전화번호 · 주소 · 위치 · 연락처 · 광고ID (회원가입·로그인 없음 · 광고 SDK 0건 · 추적 0건)</span></div>
-    <div class="sum-row keep"><b>저장하는 것</b><span>익명 세션 식별자 · 질문 · 투표 · 한 줄 생각 · 신고·차단 · 나이대(선택) · 슥틱코인·꾸미기 아이템 — 서버 모드에서만 저장</span></div>
-    <div class="sum-row del"><b>즉시 삭제</b><span>앱의 <b>내 계정·데이터 완전 삭제</b>(DELETE 입력) · 내 기기 관리에서 숨김·차단·초기화 · 질문·댓글은 30일 뒤 자동 삭제</span></div>
+    <div class="sum-row keep"><b>저장하는 것</b><span>익명 세션 식별자 · 질문 · 투표 · 한 줄 생각 · 신고·차단 · 나이대(선택) · 슥틱코인·꾸미기 아이템 — 서버 모드(온라인)에서만 서버에 저장 · 오프라인(체험 모드)에서는 이 기기에만 저장</span></div>
+    <div class="sum-row del"><b>삭제·익명화</b><span>앱의 <b>내 계정·데이터 완전 삭제</b>(DELETE 입력, 서버 모드) → 투표·신고·차단·프로필 등은 삭제, 질문·댓글은 <b>익명화</b> · 질문·댓글은 작성 후 30일 뒤 자동 삭제 · 내 기기 관리에서 숨김·차단·초기화</span></div>
   </section>
 
   <div class="jump" aria-label="언어 바로가기">
@@ -152,19 +154,19 @@
     <a href="#sec5">계정·데이터 삭제</a>
   </div>
 
-  <p class="changelog"><b>변경 내역</b><span>v1.3 (2027-01-01): 글로벌 출시(한국·일본·영미권)에 맞춰 영문·일문 핵심 요약 병기 · 계정·데이터 완전 삭제 경로(앱 내 DELETE·이메일·웹 안내) 명확화 · 서로 다른 이용자 3명 신고 시 자동 임시 숨김 명시 · 생성형 AI 제작 고지 명확화(정적 아트워크 일부·배경음악, 실시간 AI 기능 없음)</span><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준 · 앱 내 계정·데이터 완전 삭제 안내 · AI 제작 고지 · 대표 주소(workers.dev) 반영 · v1.1 (2026-12-30): 익명 인증·서버 저장 반영 · v1.0 (2026-12-29): 기기 단독 저장 기준</span></p>
+  <p class="changelog"><b>변경 내역</b><span>v1.5 (2027-01-02 · 시행 2027-01-09): 3종 문서(이용약관·개인정보처리방침·계정·데이터 삭제 안내) 버전·시행일 통일 · 계정 삭제 시 <b>댓글은 삭제가 아니라 익명화</b>된다는 점을 실제 서버 처리에 맞춰 명확화 · <b>10대 방</b>을 만 14~19세 이용자를 위한 관심사 방으로 정의하고 만 14세 미만 이용 불가 명시 · 서버 모드(온라인)와 체험 모드(오프라인)의 데이터 처리 구분 · 사진은 서버로 전송·저장되지 않고 기기 안에만 남는다는 점 명확화 · 국외 이전 고지 초안(아일랜드 eu-west-1) 반영 · 이메일 삭제 요청의 본인 확인 한계 명시</span><span>v1.3 (2027-01-01): 글로벌 출시(한국·일본·영미권)에 맞춰 영문·일문 핵심 요약 병기 · 계정·데이터 완전 삭제 경로(앱 내 DELETE·이메일·웹 안내) 명확화 · 서로 다른 이용자 3명 신고 시 자동 임시 숨김 명시 · 생성형 AI 제작 고지 명확화(정적 아트워크 일부·배경음악, 실시간 AI 기능 없음)</span><span>v1.2 (2027-01-01): 만 14세 이상 이용 기준 · 앱 내 계정·데이터 완전 삭제 안내 · AI 제작 고지 · 대표 주소(workers.dev) 반영 · v1.1 (2026-12-30): 익명 인증·서버 저장 반영 · v1.0 (2026-12-29): 기기 단독 저장 기준</span></p>
 
   <div class="card">
     <div class="highlight">
       슥틱(SSEUKTIK)은 <b>회원가입·로그인·이메일·전화번호·광고ID가 없어요.</b>
-      서버에 연결되면 Supabase <b>익명 인증</b>으로 발급된 임의의 세션 식별자 하나로 질문·투표·댓글·신고·차단 기록과
-      선택한 나이대, 슥틱코인 잔액·적립/사용 원장과 보유 꾸미기 아이템이 서버에 저장되고, 나머지 기록(칭호·설정 등)은 이 기기 브라우저 저장소에도 남아요.
-      서버에 연결되지 않으면 어떤 데이터도 기기 밖으로 나가지 않아요.
+      서버에 연결되면(<b>서버 모드</b>) Supabase <b>익명 인증</b>으로 발급된 임의의 세션 식별자 하나로 질문·투표·댓글·신고·차단 기록과
+      선택한 나이대, 슥틱코인 잔액·적립/사용 원장과 보유 꾸미기 아이템이 <b>아일랜드(eu-west-1)</b>의 서버에 저장되고, 나머지 기록(칭호·설정 등)은 이 기기 브라우저 저장소에도 남아요.
+      서버에 연결되지 않으면(<b>체험 모드</b>) 어떤 데이터도 기기 밖으로 나가지 않고 이 기기 브라우저 저장소에만 남아요.
     </div>
 
     <section id="sec1">
       <h2>1. 수집하는 개인정보 항목</h2>
-      <p>이름·이메일·전화번호·주소·위치·연락처·광고ID는 <b>수집하지 않아요.</b> 계정과 비밀번호도 없어요.</p>
+      <p>이름·이메일·전화번호·주소·위치·연락처·광고ID는 <b>수집하지 않아요.</b> 계정과 비밀번호도 없어요. <b>사진은 서버로 전송·저장하지 않아요</b>(3항 참고).</p>
       <p>서버 모드에서만 다음 항목이 저장돼요.</p>
       <ul>
         <li>익명 세션 식별자(임의의 UUID)와 익명 프로필(무작위 작성자 키·닉네임)</li>
@@ -172,19 +174,32 @@
         <li>투표 기록(어떤 질문에 YES/NO를 골랐는지)</li>
         <li>댓글(한 줄 생각)</li>
         <li>신고 기록(대상·사유)과 차단 기록(차단한 작성자 키)</li>
-        <li>이용자가 직접 고른 나이대(10대·20대·30대·40대+, 또는 선택 안 함 — <b>선택 사항</b>)</li>
+        <li>이용자가 직접 고른 나이대(10대·20대·30대·40대+, 또는 선택 안 함 — <b>선택 사항</b>; '10대'는 만 14~19세만 선택 가능)</li>
         <li>슥틱코인 잔액·적립/사용 원장, 구매한 꾸미기 아이템 보유 기록</li>
       </ul>
     </section>
 
     <section id="sec2">
       <h2>2. 서버에 저장되는 정보</h2>
-      <p>서버는 Supabase(인증·데이터베이스 호스팅)를 이용해요. 앱은 <b>공개(publishable) 키</b>만 사용하고, 서버는 행 수준 보안(RLS)과 함수 단위 검증으로 접근을 제한해요.</p>
+      <p>서버는 <b>Supabase Inc.</b>(인증·데이터베이스 호스팅 · 저장 리전 <b>eu-west-1</b>, 아일랜드 더블린)를 이용해요. 앱은 <b>공개(publishable) 키</b>만 사용하고, 서버는 행 수준 보안(RLS)과 함수 단위 검증으로 접근을 제한해요.</p>
       <ul>
         <li>질문·댓글·투표·신고·차단·익명 프로필·나이대는 서버 데이터베이스에 저장돼요.</li>
         <li>나이대는 24시간 마감 뒤 <b>나이대별 갈림표</b> 집계에만 쓰여요.</li>
         <li>요청이 지나치게 잦지 않도록 IP 원문 대신 <b>일일 솔트 해시 카운터</b>를 잠시(1~2분) 보관해요. IP 원문은 저장하지 않아요.</li>
       </ul>
+
+      <h3 class="sub">서버 모드(온라인)와 체험 모드(오프라인)의 차이</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <colgroup><col class="c1" /><col /></colgroup>
+          <thead><tr><th scope="col">상태</th><th scope="col">데이터 처리</th></tr></thead>
+          <tbody>
+            <tr><td>서버 모드 (온라인)</td><td>Supabase 익명 인증으로 임의의 세션 UUID가 발급되고, 위 1항의 항목이 아일랜드(eu-west-1) 서버에 저장돼요. 서버 기능을 쓸 때마다 HTTPS로 전송돼요.</td></tr>
+            <tr><td>체험 모드 (오프라인)</td><td>서버에 연결되지 않거나 봇 확인을 통과하지 못하면 서버에 아무것도 저장되지 않아요. 투표·질문·댓글·사진·코인·꾸미기 기록은 이 기기 브라우저 저장소에만 남아요. 이 상태에서는 앱 안 계정 삭제가 잠기므로 이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a>으로 요청해요.</td></tr>
+            <tr><td>다시 연결되면</td><td>오프라인일 때 기기에 쌓아 둔 투표·차단 요청(최근 24시간 · 최대 50건)은 서버에 다시 연결되면 자동으로 서버로 전송돼요.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="sec3">
@@ -198,6 +213,7 @@
         <li>서버 모드의 익명 세션 토큰과 오프라인 때 쌓아 둔 투표·차단 요청</li>
       </ul>
       <p>앱의 <b>내 기록 백업 · 복원</b> 기능은 이 기기의 기록 일부를 <code>SSEUK1:</code> 코드로 묶어 주는 기능이에요. 이 코드는 이용자가 직접 복사·보관할 때만 기기 밖으로 나가고, 앱이 자동으로 전송하지 않아요.</p>
+      <p><b>사진 첨부:</b> 앱에서 고른 사진 1장(JPG·PNG·WebP·GIF, 2MB 이하)은 기기 안에서만 읽어 이 기기 브라우저 저장소(localStorage)에 함께 보관돼요. 사진 파일과 사진 캡션은 <b>서버로 전송·저장되지 않아요.</b> 서버 모드에서는 사진 첨부가 아직 지원되지 않아, 사진을 고른 상태에서는 질문이 서버로 올라가지 않아요. 사진 첨부 기능이 서버에서 열리면(업로드·보관 기간·처리 방법) 이 방침을 먼저 개정해 알려요.</p>
     </section>
 
     <section id="sec4">
@@ -215,18 +231,19 @@
           <thead><tr><th scope="col">대상</th><th scope="col">처리</th></tr></thead>
           <tbody>
             <tr><td>익명 프로필 · 나이대 · 투표 · 신고·차단 기록 · 보유 꾸미기 아이템 · 선물 코드</td><td><b>즉시 삭제</b></td></tr>
-            <tr><td>내가 올린 질문 · 댓글</td><td>작성자 연결을 끊어 <b>익명화</b>(누구의 글인지 알 수 없게 정리, 다른 사람의 표·댓글 집계는 유지)</td></tr>
+            <tr><td>내가 올린 질문 · 댓글</td><td>삭제하지 않고 작성자 연결을 끊어 <b>익명화</b>(누구의 글인지 알 수 없게 정리 → 피드·댓글 목록에 표시되지 않음, 다른 사람의 표·댓글 집계는 유지). 익명화된 질문·댓글도 작성 후 30일이 지나면 자동 삭제돼요.</td></tr>
             <tr><td>슥틱코인 원장</td><td>법정 보존을 위해 <b>개인 연결만 해제</b></td></tr>
             <tr><td>익명 인증 계정(<code>auth.users</code>)</td><td><b>영구 삭제</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p>삭제가 끝나면 새 익명 계정으로 다시 시작해요.</p>
+      <p>삭제가 끝나면 새 익명 계정으로 다시 시작해요. <b>댓글(한 줄 생각)도 질문과 마찬가지로 삭제가 아니라 익명화</b>돼요 — 내가 던진 표·신고·차단·보유 아이템·익명 프로필은 즉시 삭제되고, 슥틱코인 원장은 개인 연결만 해제돼요.</p>
+      <p class="note"><b>오프라인(체험 모드)일 때:</b> 앱 안 <b>내 계정·데이터 완전 삭제</b>가 잠겨요. 서버에 다시 연결한 뒤 앱에서 삭제하거나, 이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a>으로 요청해 주세요.</p>
 
       <h3 class="sub">접수 경로</h3>
       <ul>
         <li>앱 안의 <b>내 계정·데이터 완전 삭제</b>(서버 계정·데이터까지 한 번에) — 앱의 상단 <b>약관·정책</b> → <b>내 기기 관리</b> 탭에 있어요.</li>
-        <li>이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> — 본인 확인을 위해 앱의 익명 세션 정보(백업 코드 등)를 함께 확인하며, 접수 후 지체 없이(늦어도 10일 이내) 처리 결과를 알려 드려요.</li>
+        <li>이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a> — 회원가입·이메일·전화번호가 없는 익명 계정이라 <b>이메일 주소만으로는 계정을 찾을 수 없어요.</b> 내가 올린 질문·댓글의 내용이나 그 글에 붙은 익명 닉네임(예: 익명_○○○○), 작성 시각, 백업 코드(<code>SSEUK1:</code> — 기기 안 기록 코드로 서버 세션 토큰은 들어 있지 않음)처럼 서버 기록과 대조할 수 있는 정보를 함께 보내 주세요. 대조가 되면 지체 없이(늦어도 10일 이내) 처리 결과를 알려 드리고, 앱과 브라우저 데이터를 모두 지워 대조할 정보가 없으면 어떤 익명 계정인지 확인할 수 없어 처리하지 못한다는 사실을 솔직히 회신해 드려요.</li>
         <li>웹 삭제 안내 페이지 <a href="account-deletion.html">https://sseuktik.2sellia.workers.dev/account-deletion.html</a> — 앱 없이도 삭제 방법과 범위를 확인할 수 있어요.</li>
       </ul>
 
@@ -235,19 +252,36 @@
         <li>앱 안의 <b>내 계정·데이터 완전 삭제</b>(서버 계정·데이터까지 한 번에)</li>
         <li>앱 안의 <b>전체 투표 초기화</b> · <b>내 기기 관리</b>(숨김 복원, 차단 해제) · <b>이 기기 기록 초기화</b></li>
         <li>브라우저·앱의 사이트 데이터 삭제 또는 앱 삭제</li>
-        <li>서버에 올린 질문·댓글의 삭제를 원하면 문의 이메일로 요청해 주세요(익명 세션이라 기기 안 세션 정보로 확인해요).</li>
+        <li>서버에 올린 질문·댓글의 삭제를 원하면 문의 이메일로 요청해 주세요(익명 계정이라 글 내용·익명 닉네임·백업 코드 등 대조 가능한 정보로 확인해요).</li>
       </ul>
     </section>
 
     <section id="sec6">
       <h2>6. 제3자 제공 · 처리위탁</h2>
       <p>이용자의 데이터를 광고·분석을 위해 판매하거나 제3자에게 제공하지 않아요.</p>
-      <p>서버 운영을 위해 <b>Supabase Inc.</b>의 인증·데이터베이스 호스팅을 처리위탁으로 이용해요.</p>
+      <p>서버 운영을 위해 <b>Supabase Inc.</b>의 인증·데이터베이스 호스팅을 처리위탁으로 이용해요(저장 리전: AWS <b>eu-west-1</b>, 아일랜드 더블린).</p>
     </section>
 
     <section id="sec7">
-      <h2>7. 국외 이전</h2>
-      <p>서버 모드에서 위 항목이 Supabase 클라우드(미국)에 저장·이전돼요. 이전 목적은 서비스 제공, 보유 기간은 위 5항과 같아요.</p>
+      <h2>7. 국외 이전 (초안 · 법률 검토 후 게시)</h2>
+      <div class="draft">이 절은 <b>국외 이전 고지 초안</b>이에요. <span class="needchk">[확인 필요]</span>로 표시한 값은 아직 확인되지 않아 비워 두었고, 법률 검토와 값 확정 뒤 게시해요. 확인된 사실(이전받는 자·리전·항목·시점·방법)만 적었어요.</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <colgroup><col class="c1" /><col /></colgroup>
+          <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+          <tbody>
+            <tr><td>이전받는 자</td><td>Supabase Inc.(서버 인증·데이터베이스 호스팅 수탁자) · 정식 법인명·주소·대표자: <span class="needchk">[확인 필요]</span> · 개인정보 보호 담당 연락처: <span class="needchk">[확인 필요]</span></td></tr>
+            <tr><td>이전 국가·저장 위치</td><td>아일랜드 — AWS <b>eu-west-1</b>(더블린) 리전(Supabase 프로젝트 리전 확인값) · 이전 국가의 개인정보 보호 수준·인증: <span class="needchk">[확인 필요]</span></td></tr>
+            <tr><td>이전 시점·방법</td><td>서버 모드(온라인)에서 질문·투표·댓글·신고·차단·나이대·코인·꾸미기 등 서버 기능을 이용할 때마다 앱이 <b>HTTPS(TLS)</b>로 Supabase API에 전송해 저장돼요. 체험 모드(오프라인)에서는 이전되지 않아요.</td></tr>
+            <tr><td>이전 항목</td><td>위 1·2항의 서버 저장 항목 — 익명 세션 식별자(임의 UUID), 익명 프로필(무작위 작성자 키·닉네임), 선택한 나이대, 질문, 투표, 댓글(한 줄 생각), 신고·차단 기록, 슥틱코인 원장·보유 꾸미기 기록, 요청 한도를 위한 일일 솔트 해시 카운터(1~2분 보관).</td></tr>
+            <tr><td>이전 목적</td><td>서비스 제공을 위한 저장·집계·조회·운영(익명 인증, 피드·투표·댓글·신고·차단 처리, 코인·꾸미기 서버 지갑, 도배·스팸 방지).</td></tr>
+            <tr><td>보유 기간</td><td>위 5항과 같아요. 질문·댓글은 작성 후 30일, 신고 기록은 처리 후 90일, 요청 한도 카운터는 1~2분, 코인 원장은 개인 연결만 해제한 상태로 보존, 계정 삭제 시 즉시 삭제·익명화. 수탁자 측 보관·파기 정책 확인: <span class="needchk">[확인 필요]</span></td></tr>
+            <tr><td>거부 방법과 불이익</td><td>국외 이전을 거부하시려면 서비스 이용을 중단하고 <b>내 계정·데이터 완전 삭제</b>(앱 또는 이메일 <a href="mailto:2sellia@naver.com">2sellia@naver.com</a>)로 계정과 데이터를 지우면 돼요. 서버 모드는 국외 이전을 전제로 동작하므로, 이전을 거부하면 투표 집계·댓글·신고·코인 서버 지갑 등 서버 기능을 이용할 수 없어요(기기 단독 체험 모드에서는 데이터가 국외로 이전되지 않아요).</td></tr>
+            <tr><td>추가 처리위탁(확인 중)</td><td>정적 호스팅·봇 확인에 쓰는 Cloudflare(Cloudflare, Inc. · Cloudflare Workers · Turnstile)의 처리위탁·국외 이전 해당 여부와 고지 문구: <span class="needchk">[확인 필요]</span> · 운영자 측 개인정보 보호책임자·국내 대리인: <span class="needchk">[확인 필요]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">이전 국가·저장 위치는 실제 Supabase 프로젝트 리전(<code>eu-west-1</code>, 아일랜드 더블린)을 기준으로 적었어요. <span class="needchk">[확인 필요]</span> 항목은 법률 검토와 Supabase·Cloudflare 확인 후 채운 뒤 게시해요.</p>
     </section>
 
     <section id="sec8">
@@ -257,7 +291,8 @@
 
     <section id="sec9">
       <h2>9. 아동 · 청소년 (만 14세 미만)</h2>
-      <p>슥틱은 <b>만 14세 미만은 이용할 수 없어요.</b> 법정대리인의 동의를 받는 구조가 아니므로 만 14세 미만 아동의 개인정보를 처리하지 않아요. 만 14세 이상인 이용자만 사용해 주세요.</p>
+      <p>슥틱은 <b>만 14세 미만은 이용할 수 없어요.</b> 법정대리인의 동의를 받는 구조가 아니므로 만 14세 미만 아동의 개인정보를 처리하지 않아요. 만 14세 이상인 이용자만 사용할 수 있고, 첫 투표 전에 만 14세 이상인지 확인해요.</p>
+      <p>앱의 <b>10대 방</b>은 <b>만 14~19세</b> 이용자를 위한 관심사 방(학교·썸·야식 등)이에요. 만 14세 미만은 10대 방을 포함한 어떤 방도 이용할 수 없고, 나이대 선택의 '10대'도 만 14~19세만 고를 수 있어요.</p>
     </section>
 
     <section id="sec10">
@@ -272,7 +307,7 @@
 
     <section id="sec12">
       <h2>12. 개인정보처리방침의 변경</h2>
-      <p>2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. 2027-01-01 버전 1.2에서 만 14세 이상 이용 기준, 앱 내 계정·데이터 완전 삭제, AI 제작 고지, 대표 주소(workers.dev)를 반영했어요. <b>버전 1.3(2027-01-01)</b>에서 글로벌 출시용 영문·일문 핵심 요약 병기, 계정·데이터 완전 삭제 경로(앱·이메일·웹 안내) 명확화, 신고 3회 자동 임시 숨김, 생성형 AI 제작 고지 명확화를 반영해요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
+      <p><b>버전 1.5(2027-01-09 시행·2027-01-02 공고)</b>에서 3종 문서(약관·이 방침·계정·데이터 삭제 안내)의 버전·시행일을 통일하고, 계정 삭제 시 댓글은 삭제가 아니라 익명화된다는 점을 실제 서버 처리에 맞춰 명확히 했어요. 10대 방을 만 14~19세 관심사 방으로 정의, 서버 모드(온라인)와 체험 모드(오프라인)의 데이터 처리 구분, 사진은 서버로 전송·저장되지 않는다는 점, 국외 이전 고지 초안(아일랜드 eu-west-1), 이메일 요청의 본인 확인 한계를 반영했어요. 2026-12-29 버전 1.0은 기기 단독 저장 기준이었어요. 2026-12-30 버전 1.1에서 익명 인증과 질문·투표·댓글·신고·차단·나이대의 서버 저장을 반영했어요. 2027-01-01 버전 1.2에서 만 14세 이상 이용 기준, 앱 내 계정·데이터 완전 삭제, AI 제작 고지, 대표 주소(workers.dev)를 반영했어요. <b>버전 1.3(2027-01-01)</b>에서 글로벌 출시용 영문·일문 핵심 요약 병기, 계정·데이터 완전 삭제 경로(앱·이메일·웹 안내) 명확화, 신고 3회 자동 임시 숨김, 생성형 AI 제작 고지 명확화를 반영해요. 앞으로 <b>이메일·전화 로그인 같은 계정 기능</b>이나 위치·광고 등 새로운 항목을 도입하면 이 방침을 먼저 개정하고, 시행 전에 앱 안에서 알려요.</p>
     </section>
 
     <section id="sec13">
@@ -284,44 +319,48 @@
     <p class="ai-note">꾸미기 아트워크 일부와 배경음악은 생성형 AI로 제작했어요. 실시간 생성형 AI 기능은 없어요 — 질문·댓글을 AI가 생성·요약·응답하지 않고, AI 챗봇·이미지 생성·음성 생성 기능이 없어요.</p>
   </div>
 
-  <h2 class="part" id="en">English Summary <small>Privacy Policy v1.3 (Key Points)</small></h2>
+  <h2 class="part" id="en">English Summary <small>Privacy Policy v1.5 (Key Points)</small></h2>
   <div class="card">
     <section class="en" lang="en">
       <p class="lead-quote">This summary is provided for convenience. The Korean text is the authoritative version; mandatory privacy laws of your country still apply.</p>
       <ul>
         <li><b>No account required.</b> SSEUKTIK has no sign-up, login, email, phone number, or password. We do <b>not</b> collect your name, email address, phone number, address, location, contacts, photos, or advertising ID.</li>
         <li><b>Anonymous session.</b> In server mode, Supabase anonymous auth issues a random <b>UUID</b> session and a random anonymous profile (author key and nickname).</li>
-        <li><b>Stored on the server (server mode only):</b> questions you post (text, sub-line, YES/NO labels, topic, room, title, avatar icon, timestamp), your votes, one-line comments, reports and blocks, your <b>optional</b> age band (Teens / 20s / 30s / 40s+ / unset), your SSEUKTIK Coin balance and ledger, and owned cosmetic items.</li>
-        <li><b>Stored on your device (localStorage):</b> vote history, your posts/comments and local photo captions, age and language settings, coin/cosmetic cache and titles, hidden/blocked lists, policy consent, sound/vibration settings, anonymous session token, and offline-queued requests. The optional backup code (<code>SSEUK1:</code>) stays on your device and is never sent automatically.</li>
+        <li><b>Stored on the server (server mode only):</b> questions you post (text, sub-line, YES/NO labels, topic, room, title, avatar icon, timestamp), your votes, one-line comments, reports and blocks, your <b>optional</b> age band (Teens / 20s / 30s / 40s+ / unset — the Teens band may be chosen only by users aged 14–19), your SSEUKTIK Coin balance and ledger, and owned cosmetic items.</li>
+        <li><b>Stored on your device (localStorage):</b> vote history, your posts/comments and local photo captions, age and language settings, coin/cosmetic cache and titles, hidden/blocked lists, policy consent, sound/vibration settings, anonymous session token, and offline-queued requests. The optional backup code (<code>SSEUK1:</code>) stays on your device and is never sent automatically and does not contain the server session token. <b>Photos:</b> a photo you pick (JPG/PNG/WebP/GIF, up to 2MB) stays only in your device's browser storage; it is <b>not uploaded to or stored on the server</b>, and server-mode photo attachment is not supported yet.</li>
+        <li><b>Online vs offline:</b> in <b>server mode (online)</b>, the items above are sent over HTTPS to Supabase (eu-west-1, Ireland) whenever you use server features; votes/blocks queued while offline (last 24 hours, up to 50) are sent when the connection returns. In <b>demo mode (offline)</b>, nothing leaves your device and everything stays in your browser storage; the in-app delete button is locked, so use the email route.</li>
         <li><b>Purpose:</b> app functionality only — vote tallies, 24-hour closing results and age-band splits, comments/reports/blocks moderation, spam/rate limiting, backup/restore, and language display. <b>No ads, analytics, tracking, sale, or third-party sharing.</b></li>
-        <li><b>Hosting &amp; security:</b> Supabase Inc. (United States) as a data processor. All traffic is encrypted with HTTPS/TLS; row-level security (RLS), per-function validation, and rate limits apply. Only a public (publishable) key ships in the app. IP addresses are not stored — only a salted daily hash counter kept for 1–2 minutes.</li>
+        <li><b>Hosting &amp; security:</b> Supabase Inc. as a data processor, storing data in AWS <b>eu-west-1 (Dublin, Ireland)</b>. All traffic is encrypted with HTTPS/TLS; row-level security (RLS), per-function validation, and rate limits apply. Only a public (publishable) key ships in the app. IP addresses are not stored — only a salted daily hash counter kept for 1–2 minutes.</li>
         <li><b>Retention:</b> server questions and comments are auto-deleted <b>30 days</b> after posting together with related votes/comments/reports/tallies. Report records are kept <b>90 days</b> after handling. Rate-limit counters disappear after 1–2 minutes.</li>
-        <li><b>Account &amp; data deletion (in-app):</b> open <b>"Delete account &amp; data"</b> (내 계정·데이터 완전 삭제) → type <code>DELETE</code> → confirm. This immediately deletes your anonymous profile, age band, votes, reports, blocks, owned cosmetics, and gift codes; <b>anonymizes</b> your questions/comments (author link removed; other users' vote/comment tallies remain); <b>unlinks</b> the coin ledger for legal retention; and <b>permanently deletes</b> the auth account. You then start fresh with a new anonymous account.</li>
-        <li><b>Other deletion routes:</b> email <b>2sellia@naver.com</b> (we confirm your anonymous session info such as the backup code and respond without undue delay, within 10 days at the latest) or see Section 5. A dedicated web guide is available at <b>/account-deletion.html</b>.</li>
+        <li><b>Account &amp; data deletion (in-app):</b> open <b>"Delete account &amp; data"</b> (내 계정·데이터 완전 삭제) → type <code>DELETE</code> → confirm (server mode only). This immediately deletes your anonymous profile, age band, votes, reports, blocks, owned cosmetics, and gift codes; <b>anonymizes</b> your questions and <b>comments — comments are not deleted</b> (author link removed so they no longer appear in feeds or comment lists; other users' vote/comment tallies remain); <b>unlinks</b> the coin ledger for legal retention; and <b>permanently deletes</b> the auth account. You then start fresh with a new anonymous account.</li>
+        <li><b>Other deletion routes:</b> email <b>2sellia@naver.com</b> or see Section 5; a dedicated web guide is at <b>/account-deletion.html</b>. Because accounts are anonymous, an email address alone cannot identify your account: include the anonymous nickname on your posts, the text and approximate date of a question or comment you posted, or your backup code (<code>SSEUK1:</code> — on-device records, not the server session token). If nothing remains to match, we cannot identify which anonymous account is yours and will tell you so honestly. We respond without undue delay, <b>within 10 days at the latest</b>.</li>
         <li><b>Your rights:</b> depending on the privacy laws of your country, you may request access, correction, deletion, restriction of processing, or object, including through an authorized representative.</li>
-        <li><b>Age:</b> SSEUKTIK is <b>not available to children under 14</b>; we do not process personal data of children under 14.</li>
+        <li><b>Age:</b> SSEUKTIK is <b>not available to children under 14</b>; we do not process personal data of children under 14. The <b>Teens room</b> is an interest room for users aged <b>14–19</b>, and only users aged 14–19 may choose the Teens age band. We check that you are 14 or older before your first vote.</li>
+        <li><b>Overseas transfer (draft):</b> in server mode, the server-stored items are transferred over HTTPS to and stored by <b>Supabase Inc.</b> in AWS <b>eu-west-1 (Dublin, Ireland)</b> whenever you use server features; nothing is transferred in offline/demo mode. To refuse, stop using the service and delete your account — server-mode features cannot be used without the transfer. Items marked <span class="needchk">[확인 필요]</span> in Section 7 are placeholders to be completed after legal review before publication.</li>
         <li><b>Generative AI notice:</b> Some decorative artwork and background music were created with generative AI. These are static assets made before launch (9 optional BGM tracks, OFF by default). <b>There is no real-time generative AI feature</b>, no AI chatbot, no image or voice generation.</li>
         <li><b>Contact:</b> 2sellia@naver.com · https://sseuktik.2sellia.workers.dev/</li>
       </ul>
     </section>
   </div>
 
-  <h2 class="part" id="ja">日本語要約 <small>個人情報処理方針 v1.3（要点）</small></h2>
+  <h2 class="part" id="ja">日本語要約 <small>個人情報処理方針 v1.5（要点）</small></h2>
   <div class="card">
     <section class="ja" lang="ja">
       <p class="lead-quote">この要約は理解を助けるための参考です。韓国語本文が正本であり、お住まいの国の必須の法令は引き続き適用されます。</p>
       <ul>
         <li><b>会員登録・ログイン不要。</b>スックティックには会員登録・ログイン・メール・電話番号・パスワードがありません。氏名・メールアドレス・電話番号・住所・位置情報・連絡先・写真・広告IDは<b>収集しません</b>。</li>
         <li><b>匿名セッション。</b>サーバーモードでは Supabase の匿名認証でランダムな <b>UUID</b> セッションと匿名プロフィール（投稿者キー・ニックネーム）が発行されます。</li>
-        <li><b>サーバーに保存する情報（サーバーモード時のみ）：</b>投稿した質問（本文・サブ文・YES/NOラベル・トピック・部屋・称号・アバターアイコン・投稿時刻）、投票履歴、ひとことコメント、通報・ブロック記録、<b>任意</b>の年代（10代・20代・30代・40代以上・未設定）、コイン残高と台帳、所持している着せ替えアイテム。</li>
-        <li><b>端末内に保存する情報（localStorage）：</b>投票履歴、自分の投稿・コメントと端末内の写真キャプション、年代・言語設定、コイン・アイテムのキャッシュ、称号、非表示・ブロック一覧、ポリシー同意、音・振動設定、匿名セッショントークン、オフライン時の保留リクエスト。任意のバックアップコード（<code>SSEUK1:</code>）は端末内にだけ保存され、自動送信されません。</li>
+        <li><b>サーバーに保存する情報（サーバーモード時のみ）：</b>投稿した質問（本文・サブ文・YES/NOラベル・トピック・部屋・称号・アバターアイコン・投稿時刻）、投票履歴、ひとことコメント、通報・ブロック記録、<b>任意</b>の年代（10代・20代・30代・40代以上・未設定 — 「10代」は14〜19歳だけが選択可能）、コイン残高と台帳、所持している着せ替えアイテム。</li>
+        <li><b>端末内に保存する情報（localStorage）：</b>投票履歴、自分の投稿・コメントと端末内の写真キャプション、年代・言語設定、コイン・アイテムのキャッシュ、称号、非表示・ブロック一覧、ポリシー同意、音・振動設定、匿名セッショントークン、オフライン時の保留リクエスト。任意のバックアップコード（<code>SSEUK1:</code>）は端末内にだけ保存され、自動送信されず、サーバーのセッショントークンも含みません。<b>写真：</b>選んだ写真1枚（JPG/PNG/WebP/GIF・2MB以下）は端末内のブラウザー保存領域にだけ残り、<b>サーバーへ送信・保存されません</b>（サーバーモードの写真添付は未対応）。</li>
+        <li><b>オンラインとオフライン：</b><b>サーバーモード（オンライン）</b>では、サーバー機能を使うたびに上記の項目が HTTPS で Supabase（アイルランド・eu-west-1）へ送信され、オフライン時に溜まった投票・ブロック（直近24時間・最大50件）は再接続時に送信されます。<b>体験モード（オフライン）</b>ではどの記録も端末の外に出ず、ブラウザー保存領域にだけ残ります。この状態ではアプリ内の削除ボタンがロックされるため、メールで請求してください。</li>
         <li><b>利用目的：</b>アプリ機能のみ（投票の集計、24時間締切の結果と年代別の分かれ方、コメント・通報・ブロック対応、スパム・レート制限、バックアップ復元、言語表示）。<b>広告・分析・追跡・販売・第三者提供はありません。</b></li>
-        <li><b>保存先・安全性：</b>処理委託先は Supabase Inc.（米国）。通信はすべて HTTPS/TLS で暗号化し、行レベルセキュリティ（RLS）・関数単位の検証・レート制限を適用。アプリには公開（publishable）キーのみが含まれます。IPアドレス原本は保存せず、日次ソルトハッシュのカウンターを1〜2分だけ保持します。</li>
+        <li><b>保存先・安全性：</b>処理委託先は Supabase Inc.、保存リージョンは AWS <b>eu-west-1（アイルランド・ダブリン）</b>。通信はすべて HTTPS/TLS で暗号化し、行レベルセキュリティ（RLS）・関数単位の検証・レート制限を適用。アプリには公開（publishable）キーのみが含まれます。IPアドレス原本は保存せず、日次ソルトハッシュのカウンターを1〜2分だけ保持します。</li>
         <li><b>保持期間：</b>サーバーの質問・コメントは投稿から <b>30日</b> で関連する投票・コメント・通報・集計と共に自動削除。通報記録は処理後 <b>90日</b> で削除。レート制限カウンターは1〜2分で消えます。</li>
-        <li><b>アカウント・データの完全削除（アプリ内）：</b>「アカウント・データの完全削除」で <code>DELETE</code> と入力して確認すると、匿名プロフィール・年代・投票・通報・ブロック・所持アイテム・ギフトコードを<b>即時削除</b>し、質問・コメントは投稿者との紐付けを外して<b>匿名化</b>（他の人の投票・コメント集計は維持）、コイン台帳は法令保存のため<b>個人との紐付けのみ解除</b>し、認証アカウントを<b>完全に削除</b>します。削除後は新しい匿名アカウントで始まります。</li>
-        <li><b>その他の削除窓口：</b>メール <b>2sellia@naver.com</b>（バックアップコードなど匿名セッション情報で本人確認し、遅滞なく、遅くとも10日以内に対応）または第5条の方法。専用Webページ <b>/account-deletion.html</b> でも確認できます。</li>
+        <li><b>アカウント・データの完全削除（アプリ内）：</b>「アカウント・データの完全削除」で <code>DELETE</code> と入力して確認すると（サーバーモードのみ）、匿名プロフィール・年代・投票・通報・ブロック・所持アイテム・ギフトコードを<b>即時削除</b>し、質問・<b>コメントは削除せず</b>投稿者との紐付けを外して<b>匿名化</b>（コメントはフィード・コメント一覧に表示されなくなり、他の人の投票・コメント集計は維持）、コイン台帳は法令保存のため<b>個人との紐付けのみ解除</b>し、認証アカウントを<b>完全に削除</b>します。削除後は新しい匿名アカウントで始まります。</li>
+        <li><b>その他の削除窓口：</b>メール <b>2sellia@naver.com</b> または第5条の方法。専用Webページ <b>/account-deletion.html</b> でも確認できます。匿名アカウントのためメールアドレスだけでは特定できません。投稿に付いた匿名ニックネーム、投稿した質問・コメントの本文とおおよその投稿日時、バックアップコード（<code>SSEUK1:</code> — 端末内の記録コードで、サーバーのセッショントークンは含みません）など照合できる情報を添えてください。照合できる情報が何も残っていない場合は、どの匿名アカウントか特定できず処理できない旨を正直にお伝えします。遅滞なく、<b>遅くとも10日以内</b>に対応します。</li>
         <li><b>ご本人の権利：</b>お住まいの国の個人情報法令に基づき、開示・訂正・削除・処理の停止・異議申立てを請求できます（代理人による請求も可）。</li>
-        <li><b>年齢：</b><b>14歳未満は利用できません。</b>14歳未満の子どもの個人情報は処理しません。</li>
+        <li><b>年齢：</b><b>14歳未満は利用できません。</b>14歳未満の子どもの個人情報は処理しません。<b>10代の部屋</b>は<b>14〜19歳</b>の利用者向けの関心事の部屋で、14〜19歳だけが「10代」の年代を選べます。初回投票の前に14歳以上であることを確認します。</li>
+        <li><b>国外移転（草案）：</b>サーバーモードでは、サーバー機能を使うたびにサーバー保存項目が HTTPS で <b>Supabase Inc.</b> の AWS <b>eu-west-1（アイルランド・ダブリン）</b>へ送信・保存されます。オフラインの体験モードでは移転されません。拒否する場合はサービス利用を中止しアカウントを削除してください（サーバーモードの機能は国外移転を前提とするため利用できなくなります）。第7条の <span class="needchk">[확인 필요]</span> は法的検討後に確定してから公開します。</li>
         <li><b>生成AIの表示：</b>着せ替えアートの一部とBGMは生成AIで制作しました。いずれも公開前に制作した静的素材（BGM 9曲は任意・初期OFF）です。<b>リアルタイムの生成AI機能はありません</b>（AIチャット・画像生成・音声生成なし）。</li>
         <li><b>お問い合わせ：</b>2sellia@naver.com ・ https://sseuktik.2sellia.workers.dev/</li>
       </ul>
@@ -329,7 +368,7 @@
   </div>
 
   <footer>
-    <span>슥틱 · SSEUKTIK · 버전 v1.3 · 시행일 2027-01-01</span>
+    <span>슥틱 · SSEUKTIK · 버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02)</span>
     <span><a href="terms.html">이용약관·운영정책</a> · <a href="account-deletion.html">계정·데이터 삭제</a> · <a href="./">앱으로 돌아가기</a></span>
   </footer>
 </div>

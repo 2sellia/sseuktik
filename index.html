@@ -12,6 +12,7 @@
 <!-- r77.6 applied (apply_r776.py): 다크/라이트 1탭 테마 토글(칭호·나 > 소리·진동·설정) + html[data-theme="light"] 스코프 라이트 CSS(r776LightCss) · 기본 다크 무변경 -->
 <!-- r77.7 applied (apply_r777.py): Turnstile 12s/10s + 빈 토큰 가입 차단 · Supabase 8s·병렬 부팅·지수 백오프 · SW v3 -->
 <!-- r77.9 [P1] applied (apply_r779_p1.py): 공유 경량 1장 뷰(?q=·?match=) · 인앱 저장/복사 폴백 · 15초 쿨다운·중복 방지 · 5장 완주 공유 넛지 -->
+<!-- r78.0 applied (apply_r780_core.py): ?q=시드ID 경량 뷰 · 만 14세+약관 동의 게이트(동의 전 서버 쓰기 0) · 부스트 200코인 통일(서버 전체 노출 준비 중) · 10표 미만 바/나이대 숨김 · 오류코드 숨김 · 코인12 깜빡임 완화 · 피드 40장 점진 렌더 · 더보기 접힘 · 오늘의 5문제 단일 목표 · 소리/진동 기본 꺼짐 · 토스트 위치 · 법무 v1.5 리전 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" /><!-- r77.9: 확대 차단 해제(user-scalable=no·maximum-scale=1 제거) -->
 <title>슥틱 · SSEUKTIK</title>
@@ -622,7 +623,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <button class="icon-btn" id="btnPolicy" type="button" title="약관·정책·내 기기 관리" aria-label="약관·정책·내 기기 관리"><span class="ic" data-ico="file-text"></span></button>
 <button class="icon-btn" id="btnSound" type="button" title="효과음" aria-label="효과음 켜기/끄기"><span class="ic" data-ico="volume"></span></button>
 <button class="icon-btn" id="btnNoti" type="button" title="알림 센터" aria-label="알림 센터"><span class="ic" data-ico="bell"></span><span class="noti-badge" id="notiBadge">0</span></button>
-<button class="pill" id="coinPill" type="button" title="슥틱코인 안내" aria-haspopup="dialog" aria-label="슥틱코인 안내 · 보유 코인 보기"><span class="ic" data-ico="coin"></span><span id="coinCnt">12</span></button>
+<button class="pill" id="coinPill" type="button" title="슥틱코인 안내" aria-haspopup="dialog" aria-label="슥틱코인 안내 · 보유 코인 보기"><span class="ic" data-ico="coin"></span><span id="coinCnt">…</span></button>
 </div>
 </header>
 <span class="saved-dot" id="savedDot" role="status" aria-label="표 저장 완료" title="표 저장 완료"></span>
@@ -695,16 +696,19 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <span class="yes" id="rpYesLbl">YES</span>
 </div>
 <div class="r779-vote-note" id="r779VoteNote" role="status" aria-live="polite" hidden></div>
-<div class="demo-line" id="rpDemoLine" style="margin-top:6px;"><span class="ic" data-ico="bar-chart"></span> 서버 실시간 집계예요 · 24시간 마감 후 최종 결과가 공개돼요</div>
+<div class="demo-line" id="rpDemoLine" style="margin-top:6px;"><span class="ic" data-ico="bar-chart"></span> 집계 결과는 투표 후에 보여요</div>
 </div>
 <div class="rp-peer" id="rpPeer" style="display:none;"></div>
 <div class="split-box" id="rpSplit"></div>
 <div class="rp-oppbest" id="rpOppBest" style="display:none;"></div>
-<div class="rp-actions">
+<div class="rp-actions r780-rp-actions">
+<button class="btn-main rp-full r780-rp-primary" id="rpNextBtn" type="button" data-i18n="deck.next">다음 질문 →</button>
+<button class="btn-sub r780-rp-more-btn" id="rpMoreToggle" type="button" aria-expanded="false" aria-controls="rpMore">더보기 · 댓글 · 결과 도장 · 친구에게</button>
+<div class="r780-rp-more" id="rpMore" hidden>
 <button class="btn-sub" id="rpCommentBtn" type="button"><span class="ic" data-ico="message"></span><span data-i18n="deck.comment">댓글</span></button>
 <button class="btn-sub" id="rpShareImgBtn" type="button"><span class="ic" data-ico="image"></span><span data-i18n="deck.resultStamp">결과 도장</span></button>
 <button class="btn-sub rp-friend" id="rpFriendBtn" type="button"><span class="ic" data-ico="send"></span><span data-i18n="deck.askFriend">친구에게 물어보기</span></button>
-<button class="btn-main rp-full" id="rpNextBtn" type="button" data-i18n="deck.next">다음 질문 →</button>
+</div>
 </div>
 <div class="rp-hint" id="rpSwipeHint" data-i18n="deck.swipeHint">← → 스와이프로 다음 질문</div>
 <span class="rp-seal-fx" id="rpSealFx" aria-hidden="true"><span class="st-halo"></span><span class="st-sweep"></span><span class="st-glint"></span><span class="st-spk"><i></i><i></i><i></i><i></i></span></span>
@@ -783,7 +787,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 </div>
 <div class="post-me" id="postMePreview" aria-label="올리기 미리보기"></div>
 <div class="boost-toggle r779-boost-late">
-<span><span class="ic" data-ico="zap"></span> <b>최상단 부스트</b> (선택 · 5코인 · 1순위 노출)</span>
+<span id="pBoostLbl"><span class="ic" data-ico="zap"></span> <b>최상단 부스트</b> (선택 · 200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</span>
 <input type="checkbox" id="pBoost" style="width:19px;height:19px;accent-color:#22d3ee;" />
 </div>
 <button class="btn-main" id="btnSubmitPost" type="button" style="width:100%;">내 칭호·스킨으로 올리기</button>
@@ -815,7 +819,8 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <button class="btn-sub" id="btnCopyShareTxt" type="button" data-i18n="share.copyText">문구 복사</button>
 <button class="btn-main" id="btnSaveShareImg" type="button" data-i18n="share.saveImage">이미지 저장</button>
 </div>
-<div class="row3 share-kit-row" id="shareKitRow">
+<button class="btn-sub r780-share-more-btn" id="shareMoreToggle" type="button" aria-expanded="false" aria-controls="shareKitRow">더보기 · QR 코드 · 임베드 · 숏폼 대본</button>
+<div class="row3 share-kit-row" id="shareKitRow" hidden>
 <button class="btn-sub" id="btnShareQr" type="button"><span class="ic" data-ico="grid"></span>QR 코드</button>
 <button class="btn-sub" id="btnShareEmbed" type="button"><span class="ic" data-ico="copy"></span>임베드 코드</button>
 <button class="btn-sub" id="btnShareShort" type="button"><span class="ic" data-ico="flame"></span>숏폼 대본</button>
@@ -827,7 +832,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <div class="sheet">
 <div class="grab"></div>
 <div class="sh-head"><h2 class="sh-t" data-i18n="onboarding.title">운영정책 동의</h2><button class="icon-btn" id="closeConsent" type="button" aria-label="닫기"><span class="ic" data-ico="x"></span></button></div>
-<p class="q-sub" style="color:var(--text);font-weight:800;margin:0;" data-i18n="onboarding.lead">글·댓글을 처음 쓰기 전에 한 번만 확인해요.</p>
+<p class="q-sub" style="color:var(--text);font-weight:800;margin:0;" data-i18n="onboarding.lead">첫 투표·글·댓글 전에 한 번만 확인해요. 만 14세 이상만 이용할 수 있어요.</p>
 <ul class="consent-list">
 <li data-i18n="onboarding.rule1">욕설·비방, 성적·불쾌한 내용, 개인정보, 광고·도배, 선거·정치 글은 금지돼요.</li>
 <li data-i18n-rich="onboarding.rule2">신고하면 목록에서 바로 숨겨지고, 서버에 올라온 글은 <b>서버로도 접수</b>돼요. 작성자 차단도 할 수 있어요.</li>
@@ -835,6 +840,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <li data-i18n-rich="onboarding.rule4">이 앱은 <b>만 14세 미만은 이용할 수 없어요.</b></li>
 </ul>
 <p class="consent-fine" data-i18n="onboarding.fine">버튼을 누르면 만 14세 이상이며 운영정책·이용약관·개인정보처리방침에 동의하는 것으로 봐요.</p>
+<p class="r780-consent-links" id="r780ConsentLinks"><a href="https://sseuktik.2sellia.workers.dev/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="https://sseuktik.2sellia.workers.dev/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에서 전문을 볼 수 있어요</p>
 <button class="btn-main" id="consentAgree" type="button" data-i18n="onboarding.agree">동의하고 계속</button>
 <button class="btn-sub" id="consentDecline" type="button" data-i18n="onboarding.decline">동의하지 않음</button>
 </div>
@@ -1029,7 +1035,7 @@ html[data-lite] .r779-lite-more:active{transform:scale(.985)}
 <li>연속 콤보 보너스 <b>5연속마다</b> · 4방 올클리어·전 주제 마스터 <b>+5 코인</b></li>
 </ul></div>
 <div class="cs-sec"><h3>이렇게 써요</h3><ul>
-<li>질문 <b>최상단 부스트</b> (5코인 · 1순위 노출)</li>
+<li>질문 <b>최상단 부스트</b> (200코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중)</li>
 <li><b>꾸미기</b> — 카드 스킨 · 캐릭터 · 테두리 · 도장 · 효과음</li>
 </ul></div>
 <div class="cs-sec cs-notice"><h3>꼭 알아두세요</h3><ul>
@@ -1521,6 +1527,23 @@ html[data-theme="light"] .fbar-mask .fbar-hint{color:#5b6675!important}
 html[data-theme="light"] .cs-bal,html[data-theme="light"] .cs-notice{background:#f8fafc!important;border-color:#e5e7eb!important}
 html[data-theme="light"] .cs-sec ul{color:#4e5968!important}
 </style>
+<style id="r780CoreCss">/* r78.0 core: 핵심동선·신뢰 — 토스트 위치 · 더보기 접힘 · 피드 더 보기 · 동의 링크 · 부스트 준비 중 */
+#toast.toast{top:calc(env(safe-area-inset-top,0px) + 60px)!important;bottom:auto!important;z-index:85}
+.r780-rp-actions .btn-main.r780-rp-primary{flex:1 1 100%;min-height:48px!important;font-size:15px!important;font-weight:900;order:-1}
+.r780-rp-more-btn{flex:1 1 100%;min-height:36px!important;font-size:11.5px!important;color:var(--muted)!important;border-style:dashed!important}
+.r780-rp-more{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+.r780-rp-more[hidden],.r780-share-more-btn[hidden]{display:none!important}
+.r780-rp-more .btn-sub{flex:1 1 auto;min-height:40px;font-size:12px;border-radius:12px}
+.r780-share-more-btn{width:100%;min-height:38px;margin-top:2px;font-size:12px;border-style:dashed!important;color:var(--muted)!important}
+.r780-feed-more{width:100%;min-height:44px;margin:10px 0 4px;border-style:dashed!important;font-weight:900;color:var(--text);letter-spacing:-.01em}
+.r780-fm-left{opacity:.65;font-weight:700;font-size:11px;margin-left:4px}
+.r780-consent-links{margin:2px 0 0;font-size:11px;font-weight:700;color:var(--muted)}
+.r780-consent-links a{color:var(--gold);text-decoration:underline;margin:0 4px}
+.boost-toggle.r780-boost-soon{opacity:.62}
+#pBoost[disabled]{opacity:.45}
+@media (prefers-reduced-motion: reduce){.r780-rp-more-btn,.r780-share-more-btn{transition:none}}
+html[data-theme="light"] .r780-rp-more-btn,html[data-theme="light"] .r780-share-more-btn,html[data-theme="light"] .r780-feed-more{color:#4e5968!important}
+</style>
 <script>
 (() => {if(/[?&]embed=1(?:&|$)/.test(location.search))location.replace("embed.html"+location.search);const CATS = ["전체", "소비", "카톡/연애", "직장", "인간관계", "일상"];const CAT_LABEL = { "카톡/연애": "연애" };const catLabel = c => CAT_LABEL[c] || c;const BANNED = ["대통령","국회의원","투표율","지지율","후보","당선","개새끼","씨발","병신","010-","주민번호"];const SSEUK_SERVER = { url: "https://ydenpvwnvmnzqmwloepx.supabase.co", key: "sb_publishable_bjG98WefsHtSoq6JoEqyLg_8KfzVtYT", pollMs: 25000, timeoutMs: 8000 };const hasBanned = (...parts) => {const text = parts.map(p => String(p || "")).join(" ").toLowerCase();return BANNED.some(w => text.includes(w.toLowerCase()));};function checkContent(...parts) {const CF = window.SseukContentFilter;if (CF && typeof CF.checkText === "function") {try {for (const part of parts) {const txt = String(part == null ? "" : part);if (!txt.trim()) continue;const r = CF.checkText(txt);if (!r || r.ok) continue;const code = r.code || "BANNED_WORD";return { ok: false, code, rules: Array.isArray(r.hits) ? r.hits.map(h => h && h.id).filter(Boolean).slice(0, 12) : [], message: (CF.messages && CF.messages[code]) || r.message || "욕설·비방·개인정보·광고 금지어가 있어요" };}return { ok: true, code: "OK", message: "" };} catch (_) {  }}return hasBanned(...parts)
 ? { ok: false, code: "BANNED_WORD", message: "욕설·비방·개인정보·선거 금지어가 있어요" }: { ok: true, code: "OK", message: "" };}const SSEUK_ART = window.SSEUK_ART_DATA || {}, SSEUK_SHOP = window.SSEUK_SHOP_DATA || {}, SSEUK_SFX = window.SSEUK_SFX_PACK || {};const UXP = window.SSEUK_UX_PACKS || null, QH = window.SSEUK_QUALITY || null, EXT = window.SSEUK_EXT || null;const I18N = window.SSEUK_I18N || null, VIRAL = window.SSEUK_VIRAL || null; const SSEUK_SFXP = window.SSEUK_SFX_PACKS || null, SHOP_SFX = SSEUK_SHOP.SHOP_SFX || []; 
@@ -1621,7 +1644,7 @@ return `<button type="button" class="cat-badge cat-jump" data-catjump="${esc(cat
 "인간관계": { neon: "orange", desc: "친구 · 축의금 · 모임" },
 "일상": { neon: "mint", desc: "야식 · 루틴 · 취미" }};const tierMark = id => `<span class="tier-mark t-${id}" aria-hidden="true"></span>`;const ROOMS = [
 { id: "전체", ico: "flame", name: "전체 핫방", desc: "지금 제일 뜨거운 질문 모음", wide: true },
-{ id: "10대", neon: "10", ico: "zap", name: "10대 방", desc: "학교 · 썸 · 야식" },
+{ id: "10대", neon: "10", ico: "zap", name: "10대 방", desc: "만 14~19세 관심사 방 · 학교 · 썸 · 야식" },
 { id: "20대", neon: "20", ico: "sparkles", name: "20대 방", desc: "연애 · 소비 · 자취" },
 { id: "30대", neon: "30", ico: "target", name: "30대 방", desc: "직장 · 결혼 · 현실" },
 { id: "40대+", neon: "40", ico: "crown", name: "40대+ 방", desc: "관계 · 가족 · 투자" }];const SHOP_BOOT_FALLBACK = !(SSEUK_SHOP.SHOP_SKINS && SSEUK_SHOP.SHOP_AVATARS && SSEUK_SHOP.SHOP_FRAMES && SSEUK_SHOP.SHOP_STAMPS);const SHOP_SKINS = SSEUK_SHOP.SHOP_SKINS || [{ id: "default", name: "미드나잇 네온", price: 0, bg: "linear-gradient(155deg,#1b2030,#131622)", bd: "#2a3145", lbl: "기본" }];const SHOP_AVATARS = SSEUK_SHOP.SHOP_AVATARS || [{ id: "smile", name: "기본 스마일", price: 0 }];const SHOP_FRAMES = SSEUK_SHOP.SHOP_FRAMES || [{ id: "default", name: "기본 링", price: 0, cls: "" }];const SHOP_STAMPS = SSEUK_SHOP.SHOP_STAMPS || [{ id: "rect", name: "클래식 사각", price: 0, lbl: "RECT" }];const MYTH_STAMP_IDS = (SSEUK_ART.MYTH_STAMP_IDS && SSEUK_ART.MYTH_STAMP_IDS.length) ? SSEUK_ART.MYTH_STAMP_IDS : ["ach_golden_eobo"];const isMythicStamp = id => MYTH_STAMP_IDS.indexOf(id) >= 0;function stampWrapHTML(stampId, canvasCls, w, h, ariaLabel) {const cv = `<canvas class="${canvasCls}" data-seal="${esc(stampId)}" width="${w}" height="${h}" aria-label="${esc(ariaLabel)}"></canvas>`;if (!isMythicStamp(stampId)) return cv;return `<span class="st-wrap st-wrap-myth" data-mst="${esc(stampId)}"><span class="st-fx" aria-hidden="true"><span class="st-halo"></span><span class="st-sweep"></span><span class="st-glint"></span><span class="st-spk"><i></i><i></i><i></i><i></i></span></span>${cv}</span>`;}
@@ -1673,7 +1696,7 @@ let migrated = false;
 userPosts.forEach(p => { if (typeof p.createdAt !== "number") { p.createdAt = Date.now(); migrated = true; } });
 if (migrated) sv(LS_P, userPosts);
 }
-let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
+let meta = ld(LS_M, { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false });
 if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1; 
 meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
 if (typeof meta.bestCombo !== "number") meta.bestCombo = 0;
@@ -2671,9 +2694,11 @@ clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 1
 }
 
 function updateHeader() {
+if (r780CoinsPending()) { const _cc0 = document.getElementById("coinCnt"); if (_cc0) _cc0.textContent = "…"; } else { /* r78.0: 첫 방문 서버 지갑 확인 전 임시 12 깜빡임 방지 */
 document.getElementById("coinCnt").textContent = String(meta.coins);
 if (lastCoinSeen !== null && meta.coins > lastCoinSeen) { try { coinFly(meta.coins - lastCoinSeen); } catch (_) {} } 
 lastCoinSeen = meta.coins;
+}
 const sb = document.getElementById("btnSound");
 if (sb) sb.innerHTML = ico((meta.sound === false || sfxVolume() <= 0) ? "volume-x" : "volume"); 
 
@@ -2918,7 +2943,7 @@ ${streakBadge}
 </div>`;let catSoon = null, catSoonExtra = 0;if (!catAll) {const soonAll = [];CATS.slice(1).forEach((c, ci) => {const sc = getScopeCards("전체", c);const dn = sc.filter(x => !!votes[x.id]).length;const left = sc.length - dn;if (sc.length > 0 && dn >= sc.length - 4 && left > 0) soonAll.push({ c, left, ci, tm: CAT_TOPIC[c] || { neon: "cyan", desc: "" } });});soonAll.sort((a, b) => a.left - b.left || a.ci - b.ci); 
 if (soonAll.length) {let si = 0;if (soonAll.length >= 2 && soonLastCat) { const li = soonAll.findIndex(x => x.c === soonLastCat); if (li >= 0) si = (li + 1) % soonAll.length; }catSoon = soonAll[si]; catSoonExtra = soonAll.length - 1;}}const sbNow = new Date(), sbP = UXP ? UXP.seasonBanners.pick(sbNow) : null, sbB = sbP || (UXP ? UXP.seasonBanners.fallback : null), sbTxt = sbB ? UXP.seasonBanners.format(sbB, sbNow) : ""; 
 const seasonHTML = sbB ? `<div class="sb-banner" id="seasonBanner" data-season="${esc(sbB.id)}" style="--sb-accent:${sbB.accent}" role="note"><span class="sb-ico" aria-hidden="true">${ico(sbB.icon)}</span><span class="sb-tx"><b>${esc(sbTxt)}</b><span>${esc(sbB.sub || "")}</span></span></div>` : "";document.getElementById("lobbyBody").innerHTML = `
-${seasonHTML}${m3BarHTML()}
+${seasonHTML}${dailyHTML}
 <div class="room-grid">
 ${ROOMS.map(r => {
 const scoped = getScopeCards(r.id, "전체").length;
@@ -3418,8 +3443,8 @@ resetBehind();
 if (!votes[card.id]) passCard(card); 
 return;
 }
-if (dx > SWIPE_TH || vx > SWIPE_FLICK_V) commitVote(card, "yes", el); 
-else if (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V) commitVote(card, "no", el); 
+if (dx > SWIPE_TH || vx > SWIPE_FLICK_V) { if (!r780ConsentOk()) { springBack(); r780AskVoteConsent(card, "yes"); return; } commitVote(card, "yes", el); } 
+else if (dx < -SWIPE_TH || vx < -SWIPE_FLICK_V) { if (!r780ConsentOk()) { springBack(); r780AskVoteConsent(card, "no"); return; } commitVote(card, "no", el); } 
 else springBack();
 };
 el.addEventListener("pointerdown", e => {
@@ -3594,6 +3619,7 @@ feedProgPulseTimer = setTimeout(() => { const cur = document.getElementById("fee
 function commitVote(card, side, el) {
 if (!card || votes[card.id]) return;
 if (isClosedPost(card)) { toast(T("error.closedCard", "마감된 질문이에요 · 투표할 수 없어요")); return; } 
+if (!r780ConsentOk()) { r780AskVoteConsent(card, side); return; } /* r78.0: 첫 투표 직전 만 14세 확인+약관 동의 */
 checkDailyReset(); 
 if (!el) el = document.querySelector(`#stage .card[data-id="${card.id}"]`);
 const prevBest = meta.bestCombo || 0;
@@ -3683,7 +3709,7 @@ else toast(T("toast.comboBonusHead", `${head} 보너스 +${comboPay} 코인`, { 
 }
 if (allClearPay) toast(T("lobby.allClear", `4방 올클리어 +5 코인 · [올라운더] 칭호 해금`));
 if (catClearPay) toast(T("lobby.catClear", `전 주제 마스터 +5 코인 · [토픽 마스터] 칭호 해금`));
-if (m3Pay) toast(T("lobby.mini3", "오늘 3장만! +5 코인")); 
+/* r78.0: 겹치는 오늘 3장 알림 제거 — 오늘의 5문제 단일 목표 */ 
 const hbNew = hbOnVote(card, side); 
 if (hbNew.length) setTimeout(() => toast(T("toast.hiddenBadge", `히든 배지 해금 · [${hbNew.join(" · ")}]`, { badges: hbNew.join(" · ") })), 80); 
 _voteReward(card,side,m3Pay);
@@ -3780,6 +3806,7 @@ const card = getCard(cardId);
 if (!card || (side !== "yes" && side !== "no")) return;
 if (votes[card.id]) return; 
 if (isOwnPost(card) || isClosedPost(card)) return; 
+if (!r780ConsentOk()) { r780AskVoteConsent(card, side, () => quickVote(cardId, side)); return; } /* r78.0 */
 checkDailyReset(); 
 hideQvUndoBar(); 
 const btn = [...document.querySelectorAll("#hotCards .qv-btn[data-qid]")].find(x => x.dataset.qid === card.id && x.dataset.qv === side);
@@ -3850,7 +3877,7 @@ const unlock = emperorUnlock ? T("toast.unlockComboEmperor", " · [콤보 황제
 tmsg = (allClearPay || catClearPay || bonus || bonus10 || gotAnswerKing) ? T("toast.tmsgComboBase", `${head} +${comboPay} 코인${unlock} · ${tmsg}`, { head: head, amount: comboPay, unlock: unlock, base: tmsg }) : T("toast.tmsgComboPick", `${head} +${comboPay} 코인${unlock} · ${pickLbl} · 내 픽`, { head: head, amount: comboPay, unlock: unlock, pick: pickLbl });
 }
 if (missionUnlock) tmsg += T("toast.suffixMissionClearer", " · [미션 클리어러] 칭호 해금"); 
-if (m3Pay) tmsg += T("toast.suffixThreeOnly", " · 오늘 3장만! +5 코인"); 
+/* r78.0: 3장 알림 꼬리 제거 */ 
 if (hbNew.length) tmsg += T("toast.suffixHiddenBadge", ` · 히든 배지 해금 [${hbNew.join(" · ")}]`, { badges: hbNew.join(" · ") }); 
 if (bonus10) tmsg += missionStreakSuffix(); 
 toast(tmsg);
@@ -4027,7 +4054,7 @@ if (rpSkin !== "default") rpBox.classList.add(`skin-${skinClassId(rpSkin)}`);
 rpBox.classList.toggle("rp-minority", minority); 
 rpBox.classList.toggle("rp-close-vs", closeVs); 
 const spInfo = sponsorInfo(card), spOn = !!(spInfo && !spInfo.ended); rpBox.classList.toggle("sp-brand", spOn); const rpSpSeal = document.getElementById("rpSpSeal"); if (rpSpSeal) { rpSpSeal.hidden = !spOn; rpSpSeal.textContent = spOn ? ((spInfo.name || "").slice(0, 2) || T("deck.sponsoredTag", "[협찬]")) : ""; } 
-const m3b = document.getElementById("rpMini3Badge"); if (m3b) { m3b.style.display = m3JustPaid ? "inline-block" : "none"; m3JustPaid = false; }
+const m3b = document.getElementById("rpMini3Badge"); if (m3b) { m3b.style.display = "none"; m3JustPaid = false; } /* r78.0 */
 rpBox.dataset.skin = rpSkin;
 drawResultSeal();
 rpResetVisual(); 
@@ -4514,8 +4541,8 @@ ${sponsorLineHTML(c, "feed")}${skBadge ? `<div class="sk-line">${skBadge}</div>`
 <p class="fq${qFitClsOf(c.q)}" data-qfit="${qFitNOf(c.q)}">${esc(c.q)}</p><!-- r74.3: 긴 질문 자동 글자 크기(45자+ 1단계 · 65자+ 2단계) -->
 ${statLine}
 ${pickRow}
-${r779Mask ? `<div class="fbar fbar-mask"><span class="fbar-hint">${ico("lock")}${esc(T("r779.voteForResult", "투표 후 결과 공개"))}</span></div>` : `<div class="fbar${r779f.cls}"><div class="fbar-no" style="width:${r779f.noW}%"></div><div class="fbar-yes" style="width:${r779f.yesW}%"></div></div>`}
-${r779Mask ? "" : (r779f.ageBlock || ageBlock)}
+${r779Mask ? `<div class="fbar fbar-mask"><span class="fbar-hint">${ico("lock")}${esc(T("r779.voteForResult", "투표 후 결과 공개"))}</span></div>` : (r779f.hideBar ? "" : `<div class="fbar${r779f.cls}"><div class="fbar-no" style="width:${r779f.noW}%"></div><div class="fbar-yes" style="width:${r779f.yesW}%"></div></div>`)}
+${r779Mask ? "" : (r779f.hideBar ? "" : (r779f.ageBlock || ageBlock))}
 <div class="ffoot">${r779Mask ? `<span class="no">${esc(noLbl)}</span><span class="yes">${esc(yesLbl)}</span>` : r779f.foot}<span class="ffoot-btns"><button class="fbtn" data-cm="${esc(c.id)}" type="button">${ico("message")}${getComments(c).length}</button>${finalBtn}${fmoreBtn}</span></div>
 ${quickRow}
 </div>`;}
@@ -4593,7 +4620,7 @@ const chips = [
 { id: "close", label: "박빙", n: closeN },
 { id: "closed", label: "마감됨", n: closedN }
 ];
-const shown = hotShown(cards);
+const shownAll = hotShown(cards); const shown = shownAll.slice(0, r780FeedLimit); /* r78.0: 40장 점진 렌더 */
 const kw = hotSearch.trim();
 const chipLabel = (chips.find(x => x.id === hotFilter) || {}).label || "";
 const topicChips = CATS.map(c => ({ id: c, label: catLabel(c), neon: c === "전체" ? "cyan" : ((CAT_TOPIC[c] || {}).neon || "cyan") }));
@@ -4625,15 +4652,16 @@ ${feedStreakHTML()}
 ${recentChipsHTML()}
 ${infoHTML(kw)}
 <div class="hcards" id="hotCards">${shown.length ? shown.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(kw)}</div>`}</div>`;
-el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; renderHot(); });
+el.querySelectorAll("[data-hf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotFilter = b.dataset.hf; r780FeedLimit = 40; renderHot(); });
 const feedFilterBtn = document.getElementById("feedFilterBtn"); if (feedFilterBtn) feedFilterBtn.onclick = () => { feedPanelOpen = !feedPanelOpen; renderHot(); }; // r77.3: [필터] 접힘 패널 토글
-const uoBtn = document.getElementById("hotUnvotedOnly"); if (uoBtn) uoBtn.onclick = () => { hotUnvotedOnly = !hotUnvotedOnly; renderHot(); }; 
-el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; if (meta.feedTopic !== hotTopic) { meta.feedTopic = hotTopic; sv(LS_M, meta); } renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); 
-el.querySelectorAll("[data-mood]").forEach(b => b.onclick = () => { const cur = (meta.ux && meta.ux.mood) || ""; meta.ux = { ...(meta.ux || {}), mood: cur === b.dataset.mood ? "" : b.dataset.mood }; sv(LS_M, meta); renderHot(); const ml = document.getElementById("hotList"); if (ml) ml.scrollTop = 0; }); // r74.6: 지금 기분 1탭 #칩 필터(1탭 토글 · meta.ux.mood)
+const uoBtn = document.getElementById("hotUnvotedOnly"); if (uoBtn) uoBtn.onclick = () => { hotUnvotedOnly = !hotUnvotedOnly; r780FeedLimit = 40; renderHot(); }; 
+el.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => { if (hotSearch.trim()) commitRecentSearch(hotSearch); hotTopic = b.dataset.tf; if (meta.feedTopic !== hotTopic) { meta.feedTopic = hotTopic; sv(LS_M, meta); } r780FeedLimit = 40; renderHot(); const tl = document.getElementById("hotList"); if (tl) tl.scrollTop = 0; }); 
+el.querySelectorAll("[data-mood]").forEach(b => b.onclick = () => { const cur = (meta.ux && meta.ux.mood) || ""; meta.ux = { ...(meta.ux || {}), mood: cur === b.dataset.mood ? "" : b.dataset.mood }; sv(LS_M, meta); r780FeedLimit = 40; renderHot(); const ml = document.getElementById("hotList"); if (ml) ml.scrollTop = 0; }); // r74.6: 지금 기분 1탭 #칩 필터(1탭 토글 · meta.ux.mood)
 el.querySelectorAll("[data-topicgo]").forEach(b => b.onclick = () => { const cg = b.dataset.topicgo; enterRoom("전체", cg); toast(T("toast.movedToRoom", `${catLabel(cg)} 방으로 이동했어요`, { room: catLabel(cg) })); }); 
-el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); renderHot(); });
+el.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { hotSort = b.dataset.hs; meta.feedSort = hotSort; sv(LS_M, meta); r780FeedLimit = 40; renderHot(); });
 bindFeedNotice(el); 
 bindHotCards(el);
+r780FeedMoreSync(document.getElementById("hotCards"), shownAll); /* r78.0 */
 const fchip = document.getElementById("feedStreakChip"); if (fchip) fchip.onclick = openComboInfo; 
 el.querySelectorAll("[data-recent-view]").forEach(b => b.onclick = () => openShareFor(b.dataset.recentView)); 
 bindRecentRow(el);
@@ -4645,8 +4673,8 @@ if (clr) clr.style.display = k2 ? "inline-flex" : "none";
 const box = document.getElementById("hotCards"), info = document.getElementById("hotSearchInfo");
 if (info) info.remove();
 if (!box) return;
-const list = hotShown(allCards());
-box.innerHTML = list.length ? list.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(k2)}</div>`;if (k2) box.insertAdjacentHTML("beforebegin", infoHTML(k2));bindHotCards(box); 
+r780FeedLimit = 40; const listAll = hotShown(allCards()); const list = listAll.slice(0, r780FeedLimit);
+box.innerHTML = list.length ? list.map(hotCardHTML).join("") : `<div class="hot-empty" id="hotEmpty">${hotEmptyMsg(k2)}</div>`;if (k2) box.insertAdjacentHTML("beforebegin", infoHTML(k2));bindHotCards(box); r780FeedMoreSync(box, listAll); 
 
 clearTimeout(recentTimer);recentTimer = setTimeout(() => { if (hotSearch.trim() && commitRecentSearch(hotSearch)) refreshRecentRow(); }, 550);});
 if (inp) {
@@ -6091,12 +6119,12 @@ shareTxt = `[슥틱 YES/NO] "${card.q}"\n→ 내 선택: ${myLbl} (${yesLbl} ${y
 const hook = (QH && !preview) ? QH.formatShareText({ question: card.q, url: "https://sseuktik.2sellia.workers.dev/", yesPct }) : ""; 
 const hkEl = document.getElementById("shareHook"); if (hkEl) { hkEl.textContent = hook; hkEl.hidden = !hook; }if (hook) shareTxt = hook + "\n" + shareTxt; // r74.6: 공유 문구 맨 앞에 2줄 훅
 const pn = document.getElementById("sharePrevNote"); if (pn) pn.hidden = !preview; 
-const kit = document.getElementById("shareKitRow"); if (kit) kit.hidden = !!preview || !VIRAL; 
+const kit = document.getElementById("shareKitRow"); if (kit) kit.hidden = true; const smt = document.getElementById("shareMoreToggle"); if (smt) { smt.hidden = !!preview || !VIRAL; smt.setAttribute("aria-expanded", "false"); } /* r78.0: 더보기 접힘 */ 
 drawShareCanvas(res); r779ClearSaveFallback(); shareModal.classList.add("on");} /* r77.9 */document.getElementById("closeShare").onclick = () => shareModal.classList.remove("on");shareModal.addEventListener("click", e => { if (e.target === shareModal) shareModal.classList.remove("on"); });document.getElementById("btnCopyShareTxt").onclick = () => { r779Copy(shareTxt, document.getElementById("btnCopyShareTxt")); }; /* r77.9 */ // r74.6: 복사 완료! 1.5초 상단 필
 document.getElementById("btnSaveShareImg").onclick = () => { r779SaveImage("shareCanvas", "sseuktik-stamp.png", "share"); }; /* r77.9 */document.querySelectorAll(".nb[data-tab]").forEach(b => b.onclick = () => {const t = b.dataset.tab, v = document.getElementById(`view-${t}`);if (v && v.classList.contains("on")) { const sc = document.getElementById(t === "hot" ? "hotList" : (t === "shop" ? "shopList" : (t === "me" ? "meList" : "lobbyBody"))); if (sc) sc.scrollTop = 0; v.dataset.retap = String(Date.now()); return; } 
 showTab(t);});
 const postModal = document.getElementById("postModal");
-document.getElementById("btnOpenPost").onclick = () => { renderPostPreview(); renderQuickChips(); postMetaUpdate(); postHint(""); postModal.classList.add("on"); }; // r74.6: 예시 칩·카운터 초기화
+document.getElementById("btnOpenPost").onclick = () => { r780BoostUiSync(); renderPostPreview(); renderQuickChips(); postMetaUpdate(); postHint(""); postModal.classList.add("on"); }; // r74.6: 예시 칩·카운터 초기화 · r78.0 부스트 UI
 ["pText", "pSub", "pNo", "pYes", "pAge", "pCat"].forEach(id => { const pel = document.getElementById(id); if (!pel) return; const upd = () => { if (postModal.classList.contains("on")) { renderPostPreview(); postMetaUpdate(); if (id === "pCat") renderQuickChips(); if (id === "pText") postHint(""); } }; pel.addEventListener("input", upd); pel.addEventListener("change", upd); }); // r57: 올리기 미리보기 실시간 반영 · r74.6: 카운터·추천·예시 칩 갱신
 document.getElementById("closePost").onclick = () => postModal.classList.remove("on");
 postModal.addEventListener("click", e => { if (e.target === postModal) postModal.classList.remove("on"); });
@@ -6149,8 +6177,8 @@ meta.r779PostAt = Date.now(); sv(LS_M, meta); /* r77.9: 쿨다운 기준 시각�
 postLockUntil = nowT + 800; const plb = document.getElementById("btnSubmitPost"); if (plb) { plb.dataset.lock = "1"; plb.setAttribute("aria-disabled", "true"); clearTimeout(postLockT); postLockT = setTimeout(() => { plb.dataset.lock = "0"; plb.removeAttribute("aria-disabled"); }, 800); } // r74.6: 0.8초 중복 제출 방지 잠금
 if (Server.mode === "server") { maybeServerSubmitPost(); return; } 
 const wantBoost = document.getElementById("pBoost").checked;
-if (wantBoost && meta.coins < 5) { toast(T("toast.coinNeed5", "5 코인이 필요해요")); return; }
-if (wantBoost) { meta.coins -= 5; sv(LS_M, meta); }
+if (wantBoost && meta.coins < BOOST_COST) { toast(T("toast.coinShortCount", `코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`, { short: BOOST_COST - meta.coins, need: BOOST_COST, have: meta.coins })); return; }
+if (wantBoost) { meta.coins -= BOOST_COST; sv(LS_M, meta); }
 const age = document.getElementById("pAge").value;
 const firstPost = !meta.cbPost; if (firstPost) meta.cbPost = true; 
 userPosts.unshift({ id: "u_" + Date.now(), createdAt: Date.now(), cat: document.getElementById("pCat").value, age, icon: shop.eqAvatar, author: "나 (익명)", title: meta.myTitle, ago: "방금", q, sub, noLbl, yesLbl, yes: 0, no: 0, boosted: wantBoost, skin: mySharedSkin(), img: pendingImgData || null, imgCap: pendingImgData ? imgCap : "", comments: [] });
@@ -6211,12 +6239,13 @@ return false;
 }
 function declineConsent() {
 consentModal.classList.remove("on"); pendingConsentAction = null;
-toast(T("onboarding.declineToast", "동의하지 않으면 글·댓글을 쓸 수 없어요"));
+toast(T("onboarding.declineToast", "동의하지 않으면 투표·글·댓글을 쓸 수 없어요"));
 }
 document.getElementById("consentAgree").onclick = () => {
 consent = { ok: true, age14: true, v: 1, at: new Date().toISOString() };
 sv(LS_CONSENT, consent);
 consentModal.classList.remove("on");
+try { if (Server.configured() && Server.mode !== "server") { if (Server._reTimer) clearTimeout(Server._reTimer); serverInit(); } } catch (_) {} /* r78.0 r780ConsentKickServer: 동의 후에만 서버 연결 */
 const fn = pendingConsentAction; pendingConsentAction = null;
 if (fn) fn();
 };
@@ -6321,7 +6350,7 @@ if (document.getElementById("view-me").classList.contains("on") && meSub === "my
 
 
 function docTermsHTML() {
-return `<p class="doc-meta">버전 v1.2 · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</p>
+return `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
 <h3>1. 서비스</h3><p>슥틱(SSEUKTIK)은 YES/NO 질문에 투표하고 한 줄 생각(댓글)을 남기는 커뮤니티 앱이에요. 회원가입·로그인 없이 <b>익명 세션</b>으로 동작하고, 질문·댓글·투표·신고·차단·나이대 기록은 서버(Supabase)에 저장돼요. 서버에 연결되지 않으면 이 기기에서만 동작하는 <b>로컬 저장 모드</b>로 실행돼요.</p>
 <h3>2. 슥틱코인</h3><ul>
 <li>투표·연속 콤보·오늘의 5문제로 <b>무료 적립</b>만 돼요. 구매·충전은 없어요.</li>
@@ -6332,34 +6361,34 @@ return `<p class="doc-meta">버전 v1.2 · 시행일 2027-01-01 · 슥틱(SSEUKT
 <h3>3. 콘텐츠 권리·책임</h3><p>내가 올린 질문·댓글·사진의 책임은 작성자에게 있어요. 서버에 올린 질문·댓글은 다른 이용자에게 공개될 수 있고, 운영정책을 어긴 글은 숨김·삭제될 수 있으며, 다른 사람의 권리를 침해한 경우 작성자가 책임져요.</p>
 <h3>4. 이용 연령</h3><p>만 14세 미만은 이용할 수 없어요. 만 14세 이상만 이용해 주세요.</p>
 <h3>5. 서비스 변경·중단</h3><p>기능은 바뀔 수 있어요. 서버에 저장된 질문·댓글은 작성 후 30일이 지나면 삭제되고, 신고 기록은 처리 후 90일 보관 뒤 삭제돼요. 계정 기능이나 새 개인정보 처리 항목을 도입할 때는 이 약관과 개인정보처리방침을 먼저 개정해 알려요.</p>
-<h3>6. 계정·데이터 삭제</h3><p>기기 안 기록은 위 "내 기기 관리"에서 초기화할 수 있고, 서버의 익명 계정과 연결된 데이터는 같은 탭 아래 "내 계정·데이터 완전 삭제"에서 DELETE 를 입력해 바로 삭제할 수 있어요. (v1.2)</p>
+<h3>6. 계정·데이터 삭제</h3><p>기기 안 기록은 위 "내 기기 관리"에서 초기화할 수 있고, 서버의 익명 계정과 연결된 데이터는 같은 탭 아래 "내 계정·데이터 완전 삭제"에서 DELETE 를 입력해 바로 삭제할 수 있어요. (v1.5)</p>
 <h3>7. 문의</h3><p>운영자 이메일: <b>${CONTACT_EMAIL}</b></p>
 <a class="doc-full" href="${FULL_PAGE.terms}" target="_blank" rel="noopener">이용약관 전체 보기 ↗</a>`;}
 function docPrivacyHTML() {
 const srvDoc = Server.mode === "server";
 return (srvDoc
-? `<p class="doc-meta" id="prvServerNote">서버 모드 운영 중 · 익명 세션 식별자와 작성한 질문·댓글·투표·나이대(선택)·신고·차단 기록이 서버(Supabase, 미국)에 저장돼요 · 질문·댓글 보유 30일(신고 90일) · 문의 ${esc(CONTACT_EMAIL)}</p>`
-: `<p class="doc-meta" id="prvServerNote">로컬 저장 모드 · 서버에 연결되지 않아 어떤 데이터도 기기 밖으로 나가지 않아요 · 문의 ${esc(CONTACT_EMAIL)}</p>`) + `<p class="doc-meta">버전 v1.2 · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</p>
+? `<p class="doc-meta" id="prvServerNote">서버 모드 운영 중 · 익명 세션 식별자와 작성한 질문·댓글·투표·나이대(선택)·신고·차단 기록이 아일랜드(eu-west-1)의 Supabase 서버에 저장돼요 · 질문·댓글 보유 30일(신고 90일) · 문의 ${esc(CONTACT_EMAIL)}</p>`
+: `<p class="doc-meta" id="prvServerNote">로컬 저장 모드 · 서버에 연결되지 않아 어떤 데이터도 기기 밖으로 나가지 않아요 · 문의 ${esc(CONTACT_EMAIL)}</p>`) + `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
 <h3>1. 수집 항목 — 개인정보 없음</h3><p>이름·이메일·전화번호·주소·위치·광고ID는 수집하지 않아요. 계정·비밀번호 없이 <b>익명 세션 식별자(임의 UUID)</b>와 익명 프로필(무작위 작성자 키·닉네임)만 써요.</p>
 <h3>2. 서버 저장(서버 연결 시)</h3><ul>
 <li>내가 올린 질문(본문·부제·라벨·카테고리·방·칭호·아바타·작성 시각)과 투표 기록</li>
 <li>한 줄 생각(댓글), 신고·차단 기록, 이용자가 직접 고른 나이대(선택 사항)</li>
 <li>서버 연결 시 슥틱코인 잔액·적립/사용 원장, 구매한 꾸미기 아이템 보유 기록</li>
-<li>Supabase(미국)에 저장되고 질문·댓글은 30일, 신고 기록은 90일 뒤 삭제돼요.</li>
+<li>아일랜드(eu-west-1)의 Supabase 서버에 저장되고 질문·댓글은 30일, 신고 기록은 90일 뒤 삭제돼요.</li>
 </ul>
 <h3>3. 기기 안 저장(localStorage)</h3><ul>
 <li>투표 기록, 내가 올린 질문·댓글·사진, 나이대 설정</li>
 <li>슥틱코인·꾸미기 아이템(스킨·캐릭터·테두리·도장), 칭호, 숨김·차단 목록, 동의 여부, 소리·진동 설정</li>
 <li>서버 모드의 익명 세션 토큰과 오프라인 때 쌓아 둔 요청</li>
 </ul>
-<h3>4. 제3자 제공·처리위탁</h3><p>광고·분석을 위해 판매하거나 제공하지 않아요. 서버 운영은 Supabase Inc.(미국)에 처리위탁해요.</p>
+<h3>4. 제3자 제공·처리위탁</h3><p>광고·분석을 위해 판매하거나 제공하지 않아요. 서버 운영은 Supabase Inc.에 처리위탁해요(저장 리전: 아일랜드(eu-west-1)).</p>
 <h3>5. 광고·분석 도구</h3><p>없음 — 무광고, 추적·분석 SDK를 쓰지 않아요.</p>
 <h3>6. 연령</h3><p>만 14세 미만은 이용할 수 없어요.</p>
 <h3>7. 이용자 권리</h3><p>기기 안 기록은 앱에서 직접 숨김·차단·초기화할 수 있고, 서버 기록은 약관·정책 &gt; 내 기기 관리 &gt; 내 계정·데이터 완전 삭제(DELETE 입력)로 직접 삭제할 수 있어요.</p>
 <h3>8. 문의</h3><p>운영자 이메일: <b>${CONTACT_EMAIL}</b></p>
 <a class="doc-full" href="${FULL_PAGE.privacy}" target="_blank" rel="noopener">개인정보처리방침 전체 보기 ↗</a>`;}
 function docPolicyHTML() {
-return `<p class="doc-meta">버전 v1.2 · 시행일 2027-01-01 · 슥틱(SSEUKTIK)</p>
+return `<p class="doc-meta">버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)</p>
 <h3>1. 금지 행위</h3><ul>
 <li>욕설·비방·혐오, 성적·불쾌한 내용</li>
 <li>전화번호·주민번호·주소 등 개인정보 올리기</li>
@@ -6387,7 +6416,7 @@ const blockedRows = blkNames.length
 <h3>${ico("trash")}내 계정·데이터 완전 삭제</h3>
 <p class="manage-note">서버의 익명 계정과 내 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기·선물 코드)를 삭제해요. 질문·댓글은 작성자 연결만 끊어(익명화) 남기고, 슥틱코인 원장은 법정 보존을 위해 개인 연결만 끊어요. <b>되돌릴 수 없어요.</b></p>
 <button class="btn-main danger" id="btnAcctDelete" type="button" disabled>내 계정·데이터 완전 삭제</button>
-<p class="manage-hint" id="acctDelHint">체험 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요</p>
+<p class="manage-hint" id="acctDelHint">오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요</p>
 </div>
 <h3>${ico("file-text")}문서</h3><p>이용약관·개인정보처리방침 전문은 위 탭에서 볼 수 있어요.</p>`;}
 function renderDoc(tab) {
@@ -6404,8 +6433,8 @@ const srv = Server.mode === "server";
 acctBtn.disabled = !srv;
 acctBtn.dataset.srv = srv ? "1" : "0";
 const h = body.querySelector("#acctDelHint");
-if (h) { h.textContent = srv ? "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요" : "체험 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요"; h.dataset.srv = srv ? "1" : "0"; }
-acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast(T("toast.deleteNeedsServer", "서버에 연결되면 계정 삭제를 할 수 있어요")); };
+if (h) { if (srv) { h.textContent = "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요"; } else { h.innerHTML = "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 <a href=\"mailto:2sellia@naver.com\">2sellia@naver.com</a> 으로 요청해 주세요"; } h.dataset.srv = srv ? "1" : "0"; }
+acctBtn.onclick = () => { if (Server.mode === "server") openAcctDel(); else toast("오프라인 모드에서는 계정 삭제를 할 수 없어요 · 2sellia@naver.com 으로 삭제를 요청해 주세요"); };
 const wb = body.querySelector("#btnLocalWipe");
 if (wb) wb.onclick = () => onLocalWipeTap(wb);
 }
@@ -6471,7 +6500,7 @@ document.getElementById("comboInfoCloseBtn").onclick = closeComboInfo;
 document.getElementById("comboInfoSheet").addEventListener("click", e => { if (e.target === document.getElementById("comboInfoSheet")) closeComboInfo(); });
 function openCoinSheet() { // r77.9: 상단 코인 버튼 → 코인 안내 시트
 const sh = document.getElementById("coinSheet"); if (!sh) return;
-const bal = document.getElementById("coinSheetBal"); if (bal) bal.textContent = fmtCoins(meta.coins);
+const bal = document.getElementById("coinSheetBal"); if (bal) bal.textContent = r780CoinsPending() ? "…" : fmtCoins(meta.coins); /* r78.0 */
 sh.classList.add("on"); sh.setAttribute("aria-hidden", "false");
 }
 function closeCoinSheet() {
@@ -6908,7 +6937,7 @@ if (!Array.isArray(own)) return;
 const addIds = (ref.t === "sfx") ? (function () { const bi = SHOP_SFX.find(x => x.id === ref.id && x.bundle); return bi ? sfxBundlePacks(bi).map(sfxIdOfPack) : [ref.id]; })() : [ref.id]; // r76.14: 서버 보유 번들(sfx:sfx_bundle_*)은 구성 팩으로 풀어 복원
 addIds.forEach(aid => { if (!own.includes(aid)) { own.push(aid); dirtyShop = true; } });
 });
-walletSrvCoins = srvCoins;
+walletSrvCoins = srvCoins; r780CoinsReady = true; /* r78.0 */
 if (dirtyMeta) sv(LS_M, meta);
 if (dirtyShop) saveShop();
 if (dirtyMeta || dirtyShop) {
@@ -7034,7 +7063,7 @@ const el = document.getElementById("srvBadge"); if (!el) return;
 const set = (cls, longT, shortT, aria) => { el.className = "srv-badge " + cls; el.innerHTML = '<span class="sb-long">' + longT + '</span><span class="sb-short">' + shortT + '</span>'; el.setAttribute("aria-label", aria); el.setAttribute("title", aria); };
 if (!Server.configured()) { set("local", "로컬 모드", "로컬", "로컬 저장 모드 · 이 기기에만 임시 저장"); return; }
 if (Server.mode === "server") set("on", "서버 연결", "서버", "서버 연결됨");
-else if (Server.mode === "offline") set("off", "오프라인", "오프", "서버 연결 안 됨 · 로컬 임시 저장 중" + (Server.lastErr ? " · 사유: " + String(Server.lastErr).slice(0, 80) : "")); /* r77.7 */
+else if (Server.mode === "offline") set("off", "오프라인", "오프", "서버 연결 안 됨 · 로컬 임시 저장 중" + (Server.lastErr ? " · 사유: " + r780ErrReason(Server.lastErr) : "")); /* r77.7 · r78.0 오류 코드 숨김 */
 else set("local", "연결 중", "연결", "서버 연결 중");
 }
 
@@ -7048,7 +7077,7 @@ Server.me = (b && b.me) ? b.me : null;
 if (b && b.server_time) Server.skewMs = Date.parse(b.server_time) - Date.now();
 /* r77.7: api_bootstrap 뒤 feed·wallet 을 Promise.all 로 병렬(순차 3왕복→2왕복) */
 Server.mode = "server";
-await Promise.all([ Server.refreshFeed(), syncWalletFromServer() ]);
+await Promise.all([ Server.refreshFeed(), syncWalletFromServer() ]); r780CoinsReady = true; try { updateHeader(); } catch (_) {} /* r78.0 */
 paintSrvBadge(); Server.applyServerUi();
 flushPendingCoinClaims();
 if (Server.me && !Server.me.age_band) {
@@ -7064,7 +7093,7 @@ renderNotiBadge();
 Server.failN = 0; hideBootError(); Server.lastErr = ""; clearTimeout(Server._reTimer); loadNotices(); if (!Server._ntc) Server._ntc = setInterval(loadNotices, 60000); 
 } catch (e) {
 const msg = String((e && e.message) || "");
-Server.lastErr = msg || "UNKNOWN"; try { console.warn("[sseuk] r77.7 serverInit failed:", msg, (e && e.status) || ""); } catch (_) {}
+Server.lastErr = msg || "UNKNOWN"; r780CoinsReady = true; try { updateHeader(); } catch (_) {} /* r78.0 */ try { console.warn("[sseuk] r77.7 serverInit failed:", msg, (e && e.status) || ""); } catch (_) {}
 Server.mode = "offline"; paintSrvBadge(); Server.failN = (Number(Server.failN) || 0) + 1; if (Server.failN >= 3) showBootError(); if (Server.failN === 3) { try { toast(T("r779.offlineQuiet", "서버 연결이 잠시 불안정해요 · 이 기기에 저장하며 조용히 다시 연결할게요")); } catch (_) {} } /* r77.9: failN 3회에도 화면 덮는 오버레이 없음 — 오프라인 배지 사유 툴팁 + 지수 백오프 재시도 유지 */
 
 if (msg.indexOf("anonymous_provider_disabled") >= 0) toast(T("error.serverNotReady", "서버 설정이 아직 안 끝났어요 · 로컬 저장 모드로 실행"));
@@ -7201,7 +7230,7 @@ const info = st.closed
 <div class="mq-info">${info}</div>
 <div class="mq-acts">
 ${st.closed ? `<button class="fbtn gold" data-mq-final="${esc(card.id)}" type="button">${ico("bar-chart")}결과 보기</button>` : ""}<button class="fbtn" data-mq-ask="${esc(card.id)}" type="button">${ico("send")}친구에게 물어보기</button>
-${!st.closed && !card.boosted ? `<button class="fbtn gold" data-mq-boost="${esc(card.id)}" type="button">${ico("zap")}부스트 ${BOOST_COST}</button>` : ""}
+${!st.closed && !card.boosted && !card._server ? `<button class="fbtn gold" data-mq-boost="${esc(card.id)}" type="button">${ico("zap")}부스트 ${BOOST_COST}</button>` : ""}
 ${(() => { const cntS = card._server ? null : getCounts(card); const votesN = cntS ? (cntS.yes + cntS.no) : 0; const lk = !!qLocked[card.id] || (card._server && card.state === "closed" && Number(card.total) > 0) || (!card._server && votesN > 0); 
 return `<button class="fbtn mq-edit" data-mq-edit="${esc(card.id)}" type="button" ${lk ? `disabled data-locked="1" title="표가 모여서 수정할 수 없어요"` : ""}>${ico("pen")}수정</button><button class="fbtn mq-del" data-mq-del="${esc(card.id)}" type="button" ${lk ? `disabled data-locked="1" title="표가 모여서 삭제할 수 없어요"` : ""}>${ico("trash")}삭제</button>`; })()}
 </div>
@@ -7215,7 +7244,7 @@ return `<button class="fbtn mq-edit" data-mq-edit="${esc(card.id)}" type="button
 <div class="mq-box"><b id="mqAvg">${avgYes == null ? "–" : avgYes + "%"}</b><span>평균 YES 비율</span></div>
 </div>
 <div class="mq-best" id="mqBest">${best ? `${ico("trophy")}베스트 질문 · ${esc(best.card.q)} <b>${best.pct}% · ${best.tot}명</b>` : `${ico("trophy")}아직 마감된 질문이 없어요 · 24시간이 지나면 결과가 쌓여요`}</div>
-<div class="mq-note">${ico("coin")}부스트 ${BOOST_COST}코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 아직 지원 전이에요</div>
+<div class="mq-note">${ico("coin")}부스트 ${BOOST_COST}코인 · 이 기기에서 먼저 보여요 · 서버 전체 노출은 준비 중이에요</div>
 </div>
 <div class="mq-list" id="mqList">${cardsHTML}</div>`;bindMeSubTabs(el);el.querySelectorAll("[data-mq-final]").forEach(b => b.onclick = () => { const c = getCard(b.dataset.mqFinal); if (c) openFinal(c); });el.querySelectorAll("[data-mq-ask]").forEach(b => b.onclick = () => openFriendLinkFor(b.dataset.mqAsk));el.querySelectorAll("[data-mq-boost]").forEach(b => b.onclick = () => boostQuestion(b.dataset.mqBoost));el.querySelectorAll("[data-mq-edit]").forEach(b => b.onclick = () => { if (b.disabled) return; openQEdit(b.dataset.mqEdit); }); 
 el.querySelectorAll("[data-mq-del]").forEach(b => b.onclick = () => { if (b.disabled) return; const c0 = getCard(b.dataset.mqDel); if (c0 && c0._server) openQDel(b.dataset.mqDel); else deleteMyQuestion(b.dataset.mqDel); }); 
@@ -7223,6 +7252,7 @@ el.querySelectorAll("[data-myage]").forEach(b => b.onclick = () => { meta.myAge 
 }
 function boostQuestion(id) {
 const c = getCard(id); if (!c) return;
+if (c._server) { toast(T("toast.boostSoon", "서버 전체 부스트는 준비 중이에요")); return; } /* r78.0: 서버 전체 노출 미지원 — 판매처럼 보이지 않게 */
 if (c.boosted) { toast(T("toast.boostAlready", "이미 부스트 중이에요")); return; }
 if (meta.coins < BOOST_COST) { toast(T("toast.coinShortCount", `코인이 ${BOOST_COST - meta.coins}개 부족해요 · 필요 ${BOOST_COST} / 보유 ${meta.coins}`, { short: BOOST_COST - meta.coins, need: BOOST_COST, have: meta.coins })); return; }
 meta.coins -= BOOST_COST; sv(LS_M, meta);
@@ -7265,6 +7295,7 @@ return `${FRIEND_BASE}?q=${code}`;
 function parseFriendLink() {
 try {
 const raw = new URLSearchParams(location.search).get("q"); if (!raw || raw.length > 1800) return null;
+const _r780seed = r780SeedFriendData(raw); if (_r780seed) return _r780seed; /* r78.0: ?q=s1 같은 시드 ID 공유 링크 — 1장 경량 뷰 */
 let b64 = raw.replace(/-/g, "+").replace(/_/g, "/"); while (b64.length % 4) b64 += "=";
 const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
 const d = JSON.parse(new TextDecoder().decode(bytes));
@@ -7888,7 +7919,7 @@ userCms = ld(LS_C, {}); if (!userCms || typeof userCms !== "object" || Array.isA
 consent = ld(LS_CONSENT, null);
 hiddenIds = ld(LS_HIDE, null); if (!Array.isArray(hiddenIds)) hiddenIds = ld(LS_H, []); if (!Array.isArray(hiddenIds)) hiddenIds = [];
 blockedAuthors = ld(LS_BLOCK, []); if (!Array.isArray(blockedAuthors)) blockedAuthors = [];
-const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: true, haptic: true, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0, attendDays: [], r73BonusClaimed: [] };
+const dm = { coins: 12, dailyDone: 0, dailyClaimed: false, myAge: "20대", myTitle: "신입 배심원", sound: false, haptic: false, sfxVol: 1, bgmOn: false, bgmTrack: "home-4-cafe", bgmVol: 0.28, bestCombo: 0, comboBonus: 0, allClearClaimed: false, feedTopic: "전체", feedSort: "default", streak: 0, attendDays: [], r73BonusClaimed: [] };
 const gm = ld(LS_M, {}); meta = Object.assign({}, dm, (gm && typeof gm === "object" && !Array.isArray(gm)) ? gm : {});
 if (typeof meta.sfxVol !== "number" || !isFinite(meta.sfxVol)) meta.sfxVol = 1;
 meta.sfxVol = Math.max(0, Math.min(1, meta.sfxVol));
@@ -8377,6 +8408,105 @@ if (fb) fb.classList.add("r779-glow");
 } catch (_) {}
 }
 try { window.__sseukR779 = Object.assign(window.__sseukR779 || {}, { lite: r779Lite, liteOn: r779LiteOn, liteOff: r779LiteOff, liteExit: r779LiteExit, isInApp: r779IsInAppBrowser, saveImage: r779SaveImage, saveFallback: r779ShowSaveFallback, clearSaveFallback: r779ClearSaveFallback, copy: r779Copy, copyFallback: r779CopyFallback, copyFallbackClear: r779CopyFallbackClear, tryCopy: r779TryCopy, normQ: r779NormQ, similarQ: r779SimilarQ, duplicateOf: r779PostDuplicateOf, cooldownLeft: r779PostCooldownLeft, cooldownMs: R779_POST_COOLDOWN_MS, daily5: r779Daily5ShareNudge, getPostAt: function () { return Number(meta.r779PostAt) || 0; }, setPostAt: function (v) { meta.r779PostAt = Number(v) || 0; sv(LS_M, meta); } }); } catch (_) {}
+/* ══════════════════════════════════════════════════════════════════════════
+   r78.0 core — 핵심동선·신뢰 헬퍼 (동의 게이트 · 시드 ?q=ID · 오류 사유 · 코인 대기 ·
+   피드 40장 점진 렌더 · 부스트 UI 동기 · 더보기 접힘)
+   ══════════════════════════════════════════════════════════════════════════ */
+var r780CoinsReady = false;
+var r780FeedLimit = 40, r780FeedPage = 40;
+var _r780BoostLblHTML = null;
+function r780ConsentOk() { try { return !!(consent && consent.ok); } catch (_) { return false; } }
+function r780AskVoteConsent(card, side, fn) {
+  try { haptic(8); } catch (_) {}
+  var act = (typeof fn === "function") ? fn : function () { commitVote(card, side); };
+  if (!requireConsent(act)) {
+    try { var m = document.getElementById("consentModal"); if (m) m.dataset.r780For = "vote"; } catch (_) {}
+    return false;
+  }
+  act();
+  return true;
+}
+function r780SeedCardForQ(raw) {
+  var id = String(raw || "");
+  if (!/^[A-Za-z0-9_]{1,24}$/.test(id)) return null;
+  try { if (typeof SEED_BY_ID !== "undefined" && SEED_BY_ID[id]) return SEED_BY_ID[id]; } catch (_) {}
+  try { if (window.SSEUK_GLOBAL_PACKS && typeof window.SSEUK_GLOBAL_PACKS.byId === "function") { var g = window.SSEUK_GLOBAL_PACKS.byId(id); if (g) return g; } } catch (_) {}
+  try { if (typeof SEED_CARDS !== "undefined") { for (var i = 0; i < SEED_CARDS.length; i++) { if (SEED_CARDS[i] && SEED_CARDS[i].id === id) return SEED_CARDS[i]; } } } catch (_) {}
+  return null;
+}
+function r780SeedFriendData(raw) {
+  var c = r780SeedCardForQ(raw); if (!c) return null;
+  try {
+    var cat = (typeof CATS !== "undefined" && CATS.indexOf(c.cat) >= 0) ? c.cat : "일상";
+    var sk = (typeof normSharedSkin === "function") ? normSharedSkin(c.skin || c.sk) : null;
+    var sp = (typeof sponsorInfo === "function") ? sponsorInfo(c) : null;
+    return {
+      q: String(c.q || "").slice(0, 90), sub: String(c.sub || "").slice(0, 110),
+      no: String(c.noLbl || c.no_label || "NO").slice(0, 8), yes: String(c.yesLbl || c.yes_label || "YES").slice(0, 8),
+      cat: cat, id: String(c.id || "").slice(0, 60), side: null, sk: sk,
+      sp: (sp && !sp.ended && sp.name) ? { n: String(sp.name).slice(0, 20) } : null
+    };
+  } catch (_) { return null; }
+}
+function r780CoinsPending() {
+  if (r780CoinsReady) return false;
+  try { if (!Server.configured()) return false; } catch (_) { return false; }
+  try { return document.documentElement.getAttribute("data-r779-first") === "1"; } catch (_) { return false; }
+}
+function r780ErrReason(msg) {
+  var m = String(msg || "");
+  if (/CAPTCHA|TURNSTILE/i.test(m)) return "보안 확인을 기다리는 중이에요";
+  if (/AUTH_|anonymous_provider/i.test(m)) return "서버 인증을 준비하고 있어요";
+  if (/HTTP_5|PGRST|does not exist|42501|permission/i.test(m)) return "서버가 잠시 바빠요";
+  if (/HTTP_4/i.test(m)) return "서버가 요청을 잠시 받지 않아요";
+  if (/abort|timeout|fetch|network|Failed|ERR_/i.test(m)) return "네트워크 연결을 확인해 주세요";
+  return "연결이 잠시 끊겼어요";
+}
+function r780BoostUiSync() {
+  try {
+    var cb = document.getElementById("pBoost"); if (!cb) return;
+    var srv = !!(window.Server && Server.isOn && Server.isOn());
+    var lbl = document.getElementById("pBoostLbl");
+    if (lbl && _r780BoostLblHTML === null) _r780BoostLblHTML = lbl.innerHTML;
+    cb.disabled = !!srv; if (srv) cb.checked = false;
+    if (lbl && _r780BoostLblHTML !== null) lbl.innerHTML = srv ? '<span class="ic" data-ico="zap"></span> <b>최상단 부스트</b> (준비 중 · 서버 연결 중에는 쓸 수 없어요)' : _r780BoostLblHTML;
+    var wrap = cb.closest ? cb.closest(".boost-toggle") : null;
+    if (wrap) wrap.classList.toggle("r780-boost-soon", !!srv);
+  } catch (_) {}
+}
+function r780FeedMoreSync(box, listAll) {
+  if (!box || !listAll) return;
+  try {
+    var old = document.getElementById("feedMoreBtn"); if (old) old.remove();
+    function syncBtn() {
+      var cur = document.getElementById("feedMoreBtn"); if (cur) cur.remove();
+      var have = box.querySelectorAll(".fcard").length;
+      if (have >= listAll.length) return;
+      var b = document.createElement("button");
+      b.className = "btn-sub r780-feed-more"; b.id = "feedMoreBtn"; b.type = "button";
+      b.innerHTML = "더 보기 " + r780FeedPage + "장 <span class=\"r780-fm-left\">· " + (listAll.length - have) + "장 남음</span>";
+      b.onclick = function () {
+        var start = box.querySelectorAll(".fcard").length;
+        var next = listAll.slice(start, start + r780FeedPage);
+        var tmp = document.createElement("div"); tmp.innerHTML = next.map(hotCardHTML).join("");
+        while (tmp.firstElementChild) box.appendChild(tmp.firstElementChild);
+        bindHotCards(box);
+        syncBtn();
+      };
+      box.insertAdjacentElement("afterend", b);
+    }
+    syncBtn();
+  } catch (_) {}
+}
+(function r780BindStatic() {
+  try {
+    var pt = document.getElementById("rpMoreToggle"), pm = document.getElementById("rpMore");
+    if (pt && pm) pt.onclick = function () { var open = pm.hidden; pm.hidden = !open; pt.setAttribute("aria-expanded", open ? "true" : "false"); };
+    var st = document.getElementById("shareMoreToggle"), sk = document.getElementById("shareKitRow");
+    if (st && sk) st.onclick = function () { var open = sk.hidden; sk.hidden = !open; st.setAttribute("aria-expanded", open ? "true" : "false"); };
+  } catch (_) {}
+})();
+try { window.__sseukR780 = { consentOk: r780ConsentOk, seedForQ: r780SeedCardForQ, errReason: r780ErrReason, coinsPending: r780CoinsPending, feedLimit: function () { return r780FeedLimit; } }; } catch (_) {}
 function r49Boot() {
 notiLoad();
 paintSrvBadge();
@@ -8411,7 +8541,7 @@ renderNotiBadge();
 bgmBoot(); 
 hqAssetBoot(); 
 window.addEventListener("scroll", skinVidsSoon, { passive: true, capture: true }); 
-if (Server.configured()) serverInit();
+if (Server.configured() && r780ConsentOk()) serverInit(); /* r78.0: 동의 전 서버 쓰기(익명 프로필·api_vote) 0건 */
 loadSeedCards(); 
 let matchRaw = null; try { matchRaw = new URLSearchParams(location.search).get("match"); } catch (_) {}
 if (matchRaw != null) { 
@@ -8420,6 +8550,11 @@ return;
 }
 if (matchBoot()) return; 
 if (friendBoot()) return;
+let _r780q = null; try { _r780q = new URLSearchParams(location.search).get("q"); } catch (_) {}
+if (_r780q && /^[A-Za-z0-9_]{1,24}$/.test(_r780q)) { /* r78.0: 짧은 ?q=<시드ID> — 시드 로드 뒤 1장 경량 뷰(로비 폴백 방지) */
+loadSeedCards().then(() => { if (!friendBoot()) { r779LiteOff(); checkClosedNotices(); } }, () => { if (!friendBoot()) { r779LiteOff(); checkClosedNotices(); } });
+return;
+}
 r779LiteOff(); /* r77.9: 불량 공유 링크 — 경량 뷰 해제하고 일반 화면으로 */
 checkClosedNotices();
 }
@@ -9148,10 +9283,11 @@ function r779FeedSample(c) {
     var yesLbl = c.yesLbl || "YES", noLbl = c.noLbl || "NO";
     return { noW: 100 - yP, yesW: yP, cls: "", ageBlock: "", foot: '<span class="no">' + esc(noLbl) + ' ' + (100 - yP) + '%</span><span class="yes">' + esc(yesLbl) + ' ' + yP + '%</span>' };
   }
-  var noW = s.state === "low" ? (100 - (Number(s.yesPct) || 0)) : 50;
   var msg = r779CountText(s);
-  return { noW: noW, yesW: 100 - noW, cls: " r779-fbar-" + s.state,
-    ageBlock: '<div class="pstat lock">' + ico("lock") + esc(msg) + ' · ' + esc(T("r779.ageLock", "10표부터 나이대별 갈림표가 공개돼요")) + '</div>',
+  var hideBar = (s.state === "zero" || s.state === "low"); /* r78.0: 10표 미만은 바·나이대 결과 숨김 */
+  var noW = 50;
+  return { noW: noW, yesW: 100 - noW, cls: " r779-fbar-" + s.state, hideBar: hideBar, hideAge: hideBar,
+    ageBlock: hideBar ? "" : ('<div class="pstat lock">' + ico("lock") + esc(msg) + ' · ' + esc(T("r779.ageLock", "10표부터 나이대별 갈림표가 공개돼요")) + '</div>'),
     foot: '<span class="r779-fnote">' + esc(msg) + '</span>' };
 }
 function r779ApplyResultState(card, side) {
@@ -9165,7 +9301,7 @@ function r779ApplyResultState(card, side) {
   var badge = document.getElementById("rpBadge"), vsb = document.getElementById("rpVsBadge");
   var peer = document.getElementById("rpPeer"), opp = document.getElementById("rpOppBest"), split = document.getElementById("rpSplit");
   rp.classList.remove("r779-loading", "r779-zero", "r779-low");
-  if (bar) bar.classList.remove("r779-sk");
+  if (bar) { bar.classList.remove("r779-sk"); bar.style.display = ""; }
   if (lblBox) lblBox.classList.remove("r779-hide");
   if (note) { note.hidden = true; note.textContent = ""; }
   if (badge) badge.style.display = "";
@@ -9178,7 +9314,8 @@ function r779ApplyResultState(card, side) {
   if (lblBox) lblBox.classList.add("r779-hide");
   if (note) { note.textContent = msg; note.hidden = false; }
   if (bar && s.state === "loading") bar.classList.add("r779-sk");
-  var noW = s.state === "low" ? (100 - (Number(s.yesPct) || 0)) : 50;
+  if (bar && s.state !== "loading") bar.style.display = "none"; /* r78.0: 0표·1~9표 50:50 비교 바 숨김 — 단일 중립 문구만 */
+  var noW = 50;
   if (nb) { nb.style.width = noW + "%"; nb.textContent = ""; }
   if (yb) { yb.style.width = (100 - noW) + "%"; yb.textContent = ""; }
   /* 숨긴 라벨에도 "0표" 같은 가짜 수치가 남지 않게 라벨 이름만 남긴다 */
@@ -9202,6 +9339,7 @@ function r779BadgeState() {
   var online = true; try { online = navigator.onLine !== false; } catch (_) {}
   if (!online) return "offline";
   if (Server.mode === "offline") return "offline";
+  if (Server.mode === "local" && !r780ConsentOk()) return "local"; /* r78.0: 동의 전 로컬 모드 — 실제 상태와 일치 */
   return "connecting";
 }
 paintSrvBadge = function r779PaintSrvBadge() {
@@ -9209,7 +9347,7 @@ paintSrvBadge = function r779PaintSrvBadge() {
   var st = r779BadgeState();
   var def = R779.BADGE[st] || R779.BADGE.connecting;
   var cls = "srv-badge " + def.cls;
-  var aria = def.aria + ((st === "offline" && Server.lastErr) ? " · 사유: " + String(Server.lastErr).slice(0, 80) : "");
+  var aria = def.aria + ((st === "offline" && Server.lastErr) ? " · 사유: " + r780ErrReason(Server.lastErr) : ""); /* r78.0: 오류 코드 숨김 */
   if (el.dataset.r779 !== st || el.className !== cls) {
     el.className = cls;
     el.dataset.r779 = st;
@@ -9363,6 +9501,7 @@ const _r779ShowResultOrig = showResult;
 showResult = function (card, side) {
   if (card && card.id && r779WasJustReverted(card.id)) { try { hideResult(); } catch (_) {} return; }  /* 되돌린 카드의 늦은 결과 팝업 억제 */
   var out = _r779ShowResultOrig.apply(this, arguments);
+  try { var _pm = document.getElementById("rpMore"), _pt = document.getElementById("rpMoreToggle"); if (_pm && _pt) { _pm.hidden = true; _pt.setAttribute("aria-expanded", "false"); } } catch (_) {} /* r78.0 */
   try { r779ApplyResultState(card, side); } catch (_) {}
   return out;
 };
