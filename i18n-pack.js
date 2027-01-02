@@ -779,7 +779,7 @@
     "more.acctHintOffline": { ko: "오프라인 모드예요 · 서버에 연결되면 계정 삭제를 할 수 있어요 · 지금 삭제하려면 2sellia@naver.com 으로 요청해 주세요", en: "You're offline · you can delete your account once connected to the server · to delete now, email 2sellia@naver.com", ja: "オフラインモードです・サーバーに接続するとアカウント削除ができます・今すぐ削除するには 2sellia@naver.com までご連絡ください" },
     "more.acctHintServer": { ko: "서버의 익명 계정과 연결된 데이터까지 한 번에 지워요", en: "Deletes everything linked to your anonymous server account in one go", ja: "サーバーの匿名アカウントに紐づくデータまでまとめて削除します" },
     "more.acctToastOffline": { ko: "오프라인 모드에서는 계정 삭제를 할 수 없어요 · 2sellia@naver.com 으로 삭제를 요청해 주세요", en: "You can't delete your account offline · email 2sellia@naver.com to request deletion", ja: "オフラインモードではアカウントを削除できません・2sellia@naver.com まで削除をご依頼ください" },
-    "more.docMeta": { ko: "버전 v1.5 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)", en: "Version v1.5 · effective 2027-01-09 (posted 2027-01-02) · SSEUKTIK", ja: "バージョン v1.5・施行日 2027-01-09（公告日 2027-01-02）・SSEUKTIK" },
+    "more.docMeta": { ko: "버전 v1.6 · 시행일 2027-01-09 (공고일 2027-01-02) · 슥틱(SSEUKTIK)", en: "Version v1.6 · effective 2027-01-09 (posted 2027-01-02) · SSEUKTIK", ja: "バージョン v1.6・施行日 2027-01-09（公告日 2027-01-02）・SSEUKTIK" },
 
     /* r790 — r79.0 UI·신뢰 패치의 새 문구 (예시 샘플 안내 · 나이대 선택 안 함 · 오늘의 미니 버튼 aria) */
     "r790.exampleSampleServer": { ko: "예시 질문 샘플 · 참여 수·%는 예시 값이에요", en: "Example question sample · voter counts and % are sample values", ja: "例の質問サンプル・参加者数と％は例の値です" },
@@ -945,7 +945,7 @@
     "r800.0151": { ko: "이 기기 기록 초기화", en: "Reset this device's data", ja: "この端末の記録を初期化" },
     "r800.0152": { ko: "투표·내 질문·댓글·숨김·차단·코인·꾸미기를 이 기기에서 모두 지워요. 서버에 저장된 기록은 그대로 남아요.", en: "Erases votes, my questions, comments, hidden items, blocks, coins and deco from this device. Records saved on the server stay as they are.", ja: "投票・自分の質問・コメント・非表示・ブロック・コイン・着せ替えをこの端末からすべて消します。サーバーに保存された記録はそのまま残ります。" },
     "r800.0153": { ko: "내 계정·데이터 완전 삭제", en: "Delete my account and data completely", ja: "自分のアカウント・データを完全に削除" },
-    "r800.0154": { ko: "서버의 익명 계정과 내 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기·선물 코드)를 삭제해요. 질문·댓글은 작성자 연결만 끊어(익명화) 남기고, 슥틱코인 원장은 법정 보존을 위해 개인 연결만 끊어요.", en: "Deletes my anonymous account and data on the server (anonymous profile, age group, votes, reports, blocks, owned deco, gift code). Questions and comments stay with the author link removed (anonymized), and the SSEUKTIK Coin ledger keeps only the personal link severed for legal retention.", ja: "サーバーの匿名アカウントと自分のデータ（匿名プロフィール・年代・投票・通報・ブロック・所持着せ替え・ギフトコード）を削除します。質問・コメントは投稿者との紐付けだけを切って（匿名化）残し、SSEUKTIKコイン台帳は法令保存のため個人との紐付けだけを切ります。" },
+    "r800.0154": { ko: "서버의 익명 계정과 내 데이터(익명 프로필·나이대·투표·신고·차단·보유 꾸미기·선물 코드)를 삭제해요. 질문·댓글은 작성자 연결만 끊어(익명화) 남기고, 슥틱코인 원장도 함께 삭제해요.", en: "Deletes my anonymous account and data on the server (anonymous profile, age group, votes, reports, blocks, owned deco, gift code). Questions and comments stay with the author link removed (anonymized), and the SSEUKTIK Coin ledger is also deleted.", ja: "サーバーの匿名アカウントと自分のデータ（匿名プロフィール・年代・投票・通報・ブロック・所持着せ替え・ギフトコード）を削除します。質問・コメントは投稿者との紐付けだけを切って（匿名化）残し、SSEUKTIKコイン台帳もあわせて削除します。" },
     "r800.0155": { ko: "되돌릴 수 없어요.", en: "This can't be undone.", ja: "元に戻せません。" },
     "r800.0156": { ko: "문서", en: "Documents", ja: "ドキュメント" },
     "r800.0157": { ko: "이용약관·개인정보처리방침 전문은 위 탭에서 볼 수 있어요.", en: "Full terms and privacy policy are available in the tabs above.", ja: "利用規約・プライバシーポリシーの全文は上のタブで見られます。" },
